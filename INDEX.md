@@ -1675,3 +1675,13 @@ Stage 0 is complete. Both providers returned two independent first positions, ex
 | [eld-owner-probe closing reply](https://github.com/jackgumpe/eledgercare/blob/655c17500e077b0f3ff34ed93b3de02979b67510/docs/agent-reports/eld-owner-probe/WP-0046/004_2026-11-28_research_eld-owner-probe.md) | 655c17500e077b0f3ff34ed93b3de02979b67510 |
 
 All 92 changed files at report tip aa96db89ba7a6cc0ff029b22152f5734dda0a187 were downloaded and byte-verified. [Receipt](docs/coordination/WP-0046/publication-receipt.json)
+
+## WP-0047 Stage 1a direct-stock CPU rehearsal
+
+Parent a7a4184062a3cddd90b067ea6bba81a5cfdeb0a5. [Release and scoped gates](docs/coordination/WP-0047/assignment.md) · [Coordinator root commitments](docs/coordination/WP-0047/roots-commitments.json).
+
+| Owner | Branch / worktree | Paths | Provider | Report |
+| --- | --- | --- | --- | --- |
+| eld-owner-probe | research/wp-0047-stage1a / w047-gemini | docs/research/WP-0047 | gemini-4-neon-xhigh; xhigh requested | docs/agent-reports/eld-owner-probe/WP-0047/001_2026-11-28_research_eld-owner-probe.md |
+| eld-rd-reviewer | review/wp-0047-stage1a / w047-claude | docs/reviews/WP-0047 | claude-opus-5-5; high requested | docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-11-28_review_eld-rd-reviewer.md |
+| eld-coordinator | coordination/bootstrap / primary | docs/coordination/WP-0047 | existing sole coordinator | docs/agent-reports/eld-coordinator/WP-0047/003_2026-11-28_verification_eld-coordinator.md |
