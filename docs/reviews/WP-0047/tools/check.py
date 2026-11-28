@@ -516,7 +516,7 @@ def worst(statuses):
 
 
 def score_unit(o, p):
-    obligations, conflicts, missing = {}, [], []
+    obligations, conflicts, missing, findings = {}, [], [], []
     for ob in p["obligations"]:
         if ob["route_level"]:
             obligations[ob["key"]] = {"status": "route_level"}
@@ -530,8 +530,10 @@ def score_unit(o, p):
                 full = f"{ob['key']}::{name}"
                 if A.a[name]["s"] == "M":
                     conflicts.append(full)
+                    findings.append(full)
                 elif A.a[name]["s"] == "U":
                     missing.append(full)
+                    findings.append(full)
     dec = [v["status"] for k, v in obligations.items() if v.get("decision_scope")]
     orig = [v["status"] for ob, v in zip(p["obligations"], obligations.values())
             if ob["source"].startswith("register-r2") and not ob["route_level"]]
@@ -539,7 +541,9 @@ def score_unit(o, p):
             "decision_obligations": len(dec), "status_counts": {s: dec.count(s) for s in "PMU"},
             "conflict_keys": conflicts, "missing_keys": missing,
             "first_conflict": conflicts[0] if conflicts else None,
-            "first_finding": (conflicts + missing)[0] if conflicts or missing else None,
+            # plan.diagnostics: first_finding = min over (X union U) in obligation order, then atom name.
+            # (Fixed after selftest-01: the frozen code returned the first conflict whenever one existed.)
+            "first_finding": findings[0] if findings else None,
             "original_register_nonP": {ob["key"]: obligations[ob["key"]]["status"] for ob in p["obligations"]
                                        if ob["source"].startswith("register-r2") and not ob["route_level"]
                                        and obligations[ob["key"]]["status"] != "P"},
