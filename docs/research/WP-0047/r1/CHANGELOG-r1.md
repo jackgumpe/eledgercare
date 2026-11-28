@@ -1,0 +1,32 @@
+# WP-0047 Stage 1a Candidate Revision `r1` Changelog
+
+- **Author:** `eld-owner-probe` (`Gemini 4 Neon (XHigh)`, `xhigh` requested; backend checkpoint not independently attested)
+- **Preserved Prior `v1` Freeze Commit:** `a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7` (all 14 frozen `v1` files in `docs/research/WP-0047/` left untouched)
+- **Preserved Prior `v1` Post-Freeze Offline Evidence Commit:** `d643007c94383fbc8eed4d9e13420be1a8f1883a` (all 3 evidence files in `docs/research/WP-0047/` left untouched)
+- **Pre-Run Verification Requirement:** Because `r1` fixes genuine defects found during pre-run self-audit and adds operational witness glue, `r1` requires `eld-rd-reviewer` (Claude) pre-run verification before coordinator internal Stage-1a admission.
+
+## Substantive Defects Fixed in `r1`
+
+1. **`DEFECT-V1-01` (Critical Live-Execution Bug in `v1/stage1a_worker.py` L34 & L634):**
+   - **Changed Premise / Observation:** In CPython 3.12.10, `sys.meta_path` contains class objects (`BuiltinImporter`, `FrozenImporter`, `PathFinder`), not instances. Formatting `[f"{type(f).__module__}.{type(f).__qualname__}" for f in sys.meta_path]` yielded `["builtins.type", "builtins.type", "builtins.type"]`, which would have caused every live unit (`u01`, `u02`, `c01`, `c02`, `c03`) to fail `meta_path.{0,1,2}` with `M`.
+   - **Fix in `r1/stage1a_worker.py`:** `_qual(obj)` inspects `isinstance(obj, type)` and `type(obj).__name__ == "function"` before falling back to `type(obj)`, yielding exact `["_frozen_importlib.BuiltinImporter", "_frozen_importlib.FrozenImporter", "_frozen_importlib_external.PathFinder"]` for `sys.meta_path`, exact 2 stdlib hooks for `sys.path_hooks`, and class names for instance finders (e.g. `_distutils_hack.DistutilsMetaFinder`).
+
+2. **`DEFECT-V1-02` (Critical Route-Qualification Hole in `v1/stage1a_scorer.py:score_run` L1625–1633):**
+   - **Changed Premise / Observation:** `v1` `score_run` checked only `unit_scores[uid]["verdict"] == expected_verdict` (`P/P/M/U/M`) to set `route_qualified_stage1a`. A control unit failing for the wrong cause (for example, `c01` launched with `-I` alone adding `flags.dont_write_bytecode`, or `c02` missing `token.worker` instead of the 18 `flags.*` atoms) still returned `M`/`U` and falsely passed route qualification.
+   - **Fix in `r1/stage1a_scorer.py`:** Extracted pure `evaluate_route_records()` shared by live `score_run()` and offline `route_qualification` regressions (`RQ1`–`RQ5`). Every unit (`u01`, `u02`, `c01`, `c02`, `c03`) must match exact `verdict`, `order_integrity`, `conflict_keys`, `missing_keys`, `first_conflict`, and `first_finding` from `expected-live-schema-r1.json`, plus 5-supervisor / 5-worker / 14-NTFS-object distinctness.
+
+3. **`DEFECT-V1-03` (Reviewer / Export Portability Bug in `v1/stage1a_supervisor.py:verify-manifest` L984–991):**
+   - **Changed Premise / Observation:** `v1` `verify-manifest` compared any `ready-plan.json` located beside `--roots` against Gemini's exact `private_ready_plan.sha256`, which fails with `ValueError` when invoked with Claude's coordinator-committed `roots.json` if Claude has a role-local `ready-plan.json`.
+   - **Fix in `r1/stage1a_supervisor.py`:** Matches Gemini's pinned `ready-plan.json` SHA-256 strictly when `--roots` matches Gemini's role commitment; for other coordinator-committed roles (e.g., Claude), validates role-local `ready-plan.json` structurally (`timeout == 300`, `roots_sha256`, ordinary token gate) without demanding Gemini's local paths. Also added `--repo` support to `r1/build_stage1a_r1_artifacts.py`.
+
+4. **`DEFECT-V1-04` (Kleene 3-Valued Logic & Scope Bug in `v1/stage1a_scorer.py:eval_bridge_delta_v2` L373–376):**
+   - **Changed Premise / Observation:** `v1` emitted conflict `M` (`preflight_not_P:U`) when `preflight.verdict == "U"` instead of missing `U` under Kleene 3-valued logic (`M < U < P`), and lacked an explicit `scope < 2` deferred return for Stage-1a scope.
+   - **Fix in `r1/stage1a_scorer.py`:** Maps `preflight.verdict in (None, "?", "U")` to `U` (`bridge.preflight_verdict`), reserving `M` for `M` or invalid values; returns explicit `verdict: "deferred"` when `scope in ("0", "1a", "1b")`. Verified by `XB1j_r1_preflight_U` and `XB1h_r1_scope_1a_deferred`.
+
+## Operational Witness Glue Added in `r1` (`OPERATIONAL-GLUE-V1-05`)
+
+- **Windows FILETIME Birth Bracketing (`r1/win_coop.py`):** Captures `call_ft_coarse = GetSystemTimeAsFileTime()` before `CreateProcessW` and `returned_ft_precise = GetSystemTimePreciseAsFileTime()` after `CreateProcessW` (plus precise FILETIME at resume/exit/finish alongside QPC). Because `coarse(t1) <= coarse(t_create) <= precise(t_create) <= precise(t2)` unconditionally, `call_ft_coarse <= GetProcessTimes.CreateTime <= returned_ft_precise` holds under both coarse and precise Windows kernel process-time clocks.
+- **Suspension & Debug-Scope Witnesses (`r1/win_coop.py`):** Records `ResumeThread` previous suspend count (`suspend_count == 1`), `debug_event_pids`, and `create_events == 1`.
+- **Custody Overlap & Passive Write-Denial Probe (`r1/win_coop.py`, `r1/stage1a_supervisor.py`, `r1/stage1a_worker.py`):** Records `flushed: True`, runs benign own-file `probe_write_denied()` while Process 2 holds the two-step `ReOpenFile` read-only view (verifying NT kernel returns `ERROR_SHARING_VIOLATION = 32` without modifying any byte), records `open_ft`/`close_ft` (`open_ns`/`close_ns`) around scorer `fresh_read_exclusive`, and writes `supervisor-release.json` (`released_ns`, `released_ft`) strictly before Process 2 closes its read views.
+- **Startup & Static Preflight Completeness (`r1/stage1a_worker.py`, `r1/stage1a_supervisor.py`):** Captures `path_hooks_initial`/`path_hooks_post_metadata` (exact 2 stdlib hooks), adds `setuptools`/`distutils`/`safetensors`/`tokenizers` to `FORBIDDEN_LOADED_MODULES`, captures Process 2 `supervisor_os_7`, records the 18 `@model/.cache/**/*.metadata` revision lines (`model_revision_witness`), `underscore_pth`, and read-only `HKCU`/`HKLM` `PythonPath` registry metadata in `preflight.json`.
+- **Control `c01` One-Cause Alignment & Non-Waiving Original-Row Diagnostics (`r1/stage1a_supervisor.py`, `r1/stage1a_scorer.py`):** Aligns `c01` `worker_flags` to `["-I", "-s", "-P", "-B", "-u"]` (`["-I"] + a*`, identical 4 flipped flags and 5 conflict keys, making `-I` strictly the sole added option), and reports `original_register_compatibility` (`cpu.env.closed_allowlist_31: "M"`, `cpu.env.PATH: "M"`) in every unit score and witness without weakening Stage-1a amended checks.
