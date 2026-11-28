@@ -187,7 +187,12 @@ def ev_route(key, o, p, A):
            [g("returned_instance"), g("event_instance"), g("worker_instance"), g("same_object")])
     clock = g("clock")
     birth = MISSING if g("returned_instance") is MISSING else g("returned_instance")[1]
-    if clock is not MISSING and clock != "filetime_100ns":
+    # Post-exposure amendment (pre-run review of d643007c): an explicit FILETIME pair taken around the
+    # CreateProcess call (ft_before, ft_returned) is an alternative same-clock witness for the bracket.
+    # It adds a witness source and relaxes nothing; without it the frozen rule below applies unchanged.
+    if g("ft_before") is not MISSING or g("ft_returned") is not MISSING:
+        A.true("order.call_brackets_birth", lambda b, x, r: b <= x <= r, [g("ft_before"), birth, g("ft_returned")])
+    elif clock is not MISSING and clock != "filetime_100ns":
         A.put("order.call_brackets_birth", "U", "filetime_100ns clock", clock)
     else:
         A.true("order.call_brackets_birth", lambda b, x, r: b <= x <= r, [g("t_before"), birth, g("t_returned")])

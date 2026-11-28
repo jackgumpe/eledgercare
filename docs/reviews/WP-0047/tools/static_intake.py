@@ -331,6 +331,8 @@ def main():
             rec["bytes_match"] = nb == exp_bytes
         if s != exp_sha:
             rec["observed_sha256"] = s
+        # Added for the pre-run adapter (WP-0047 pre-run review): always keep the observed values.
+        rec["sha256"], rec["bytes"] = s, nb
         pins[key] = rec
     pin("static.python.base_exe", base / "python.exe", rows["static.python.base_exe"]["expected"]["sha256"])
     pin("static.python.venv_launcher", venv / "Scripts" / "python.exe",
@@ -371,6 +373,10 @@ def main():
         "absent": sorted(k for k, v in pins.items() if v.get("state") == "absent"),
         "skipped": sorted(k for k, v in pins.items() if v.get("skipped_large"))}
     out["wheelhouse_wheel_count"] = len([x for x in (list_dir(r.path("@wheelhouse")) or []) if x.endswith(".whl")])
+    import datetime
+    import shutil
+    out["utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    out["disk_free_bytes_speed_root"] = shutil.disk_usage(r.path("@speed_root")).free
     out["elapsed_seconds"] = round(time.monotonic() - t0, 3)
 
     text = json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
