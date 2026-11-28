@@ -1,0 +1,9 @@
+{
+  "schema": "wp47-claude-dev-fixture-D2/1",
+  "author": "eld-rd-reviewer",
+  "outside_five_unit_count": true,
+  "q0_touched": false,
+  "what": "Does CreateProcessW expand %VAR% references in an explicit lpEnvironment block? Launched @base/python.exe -I -S directly (subprocess -> _winapi.CreateProcess) with env {SystemRoot, PATH='%SystemRoot%/System32;%SystemRoot%'} and printed os.environ['PATH'] in the child.",
+  "result": {"exit": 0, "child_PATH": "%SystemRoot%/System32;%SystemRoot%"},
+  "consequence": "No expansion. The child observes exactly the string the supervisor passes. register-r2 cpu.env.PATH passes under strict equality only if the literal template (a non-functional PATH) is passed; an expanded or worker43-style concrete PATH is M against that row. Supports finding R-F3 and amendment A4."
+}
