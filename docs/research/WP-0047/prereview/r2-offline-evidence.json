@@ -1,0 +1,425 @@
+{
+  "branch": "research/wp-0047-stage1a",
+  "checks": {
+    "builder_verify": {
+      "export": {
+        "candidate_revision": "r2",
+        "files_verified": 5,
+        "offline_cases": 44,
+        "verified": true
+      },
+      "repo": {
+        "candidate_revision": "r2",
+        "files_verified": 5,
+        "offline_cases": 44,
+        "verified": true
+      }
+    },
+    "check_token": {
+      "exit_code": 3,
+      "out": {
+        "ordinary_ok": false,
+        "refusal": "requires ordinary medium non-elevated token; elevated=1, RID=12288, effective_admin=True",
+        "token": {
+          "effective_admin": true,
+          "elevated": 1,
+          "integrity_rid": 12288
+        }
+      }
+    },
+    "claude_17_bridge_cases": {
+      "diffs": [
+        {
+          "claude_conflicts_norm": [
+            "bridge.CUDA_VISIBLE_DEVICES.predicate"
+          ],
+          "claude_missing_norm": [],
+          "claude_verdict": "M",
+          "gemini_r2_conflicts": [],
+          "gemini_r2_missing": [
+            "bridge.CUDA_VISIBLE_DEVICES.predicate"
+          ],
+          "gemini_r2_verdict": "U",
+          "id": "XB1g_delta_without_predicates"
+        }
+      ],
+      "full_agree": 16,
+      "total": 17,
+      "verdict_agree": 16
+    },
+    "claude_admission_py_on_r2_export": {
+      "path_value_has_percent": false,
+      "plan_match": true,
+      "source_files": 10
+    },
+    "eval_offline": {
+      "cases_total": 44,
+      "expected_matches": 44,
+      "expected_mismatches": 0,
+      "repo_export_byte_identical": true
+    },
+    "eval_wp46_bridge": {
+      "cases_total": 4,
+      "exit_code": 1,
+      "required_matches": 3,
+      "xb2_result": {
+        "actual_conflict_keys": [
+          "bridge.PYTHONUTF8"
+        ],
+        "actual_missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "actual_verdict": "M",
+        "case_id": "XB2",
+        "details": {
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": false,
+              "endpoint_violations": [],
+              "late_observed": false,
+              "predicate_bound": true
+            }
+          },
+          "joined": false
+        },
+        "required_matched": false,
+        "required_relation": "full"
+      }
+    },
+    "git_archive_export": {
+      "exact_match": true,
+      "files_matched": 11
+    },
+    "in_process_primitives": {
+      "B1_instance_qual": "_distutils_hack.DistutilsMetaFinder",
+      "B1_meta_path_qual": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "R2_coarse_le_precise": true,
+      "R4_share7_write_probe_error": 32,
+      "R5_path_hooks_qual": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "filesystem": "NTFS",
+      "n_links": 1,
+      "ntfs_object_match": true
+    },
+    "synthetic_e2e_cross_scorer": {
+      "external_dll_N2": {
+        "gemini_controls": {
+          "c01": "P",
+          "c02": "P",
+          "c03": "P",
+          "u01": "M",
+          "u02": "P"
+        },
+        "gemini_exit": 1,
+        "gemini_qualified": false,
+        "gemini_route_verdict": "M",
+        "gemini_scoring_errors": {},
+        "gemini_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "M",
+          "u02": "P"
+        },
+        "score_unit_external_dll": {
+          "conflict_keys": [
+            "dll.0.evil.dll"
+          ],
+          "exit_code": 1,
+          "verdict": "M",
+          "witness_dlls": [
+            "<external>/evil.dll",
+            "@system_root/System32/ntdll.dll",
+            "@base/python312.dll"
+          ],
+          "witness_hygiene_clean": true
+        }
+      },
+      "incomplete_unit_N1": {
+        "gemini_controls": {
+          "c01": "P",
+          "c02": "P",
+          "c03": "P",
+          "u01": "P",
+          "u02": "U"
+        },
+        "gemini_exit": 1,
+        "gemini_qualified": false,
+        "gemini_route_verdict": "U",
+        "gemini_scoring_errors": {
+          "u02": "FileNotFoundError: [Errno 2] No such file or directory: '<private_path>'"
+        },
+        "gemini_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "P",
+          "u02": "U"
+        },
+        "scoring_errors_hygiene_clean": true
+      },
+      "old_profile_u01": {
+        "claude_adapt_notes_nonempty": {},
+        "claude_controls": {
+          "c01": "P",
+          "c02": "P",
+          "c03": "P",
+          "u01": "M",
+          "u02": "P"
+        },
+        "claude_route_verdict": "M",
+        "claude_u01_conflicts": [
+          "cpu.import_resolution::module._distutils_hack.origin",
+          "cpu.env.SETUPTOOLS_USE_DISTUTILS::e_child",
+          "cpu.env.SETUPTOOLS_USE_DISTUTILS::e_launch",
+          "cpu.env.closed_allowlist_32::child.missing_key.SETUPTOOLS_USE_DISTUTILS",
+          "cpu.env.closed_allowlist_32::launch.missing_key.SETUPTOOLS_USE_DISTUTILS",
+          "cpu.startup.pth_branch::forbidden_modules.absent",
+          "cpu.startup.pth_branch::meta_path",
+          "cpu.startup.pth_branch::module._distutils_hack.absent"
+        ],
+        "claude_u01_missing": [],
+        "claude_u02_missing": [],
+        "claude_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "M",
+          "u02": "P"
+        },
+        "gemini_controls": {
+          "c01": "P",
+          "c02": "P",
+          "c03": "P",
+          "u01": "M",
+          "u02": "P"
+        },
+        "gemini_exit": 1,
+        "gemini_qualified": false,
+        "gemini_route_verdict": "M",
+        "gemini_scoring_errors": {},
+        "gemini_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "M",
+          "u02": "P"
+        }
+      },
+      "repaired_r2_claude_roots_parity": {
+        "claude_adapt_notes_nonempty": {},
+        "claude_controls": {
+          "c01": "P",
+          "c02": "P",
+          "c03": "P",
+          "u01": "P",
+          "u02": "P"
+        },
+        "claude_route_verdict": "P",
+        "claude_u01_conflicts": [],
+        "claude_u01_missing": [],
+        "claude_u02_missing": [],
+        "claude_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "P",
+          "u02": "P"
+        },
+        "gemini_controls": {
+          "c01": "P",
+          "c02": "P",
+          "c03": "P",
+          "u01": "P",
+          "u02": "P"
+        },
+        "gemini_exit": 0,
+        "gemini_qualified": true,
+        "gemini_route_verdict": "P",
+        "gemini_scoring_errors": {},
+        "gemini_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "P",
+          "u02": "P"
+        }
+      },
+      "repaired_r2_gemini_roots": {
+        "claude_adapt_notes_nonempty": {},
+        "claude_controls": {
+          "c01": "M",
+          "c02": "M",
+          "c03": "M",
+          "u01": "M",
+          "u02": "M"
+        },
+        "claude_route_verdict": "M",
+        "claude_u01_conflicts": [
+          "cpu.entry.coordinator_roots_manifest::manifest_sha256"
+        ],
+        "claude_u01_missing": [],
+        "claude_u02_missing": [],
+        "claude_units": {
+          "c01": "M",
+          "c02": "M",
+          "c03": "M",
+          "u01": "M",
+          "u02": "M"
+        },
+        "gemini_controls": {
+          "c01": "P",
+          "c02": "P",
+          "c03": "P",
+          "u01": "P",
+          "u02": "P"
+        },
+        "gemini_exit": 0,
+        "gemini_qualified": true,
+        "gemini_route_verdict": "P",
+        "gemini_scoring_errors": {},
+        "gemini_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "P",
+          "u02": "P"
+        },
+        "score_unit_u01": {
+          "exit_code": 0,
+          "original_register_compatibility": {
+            "cpu.env.PATH": "M",
+            "cpu.env.closed_allowlist_31": "M"
+          },
+          "verdict": "P"
+        }
+      },
+      "wrongcause": {
+        "claude_adapt_notes_nonempty": {},
+        "claude_controls": {
+          "c01": "M",
+          "c02": "P",
+          "c03": "M",
+          "u01": "P",
+          "u02": "P"
+        },
+        "claude_route_verdict": "M",
+        "claude_u01_conflicts": [],
+        "claude_u01_missing": [],
+        "claude_u02_missing": [],
+        "claude_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "P",
+          "u02": "P"
+        },
+        "gemini_controls": {
+          "c01": "M",
+          "c02": "P",
+          "c03": "M",
+          "u01": "P",
+          "u02": "P"
+        },
+        "gemini_exit": 1,
+        "gemini_qualified": false,
+        "gemini_route_verdict": "M",
+        "gemini_scoring_errors": {},
+        "gemini_units": {
+          "c01": "M",
+          "c02": "U",
+          "c03": "M",
+          "u01": "P",
+          "u02": "P"
+        }
+      }
+    },
+    "verify_manifest": {
+      "export": {
+        "candidate_revision": "r2",
+        "distutils_precedence_pth_sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224",
+        "frozen_source_files_verified": 10,
+        "matched_roots_role": "gemini",
+        "private_ready_plan_verified": true,
+        "public_hygiene_files_clean": 11,
+        "pyvenv_cfg_sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655",
+        "q0_children_launched": 0,
+        "roots_manifest_sha256": "78761a3b413871acefeeb4f366ac0edd37c632b4ee1ea66881e3088e12c921d0",
+        "verified": true
+      },
+      "repo": {
+        "candidate_revision": "r2",
+        "distutils_precedence_pth_sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224",
+        "frozen_source_files_verified": 10,
+        "matched_roots_role": "gemini",
+        "private_ready_plan_verified": true,
+        "public_hygiene_files_clean": 11,
+        "pyvenv_cfg_sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655",
+        "q0_children_launched": 0,
+        "roots_manifest_sha256": "78761a3b413871acefeeb4f366ac0edd37c632b4ee1ea66881e3088e12c921d0",
+        "verified": true
+      }
+    }
+  },
+  "cross_scorer_verification_method": "All synthetic raw runs were generated strictly in r2 exact raw schemas (0 child launches, real read-only @base/Lib digests), scored by git-archived r2/stage1a_scorer.py (score-run and score-unit), and independently adapted and scored by unmodified peer-repair/docs/reviews/WP-0047/tools/admission.py, adapt_gemini.py (adapt_unit with GeminiRootsView verified against roots-commitments.json['roles']['gemini']), and check.py CLI.",
+  "generated_utc": "2026-11-28T19:04:52.123051+00:00",
+  "model_disclosure": "Gemini 4 Neon (XHigh); xhigh requested; backend checkpoint not independently attested",
+  "preserved_ancestors": {
+    "r1_evidence": "5254cfae3c615078b7432cbbc935012caaf1439e",
+    "r1_freeze": "3504b161c92f824a66ea6eed3e36f3f31fb4b78e",
+    "v1_evidence": "d643007c94383fbc8eed4d9e13420be1a8f1883a",
+    "v1_freeze": "a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7"
+  },
+  "private_artifacts_commitments": {
+    "decisive_01_exists": false,
+    "preserved_r1_ready_plan_backup": "ready-plan-r1-3504b161.json (112b5d53745c529a77762a146c09549c010b3dd29d96ad867f75e8e392bea04c)",
+    "preserved_v1_ready_plan_backup": "ready-plan-v1-a60c5e39.json (db1690aca31f4b1a6113dccac546dd2ac1a70ba8446b1a1cdc097f9c3b16274b)",
+    "ready_plan_filename": "ready-plan.json",
+    "ready_plan_sha256": "c55e4a7c0d2f8e8500ca107456ea91fa02e1e71504fd3174abc1ef0e592da709",
+    "ready_plan_symbolic": "@speed_root/WP-0047/gemini/ready-plan.json",
+    "roots_json_sha256": "78761a3b413871acefeeb4f366ac0edd37c632b4ee1ea66881e3088e12c921d0",
+    "roots_json_symbolic": "@speed_root/WP-0047/gemini/roots.json"
+  },
+  "r2_files_sha256": {
+    "CHANGELOG-r2.md": "ebc84fc3a6c3b67507a1eda68e7b3cfa099393da716cfded30bf9d0219c4a3d8",
+    "build_stage1a_artifacts.py": "41f193dfdd85f236503fed851bc66f99d5cc64e629a1e92ea5176dc0dc36715f",
+    "expected-live-schema.json": "c3d970bb597160f2f42d09122184df18759df1fe0343cd201e87eaf5bb125b05",
+    "offline-cases.json": "955ea9f82c7cfad82e278d82f29b6779d2bd4156e864cf0ec78bcc76390f69cf",
+    "offline-expected.json": "d8e92474758e76bb5f1a63d9c46c51dc803b494bc950330136346146c5064208",
+    "ready-plan-template.json": "079b7f8a1e0e7d716f84fd4ab784169405b2294e0593233010c94521b951bab6",
+    "source-manifest.json": "24e5b6f8755697eb6bb870a8a969a80f36125d706b7746f64d6a765d5be22d1a",
+    "stage1a_scorer.py": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+    "stage1a_supervisor.py": "af50cd0382d98964db09b4fd417d2ea4b9ca9d4d87f294feda9fc62e1d7757d4",
+    "stage1a_worker.py": "4708a5693d9488191930f4d3b9863bc7b31a1b5abf29a303ec7f04deafb856d2",
+    "win_coop.py": "0298eb1224b7c4df54a3e4cb7084c89d67ad63d0a98fb6f8e483857c3edace8f"
+  },
+  "r2_freeze_commit": "fb7d5a4fa8731d5b005c3a30a3b853bf2b37108a",
+  "r2_source_manifest_sha256": "24e5b6f8755697eb6bb870a8a969a80f36125d706b7746f64d6a765d5be22d1a",
+  "reconciled_peer_review": {
+    "commit": "f0518d98d81b35e48840103c8fd3d8cd079a3b38",
+    "manifest_files_verified": "103/103",
+    "role": "eld-rd-reviewer"
+  },
+  "reservation_base": "9422408e58d22b26ba4da54c7bd9e2f2a5f8306c",
+  "role": "eld-owner-probe",
+  "safety_boundaries_enforced": {
+    "canonical_001_written": false,
+    "gpu_or_cuda_calls": 0,
+    "peer_repair_modified": false,
+    "pushed": false,
+    "q0_children_launched": 0,
+    "retries": 0,
+    "standalone_q0_interpreter_invocations": 0,
+    "third_party_or_torch_imports": 0
+  },
+  "schema": "wp0047-stage1a-r2-post-freeze-offline-evidence/1"
+}
