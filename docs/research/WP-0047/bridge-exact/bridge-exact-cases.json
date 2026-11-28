@@ -1,0 +1,876 @@
+{
+  "author": "eld-owner-probe",
+  "cases": [
+    {
+      "case_id": "BE01_permitted_exact_cvd_gpu_y",
+      "category": "true_acceptable_change",
+      "description": "Exact Stage-1a present('') -> Stage-2 present('GPU-Y') matches separate frozen GPU-Y reference plan -> P.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE02_permitted_exact_cvd_uuid_v1",
+      "category": "true_acceptable_change",
+      "description": "Exact Stage-1a present('') -> Stage-2 illustrative v1 UUID matches separate UUID reference plan -> P.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-11111111-2222-3333-4444-555555555555"
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "uuid_v1"
+    },
+    {
+      "case_id": "BE03_permitted_exact_guard_revert",
+      "category": "true_acceptable_change",
+      "description": "Exact SETUPTOOLS_USE_DISTUTILS present('stdlib') -> absent matches separate reference plan -> P.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "SETUPTOOLS_USE_DISTUTILS"
+        ],
+        "preflight": {
+          "projection": {
+            "SETUPTOOLS_USE_DISTUTILS": {
+              "state": "present",
+              "value": "stdlib"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "SETUPTOOLS_USE_DISTUTILS": {
+              "state": "absent"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE04_wrong_early_cvd",
+      "category": "wrong_early",
+      "description": "Original XB1 failure mode: Stage-1a observed GPU-X instead of '' -> M on early endpoint.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-X"
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE05_wrong_late_cvd_index_zero",
+      "category": "wrong_late",
+      "description": "Stage-2 observed numeric device '0' instead of exact 'GPU-Y' -> M on late endpoint.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "0"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE06_wrong_late_cvd_unchanged",
+      "category": "wrong_late",
+      "description": "XB1c: Stage-2 kept '' unchanged instead of exact 'GPU-Y' -> M on late endpoint.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE07_wrong_both_endpoints",
+      "category": "wrong_both",
+      "description": "Both endpoints wrong (early GPU-X, late look-alike GPU-Z vs expected '' -> GPU-Y) -> M recording BOTH early and late violations.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-X"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Z"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE08_wrong_early_guard_absent",
+      "category": "wrong_early",
+      "description": "XB1l: SETUPTOOLS_USE_DISTUTILS absent at Stage 1a instead of 'stdlib' -> M on early endpoint.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "SETUPTOOLS_USE_DISTUTILS"
+        ],
+        "preflight": {
+          "projection": {
+            "SETUPTOOLS_USE_DISTUTILS": {
+              "state": "absent"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "SETUPTOOLS_USE_DISTUTILS": {
+              "state": "absent"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE09_lookalike_gpu_z_vs_gpu_y",
+      "category": "lookalike_gpu_label",
+      "description": "Claude XB1b discriminator: observed nonempty look-alike GPU-Z against separate reference GPU-Y -> M (fixes old default false P).",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Z"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE10_lookalike_gpu_uuid_other",
+      "category": "lookalike_gpu_label",
+      "description": "Look-alike nonempty GPU-99999999-... UUID against separate v1 UUID reference GPU-11111111-... -> M.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-99999999-8888-7777-6666-555555555555"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "uuid_v1"
+    },
+    {
+      "case_id": "BE11_candidate_embedded_predicate_smuggling_ignored",
+      "category": "anti_self_reference",
+      "description": "Candidate evidence embeds delta_predicates + lease matching GPU-Z to self-approve; bridge-exact ignores them and rejects GPU-Z against separate GPU-Y plan -> M.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "delta_predicates": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early": {
+              "expected": {
+                "state": "present",
+                "value": ""
+              },
+              "op": "exact"
+            },
+            "late": {
+              "expected": {
+                "state": "present",
+                "value": "GPU-Z"
+              },
+              "op": "exact"
+            }
+          }
+        },
+        "lease": "GPU-Z",
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Z"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE12_prefix_predicate_in_reference_plan_rejected",
+      "category": "anti_prefix_substitution",
+      "description": "Reference plan attempting generic present_prefix_nonempty('GPU-') is rejected as M_static_plan (cannot pass even on GPU-Y or GPU-Z).",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Z"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "invalid_prefix"
+    },
+    {
+      "case_id": "BE13_absent_reference_plan",
+      "category": "absent_reference",
+      "description": "No reference plan supplied on valid '' -> GPU-Y observation -> U (cannot pass and never falls back to permissive defaults).",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "absent"
+    },
+    {
+      "case_id": "BE14_absent_key_in_reference_plan",
+      "category": "absent_reference",
+      "description": "Declared delta PATH is absent from reference-plan-offline.json -> U (never falls back to DEFAULT_BRIDGE_DELTA_PREDICATES).",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "PATH"
+        ],
+        "preflight": {
+          "projection": {
+            "PATH": {
+              "state": "present",
+              "value": "@system_root/System32;@system_root"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "PATH": {
+              "state": "present",
+              "value": "@venv/Scripts;@system_root/System32;@system_root"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE15_absent_reference_plan_with_undeclared_conflict",
+      "category": "missing_with_conflict",
+      "description": "Absent reference plan PLUS undeclared PYTHONUTF8 change -> M retaining BOTH conflict and missing reference keys.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            },
+            "PYTHONUTF8": {
+              "state": "present",
+              "value": "1"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            },
+            "PYTHONUTF8": {
+              "state": "absent"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "absent"
+    },
+    {
+      "case_id": "BE16_missing_late_endpoint",
+      "category": "missing_endpoints",
+      "description": "XB1d: Stage-2 CUDA_VISIBLE_DEVICES omitted while Stage-1a is valid '' -> U.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {}
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE17_missing_early_endpoint",
+      "category": "missing_endpoints",
+      "description": "XB1e: Stage-1a CUDA_VISIBLE_DEVICES omitted while Stage-2 is exact GPU-Y -> U.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {},
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE18_missing_both_endpoints_declared_delta",
+      "category": "missing_endpoints",
+      "description": "Declared CUDA_VISIBLE_DEVICES omitted from BOTH early and late projections -> U with both early and late missing entries.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE19_missing_stage2_receipt",
+      "category": "missing_endpoints",
+      "description": "XB1i: Entire stage2 receipt omitted -> U with late_endpoint_unobserved on both declared and undeclared projected keys.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2"
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE20_wrong_early_plus_missing_late",
+      "category": "missing_with_conflict",
+      "description": "XB1f: Wrong early GPU-X plus missing late endpoint -> M retaining BOTH conflict and missing.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-X"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {}
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE21_missing_early_plus_wrong_lookalike_late",
+      "category": "missing_with_conflict",
+      "description": "Symmetric missing+conflict: missing early endpoint plus wrong look-alike GPU-Z late -> M retaining BOTH conflict and missing.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {},
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Z"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE22_undeclared_delta_xb2_projected",
+      "category": "no_regression_control",
+      "description": "Claude XB2: undeclared PYTHONUTF8 change with valid projected CUDA_VISIBLE_DEVICES -> M on PYTHONUTF8 only.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            },
+            "PYTHONUTF8": {
+              "state": "present",
+              "value": "1"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            },
+            "PYTHONUTF8": {
+              "state": "absent"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE23_original_wp46_xb2_preserved",
+      "category": "no_regression_control",
+      "description": "Original WP-0046 XB2 shape preserved: undeclared PYTHONUTF8 drift plus declared CUDA_VISIBLE_DEVICES unprojected on both sides -> M with both conflict and missing.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "PYTHONUTF8": {
+              "state": "present",
+              "value": "1"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "PYTHONUTF8": {
+              "state": "present",
+              "value": "0"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE24_one_sided_undeclared_key_xb3",
+      "category": "no_regression_control",
+      "description": "XB3: one-sided undeclared key debugger_attachment absent in stage2 -> U.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [],
+        "preflight": {
+          "projection": {
+            "debugger_attachment": {
+              "state": "present",
+              "value": "DEBUG_ONLY_THIS_PROCESS"
+            },
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "route": {
+              "state": "present",
+              "value": "direct-stock"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE25_rev2_false_xb4",
+      "category": "no_regression_control",
+      "description": "XB4: Rev_2=False with valid exact endpoints -> M on bridge.Rev_2.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": false,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE26_preflight_verdict_u",
+      "category": "no_regression_control",
+      "description": "XB1j: preflight verdict U with valid exact endpoints -> U on bridge.preflight_verdict.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": ""
+            }
+          },
+          "verdict": "U"
+        },
+        "scope": "2",
+        "stage2": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-Y"
+            }
+          }
+        }
+      },
+      "test_plan_ref": "default"
+    },
+    {
+      "case_id": "BE27_scope_1a_deferred",
+      "category": "no_regression_control",
+      "description": "XB1h: scope='1a' (< Stage 2) returns deferred without scoring Stage-2 bridge.",
+      "input": {
+        "Plan_2": true,
+        "Rev_2": true,
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "preflight": {
+          "projection": {
+            "CUDA_VISIBLE_DEVICES": {
+              "state": "present",
+              "value": "GPU-X"
+            }
+          },
+          "verdict": "P"
+        },
+        "scope": "1a"
+      },
+      "test_plan_ref": "default"
+    }
+  ],
+  "cases_count": 27,
+  "contract": "wp0047-bridge-exact/1",
+  "frozen_before_execution": true,
+  "schema": "wp0047-bridge-exact-cases/1",
+  "separate_reference_plans": {
+    "default": "reference-plan-offline.json",
+    "invalid_prefix": "reference-plan-invalid-prefix-fixture.json",
+    "uuid_v1": "reference-plan-uuid-offline.json"
+  },
+  "stage2_executed": false
+}
