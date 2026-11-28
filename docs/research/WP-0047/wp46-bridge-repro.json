@@ -1,0 +1,97 @@
+{
+  "all_required_matched": false,
+  "cases_total": 4,
+  "required_matches": 3,
+  "results": [
+    {
+      "actual_conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "actual_missing_keys": [],
+      "actual_verdict": "M",
+      "case_id": "XB1",
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "early"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "required_matched": true,
+      "required_relation": "projection"
+    },
+    {
+      "actual_conflict_keys": [
+        "bridge.PYTHONUTF8"
+      ],
+      "actual_missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "actual_verdict": "M",
+      "case_id": "XB2",
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": false,
+            "endpoint_violations": [],
+            "late_observed": false,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "required_matched": false,
+      "required_relation": "full"
+    },
+    {
+      "actual_conflict_keys": [],
+      "actual_missing_keys": [
+        "bridge.debugger_attachment"
+      ],
+      "actual_verdict": "U",
+      "case_id": "XB3",
+      "details": {
+        "declared_deltas": [],
+        "endpoint_report": {},
+        "joined": false
+      },
+      "required_matched": true,
+      "required_relation": "full"
+    },
+    {
+      "actual_conflict_keys": [],
+      "actual_missing_keys": [],
+      "actual_verdict": "P",
+      "case_id": "XB4",
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": true
+      },
+      "required_matched": true,
+      "required_relation": "full"
+    }
+  ],
+  "schema": "wp0047-wp46-bridge-xb1-repair-repro/1"
+}
