@@ -1,0 +1,103 @@
+{
+  "author": "eld-owner-probe",
+  "candidate_revision": "r2",
+  "ceilings": {
+    "disk_free_during_bytes": 1073741824,
+    "disk_free_initial_bytes": 2147483648,
+    "files": 128,
+    "job_commit_bytes": 536870912,
+    "log_bytes": 4194304,
+    "output_bytes": 33554432,
+    "per_unit_s": 60,
+    "preflight_hash_s": 240,
+    "retries": 0,
+    "units": 5,
+    "wall_s": 300
+  },
+  "independent_rescore_invocation": {
+    "argv": [
+      "@base/python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "@source/r2/stage1a_scorer.py",
+      "score-run",
+      "--roots",
+      "@speed_root/WP-0047/<role>/roots.json",
+      "--run-dir",
+      "@run_root"
+    ],
+    "cwd": "@worktree",
+    "timeout": 60
+  },
+  "invocation": {
+    "argv": [
+      "@base/python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "@source/r2/stage1a_supervisor.py",
+      "run",
+      "--roots",
+      "@speed_root/WP-0047/<role>/roots.json",
+      "--out",
+      "@run_root"
+    ],
+    "cwd": "@worktree",
+    "timeout": 300
+  },
+  "preserves_r1_freeze_commit": "3504b161c92f824a66ea6eed3e36f3f31fb4b78e",
+  "preserves_v1_freeze_commit": "a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7",
+  "purpose": "Public host-path-free r2 invocation template. Each role instantiates its private ready-plan.json with concrete paths resolved from its coordinator-issued roots.json.",
+  "reconciled_peer_review_commit": "f0518d98d81b35e48840103c8fd3d8cd079a3b38",
+  "required_runtime_token": {
+    "effective_admin": false,
+    "elevated": 0,
+    "integrity_rid": 8192
+  },
+  "reviewer_export_instructions": {
+    "adapter_source_dir_flag": "--source-dir @export/docs/research/WP-0047/r2",
+    "export_subpath": "docs/research/WP-0047/r2",
+    "note": "All r2 artifacts use standard basenames (source-manifest.json, expected-live-schema.json, offline-cases.json, offline-expected.json, ready-plan-template.json) inside r2/, so reviewer tools (admission.py, adapt_gemini.py, repro.py) target @export/docs/research/WP-0047/r2 directly without renaming or mutating coordinator roots.json.",
+    "route_command": [
+      "@base/python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "@export/docs/research/WP-0047/r2/stage1a_supervisor.py",
+      "run",
+      "--roots",
+      "@speed_root/WP-0047/claude/roots.json",
+      "--out",
+      "@run_root"
+    ],
+    "standard_basenames_inside_r2": true,
+    "verify_command": [
+      "@base/python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "@export/docs/research/WP-0047/r2/stage1a_supervisor.py",
+      "verify-manifest",
+      "--roots",
+      "@speed_root/WP-0047/claude/roots.json"
+    ]
+  },
+  "schema": "wp0047-stage1a-ready-plan-template/3",
+  "single_unit_rescore_invocation": {
+    "argv": [
+      "@base/python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "@source/r2/stage1a_scorer.py",
+      "score-unit",
+      "--roots",
+      "@speed_root/WP-0047/<role>/roots.json",
+      "--arm-dir",
+      "@run_root/<unit_id>"
+    ],
+    "cwd": "@worktree",
+    "timeout": 30
+  }
+}
