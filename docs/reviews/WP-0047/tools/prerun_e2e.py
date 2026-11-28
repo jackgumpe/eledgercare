@@ -105,8 +105,9 @@ def main():
                 cmp["reviewer_control_records"] = R["control_records"] == er["control_records"]
             cmp["reviewer_route"] = R["route_verdict"] == er["route_verdict"]
             if "exact_u01" in er:
-                cmp["reviewer_exact_u01"] = (R["conflicts"]["u01"] == er["exact_u01"]["conflict_keys"]
-                                             and R["missing"]["u01"] == er["exact_u01"]["missing_keys"])
+                # sorted comparison (fixed after prerun-e2e-01 compared emission order with a sorted list)
+                cmp["reviewer_exact_u01"] = (sorted(R["conflicts"]["u01"]) == sorted(er["exact_u01"]["conflict_keys"])
+                                             and sorted(R["missing"]["u01"]) == sorted(er["exact_u01"]["missing_keys"]))
             if "must_include_u01" in er:
                 cmp["reviewer_must_include_u01"] = set(er["must_include_u01"]) <= set(R["conflicts"]["u01"])
         rec["comparison"] = cmp
