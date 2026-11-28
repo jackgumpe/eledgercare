@@ -1,0 +1,57 @@
+{
+ "schema": "wp47-claude-prerun-findings/1",
+ "reviewer": "eld-rd-reviewer (claude-opus-5-5; high requested)",
+ "candidate": {"commit": "d643007c94383fbc8eed4d9e13420be1a8f1883a", "source_freeze": "a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7",
+               "source_manifest_sha256": "ed006a0e69c3aa1c711f3c6de9c0b44b32a9bef4199cb14934546756b5f57dda"},
+ "admission_decision": "NOT_ADMITTED",
+ "admission_conditions": [
+  "A new frozen candidate fixes B1 and R1.",
+  "R2-R5 are adopted, or the coordinator explicitly accepts fallback F-R2R5 before admission.",
+  "The reviewer completes a delta review of the new commit against d643007c, re-runs prerun_e2e and bridge_cross, and regenerates the export and ready-plan.json."
+ ],
+ "fixes": [
+  {"id": "B1", "severity": "blocking", "file": "docs/research/WP-0047/stage1a_worker.py", "lines": [34, 634],
+   "problem": "sys.meta_path holds the stdlib finder CLASSES. f\"{type(f).__module__}.{type(f).__qualname__}\" therefore renders 'builtins.type' x3, while expected_meta_path_3 holds the class names. Every unit gets meta_path.0-2 conflicts: u01/u02 false M, and c02 M instead of U.",
+   "evidence": ["inert: python -I -S -B -c ... -> ['builtins.type','builtins.type','builtins.type']; f.__module__+'.'+f.__qualname__ -> the 3 expected names",
+                "prerun/results/prerun-e2e-02.json variant as_frozen: author score-run u01 conflicts [meta_path.0, meta_path.1, meta_path.2], route_qualified false"],
+   "fix": "Render each entry as (f.__module__ + '.' + f.__qualname__) if isinstance(f, type) else (type(f).__module__ + '.' + type(f).__qualname__). Apply this both at the top-of-script cut and in meta_path_post_metadata.",
+   "smallest_test": "Inert -I -S rendering yields the 3 expected names. A DistutilsMetaFinder instance still renders as _distutils_hack.DistutilsMetaFinder. prerun_e2e repaired variant: author u01 P."},
+  {"id": "R1", "severity": "blocking", "file": "docs/research/WP-0047/stage1a_scorer.py", "lines": [1623, 1633],
+   "problem": "score_run qualifies the route on control VERDICTS only. A c01 or c03 that is M for a different cause still counts as matched.",
+   "evidence": ["prerun-e2e-02 variant wrongcause: c01 also carries PYTHONPATH and c03 omits cut1a-metadata.json; author route_qualified_stage1a == true, reviewer route == M"],
+   "fix": "For each scheduled unit, require verdict, sorted(conflict_keys) and sorted(missing_keys) to equal expected_schema['expected_per_unit_records'][uid]. For u01/u02 require both lists empty. Set route_qualified_stage1a only if all five full-record matches hold, with no unattempted units and no cross-unit conflicts.",
+   "smallest_test": "prerun_e2e wrongcause -> route_qualified_stage1a false; repaired -> true."},
+  {"id": "R2", "severity": "required_for_reviewer_witness", "file": "docs/research/WP-0047/win_coop.py", "lines": [542, 559],
+   "problem": "Process birth (GetProcessTimes FILETIME) is not bracketed by a same-clock pair around CreateProcess; every event time is QPC.",
+   "fix": "Record trace['call_filetime'] = GetSystemTimePreciseAsFileTime() immediately before _winapi.CreateProcess and trace['returned_filetime'] immediately after. Add the scorer atom creation.<edge>.birth_bracket: call_filetime <= returned_instance[1] <= returned_filetime.",
+   "precedent": "The WP-0045 reviewer route used GetSystemTimePreciseAsFileTime for this bracket and passed 4/4 live.",
+   "smallest_test": "Synthetic trace with birth outside the bracket -> M; inside -> P."},
+  {"id": "R3", "severity": "required_for_reviewer_witness", "file": "docs/research/WP-0047/win_coop.py", "lines": [569],
+   "problem": "ResumeThread's previous suspend count is not recorded, so no record shows the child was still suspended when the job was assigned.",
+   "fix": "prev = resume_thread(thread); trace['resume_previous_suspend_count'] = int(prev); scorer requires == 1.",
+   "smallest_test": "Synthetic trace with value 0 -> M."},
+  {"id": "R4", "severity": "required_for_reviewer_witness", "file": "docs/research/WP-0047/stage1a_supervisor.py", "lines": [667, 684],
+   "problem": "No probe shows that the held FILE_SHARE_READ views block a new writer during custody.",
+   "fix": "In on_sup_tick, while the pulled views are still held, attempt CreateFileW(member, GENERIC_WRITE, FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE, OPEN_EXISTING) on each member and record scorer_rec['write_probes'][m] = {'error': GetLastError, 'requested_access': GENERIC_WRITE, 'at': clock()}. If the open unexpectedly succeeds, close it at once without writing and record error 0. The scorer requires 32. The probe opens only owned inert originals, as WP-0045 did (denied == 32).",
+   "smallest_test": "Synthetic write_probes error 0 -> M."},
+  {"id": "R5", "severity": "required_for_reviewer_witness", "file": "docs/research/WP-0047/stage1a_worker.py", "lines": [33, 34],
+   "problem": "sys.path_hooks is not captured at the startup cut, although a .pth could alter it.",
+   "fix": "At the top-of-script cut, record _INITIAL_PATH_HOOKS = [f'{h.__module__}.{h.__qualname__}' for h in sys.path_hooks] and set startup_doc['path_hooks_initial']. The scorer compares it with ['zipimport.zipimporter', '_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder'] (observed inertly).",
+   "smallest_test": "Extra hook -> M."},
+  {"id": "F-R2R5", "severity": "fallback",
+   "statement": "If R2-R5 are not adopted, the reviewer pre-registers U on exactly 6 atoms per standard unit: order.call_brackets_birth, suspend_count, pth_branch path_hooks, and member.<3>.write_denied. The reviewer's independent u01/u02 verdict would then be U, so the joint Stage-1a decision cannot reach P from the reviewer side. The reviewer will not silently waive these atoms."}
+ ],
+ "recommended": [
+  {"id": "N1", "file": "stage1a_scorer.py", "problem": "score_unit raises KeyError/FileNotFoundError on incomplete raw data, and score_run re-raises, so results.json is lost.", "fix": "Record the unit as scoring_error with U and continue the accounting."},
+  {"id": "N2", "file": "stage1a_scorer.py", "problem": "An unnormalizable path in the public witness (e.g. a DLL outside @system_root/@base) raises the hygiene ValueError and halts the route.", "fix": "Keep the conflict, and publish '<external>/<basename>'.", "host_check": "Reviewer's own process loads 28 modules: 6 under @base, 22 under SystemRoot, 0 other."},
+  {"id": "N3", "file": "stage1a_supervisor.py", "lines": [983, 991], "problem": "verify-manifest compares the ready-plan.json beside ANY role's roots with the Gemini plan digest. Observed failing for the claude route once its own plan exists.", "fix": "Check only the plan named for the role of the supplied manifest, or skip it."},
+  {"id": "N4", "file": "stage1a_scorer.py", "problem": "The docstring lists a score-unit CLI mode that main() does not implement."},
+  {"id": "N5", "file": "stage1a_supervisor.py", "problem": "Disk-free values are checked but not recorded. The model revision is copied from the pin rather than observed.", "fix": "Record the values, and read the revision from the @model/.cache .metadata files."},
+  {"id": "N6", "file": "register-wp0047-stage1a.json", "problem": "cpu.env.closed_allowlist_31, cpu.env.PATH and cpu.controls are amended in place under their WP-0046 keys.", "fix": "State in /001 that the WP-0046 register-r2 text of these rows is not satisfied. The 31-key incompatibility is documented in DEV-01 but not scored."}
+ ],
+ "deferred_stage2": [
+  {"id": "D1", "problem": "The default CUDA_VISIBLE_DEVICES late predicate is prefix-only ('GPU-'). Probe XB1b passes stage-2 GPU-Z against lease GPU-Y.", "fix_at": "Rev_2: bind to the leased UUID."},
+  {"id": "D2", "problem": "The SETUPTOOLS_USE_DISTUTILS late predicate allows {stdlib, absent}. Stage 2 must freeze one value; under stdlib a setuptools import would fail on 3.12 (preflight C3)."},
+  {"id": "D3", "problem": "Bridge conventions differ between author and reviewer: an unbound declared delta is U (author) vs M; preflight U is M (author) vs U; a declared-but-unprojected delta is missing (author). All three fail closed.", "fix_at": "Coordinator picks at Rev_2."}
+ ]
+}
