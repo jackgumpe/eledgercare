@@ -4,7 +4,7 @@ Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex sess
 
 ## WP-0047 Stage 1a active
 
-Gemini owns the observer and Claude owns independent review and reproduction. The coordinator admits the frozen five-unit routes after the startup gate. [Assignment](docs/coordination/WP-0047/assignment.md)
+Gemini froze observer r2 after Claude rejected the first candidate. Both five-unit CPU routes await independent review of r2. Claude reported a quota reset at 22:20 UTC on November 28. Its initial review is public. [Observer repair](https://github.com/jackgumpe/eledgercare/commit/2dc63e2a2896ec452fef0db07819441cd09fd9d0) / [Offline exact-endpoint evidence](https://github.com/jackgumpe/eledgercare/commit/64bc9894b718b023b097d30c9435e5fa0536fb49) / [Reviewer quota and preservation receipt](docs/coordination/WP-0047/reviewer-quota-receipt.json). [Assignment](docs/coordination/WP-0047/assignment.md)
 
 ## WP-0046 stock OCR Stage 0 closed
 
