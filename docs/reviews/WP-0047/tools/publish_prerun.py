@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-LEAK = re.compile(r"(?i)[A-Z]:[\\/]|\\Users\\|/Users/|jackg|eLedgerCare-(Speed|Q0)|Asp\.net")
+LEAK = re.compile(r"(?i)[A-Z]:[\\/]|\\Users\\|/Users/|" + re.escape(Path.home().name) + r"|eLedgerCare-(Speed|Q0)|Asp\.net")
 
 
 def put(p, obj):

@@ -1,0 +1,468 @@
+{
+ "author_entries": {
+  "build_verify": {
+   "exit": 0,
+   "stderr_tail": "",
+   "stdout_tail": "{\n  \"verified\": true,\n  \"contract\": \"wp0047-bridge-exact/1\",\n  \"files_verified\": 6,\n  \"cases_count\": 27\n}\n"
+  },
+  "eval_claude_challenge": {
+   "cases_total": 17,
+   "disagreements": {
+    "XB1g_delta_without_predicates": {
+     "bridge_exact_conflicts": [],
+     "bridge_exact_missing": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate"
+     ],
+     "bridge_exact_verdict": "U",
+     "candidate_lease_ignored": true,
+     "claude_expected_conflicts_norm": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate"
+     ],
+     "claude_expected_missing_norm": [],
+     "claude_expected_verdict": "M",
+     "keys_agree": false,
+     "used_empty_bindings_plan_for_unbound_test": true,
+     "verdict_agree": false
+    }
+   },
+   "exit": 0,
+   "full_agreement": 16,
+   "stderr_tail": "",
+   "verdict_agreement": 16,
+   "xb1b_contrast": {
+    "bridge_exact_with_separate_reference_plan": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "preserved_old_r2_permissive_default": {
+     "conflict_keys": [],
+     "joined": true,
+     "missing_keys": [],
+     "verdict": "P"
+    }
+   }
+  },
+  "eval_suite": {
+   "cases_total": 27,
+   "exit": 0,
+   "expected_matches": 27,
+   "mismatch_ids": [],
+   "stderr_tail": "",
+   "verdict_counts": {
+    "M": 15,
+    "P": 3,
+    "U": 8,
+    "deferred": 1
+   }
+  },
+  "verify_regression": {
+   "all_verified": true,
+   "bridge_exact_rejects_lookalike_as_M": true,
+   "bridge_exact_result": {
+    "conflict_keys": [
+     "bridge.CUDA_VISIBLE_DEVICES"
+    ],
+    "missing_keys": [],
+    "verdict": "M"
+   },
+   "exit": 0,
+   "old_default_result": {
+    "conflict_keys": [],
+    "missing_keys": [],
+    "verdict": "P"
+   },
+   "old_permissive_default_false_p_preserved": true,
+   "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+   "schema": "wp0047-bridge-exact-regression-check/1",
+   "wp46_original_xb2_preservation": {
+    "cases_total": 4,
+    "checked": true,
+    "required_matches": 3,
+    "xb2_preserved": {
+     "conflict_keys": [
+      "bridge.PYTHONUTF8"
+     ],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "required_matched": false,
+     "verdict": "M"
+    }
+   }
+  }
+ },
+ "pre_opening_comparison": {
+  "differences": {
+   "XB1g_delta_without_predicates": {
+    "bridge_exact_verdict": "U",
+    "keys_agree": false,
+    "pre_opening_verdict": "M",
+    "verdict_agree": false
+   }
+  },
+  "expectations_sha256": "41a5903fb5d449345d8076b09c6d95484f430819e73f893f5c54647864095362",
+  "full_agree": 16,
+  "total": 17,
+  "verdict_agree": 16
+ },
+ "r2_default_contrast": {
+  "DEF_EC11": {
+   "conflicts": [],
+   "missing": [],
+   "verdict": "P"
+  },
+  "DEF_XB1b": {
+   "conflicts": [],
+   "missing": [],
+   "verdict": "P"
+  }
+ },
+ "reviewer_controls": {
+  "agree": 19,
+  "rows": {
+   "EC01_lookalike_author_tag_vs_reviewer_ref": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC02_exact_reviewer_value": {
+    "agree": true,
+    "exit": 0,
+    "expected": {
+     "conflict_keys": [],
+     "missing_keys": [],
+     "verdict": "P"
+    },
+    "observed": {
+     "conflict_keys": [],
+     "missing_keys": [],
+     "verdict": "P"
+    }
+   },
+   "EC03_exact_value_no_reference": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate",
+      "bridge.reference_plan"
+     ],
+     "verdict": "U"
+    },
+    "observed": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate",
+      "bridge.reference_plan"
+     ],
+     "verdict": "U"
+    }
+   },
+   "EC04_xb1b_no_reference": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate",
+      "bridge.reference_plan"
+     ],
+     "verdict": "U"
+    },
+    "observed": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate",
+      "bridge.reference_plan"
+     ],
+     "verdict": "U"
+    }
+   },
+   "EC05_embedded_smuggling_ignored": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC06_case_variant": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC07_trailing_space": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC08_wrong_early_missing_late": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "verdict": "M"
+    }
+   },
+   "EC09_missing_early_exact_late": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "verdict": "U"
+    },
+    "observed": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "verdict": "U"
+    }
+   },
+   "EC10_typed_absent_late": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC11_guard_kept_stdlib_late": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.SETUPTOOLS_USE_DISTUTILS"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.SETUPTOOLS_USE_DISTUTILS"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC12_guard_absent_early": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.SETUPTOOLS_USE_DISTUTILS"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.SETUPTOOLS_USE_DISTUTILS"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC13_declared_key_absent_from_plan": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.PATH.predicate"
+     ],
+     "verdict": "U"
+    },
+    "observed": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.PATH.predicate"
+     ],
+     "verdict": "U"
+    }
+   },
+   "EC14_scope_1a_inactive_stage2": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [],
+     "missing_keys": [],
+     "verdict": "deferred"
+    },
+    "observed": {
+     "conflict_keys": [],
+     "missing_keys": [],
+     "verdict": "deferred"
+    }
+   },
+   "EC15_undeclared_change_no_reference": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.PYTHONUTF8"
+     ],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate",
+      "bridge.reference_plan"
+     ],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.PYTHONUTF8"
+     ],
+     "missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate",
+      "bridge.reference_plan"
+     ],
+     "verdict": "M"
+    }
+   },
+   "EC16_rev2_false_exact": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.Rev_2"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.Rev_2"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC17_preflight_u_exact": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.preflight_verdict"
+     ],
+     "verdict": "U"
+    },
+    "observed": {
+     "conflict_keys": [],
+     "missing_keys": [
+      "bridge.preflight_verdict"
+     ],
+     "verdict": "U"
+    }
+   },
+   "EC18_nonexact_inset_plan": {
+    "agree": true,
+    "exit": 1,
+    "expected": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    },
+    "observed": {
+     "conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES.predicate"
+     ],
+     "missing_keys": [],
+     "verdict": "M"
+    }
+   },
+   "EC19_plan_digest_pin_wrong": {
+    "agree": true,
+    "exit": 1,
+    "refused": true,
+    "stderr_tail": [
+     "ValueError: Reference plan sha256 mismatch: e2e05c52bd07e96ac96ce1c404279d08ad83aa9a0627b27a25abfc42984ccff7 != 0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+   }
+  },
+  "total": 19
+ },
+ "schema": "wp47-claude-bridge-exact-review/1"
+}

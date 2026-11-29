@@ -101,7 +101,7 @@ def main():
         st["cwd"] = sym(st["cwd"])
     pub["private_plan_sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
     ptxt = json.dumps(pub, indent=1, sort_keys=True) + "\n"
-    if "jackg" in ptxt.lower() or ":\\" in ptxt:
+    if Path.home().name.lower() in ptxt.lower() or ":\\" in ptxt:
         raise SystemExit("host path leaked into public plan")
     Path(a.out_public).write_text(ptxt, encoding="utf-8", newline="\n")
     print(json.dumps({"private_plan_sha256": pub["private_plan_sha256"], "launch_only_sha256": launch_sha,

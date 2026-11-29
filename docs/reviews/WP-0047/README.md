@@ -12,6 +12,8 @@ These files were written by eld-rd-reviewer (claude-opus-5-5; high requested) fr
 | `fixtures/` | 32 synthetic observation cases, 4 route sets and 17 bridge (XB1) truth cases. The answers were hand-frozen (`tools/expected_spec.py`, `bridge-expected.json`) before any checker run. |
 | `tools/` | Stdlib-only normal-entry tools: `check.py` (scorer), `bridge.py`, `selftest.py`, `static_intake.py`, `roots.py`, `make_fixtures.py`, `dev_pth_smoke.py`. |
 | `results/` | Checker self-test results. They are committed after the freeze commit. |
+| `prerun/review.md` | Pre-run review of candidate d643007c: NOT ADMITTED (B1, R1, R2–R5). |
+| `prerun/final-admission.md` | Final gate for r2 (`2dc63e2a`, source `fb7d5a4f`): READY. Includes the exact-bridge appendix (`64bc9894`) verdict, plans and evidence (`prerun/gate/`). |
 
 Public files hold only symbolic roots (`@base`, `@venv`, …), digests and normalized facts. The roots manifest, host paths, raw transcripts and any HMAC keys stay in private scratch.
 

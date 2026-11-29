@@ -1,0 +1,91 @@
+{
+ "author": "eld-rd-reviewer",
+ "control_argv_options": {
+  "c01": [
+   "-I",
+   "-B",
+   "-u"
+  ],
+  "c02": [
+   "-s",
+   "-P",
+   "-B",
+   "-u"
+  ],
+  "c03": [
+   "-s",
+   "-P",
+   "-B",
+   "-u"
+  ],
+  "u01": [
+   "-s",
+   "-P",
+   "-B",
+   "-u"
+  ],
+  "u02": [
+   "-s",
+   "-P",
+   "-B",
+   "-u"
+  ]
+ },
+ "normalization": "SystemRoot replaced by @system_root here; the private binding holds the exact strings",
+ "os7": {
+  "ComSpec": {
+   "state": "present",
+   "value": "@system_root\\system32\\cmd.exe"
+  },
+  "NUMBER_OF_PROCESSORS": {
+   "state": "present",
+   "value": "12"
+  },
+  "OS": {
+   "state": "present",
+   "value": "Windows_NT"
+  },
+  "PATHEXT": {
+   "state": "present",
+   "value": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL"
+  },
+  "PROCESSOR_ARCHITECTURE": {
+   "state": "present",
+   "value": "AMD64"
+  },
+  "SystemRoot": {
+   "state": "present",
+   "value": "@system_root"
+  },
+  "windir": {
+   "state": "present",
+   "value": "@system_root"
+  }
+ },
+ "path_value": "@system_root\\System32;@system_root",
+ "plan_artifact_sha256": "24e5b6f8755697eb6bb870a8a969a80f36125d706b7746f64d6a765d5be22d1a",
+ "private_admission_sha256": "ff1d19a1d800a016a95e084d9d916b4b9d4dd93986d515f9935e00b42c0d3368",
+ "recomputed_plan_artifact_sha256": "24e5b6f8755697eb6bb870a8a969a80f36125d706b7746f64d6a765d5be22d1a",
+ "reviewed_rows": [
+  "route.design",
+  "writer.scope",
+  "module.coverage",
+  "limits",
+  "plan.static_consistency",
+  "plan.loss_model",
+  "plan.diagnostics"
+ ],
+ "schema": "wp47-claude-admission-binding/1",
+ "source_files": {
+  "CHANGELOG-r2.md": "ebc84fc3a6c3b67507a1eda68e7b3cfa099393da716cfded30bf9d0219c4a3d8",
+  "build_stage1a_artifacts.py": "41f193dfdd85f236503fed851bc66f99d5cc64e629a1e92ea5176dc0dc36715f",
+  "expected-live-schema.json": "c3d970bb597160f2f42d09122184df18759df1fe0343cd201e87eaf5bb125b05",
+  "offline-cases.json": "955ea9f82c7cfad82e278d82f29b6779d2bd4156e864cf0ec78bcc76390f69cf",
+  "offline-expected.json": "d8e92474758e76bb5f1a63d9c46c51dc803b494bc950330136346146c5064208",
+  "ready-plan-template.json": "079b7f8a1e0e7d716f84fd4ab784169405b2294e0593233010c94521b951bab6",
+  "stage1a_scorer.py": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+  "stage1a_supervisor.py": "af50cd0382d98964db09b4fd417d2ea4b9ca9d4d87f294feda9fc62e1d7757d4",
+  "stage1a_worker.py": "4708a5693d9488191930f4d3b9863bc7b31a1b5abf29a303ec7f04deafb856d2",
+  "win_coop.py": "0298eb1224b7c4df54a3e4cb7084c89d67ad63d0a98fb6f8e483857c3edace8f"
+ }
+}

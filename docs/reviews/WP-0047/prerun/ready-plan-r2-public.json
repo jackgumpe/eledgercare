@@ -1,0 +1,149 @@
+{
+ "candidate_commit": "2dc63e2a2896ec452fef0db07819441cd09fd9d0",
+ "ceilings": {
+  "disk_free_during_bytes": 1073741824,
+  "disk_free_initial_bytes": 2147483648,
+  "files": 128,
+  "job_commit_bytes": 536870912,
+  "log_bytes": 4194304,
+  "output_bytes": 33554432,
+  "per_unit_s": 60,
+  "preflight_hash_s": 240,
+  "retries": 0,
+  "units": 5,
+  "wall_s": 300
+ },
+ "disclosures": {
+  "separately_implemented": [
+   "static intake pre/post",
+   "raw->obs adapter",
+   "check.py scoring",
+   "HMAC recompute",
+   "module-origin re-hash",
+   "post-run FILE_SHARE_READ-only member reads",
+   "raw-commitments re-hash",
+   "full-record control matching"
+  ],
+  "shared_live_collector": "observer-author recorder/supervisor/worker/scorer at candidate_commit (exact bytes, private export verified against Git blobs)",
+  "source_location": "executed from the private export; roots @source (reviewer area) differs, so the author summary field source_dir_matches_roots_source is expected false; executed bytes are pinned by digest. No roots amendment: the frozen candidate accepts only committed manifests, so a new roots file would be rejected."
+ },
+ "launch_only_plan": {
+  "path": "@speed_root/WP-0047/claude/launch-plan.json",
+  "sha256": "58d181a1a13201f50ff47f659cd17ecb4a99fcf20584b6f114ecb32af6d17361"
+ },
+ "paths": {
+  "admission": "@run_root-aux-r2/admission.json",
+  "aux": "@run_root-aux-r2",
+  "export_root": "@export",
+  "export_source_dir": "@export/docs/research/WP-0047/r2",
+  "roots": "@speed_root/WP-0047/claude/roots.json",
+  "run_dir": "@run_root",
+  "worktree": "@worktree"
+ },
+ "pins": {
+  "admission_sha256": "ff1d19a1d800a016a95e084d9d916b4b9d4dd93986d515f9935e00b42c0d3368",
+  "profile_sha256": "41f45286c0e5c24cbd2d77c68f3a2d77ff7c2f9afeb9c7edcdcbc1ba3f3b35bc",
+  "reviewer_tools": {
+   "adapt_gemini.py": "3cbf485e1fd453d1635cfef4ed5a008450a852c144abab507da06220e50480d6",
+   "admission.py": "026e9ef5274811d0384498507372dda98c30788ae6b501291bdcd01571ca8a2b",
+   "bridge.py": "4770ed5566baedbe5e80ac3a3224577a55271b61c05b9ef31b8cfd620eee61c2",
+   "bridge_cross.py": "96d2c35572b1fe7ee03d4631a4cdd45b1b47fc415e648a4089dd8862225cba19",
+   "bridge_exact_cross.py": "490230dc5ff8eee0acbae61ffa9c7c5d15c3f8a7d0c4b3014f023233f3256d8d",
+   "check.py": "ccdbbfd64c35bc6db830bdee89411169e8a1a0a36decaa013038c077db2d07a2",
+   "dev_pth_smoke.py": "cce1fd470651bd87291f5d967824a60ed670b383e3764b95a8232e40b84da18b",
+   "expected_spec.py": "11557e7e3b2ad463c567069fced47b621d78ca6de080e837569000ef1dd3159b",
+   "export_peer.py": "1e7ba579eb3e7f46800be58c8cc3d5fc987782e8e4413edbacdd87a59babe658",
+   "make_fixtures.py": "dcec28483f920eae9e8966b733ad4a69170cae5faf1e7a1aa82d59160948c434",
+   "make_ready_plan.py": "69bb53465c274a52649edc4f28060078aa683b77240b0073e2403ab04efc19e3",
+   "postrun_r2b.py": "9acaa2b88a38f5786aa111251262042ef90862af154140979047b0d1a8f320cc",
+   "prerun_e2e.py": "9f88a17319f6ffe927e77953476476dcdb40b0d0e445f36400461b59ddb11221",
+   "prerun_e2e_r2.py": "ecc2489f2a8f70a1b2b8eeb6332e7b6f1fd9dc25fa1fc56b696274200f35942f",
+   "profile.py": "3fc4a96869019b2fb1ff6ccd84d7338139c65b59ecce126754548f36a65088fd",
+   "publish_gate.py": "02da86df3bbbb9c48d963d65b13e373ef1eef2525f4d284a4de2a645526b6045",
+   "publish_prerun.py": "609829a3a9f328e14cf390b8e8d37ed5151786b81c13e1198c7f281f4e884dd9",
+   "raw_fixtures.py": "74f7ec1600e35b085501ecddd672bfb25a743cbb8df0e255ad46d5b613c27aa1",
+   "raw_fixtures_r2.py": "6f43ecd744e0e84fc9d14d672a9d830fd4a0f65545246da3a13ed61a8f4b8a43",
+   "repro.py": "890dfdab6ba90ad93d89caf998199a27742ff9e116a3f99f4a5fbe8920265a80",
+   "roots.py": "e0e69b25d2199aec7cf52ba6e5ec89e000bb1e8ea5d437ca339f97064b591e4f",
+   "run_peer_offline.py": "2f76bb8cbb3ec00c66ec8e3a25e4556de68abd843bf45e56633ccbbc02ae1ad1",
+   "selftest.py": "9877a00741944ef456ce1a54167aa42cdaa5c0ec33acc839c5f9072613fd58d2",
+   "static_intake.py": "2f666c81cb13bf32beea60775a14fd694ca73ac47236342a3fe07b31ce6582be"
+  },
+  "roots_sha256": "60d57a282d4e266b3a95a28bcef022ea64fbf4484161f30cfc28af1cb4e006e9",
+  "source_files": {
+   "CHANGELOG-r2.md": "ebc84fc3a6c3b67507a1eda68e7b3cfa099393da716cfded30bf9d0219c4a3d8",
+   "build_stage1a_artifacts.py": "41f193dfdd85f236503fed851bc66f99d5cc64e629a1e92ea5176dc0dc36715f",
+   "expected-live-schema.json": "c3d970bb597160f2f42d09122184df18759df1fe0343cd201e87eaf5bb125b05",
+   "offline-cases.json": "955ea9f82c7cfad82e278d82f29b6779d2bd4156e864cf0ec78bcc76390f69cf",
+   "offline-expected.json": "d8e92474758e76bb5f1a63d9c46c51dc803b494bc950330136346146c5064208",
+   "ready-plan-template.json": "079b7f8a1e0e7d716f84fd4ab784169405b2294e0593233010c94521b951bab6",
+   "stage1a_scorer.py": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+   "stage1a_supervisor.py": "af50cd0382d98964db09b4fd417d2ea4b9ca9d4d87f294feda9fc62e1d7757d4",
+   "stage1a_worker.py": "4708a5693d9488191930f4d3b9863bc7b31a1b5abf29a303ec7f04deafb856d2",
+   "win_coop.py": "0298eb1224b7c4df54a3e4cb7084c89d67ad63d0a98fb6f8e483857c3edace8f"
+  },
+  "source_manifest_sha256": "24e5b6f8755697eb6bb870a8a969a80f36125d706b7746f64d6a765d5be22d1a",
+  "units_sha256": "829f3068377783c0112a71a664ee278014b1e70edb71ffc4108ca9d61017f8d8"
+ },
+ "private_plan_sha256": "f8049d67d1740604e8175c6e94fd61d6a034d1187a9e09d3f916b827b087d802",
+ "required_runtime_token": {
+  "effective_admin": false,
+  "elevated": 0,
+  "integrity_rid": 8192
+ },
+ "role": "eld-rd-reviewer",
+ "schema": "wp47-claude-ready-plan/1",
+ "status": "READY (reviewer side): r2 2dc63e2a, source frozen fb7d5a4f; route step only via coordinator limited ordinary-user entry after internal admission",
+ "steps": [
+  {
+   "argv": [
+    "@base/python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "@worktree/docs/reviews/WP-0047/tools/repro.py",
+    "pre",
+    "--plan",
+    "@aux_plan/ready-plan.json"
+   ],
+   "cwd": "@worktree",
+   "id": "pre",
+   "runner": "eld-rd-reviewer or coordinator; read-only, no Q0 child",
+   "timeout": 300
+  },
+  {
+   "argv": [
+    "@base/python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "@export/docs/research/WP-0047/r2/stage1a_supervisor.py",
+    "run",
+    "--roots",
+    "@speed_root/WP-0047/claude/roots.json",
+    "--out",
+    "@run_root"
+   ],
+   "cwd": "@worktree",
+   "id": "route",
+   "runner": "eld-coordinator limited ordinary-user entry ONLY, after exact internal admission",
+   "timeout": 300
+  },
+  {
+   "argv": [
+    "@base/python.exe",
+    "-I",
+    "-S",
+    "-B",
+    "@worktree/docs/reviews/WP-0047/tools/repro.py",
+    "post",
+    "--plan",
+    "@aux_plan/ready-plan.json"
+   ],
+   "cwd": "@worktree",
+   "id": "post",
+   "runner": "eld-rd-reviewer or coordinator; offline, no Q0 child",
+   "timeout": 600
+  }
+ ]
+}
