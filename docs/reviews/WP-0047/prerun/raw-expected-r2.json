@@ -1,0 +1,50 @@
+{
+ "schema": "wp47-claude-prerun-raw-expected/2",
+ "author": "eld-rd-reviewer",
+ "post_exposure": true,
+ "blind": false,
+ "frozen_before_execution": true,
+ "candidate": "r2 at 2dc63e2a (source frozen fb7d5a4f)",
+ "basis": "Written after reading the r2 diff and before running either scorer on the r2-format fixtures from tools/raw_fixtures_r2.py. The reviewer's units.json and check.py rules are unchanged; only the adapter mapping was extended (disclosed).",
+ "variants": {
+  "r2_repaired": {
+   "author": {"unit_verdicts": {"u01": "P", "u02": "P", "c01": "M", "c02": "U", "c03": "M"}, "route_qualified_stage1a": true,
+              "control_records": {"u01": "P", "u02": "P", "c01": "P", "c02": "P", "c03": "P"}},
+   "reviewer": {"unit_verdicts": {"u01": "P", "u02": "P", "c01": "M", "c02": "U", "c03": "M"},
+                "control_records": {"u01": "P", "u02": "P", "c01": "P", "c02": "P", "c03": "P"}, "route_verdict": "P",
+                "u01_missing": []}
+  },
+  "r2_wrongcause": {
+   "author": {"route_qualified_stage1a": false, "control_records": {"u01": "P", "u02": "P", "c01": "M", "c02": "P", "c03": "M"}},
+   "reviewer": {"control_records": {"u01": "P", "u02": "P", "c01": "M", "c02": "P", "c03": "M"}, "route_verdict": "M"}
+  },
+  "r2_old_profile_u01": {
+   "author": {"u01_verdict": "M", "u01_must_include": ["e_child.SETUPTOOLS_USE_DISTUTILS", "e_launch.SETUPTOOLS_USE_DISTUTILS", "forbidden_module._distutils_hack", "meta_path.length", "module._distutils_hack.origin"], "route_qualified_stage1a": false},
+   "reviewer": {"u01_verdict": "M", "u01_must_include": ["cpu.env.SETUPTOOLS_USE_DISTUTILS::e_child", "cpu.import_resolution::module._distutils_hack.origin", "cpu.startup.pth_branch::meta_path", "cpu.startup.pth_branch::module._distutils_hack.absent"], "route_verdict": "M"}
+  },
+  "r2_birth_outside": {
+   "author": {"u01_verdict": "M", "u01_conflicts_exact": ["creation.worker.birth_bracket"], "route_qualified_stage1a": false},
+   "reviewer": {"u01_verdict": "M", "u01_conflicts_exact": ["cpu.route_rehearsal::order.call_brackets_birth"], "u01_missing": [], "route_verdict": "M"}
+  },
+  "r2_suspend0": {
+   "author": {"u01_verdict": "M", "u01_conflicts_exact": ["creation.worker.suspend_count"], "route_qualified_stage1a": false},
+   "reviewer": {"u01_verdict": "M", "u01_conflicts_exact": ["cpu.route_rehearsal::suspend_count"], "u01_missing": [], "route_verdict": "M"}
+  },
+  "r2_probe0": {
+   "author": {"u01_verdict": "M", "u01_conflicts_exact": ["member.rehearsal-payload.bin.write_denied"], "route_qualified_stage1a": false},
+   "reviewer": {"u01_verdict": "M", "u01_conflicts_exact": ["cpu.original_inventory::member.rehearsal-payload.bin.write_denied"], "u01_missing": [], "route_verdict": "M"}
+  },
+  "r2_extra_hook": {
+   "author": {"u01_verdict": "M", "u01_conflicts_exact": ["path_hooks.extra.2", "path_hooks.length"], "route_qualified_stage1a": false},
+   "reviewer": {"u01_verdict": "M", "u01_conflicts_exact": ["cpu.startup.pth_branch::path_hooks"], "u01_missing": [], "route_verdict": "M"}
+  },
+  "r2_no_release": {
+   "author": {"u01_verdict": "U", "u01_conflicts_exact": [], "u01_missing_exact": ["member.cut1a-metadata.json.record", "member.cut1a-startup.json.record", "member.rehearsal-payload.bin.record"], "route_qualified_stage1a": false},
+   "reviewer": {"u01_verdict": "U", "u01_conflicts_exact": [], "u01_missing": ["cpu.original_inventory::member.cut1a-metadata.json.overlap", "cpu.original_inventory::member.cut1a-startup.json.overlap", "cpu.original_inventory::member.rehearsal-payload.bin.overlap"], "route_verdict": "M"}
+  },
+  "r2_late_scorer_read": {
+   "author": {"u01_verdict": "M", "u01_conflicts_exact": ["member.cut1a-startup.json.handoff_order"], "route_qualified_stage1a": false},
+   "reviewer": {"u01_verdict": "M", "u01_conflicts_exact": ["cpu.original_inventory::member.cut1a-startup.json.overlap"], "u01_missing": [], "route_verdict": "M"}
+  }
+ }
+}

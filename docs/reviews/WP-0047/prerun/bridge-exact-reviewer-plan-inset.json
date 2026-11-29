@@ -1,0 +1,11 @@
+{
+ "schema": "wp0047-bridge-exact-reference-plan/1",
+ "plan_id": "eld-rd-reviewer-offline-nonexact-inset",
+ "author": "eld-rd-reviewer",
+ "constructed_offline_illustrative_only": true,
+ "note": "Deliberately non-exact (in_set) late predicate; the exact contract must reject it as a static-plan conflict.",
+ "bindings": {
+  "CUDA_VISIBLE_DEVICES": {"early": {"op": "exact", "expected": {"state": "present", "value": ""}},
+                           "late": {"op": "in_set", "allowed": [{"state": "present", "value": "GPU-7d1f-reviewer"}, {"state": "present", "value": "GPU-Z"}]}}
+ }
+}

@@ -278,6 +278,17 @@ def adapt_unit(arm, run, roots, profile, admission, intake, notes, source_dirs, 
         cu["present_on_disk"] = sorted(p.name for p in mdir.iterdir() if p.is_file())
     members = {}
     outer_exit = (out_ or {}).get("exit", [None, None])[1] if out_ else None
+    # r2 (post-exposure, disclosed): the supervisor's own release time ends its hold, if recorded.
+    rel = load(arm / "supervisor-release.json")
+    if isinstance(rel, dict) and rel.get("released_ns"):
+        held_until = rel["released_ns"]
+    elif str(sp.get("schema", "")).endswith("/1"):
+        held_until = outer_exit          # v1 evidence had no release record (d643007c behaviour)
+    else:
+        held_until = None                # r2 evidence without its release record: unwitnessed -> U
+    sup7 = sp.get("supervisor_os_7")
+    if isinstance(sup7, dict) and osr:
+        supplement["supervisor_os7_equals_recorder_receipt"] = "P" if sup7 == osr.get("os_passthrough_7") else "M"
     probes = sc.get("write_probes") or {}                           # requested repair R4
     for m in (receipt or {}).get("sealed_keys", []) or []:
         wm = (wk or {}).get("members", {}).get(m)
@@ -290,21 +301,23 @@ def adapt_unit(arm, run, roots, profile, admission, intake, notes, source_dirs, 
                        share=SHARE.get(wm.get("share")), worker_identity=wm.get("created_object"),
                        worker_sha256=wm.get("sha256"), transfer_at=wm.get("bridge_opened_ns"),
                        writer_closed_at=wm.get("closed_ns"))
-            # FlushFileBuffers is checked before written_ns is taken (reviewed code path); derived, not observed
-            if isinstance(wm.get("written_ns"), int) and wm.get("created_ns", 1 << 62) <= wm["written_ns"]:
+            if "flushed" in wm:   # r2 records it (FlushFileBuffers is checked before it is set)
+                rec["flushed"] = wm["flushed"]
+            # v1 fallback: FlushFileBuffers is checked before written_ns is taken; derived, not observed
+            elif isinstance(wm.get("written_ns"), int) and wm.get("created_ns", 1 << 62) <= wm["written_ns"]:
                 rec["flushed"] = True
             if wm.get("view_object") != wm.get("created_object"):
                 rec["worker_identity"] = ["<view-object-differs>", wm.get("view_object")]
         if sm:
             rec.update(supervisor_identity=sm.get("object"), supervisor_held_from=sm.get("pulled_ns"))
-        if outer_exit is not None:
-            rec["supervisor_held_until"] = outer_exit
+        if held_until is not None:
+            rec["supervisor_held_until"] = held_until
         if rm:
             rec["seal_sha256"] = rm.get("sha256")
         if fr:
             rec.update(scorer_identity=fr.get("object"), scorer_share=SHARE.get(fr.get("share_mode")),
-                       scorer_open_at=fr.get("at"), scorer_close_at=fr.get("at"), scorer_sha256=fr.get("sha256"),
-                       links=fr.get("n_links"), filesystem=fr.get("filesystem"))
+                       scorer_open_at=fr.get("open_ns", fr.get("at")), scorer_close_at=fr.get("close_ns", fr.get("at")),
+                       scorer_sha256=fr.get("sha256"), links=fr.get("n_links"), filesystem=fr.get("filesystem"))
         if m in probes and isinstance(probes[m], dict) and "error" in probes[m]:
             rec["write_probe_error"] = probes[m]["error"]
         own = fresh_share_read_sha(mdir / m) if (mdir / m).is_file() else {"error": "absent"}

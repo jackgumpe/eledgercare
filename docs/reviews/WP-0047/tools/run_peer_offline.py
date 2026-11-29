@@ -22,14 +22,17 @@ def main():
     ap.add_argument("--export", required=True)
     ap.add_argument("--roots", required=True)
     ap.add_argument("--work", required=True)
+    # Added for the r2 gate review (disclosed): source subdirectory and builder --repo flag.
+    ap.add_argument("--source-rel", default="docs/research/WP-0047")
+    ap.add_argument("--builder-repo", action="store_true")
     a = ap.parse_args()
     root = Path(a.export)
-    w = root / "docs" / "research" / "WP-0047"
+    w = root / a.source_rel
     work = Path(a.work)
     work.mkdir(exist_ok=False)
     py = [sys.executable, "-I", "-S", "-B"]
     runs = {
-        "build_verify": [str(w / "build_stage1a_artifacts.py"), "--verify"],
+        "build_verify": [str(w / "build_stage1a_artifacts.py"), "--verify"] + (["--repo", str(root)] if a.builder_repo else []),
         "eval_offline": [str(w / "stage1a_scorer.py"), "eval-offline", "--cases", str(w / "offline-cases.json"),
                          "--expected", str(w / "offline-expected.json"), "--out", str(work / "offline-evidence.json")],
         "eval_wp46_bridge": [str(w / "stage1a_scorer.py"), "eval-wp46-bridge", "--cases",

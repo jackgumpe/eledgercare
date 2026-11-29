@@ -26,11 +26,14 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("roots", "export-root", "run-dir", "aux", "admission", "commit", "status", "out-private", "out-public"):
         ap.add_argument("--" + k, required=True)
+    # Added for the r2 gate review (disclosed): source subdirectory and a launch-only plan.
+    ap.add_argument("--source-rel", default="docs/research/WP-0047")
+    ap.add_argument("--out-launch", default=None, help="small private plan: argv, cwd, timeout only")
     a = ap.parse_args()
     r = Roots(a.roots)
     base = str(Path(r.map["@base"]) / "python.exe")
     wt = r.map["@worktree"]
-    src = Path(a.export_root) / "docs" / "research" / "WP-0047"
+    src = Path(a.export_root) / a.source_rel
     man = json.loads((src / "source-manifest.json").read_bytes())
     tools = {f.name: sha(f) for f in sorted(HERE.glob("*.py"))}
     plan = {
@@ -68,12 +71,20 @@ def main():
                                "author summary field source_dir_matches_roots_source is expected false; executed "
                                "bytes are pinned by digest. No roots amendment: the frozen candidate accepts only "
                                "committed manifests, so a new roots file would be rejected."}}
+    launch_sha = None
+    if a.out_launch:
+        route = next(s for s in plan["steps"] if s["id"] == "route")
+        launch = {"argv": route["argv"], "cwd": route["cwd"], "timeout": 300}
+        ltxt = json.dumps(launch, indent=1, sort_keys=True) + "\n"
+        Path(a.out_launch).write_text(ltxt, encoding="utf-8", newline="\n")
+        launch_sha = hashlib.sha256(ltxt.encode("utf-8")).hexdigest()
+        plan["launch_only_plan"] = {"path": str(Path(a.out_launch)), "sha256": launch_sha}
     text = json.dumps(plan, indent=1, sort_keys=True) + "\n"
     Path(a.out_private).write_text(text, encoding="utf-8", newline="\n")
 
     def sym(s):
         s = str(s)
-        for root, tag in ((str(src), "@export/docs/research/WP-0047"), (str(Path(a.export_root)), "@export"),
+        for root, tag in ((str(src), "@export/" + a.source_rel), (str(Path(a.export_root)), "@export"),
                           (str(Path(a.run_dir)), "@run_root"), (str(Path(a.aux)), "@aux"), (base, "@base/python.exe"),
                           (str(HERE), "@worktree/docs/reviews/WP-0047/tools"), (str(Path(a.out_private)), "@aux_plan/ready-plan.json"),
                           (str(Path(a.roots)), "@speed_root/WP-0047/claude/roots.json"),
@@ -82,6 +93,8 @@ def main():
                 return tag + s[len(root):].replace("\\", "/")
         return s
     pub = json.loads(text)
+    if "launch_only_plan" in pub:
+        pub["launch_only_plan"]["path"] = "@speed_root/WP-0047/claude/" + Path(pub["launch_only_plan"]["path"]).name
     pub["paths"] = {k: sym(v) for k, v in pub["paths"].items()}
     for st in pub["steps"]:
         st["argv"] = [sym(x) for x in st["argv"]]
@@ -91,7 +104,8 @@ def main():
     if "jackg" in ptxt.lower() or ":\\" in ptxt:
         raise SystemExit("host path leaked into public plan")
     Path(a.out_public).write_text(ptxt, encoding="utf-8", newline="\n")
-    print(json.dumps({"private_plan_sha256": pub["private_plan_sha256"], "status": a.status}))
+    print(json.dumps({"private_plan_sha256": pub["private_plan_sha256"], "launch_only_sha256": launch_sha,
+                      "status": a.status}))
 
 
 if __name__ == "__main__":

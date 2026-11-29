@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--export", required=True)
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--source-rel", default="docs/research/WP-0047")  # added for r2 (disclosed)
     a = ap.parse_args()
     work = Path(a.work)
     work.mkdir(exist_ok=False)
@@ -61,7 +62,7 @@ def main():
     cases.append(convert("PROBE_XB1b_default_predicates", mine["XB1b_wrong_stage2_endpoint"], default=True))
     cf = work / "converted-cases.json"
     cf.write_text(json.dumps({"cases": cases}, indent=1, sort_keys=True), encoding="utf-8")
-    scorer = Path(a.export) / "docs" / "research" / "WP-0047" / "stage1a_scorer.py"
+    scorer = Path(a.export) / a.source_rel / "stage1a_scorer.py"
     p = subprocess.run([sys.executable, "-I", "-S", "-B", str(scorer), "eval-offline", "--cases", str(cf),
                         "--out", str(work / "author-results.json")], capture_output=True, text=True, encoding="utf-8")
     res = {r["case_id"]: r["result"] for r in json.loads((work / "author-results.json").read_bytes())["results"]}

@@ -1,8 +1,11 @@
 """Extract a git-archive tar of the peer freeze into a NEW private directory and verify bytes.
 
-eld-rd-reviewer. Verifies (a) every file named in the peer source-manifest.json matches its
-sha256 and (b) every exported docs/research/WP-0047 file equals its Git blob at the commit.
-    python -I -S -B export_peer.py --tar <private tar> --dst <new private dir> --commit <sha>
+eld-rd-reviewer. Verifies (a) every file named in the source-manifest.json under --source-rel
+matches its sha256 and (b) every exported file under docs/research/WP-0047 (recursively) equals
+its Git blob at the commit.
+    python -I -S -B export_peer.py --tar <private tar> --dst <new private dir> --commit <sha> [--source-rel <rel>]
+Change after the d643007c review (disclosed): --source-rel (default docs/research/WP-0047, the
+original behaviour) and a recursive blob check, so r2/ subdirectories are verified as well.
 """
 import argparse
 import hashlib
@@ -17,23 +20,27 @@ def main():
     ap.add_argument("--tar", required=True)
     ap.add_argument("--dst", required=True)
     ap.add_argument("--commit", required=True)
+    ap.add_argument("--source-rel", default="docs/research/WP-0047")
     a = ap.parse_args()
     dst = Path(a.dst)
     dst.mkdir(exist_ok=False)
     with tarfile.open(a.tar) as t:
         t.extractall(dst, filter="data")
+    src = dst / a.source_rel
+    m = json.loads((src / "source-manifest.json").read_bytes())
+    bad = [f for f, v in m["files"].items() if hashlib.sha256((src / f).read_bytes()).hexdigest() != v["sha256"]]
     w = dst / "docs" / "research" / "WP-0047"
-    m = json.loads((w / "source-manifest.json").read_bytes())
-    bad = [f for f, v in m["files"].items() if hashlib.sha256((w / f).read_bytes()).hexdigest() != v["sha256"]]
+    files = sorted(p for p in w.rglob("*") if p.is_file())
     diffs = []
-    for p in sorted(w.iterdir()):
+    for p in files:
+        rel = p.relative_to(dst).as_posix()
         blob = subprocess.run(["git", "hash-object", str(p)], capture_output=True, text=True).stdout.strip()
-        want = subprocess.run(["git", "rev-parse", f"{a.commit}:docs/research/WP-0047/{p.name}"],
-                              capture_output=True, text=True).stdout.strip()
+        want = subprocess.run(["git", "rev-parse", f"{a.commit}:{rel}"], capture_output=True, text=True).stdout.strip()
         if blob != want:
-            diffs.append(p.name)
-    out = {"commit": a.commit, "files": len(list(w.iterdir())), "manifest_mismatches": bad, "blob_mismatches": diffs,
-           "source_manifest_sha256": hashlib.sha256((w / "source-manifest.json").read_bytes()).hexdigest()}
+            diffs.append(rel)
+    out = {"commit": a.commit, "source_rel": a.source_rel, "files_checked_against_git": len(files),
+           "manifest_files": len(m["files"]), "manifest_mismatches": bad, "blob_mismatches": diffs,
+           "source_manifest_sha256": hashlib.sha256((src / "source-manifest.json").read_bytes()).hexdigest()}
     print(json.dumps(out))
     return 0 if not bad and not diffs else 1
 
