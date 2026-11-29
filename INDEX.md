@@ -1682,6 +1682,6 @@ Parent a7a4184062a3cddd90b067ea6bba81a5cfdeb0a5. [Release and scoped gates](docs
 
 | Owner | Branch / worktree | Paths | Provider | Report |
 | --- | --- | --- | --- | --- |
-| eld-owner-probe | research/wp-0047-stage1a / w047-gemini | docs/research/WP-0047 | gemini-4-neon-xhigh; xhigh requested | docs/agent-reports/eld-owner-probe/WP-0047/001_2026-11-28_research_eld-owner-probe.md |
-| eld-rd-reviewer | review/wp-0047-stage1a / w047-claude | docs/reviews/WP-0047 | claude-opus-5-5; high requested | docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-11-28_review_eld-rd-reviewer.md |
-| eld-coordinator | coordination/bootstrap / primary | docs/coordination/WP-0047 | existing sole coordinator | docs/agent-reports/eld-coordinator/WP-0047/003_2026-11-28_verification_eld-coordinator.md |
+| eld-owner-probe | research/wp-0047-stage1a / w047-gemini | docs/research/WP-0047 | gemini-4-neon-xhigh; xhigh requested | docs/agent-reports/eld-owner-probe/WP-0047/001_2026-11-29_research_eld-owner-probe.md |
+| eld-rd-reviewer | review/wp-0047-stage1a / w047-claude | docs/reviews/WP-0047 | claude-opus-5-5; high requested | docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-11-29_review_eld-rd-reviewer.md |
+| eld-coordinator | coordination/bootstrap / primary | docs/coordination/WP-0047 | existing sole coordinator | docs/agent-reports/eld-coordinator/WP-0047/003_2026-11-29_verification_eld-coordinator.md |
