@@ -28,7 +28,7 @@ def convert(cid, c, default=False):
     deltas = c.get("declared_deltas", {})
     inp = {"preflight": c.get("preflight", {"projection": {}}), "stage2": c.get("stage2", {"projection": {}}),
            "declared_deltas": sorted(deltas)}
-    for g in ("Plan_2", "Rev_2"):
+    for g in ("Plan_2", "Rev_2", "scope"):   # "scope" added after bridge-cross-r2-01 dropped it (disclosed)
         if g in c:
             inp[g] = c[g]
     if not default:
