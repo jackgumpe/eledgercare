@@ -1,0 +1,122 @@
+{
+  "bridge_two_way_cross_check": {
+    "claude_17_cases_on_gemini_r1": {
+      "diffs": {
+        "XB1g_delta_without_predicates": {
+          "claude": "M",
+          "gemini_r1": "U",
+          "match": false
+        }
+      },
+      "matches": 16,
+      "total": 17
+    },
+    "claude_17_cases_on_gemini_v1": {
+      "differences": {
+        "XB1g_delta_without_predicates": {
+          "claude": "M",
+          "gemini_v1": "U"
+        },
+        "XB1h_scope_stage1a_deferred": {
+          "claude": "deferred",
+          "gemini_v1": "M"
+        },
+        "XB1j_preflight_not_passed": {
+          "claude": "U",
+          "gemini_v1": "M"
+        }
+      },
+      "total": 17,
+      "verdict_matches": 14
+    },
+    "gemini_13_cases_on_claude_bridge": {
+      "differences": {
+        "XB_unbound_delta_predicate": {
+          "claude": "M",
+          "gemini": "U"
+        }
+      },
+      "total": 13,
+      "verdict_matches": 12
+    }
+  },
+  "claude_checker_findings": {
+    "hygiene_user_or_repo_path_leaks": {},
+    "note_on_drive_letters": "Zero user/worktree/repo paths in Claude commit e21cdcf3; drive letters occur only in generic Windows system paths inside static-intake/profile/fixtures.",
+    "typing_synthetic_alias_edge_case": {
+      "conflict_keys": [],
+      "missing_keys": [
+        "cpu.import_resolution::module.typing.io.origin",
+        "cpu.import_resolution::module.typing.re.origin"
+      ],
+      "verdict": "U"
+    },
+    "windows_system_drive_letter_files_count": 63
+  },
+  "claude_selftest_reproduction": {
+    "exact_match_published_selftest02": true,
+    "postrun2_first_finding_matches": {
+      "F00_standard": true,
+      "F02_c02_flags_omitted": true,
+      "F05_old_31_key_profile": true,
+      "F18_missing_with_conflict": true
+    },
+    "r2b_postrun_repro_exact_match": true,
+    "returncode": 0,
+    "summary": {
+      "bridge": [
+        17,
+        17
+      ],
+      "cases": [
+        32,
+        32
+      ],
+      "routes": [
+        3,
+        4
+      ]
+    }
+  },
+  "independent_convergence_pi1a": {
+    "allowlist32_identical": true,
+    "allowlist33_identical": true,
+    "claude_decision_scope_count": 107,
+    "claude_obligations_count": 110,
+    "distributions_identical": true,
+    "flags18_identical": true,
+    "gemini_pi1a_count": 106,
+    "members_identical": true,
+    "meta_path_identical": true,
+    "only_in_claude": [
+      "cpu.env.PATH_concrete",
+      "cpu.env.closed_allowlist_32",
+      "cpu.env.os_passthrough_frozen",
+      "cpu.startup.pth_branch"
+    ],
+    "only_in_gemini": [],
+    "static_pin_diffs": [],
+    "sys_path_identical": true
+  },
+  "manifest_verification": {
+    "exact_match": true,
+    "files_declared": 83,
+    "files_mismatched": [],
+    "files_missing": [],
+    "files_sha256_matched": 83
+  },
+  "model_disclosure": "Gemini 4 Neon (XHigh); xhigh requested; backend checkpoint not independently attested",
+  "peer_commit": "e21cdcf3b6c36eda77c93675781ff1778a6eb061",
+  "peer_review_of_gemini_received": false,
+  "peer_role": "eld-rd-reviewer",
+  "q0_children_launched": 0,
+  "reviewer_role": "eld-owner-probe",
+  "schema": "wp0047-stage1a-peer-prereview-verification/1",
+  "v1_export_portability_check_before_r1": {
+    "build_verify_from_export_outside_repo_rc": 1,
+    "check_token_from_export_rc": 3,
+    "scorer_eval_offline_from_export_rc": 0,
+    "verify_manifest_from_export_with_gemini_roots_rc": 0
+  },
+  "verified_utc": "2026-11-28T18:35:39.929730+00:00"
+}

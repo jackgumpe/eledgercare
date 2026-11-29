@@ -1,0 +1,110 @@
+{
+  "author": "eld-owner-probe",
+  "checks": [
+    {
+      "check_id": "build_verify",
+      "command_symbolic": "@base/python.exe -I -S -B docs/research/WP-0047/build_stage1a_artifacts.py --verify",
+      "ended_utc": "2026-11-28T18:07:00.956113+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit": true,
+      "started_utc": "2026-11-28T18:07:00.742754+00:00",
+      "stderr": "",
+      "stdout_parsed": {
+        "digests": {
+          "expected-live-schema.json": "85d354c4a80648eea6906e809177227a5ddd9d1032cdea68a0258e3d4aca1c0b",
+          "offline-cases.json": "ffbd8600d0b294e3e37e0822c0ea132bc52a57f14161a1bd53474d42afce20dd",
+          "offline-expected.json": "9883dcd8ac1fcad8291710b99f700bb1ea05d2ae5dee6d74b376ba2e24dac77b",
+          "ready-plan-template.json": "76cd063f2a7d87c524b6d33bf943608eb0c464db0452d92e3fa1df4e0e939cb9",
+          "register-wp0047-stage1a.json": "8c4eb0506c76340c0cabab42e470723dd2329cfa218003bcd5b2f32d2541401b"
+        },
+        "offline_cases_total": 35,
+        "pi_1a_hard_unbound": 0,
+        "pi_1a_total": 106,
+        "pi_3_deferred_stage3": 2,
+        "pi_3_hard_unbound_strict": 9,
+        "private_ready_plan_sha256": "db1690aca31f4b1a6113dccac546dd2ac1a70ba8446b1a1cdc097f9c3b16274b",
+        "source_manifest_files": 13,
+        "source_manifest_sha256": "ed006a0e69c3aa1c711f3c6de9c0b44b32a9bef4199cb14934546756b5f57dda",
+        "verified": true
+      }
+    },
+    {
+      "check_id": "offline_35_cases",
+      "command_symbolic": "@base/python.exe -I -S -B docs/research/WP-0047/stage1a_scorer.py eval-offline --cases docs/research/WP-0047/offline-cases.json --expected docs/research/WP-0047/offline-expected.json --out docs/research/WP-0047/offline-evidence.json",
+      "ended_utc": "2026-11-28T18:07:01.053298+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit": true,
+      "started_utc": "2026-11-28T18:07:00.956113+00:00",
+      "stderr": "",
+      "stdout_parsed": null
+    },
+    {
+      "check_id": "wp46_bridge_xb1_repro",
+      "command_symbolic": "@base/python.exe -I -S -B docs/research/WP-0047/stage1a_scorer.py eval-wp46-bridge --cases docs/reviews/WP-0046/final/challenges/final-cases.json --expected docs/reviews/WP-0046/final/expectations/final-expected.json --out docs/research/WP-0047/wp46-bridge-repro.json",
+      "ended_utc": "2026-11-28T18:07:01.141261+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 0,
+      "matched_expected_exit": false,
+      "started_utc": "2026-11-28T18:07:01.053298+00:00",
+      "stderr": "",
+      "stdout_parsed": null
+    },
+    {
+      "check_id": "token_gate_refusal_elevated_cli",
+      "command_symbolic": "@base/python.exe -I -S -B docs/research/WP-0047/stage1a_supervisor.py check-token",
+      "ended_utc": "2026-11-28T18:07:01.283169+00:00",
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "matched_expected_exit": true,
+      "started_utc": "2026-11-28T18:07:01.141261+00:00",
+      "stderr": "",
+      "stdout_parsed": {
+        "ordinary_ok": false,
+        "refusal": "requires ordinary medium non-elevated token; elevated=1, RID=12288, effective_admin=True",
+        "token": {
+          "effective_admin": true,
+          "elevated": 1,
+          "integrity_rid": 12288
+        }
+      }
+    },
+    {
+      "check_id": "verify_manifest_readonly",
+      "command_symbolic": "@base/python.exe -I -S -B docs/research/WP-0047/stage1a_supervisor.py verify-manifest --roots @speed_root/WP-0047/gemini/roots.json",
+      "ended_utc": "2026-11-28T18:07:01.503852+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "matched_expected_exit": true,
+      "started_utc": "2026-11-28T18:07:01.283169+00:00",
+      "stderr": "",
+      "stdout_parsed": {
+        "distutils_precedence_pth_sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224",
+        "frozen_source_files_verified": 13,
+        "private_ready_plan_verified": true,
+        "public_hygiene_files_clean": 16,
+        "pyvenv_cfg_sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655",
+        "q0_children_launched": 0,
+        "roots_manifest_sha256": "78761a3b413871acefeeb4f366ac0edd37c632b4ee1ea66881e3088e12c921d0",
+        "verified": true
+      }
+    }
+  ],
+  "decisive_units_executed": 0,
+  "frozen_candidate_commit": "a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7",
+  "model_disclosure": "Gemini 4 Neon (XHigh) via local agy CLI; xhigh requested; backend checkpoint not separately attested",
+  "offline_35_summary": {
+    "cases_total": 35,
+    "expected_matches": 35,
+    "expected_mismatches": 0,
+    "mismatch_ids": []
+  },
+  "q0_children_launched": 0,
+  "schema": "wp0047-stage1a-post-freeze-offline-verification/1",
+  "wp46_bridge_summary": {
+    "all_required_matched": false,
+    "cases_total": 4,
+    "required_matches": 3
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "checks": {
+    "build_verify_exported": {
+      "parsed": {
+        "candidate_revision": "r1",
+        "files_verified": 5,
+        "offline_cases": 42,
+        "verified": true
+      },
+      "rc": 0
+    },
+    "build_verify_repo": {
+      "parsed": {
+        "candidate_revision": "r1",
+        "files_verified": 5,
+        "offline_cases": 42,
+        "verified": true
+      },
+      "rc": 0
+    },
+    "check_token_exported": {
+      "parsed": {
+        "ordinary_ok": false,
+        "refusal": "requires ordinary medium non-elevated token; elevated=1, RID=12288, effective_admin=True",
+        "token": {
+          "effective_admin": true,
+          "elevated": 1,
+          "integrity_rid": 12288
+        }
+      },
+      "rc": 3
+    },
+    "check_token_repo": {
+      "parsed": {
+        "ordinary_ok": false,
+        "refusal": "requires ordinary medium non-elevated token; elevated=1, RID=12288, effective_admin=True",
+        "token": {
+          "effective_admin": true,
+          "elevated": 1,
+          "integrity_rid": 12288
+        }
+      },
+      "rc": 3
+    },
+    "claude_17_bridge_on_r1": {
+      "diffs": {
+        "XB1g_delta_without_predicates": {
+          "claude": "M",
+          "gemini_r1": "U",
+          "match": false
+        }
+      },
+      "matches": 16,
+      "total": 17
+    },
+    "eval_offline_42": {
+      "cases_total": 42,
+      "expected_matches": 42,
+      "expected_mismatches": 0,
+      "exported_identical": true,
+      "exported_rc": 0,
+      "mismatch_ids": [],
+      "rc": 0
+    },
+    "eval_wp46_bridge": {
+      "cases_total": 4,
+      "note": "XB1/XB3/XB4 exact match; XB2 emits required M + bridge.PYTHONUTF8 plus strict missing_keys=['bridge.CUDA_VISIBLE_DEVICES'] on omitted declared delta.",
+      "rc": 1,
+      "required_matches": 3
+    },
+    "registry_pythonpath_readonly": {
+      "HKCU": {
+        "default_entries": [
+          "@base/Lib",
+          "@base/DLLs"
+        ],
+        "exists": true,
+        "subkeys": []
+      },
+      "HKLM": {
+        "exists": false
+      },
+      "available": true
+    },
+    "verify_manifest_exported": {
+      "parsed": {
+        "candidate_revision": "r1",
+        "distutils_precedence_pth_sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224",
+        "frozen_source_files_verified": 10,
+        "matched_roots_role": "gemini",
+        "private_ready_plan_verified": true,
+        "public_hygiene_files_clean": 11,
+        "pyvenv_cfg_sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655",
+        "q0_children_launched": 0,
+        "roots_manifest_sha256": "78761a3b413871acefeeb4f366ac0edd37c632b4ee1ea66881e3088e12c921d0",
+        "verified": true
+      },
+      "rc": 0
+    },
+    "verify_manifest_repo": {
+      "parsed": {
+        "candidate_revision": "r1",
+        "distutils_precedence_pth_sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224",
+        "frozen_source_files_verified": 10,
+        "matched_roots_role": "gemini",
+        "private_ready_plan_verified": true,
+        "public_hygiene_files_clean": 11,
+        "pyvenv_cfg_sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655",
+        "q0_children_launched": 0,
+        "roots_manifest_sha256": "78761a3b413871acefeeb4f366ac0edd37c632b4ee1ea66881e3088e12c921d0",
+        "verified": true
+      },
+      "rc": 0
+    },
+    "win_coop_inprocess_unit_check": {
+      "bridge_before_writer_close_ft": true,
+      "bridge_before_writer_close_ns": true,
+      "coarse_le_precise_ft": true,
+      "flushed": true,
+      "fresh_read_ok": true,
+      "fresh_read_open_le_close_ft": true,
+      "write_probe_error": 32,
+      "write_probe_is_32": true
+    },
+    "worker_qual_unit_check": {
+      "instance_finder_formatted": "__main__._DummyInstanceFinder",
+      "instance_finder_ok": true,
+      "meta_path_exact_match": true,
+      "meta_path_formatted": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "path_hooks_exact_match": true,
+      "path_hooks_formatted": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ]
+    }
+  },
+  "decisive_01_exists": false,
+  "executed_utc": "2026-11-28T18:35:06.643402+00:00",
+  "private_ready_plan_r1_sha256": "112b5d53745c529a77762a146c09549c010b3dd29d96ad867f75e8e392bea04c",
+  "private_ready_plan_v1_backup_sha256": "db1690aca31f4b1a6113dccac546dd2ac1a70ba8446b1a1cdc097f9c3b16274b",
+  "public_hygiene_clean": true,
+  "q0_children_launched": 0,
+  "r1_freeze_commit": "3504b161c92f824a66ea6eed3e36f3f31fb4b78e",
+  "schema": "wp0047-stage1a-r1-postfreeze-evidence/1",
+  "v1_evidence_commit": "d643007c94383fbc8eed4d9e13420be1a8f1883a",
+  "v1_freeze_commit": "a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7"
+}

@@ -1,0 +1,1797 @@
+{
+  "cases_total": 27,
+  "contract": "wp0047-bridge-exact/1",
+  "expected_matches": 27,
+  "expected_mismatches": 0,
+  "mismatch_ids": [],
+  "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+  "results": [
+    {
+      "case_id": "BE01_permitted_exact_cvd_gpu_y",
+      "category": "true_acceptable_change",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE01_permitted_exact_cvd_gpu_y",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": true,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "P"
+      },
+      "test_plan_ref": "default",
+      "verdict": "P"
+    },
+    {
+      "case_id": "BE02_permitted_exact_cvd_uuid_v1",
+      "category": "true_acceptable_change",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE02_permitted_exact_cvd_uuid_v1",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": true,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-v1-uuid-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "4921eedc852d0f826a1b2a622b267fc1f6adaca843dfcaa8feaec4c9f41afe57"
+        },
+        "first_conflict": [],
+        "first_finding": [],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "P"
+      },
+      "test_plan_ref": "uuid_v1",
+      "verdict": "P"
+    },
+    {
+      "case_id": "BE03_permitted_exact_guard_revert",
+      "category": "true_acceptable_change",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE03_permitted_exact_guard_revert",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "SETUPTOOLS_USE_DISTUTILS"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "SETUPTOOLS_USE_DISTUTILS": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": true,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "P"
+      },
+      "test_plan_ref": "default",
+      "verdict": "P"
+    },
+    {
+      "case_id": "BE04_wrong_early_cvd",
+      "category": "wrong_early",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE04_wrong_early_cvd",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "early",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-X"
+            },
+            "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "early"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE05_wrong_late_cvd_index_zero",
+      "category": "wrong_late",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE05_wrong_late_cvd_index_zero",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "0"
+            },
+            "reason": "declared_delta_late_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "late"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE06_wrong_late_cvd_unchanged",
+      "category": "wrong_late",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE06_wrong_late_cvd_unchanged",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": ""
+            },
+            "reason": "declared_delta_late_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "late"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE07_wrong_both_endpoints",
+      "category": "wrong_both",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE07_wrong_both_endpoints",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "early",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-X"
+            },
+            "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+          },
+          {
+            "class": "M_field",
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-Z"
+            },
+            "reason": "declared_delta_late_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "early",
+                "late"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE08_wrong_early_guard_absent",
+      "category": "wrong_early",
+      "conflict_keys": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE08_wrong_early_guard_absent",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.SETUPTOOLS_USE_DISTUTILS"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "early",
+            "key": "bridge.SETUPTOOLS_USE_DISTUTILS",
+            "observed": {
+              "state": "absent"
+            },
+            "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "SETUPTOOLS_USE_DISTUTILS"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "SETUPTOOLS_USE_DISTUTILS": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "early"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.SETUPTOOLS_USE_DISTUTILS"
+        ],
+        "first_finding": [
+          "bridge.SETUPTOOLS_USE_DISTUTILS"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE09_lookalike_gpu_z_vs_gpu_y",
+      "category": "lookalike_gpu_label",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE09_lookalike_gpu_z_vs_gpu_y",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-Z"
+            },
+            "reason": "declared_delta_late_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "late"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE10_lookalike_gpu_uuid_other",
+      "category": "lookalike_gpu_label",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE10_lookalike_gpu_uuid_other",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-99999999-8888-7777-6666-555555555555"
+            },
+            "reason": "declared_delta_late_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "late"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-v1-uuid-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "4921eedc852d0f826a1b2a622b267fc1f6adaca843dfcaa8feaec4c9f41afe57"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "uuid_v1",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE11_candidate_embedded_predicate_smuggling_ignored",
+      "category": "anti_self_reference",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE11_candidate_embedded_predicate_smuggling_ignored",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-Z"
+            },
+            "reason": "declared_delta_late_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": true,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "late"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE12_prefix_predicate_in_reference_plan_rejected",
+      "category": "anti_prefix_substitution",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES.predicate"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE12_prefix_predicate_in_reference_plan_rejected",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_static_plan"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES.predicate"
+        ],
+        "conflicts": [
+          {
+            "class": "M_static_plan",
+            "key": "bridge.CUDA_VISIBLE_DEVICES.predicate",
+            "reason": "non_exact_predicate_forbidden_in_bridge_exact",
+            "rejected_ops": {
+              "early": "exact",
+              "late": "present_prefix_nonempty"
+            }
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "predicate_bound": false,
+              "predicate_rejected_non_exact": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-negative-fixture-prefix-forbidden-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "323884566e74478fcf4334f487432c08d2ae1098151a83d24f3bd6525752d81a"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES.predicate"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES.predicate"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "invalid_prefix",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE13_absent_reference_plan",
+      "category": "absent_reference",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES.predicate",
+        "bridge.reference_plan"
+      ],
+      "result": {
+        "case_id": "BE13_absent_reference_plan",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "predicate_bound": false
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": null,
+          "reference_plan_offline_only": null,
+          "reference_plan_sha256": null
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES.predicate",
+          "bridge.reference_plan"
+        ],
+        "missing": [
+          {
+            "key": "bridge.CUDA_VISIBLE_DEVICES.predicate",
+            "reason": "declared_delta_predicate_unbound"
+          },
+          {
+            "key": "bridge.reference_plan",
+            "reason": "reference_plan_absent"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES.predicate",
+          "bridge.reference_plan"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "absent",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE14_absent_key_in_reference_plan",
+      "category": "absent_reference",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.PATH.predicate"
+      ],
+      "result": {
+        "case_id": "BE14_absent_key_in_reference_plan",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "PATH"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "PATH": {
+              "predicate_bound": false
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.PATH.predicate"
+        ],
+        "missing": [
+          {
+            "key": "bridge.PATH.predicate",
+            "reason": "declared_delta_predicate_unbound"
+          }
+        ],
+        "missing_keys": [
+          "bridge.PATH.predicate"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "default",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE15_absent_reference_plan_with_undeclared_conflict",
+      "category": "missing_with_conflict",
+      "conflict_keys": [
+        "bridge.PYTHONUTF8"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES.predicate",
+        "bridge.reference_plan"
+      ],
+      "result": {
+        "case_id": "BE15_absent_reference_plan_with_undeclared_conflict",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.PYTHONUTF8"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "key": "bridge.PYTHONUTF8",
+            "reason": "undeclared_stage1_to_stage2_delta",
+            "stage1": {
+              "state": "present",
+              "value": "1"
+            },
+            "stage2": {
+              "state": "absent"
+            }
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "predicate_bound": false
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": null,
+          "reference_plan_offline_only": null,
+          "reference_plan_sha256": null
+        },
+        "first_conflict": [
+          "bridge.PYTHONUTF8"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES.predicate",
+          "bridge.PYTHONUTF8",
+          "bridge.reference_plan"
+        ],
+        "missing": [
+          {
+            "key": "bridge.CUDA_VISIBLE_DEVICES.predicate",
+            "reason": "declared_delta_predicate_unbound"
+          },
+          {
+            "key": "bridge.reference_plan",
+            "reason": "reference_plan_absent"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES.predicate",
+          "bridge.reference_plan"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "absent",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE16_missing_late_endpoint",
+      "category": "missing_endpoints",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "result": {
+        "case_id": "BE16_missing_late_endpoint",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": false,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [
+          {
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "late_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "default",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE17_missing_early_endpoint",
+      "category": "missing_endpoints",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "result": {
+        "case_id": "BE17_missing_early_endpoint",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": false,
+              "endpoint_violations": [],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [
+          {
+            "endpoint": "early",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "early_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "default",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE18_missing_both_endpoints_declared_delta",
+      "category": "missing_endpoints",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "result": {
+        "case_id": "BE18_missing_both_endpoints_declared_delta",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": false,
+              "endpoint_violations": [],
+              "late_observed": false,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [
+          {
+            "endpoint": "early",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "early_endpoint_unobserved"
+          },
+          {
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "late_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "default",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE19_missing_stage2_receipt",
+      "category": "missing_endpoints",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES",
+        "bridge.route"
+      ],
+      "result": {
+        "case_id": "BE19_missing_stage2_receipt",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": false,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES",
+          "bridge.route"
+        ],
+        "missing": [
+          {
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "late_endpoint_unobserved"
+          },
+          {
+            "endpoint": "late",
+            "key": "bridge.route",
+            "reason": "late_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES",
+          "bridge.route"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "default",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE20_wrong_early_plus_missing_late",
+      "category": "missing_with_conflict",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "result": {
+        "case_id": "BE20_wrong_early_plus_missing_late",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "early",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-X"
+            },
+            "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [
+                "early"
+              ],
+              "late_observed": false,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [
+          {
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "late_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE21_missing_early_plus_wrong_lookalike_late",
+      "category": "missing_with_conflict",
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "result": {
+        "case_id": "BE21_missing_early_plus_wrong_lookalike_late",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "observed": {
+              "state": "present",
+              "value": "GPU-Z"
+            },
+            "reason": "declared_delta_late_endpoint_violation:endpoint_exact_mismatch"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": false,
+              "endpoint_violations": [
+                "late"
+              ],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "missing": [
+          {
+            "endpoint": "early",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "early_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE22_undeclared_delta_xb2_projected",
+      "category": "no_regression_control",
+      "conflict_keys": [
+        "bridge.PYTHONUTF8"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE22_undeclared_delta_xb2_projected",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.PYTHONUTF8"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "key": "bridge.PYTHONUTF8",
+            "reason": "undeclared_stage1_to_stage2_delta",
+            "stage1": {
+              "state": "present",
+              "value": "1"
+            },
+            "stage2": {
+              "state": "absent"
+            }
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.PYTHONUTF8"
+        ],
+        "first_finding": [
+          "bridge.PYTHONUTF8"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE23_original_wp46_xb2_preserved",
+      "category": "no_regression_control",
+      "conflict_keys": [
+        "bridge.PYTHONUTF8"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "result": {
+        "case_id": "BE23_original_wp46_xb2_preserved",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.PYTHONUTF8"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "key": "bridge.PYTHONUTF8",
+            "reason": "undeclared_stage1_to_stage2_delta",
+            "stage1": {
+              "state": "present",
+              "value": "1"
+            },
+            "stage2": {
+              "state": "present",
+              "value": "0"
+            }
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": false,
+              "endpoint_violations": [],
+              "late_observed": false,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.PYTHONUTF8"
+        ],
+        "first_finding": [
+          "bridge.CUDA_VISIBLE_DEVICES",
+          "bridge.PYTHONUTF8"
+        ],
+        "missing": [
+          {
+            "endpoint": "early",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "early_endpoint_unobserved"
+          },
+          {
+            "endpoint": "late",
+            "key": "bridge.CUDA_VISIBLE_DEVICES",
+            "reason": "late_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.CUDA_VISIBLE_DEVICES"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE24_one_sided_undeclared_key_xb3",
+      "category": "no_regression_control",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.debugger_attachment"
+      ],
+      "result": {
+        "case_id": "BE24_one_sided_undeclared_key_xb3",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [],
+          "default_predicates_disabled": true,
+          "endpoint_report": {},
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.debugger_attachment"
+        ],
+        "missing": [
+          {
+            "endpoint": "late",
+            "key": "bridge.debugger_attachment",
+            "reason": "late_endpoint_unobserved"
+          }
+        ],
+        "missing_keys": [
+          "bridge.debugger_attachment"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "default",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE25_rev2_false_xb4",
+      "category": "no_regression_control",
+      "conflict_keys": [
+        "bridge.Rev_2"
+      ],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE25_rev2_false_xb4",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [
+          "M_field"
+        ],
+        "conflict_keys": [
+          "bridge.Rev_2"
+        ],
+        "conflicts": [
+          {
+            "class": "M_field",
+            "key": "bridge.Rev_2",
+            "reason": "stage2_unreviewed"
+          }
+        ],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [
+          "bridge.Rev_2"
+        ],
+        "first_finding": [
+          "bridge.Rev_2"
+        ],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "M"
+      },
+      "test_plan_ref": "default",
+      "verdict": "M"
+    },
+    {
+      "case_id": "BE26_preflight_verdict_u",
+      "category": "no_regression_control",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [
+        "bridge.preflight_verdict"
+      ],
+      "result": {
+        "case_id": "BE26_preflight_verdict_u",
+        "clause": "T8a Eq. (12) R-F1 exact-value bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "declared_deltas": [
+            "CUDA_VISIBLE_DEVICES"
+          ],
+          "default_predicates_disabled": true,
+          "endpoint_report": {
+            "CUDA_VISIBLE_DEVICES": {
+              "early_observed": true,
+              "endpoint_violations": [],
+              "late_observed": true,
+              "predicate_bound": true
+            }
+          },
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_offline_only": true,
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef"
+        },
+        "first_conflict": [],
+        "first_finding": [
+          "bridge.preflight_verdict"
+        ],
+        "missing": [
+          {
+            "key": "bridge.preflight_verdict",
+            "reason": "preflight_verdict_unobserved_or_U"
+          }
+        ],
+        "missing_keys": [
+          "bridge.preflight_verdict"
+        ],
+        "order_integrity": null,
+        "stage": "2",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) exact-value bridge (separate reference plan)",
+        "verdict": "U"
+      },
+      "test_plan_ref": "default",
+      "verdict": "U"
+    },
+    {
+      "case_id": "BE27_scope_1a_deferred",
+      "category": "no_regression_control",
+      "conflict_keys": [],
+      "diff_keys": [],
+      "matched_expected": true,
+      "missing_keys": [],
+      "result": {
+        "case_id": "BE27_scope_1a_deferred",
+        "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+        "conflict_classes": [],
+        "conflict_keys": [],
+        "conflicts": [],
+        "cut": "stage2.pre_admission_bridge",
+        "deferred": [
+          "gate.stage1_to_stage2_bridge"
+        ],
+        "details": {
+          "bridge_exact_contract": "wp0047-bridge-exact/1",
+          "candidate_embedded_predicates_ignored": false,
+          "default_predicates_disabled": true,
+          "deferred_below_stage2": true,
+          "joined": false,
+          "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+          "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+          "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef",
+          "scope": "1a"
+        },
+        "first_conflict": [],
+        "first_finding": [],
+        "missing": [],
+        "missing_keys": [],
+        "order_integrity": null,
+        "stage": "1a",
+        "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+        "verdict": "deferred"
+      },
+      "test_plan_ref": "default",
+      "verdict": "deferred"
+    }
+  ],
+  "schema": "wp0047-bridge-exact-suite-results/1",
+  "verdict_counts": {
+    "M": 15,
+    "P": 3,
+    "U": 8,
+    "deferred": 1
+  }
+}

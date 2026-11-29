@@ -1,0 +1,50 @@
+{
+  "author": "eld-owner-probe",
+  "bindings": {
+    "CUDA_VISIBLE_DEVICES": {
+      "binding_classification": {
+        "early": "binding_stage1a_register_cpu.env.CUDA_VISIBLE_DEVICES",
+        "late": "constructed_offline_illustrative_exact_binding_only (real leased UUID deferred to Stage-2 Rev_2)"
+      },
+      "early": {
+        "expected": {
+          "state": "present",
+          "value": ""
+        },
+        "op": "exact"
+      },
+      "late": {
+        "expected": {
+          "state": "present",
+          "value": "GPU-Y"
+        },
+        "op": "exact"
+      }
+    },
+    "SETUPTOOLS_USE_DISTUTILS": {
+      "binding_classification": {
+        "early": "binding_stage1a_guard_key",
+        "late": "constructed_offline_exact_revert_binding_only (single Stage-2 value frozen at Rev_2)"
+      },
+      "early": {
+        "expected": {
+          "state": "present",
+          "value": "stdlib"
+        },
+        "op": "exact"
+      },
+      "late": {
+        "expected": {
+          "state": "absent"
+        },
+        "op": "exact"
+      }
+    }
+  },
+  "constructed_offline_illustrative_only": true,
+  "host_or_device_queried": false,
+  "plan_id": "wp0047-offline-exact-gpu-y-v1",
+  "purpose": "Separately pinned offline two-endpoint exact-value reference plan reusing the frozen illustrative GPU-Y tag (no host/device query, no Stage-2 execution).",
+  "schema": "wp0047-bridge-exact-reference-plan/1",
+  "stage2_executed": false
+}

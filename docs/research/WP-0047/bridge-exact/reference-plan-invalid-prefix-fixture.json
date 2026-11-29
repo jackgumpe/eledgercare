@@ -1,0 +1,24 @@
+{
+  "author": "eld-owner-probe",
+  "bindings": {
+    "CUDA_VISIBLE_DEVICES": {
+      "early": {
+        "expected": {
+          "state": "present",
+          "value": ""
+        },
+        "op": "exact"
+      },
+      "late": {
+        "op": "present_prefix_nonempty",
+        "prefix": "GPU-"
+      }
+    }
+  },
+  "constructed_offline_illustrative_only": true,
+  "host_or_device_queried": false,
+  "plan_id": "wp0047-negative-fixture-prefix-forbidden-v1",
+  "purpose": "Negative test fixture verifying that generic prefix substitution (present_prefix_nonempty) is rejected as M_static_plan under wp0047-bridge-exact/1.",
+  "schema": "wp0047-bridge-exact-reference-plan/1",
+  "stage2_executed": false
+}

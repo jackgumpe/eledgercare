@@ -1,0 +1,1686 @@
+{
+  "author": "eld-owner-probe",
+  "candidate_revision": "r1",
+  "cases": {
+    "RF2_I5_shared_physical_object": {
+      "case_id": "RF2_I5_shared_physical_object",
+      "clause": "T3/T3a R-F2",
+      "conflict_classes": [
+        "M_integrity"
+      ],
+      "conflict_keys": [
+        "member.b.physical_uniqueness"
+      ],
+      "conflicts": [
+        {
+          "class": "M_integrity",
+          "key": "member.b.physical_uniqueness",
+          "reason": "shared_physical_object_with:a"
+        }
+      ],
+      "cut": "stage1a.seal_through_scorer_read",
+      "deferred": [],
+      "details": {
+        "expected_count": 2,
+        "member_scope_M_chk": [
+          "a",
+          "b"
+        ]
+      },
+      "first_conflict": [
+        "member.b.physical_uniqueness"
+      ],
+      "first_finding": [
+        "member.b.physical_uniqueness"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "arm member inventory",
+      "verdict": "M"
+    },
+    "RF2_XC2_missing_schema_bad_member": {
+      "case_id": "RF2_XC2_missing_schema_bad_member",
+      "clause": "T3/T3a R-F2",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "member.a.writer_ok"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "member.a.writer_ok",
+          "reason": "custody_failed:writer_ok"
+        }
+      ],
+      "cut": "stage1a.seal_through_scorer_read",
+      "deferred": [],
+      "details": {
+        "expected_count": null,
+        "member_scope_M_chk": [
+          "a"
+        ]
+      },
+      "first_conflict": [
+        "member.a.writer_ok"
+      ],
+      "first_finding": [
+        "inventory.expected_keys",
+        "member.a.writer_ok"
+      ],
+      "missing": [
+        {
+          "key": "inventory.expected_keys",
+          "reason": "expected_schema_unobserved"
+        }
+      ],
+      "missing_keys": [
+        "inventory.expected_keys"
+      ],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "arm member inventory",
+      "verdict": "M"
+    },
+    "RF2_XC4_ordered_reversed": {
+      "case_id": "RF2_XC4_ordered_reversed",
+      "clause": "T3/T3a R-F2",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "inventory.read_order"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "inventory.read_order",
+          "reason": "ordered_read_sequence_differs_from_sealed"
+        }
+      ],
+      "cut": "stage1a.seal_through_scorer_read",
+      "deferred": [],
+      "details": {
+        "expected_count": 2,
+        "member_scope_M_chk": [
+          "a",
+          "b"
+        ]
+      },
+      "first_conflict": [
+        "inventory.read_order"
+      ],
+      "first_finding": [
+        "inventory.read_order"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "arm member inventory",
+      "verdict": "M"
+    },
+    "RF2_c03_joint_omission": {
+      "case_id": "RF2_c03_joint_omission",
+      "clause": "T3/T3a R-F2",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "inventory.omit:rehearsal-payload.bin"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "inventory.omit:rehearsal-payload.bin",
+          "reason": "expected_member_omitted_from_sealed"
+        }
+      ],
+      "cut": "stage1a.seal_through_scorer_read",
+      "deferred": [],
+      "details": {
+        "expected_count": 3,
+        "member_scope_M_chk": [
+          "cut1a-metadata.json",
+          "cut1a-startup.json"
+        ]
+      },
+      "first_conflict": [
+        "inventory.omit:rehearsal-payload.bin"
+      ],
+      "first_finding": [
+        "inventory.omit:rehearsal-payload.bin"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "arm member inventory",
+      "verdict": "M"
+    },
+    "RF5_assess_pi3_unbound_vs_deferred": {
+      "case_id": "RF5_assess_pi3_unbound_vs_deferred",
+      "clause": "T8 Eq. (11) R-F5",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage3.assess",
+      "deferred": [],
+      "details": {
+        "deferred_stage3_in_scope": [
+          "private.parity"
+        ],
+        "hard_unbound_in_scope": [
+          "exec.backend"
+        ],
+        "scope_stages": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "first_conflict": [],
+      "first_finding": [
+        "exec.backend",
+        "private.parity"
+      ],
+      "missing": [
+        {
+          "key": "exec.backend",
+          "reason": "missing_due_receipt"
+        },
+        {
+          "key": "exec.backend",
+          "reason": "missing_static_binding"
+        },
+        {
+          "key": "private.parity",
+          "reason": "missing_due_receipt"
+        },
+        {
+          "key": "private.parity",
+          "reason": "missing_static_binding"
+        }
+      ],
+      "missing_keys": [
+        "exec.backend",
+        "private.parity"
+      ],
+      "order_integrity": null,
+      "stage": "3",
+      "subject": "T8 scoped assessment with R-F5 separation",
+      "verdict": "U"
+    },
+    "RF6_clean_stdlib_pass": {
+      "case_id": "RF6_clean_stdlib_pass",
+      "clause": "T2a R-F6 per-origin atoms",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage1a.cut1a_metadata",
+      "deferred": [],
+      "details": {
+        "aggregate_booleans_used": false
+      },
+      "first_conflict": [],
+      "first_finding": [],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "Stage-1a per-origin import resolution",
+      "verdict": "P"
+    },
+    "RF6_forbidden_cuda_dll": {
+      "case_id": "RF6_forbidden_cuda_dll",
+      "clause": "T2a R-F6 per-origin atoms",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "dll.1.cudart64_13.dll"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "dll.1.cudart64_13.dll",
+          "observed": "@venv/Lib/site-packages/torch/lib/cudart64_13.dll",
+          "reason": "disallowed_stage1a_dll_origin"
+        }
+      ],
+      "cut": "stage1a.cut1a_metadata",
+      "deferred": [],
+      "details": {
+        "aggregate_booleans_used": false
+      },
+      "first_conflict": [
+        "dll.1.cudart64_13.dll"
+      ],
+      "first_finding": [
+        "dll.1.cudart64_13.dll"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "Stage-1a per-origin import resolution",
+      "verdict": "M"
+    },
+    "RF6_stray_distutils_hack_module": {
+      "case_id": "RF6_stray_distutils_hack_module",
+      "clause": "T2a R-F6 per-origin atoms",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "module._distutils_hack.origin"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "module._distutils_hack.origin",
+          "observed_root": "@venv/Lib/site-packages",
+          "path": "@venv/Lib/site-packages/_distutils_hack/__init__.py",
+          "reason": "disallowed_module_origin_root"
+        }
+      ],
+      "cut": "stage1a.cut1a_metadata",
+      "deferred": [],
+      "details": {
+        "aggregate_booleans_used": false
+      },
+      "first_conflict": [
+        "module._distutils_hack.origin"
+      ],
+      "first_finding": [
+        "module._distutils_hack.origin"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "Stage-1a per-origin import resolution",
+      "verdict": "M"
+    },
+    "RF6_stray_extra_dist": {
+      "case_id": "RF6_stray_extra_dist",
+      "clause": "T2a R-F6 per-origin atoms",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "dist.pypdf"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "dist.pypdf",
+          "observed": {
+            "origin_root": "@user_site",
+            "version": "6.16.2"
+          },
+          "reason": "unexpected_extra_distribution"
+        }
+      ],
+      "cut": "stage1a.cut1a_metadata",
+      "deferred": [],
+      "details": {
+        "aggregate_booleans_used": false
+      },
+      "first_conflict": [
+        "dist.pypdf"
+      ],
+      "first_finding": [
+        "dist.pypdf"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "Stage-1a per-origin import resolution",
+      "verdict": "M"
+    },
+    "RF8_D6_transitive_closure": {
+      "case_id": "RF8_D6_transitive_closure",
+      "clause": "T4 R-F8 order integrity",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "a",
+        "c"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "a",
+          "reason": "synthetic_event"
+        },
+        {
+          "class": "M_field",
+          "key": "c",
+          "reason": "synthetic_event"
+        }
+      ],
+      "cut": "stage1a.order_integrity",
+      "deferred": [],
+      "details": {
+        "mode": "stage1a-canonical"
+      },
+      "first_conflict": [
+        "a"
+      ],
+      "first_finding": [
+        "a"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "R-F8 order integrity discriminator",
+      "verdict": "M"
+    },
+    "RF8_D7_cyclic_canonical": {
+      "case_id": "RF8_D7_cyclic_canonical",
+      "clause": "T4 R-F8 order integrity",
+      "conflict_classes": [
+        "M_field",
+        "M_integrity"
+      ],
+      "conflict_keys": [
+        "a",
+        "b",
+        "order.integrity"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "a",
+          "reason": "synthetic_event"
+        },
+        {
+          "class": "M_field",
+          "key": "b",
+          "reason": "synthetic_event"
+        },
+        {
+          "class": "M_integrity",
+          "key": "order.integrity",
+          "reason": "order_integrity:cyclic"
+        }
+      ],
+      "cut": "stage1a.order_integrity",
+      "deferred": [],
+      "details": {
+        "mode": "stage1a-canonical"
+      },
+      "first_conflict": null,
+      "first_finding": null,
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": "cyclic",
+      "stage": "1a",
+      "subject": "R-F8 order integrity discriminator",
+      "verdict": "M"
+    },
+    "RF8_D8_reflexive_canonical": {
+      "case_id": "RF8_D8_reflexive_canonical",
+      "clause": "T4 R-F8 order integrity",
+      "conflict_classes": [
+        "M_field",
+        "M_integrity"
+      ],
+      "conflict_keys": [
+        "a",
+        "order.integrity"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "a",
+          "reason": "synthetic_event"
+        },
+        {
+          "class": "M_integrity",
+          "key": "order.integrity",
+          "reason": "order_integrity:reflexive"
+        }
+      ],
+      "cut": "stage1a.order_integrity",
+      "deferred": [],
+      "details": {
+        "mode": "stage1a-canonical"
+      },
+      "first_conflict": null,
+      "first_finding": null,
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": "reflexive",
+      "stage": "1a",
+      "subject": "R-F8 order integrity discriminator",
+      "verdict": "M"
+    },
+    "RF8_L3_amended_stage2_deferred": {
+      "case_id": "RF8_L3_amended_stage2_deferred",
+      "mode": "amended-r1",
+      "result": true,
+      "stage_scope": "deferred_stage2_offline_discriminator_only"
+    },
+    "RF8_L3_strict_stage2_deferred": {
+      "case_id": "RF8_L3_strict_stage2_deferred",
+      "mode": "paper-r1-strict",
+      "result": "outside_domain",
+      "stage_scope": "deferred_stage2_offline_discriminator_only"
+    },
+    "RF8_P3_amended_stage2_deferred": {
+      "U": [],
+      "X": [
+        "oob",
+        "supp"
+      ],
+      "case_id": "RF8_P3_amended_stage2_deferred",
+      "mode": "amended-r1",
+      "stage_scope": "deferred_stage2_offline_discriminator_only",
+      "verdict": "M",
+      "winner": null
+    },
+    "RF8_P3_strict_stage2_deferred": {
+      "U": [],
+      "X": [
+        "supp"
+      ],
+      "case_id": "RF8_P3_strict_stage2_deferred",
+      "mode": "paper-r1-strict",
+      "stage_scope": "deferred_stage2_offline_discriminator_only",
+      "verdict": "M",
+      "winner": null
+    },
+    "RQ1_all_5_units_expected": {
+      "case_id": "RQ1_all_5_units_expected",
+      "clause": "T8/R-F2/DEFECT-V1-02 route qualification",
+      "control_statuses": {
+        "c01": "P",
+        "c02": "P",
+        "c03": "P",
+        "u01": "P",
+        "u02": "P"
+      },
+      "cross_unit_conflict_keys": [],
+      "distinct_protected_ntfs_objects": 14,
+      "distinct_supervisors": 5,
+      "distinct_workers": 5,
+      "route_qualified_stage1a": true,
+      "stage": "1a",
+      "unattempted_units": [],
+      "verdict": "P"
+    },
+    "RQ2_reused_worker_instance": {
+      "case_id": "RQ2_reused_worker_instance",
+      "clause": "T8/R-F2/DEFECT-V1-02 route qualification",
+      "control_statuses": {
+        "c01": "P",
+        "c02": "P",
+        "c03": "P",
+        "u01": "P",
+        "u02": "P"
+      },
+      "cross_unit_conflict_keys": [
+        "cross_unit.worker_reuse.u02"
+      ],
+      "distinct_protected_ntfs_objects": 14,
+      "distinct_supervisors": 5,
+      "distinct_workers": 4,
+      "route_qualified_stage1a": false,
+      "stage": "1a",
+      "unattempted_units": [],
+      "verdict": "M"
+    },
+    "RQ3_c01_wrong_reason_I_alone": {
+      "case_id": "RQ3_c01_wrong_reason_I_alone",
+      "clause": "T8/R-F2/DEFECT-V1-02 route qualification",
+      "control_statuses": {
+        "c01": "M",
+        "c02": "P",
+        "c03": "P",
+        "u01": "P",
+        "u02": "P"
+      },
+      "cross_unit_conflict_keys": [],
+      "distinct_protected_ntfs_objects": 14,
+      "distinct_supervisors": 5,
+      "distinct_workers": 5,
+      "route_qualified_stage1a": false,
+      "stage": "1a",
+      "unattempted_units": [],
+      "verdict": "M"
+    },
+    "RQ4_c03_unattempted": {
+      "case_id": "RQ4_c03_unattempted",
+      "clause": "T8/R-F2/DEFECT-V1-02 route qualification",
+      "control_statuses": {
+        "c01": "P",
+        "c02": "P",
+        "c03": "U",
+        "u01": "P",
+        "u02": "P"
+      },
+      "cross_unit_conflict_keys": [],
+      "distinct_protected_ntfs_objects": 12,
+      "distinct_supervisors": 4,
+      "distinct_workers": 4,
+      "route_qualified_stage1a": false,
+      "stage": "1a",
+      "unattempted_units": [
+        "c03"
+      ],
+      "verdict": "U"
+    },
+    "RQ5_c02_wrong_missing_key": {
+      "case_id": "RQ5_c02_wrong_missing_key",
+      "clause": "T8/R-F2/DEFECT-V1-02 route qualification",
+      "control_statuses": {
+        "c01": "P",
+        "c02": "M",
+        "c03": "P",
+        "u01": "P",
+        "u02": "P"
+      },
+      "cross_unit_conflict_keys": [],
+      "distinct_protected_ntfs_objects": 14,
+      "distinct_supervisors": 5,
+      "distinct_workers": 5,
+      "route_qualified_stage1a": false,
+      "stage": "1a",
+      "unattempted_units": [],
+      "verdict": "M"
+    },
+    "SU_RF3_unexpanded_template_path_rejected": {
+      "case_id": "SU_RF3_unexpanded_template_path_rejected",
+      "clause": "T2a R-F3",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "e_child.PATH",
+        "e_launch.PATH"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "expected": {
+            "state": "present",
+            "value": "@system_root\\System32;@system_root"
+          },
+          "key": "e_child.PATH",
+          "observed": {
+            "state": "present",
+            "value": "%SystemRoot%/System32;%SystemRoot%"
+          },
+          "reason": "env_mismatch"
+        },
+        {
+          "class": "M_field",
+          "expected": {
+            "state": "present",
+            "value": "@system_root\\System32;@system_root"
+          },
+          "key": "e_launch.PATH",
+          "observed": {
+            "state": "present",
+            "value": "%SystemRoot%/System32;%SystemRoot%"
+          },
+          "reason": "env_mismatch"
+        }
+      ],
+      "cut": "stage1a.cut1a_startup",
+      "deferred": [],
+      "details": {
+        "checked_groups": [
+          "e_launch",
+          "e_child",
+          "flags",
+          "resolution"
+        ]
+      },
+      "first_conflict": [
+        "e_child.PATH",
+        "e_launch.PATH"
+      ],
+      "first_finding": [
+        "e_child.PATH",
+        "e_launch.PATH"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "direct-stock Stage-1a startup",
+      "verdict": "M"
+    },
+    "SU_XC1_unlisted_env_key_closure": {
+      "case_id": "SU_XC1_unlisted_env_key_closure",
+      "clause": "T2a R-F3",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "e_child.PYTHONCASEOK"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "expected": {
+            "state": "absent"
+          },
+          "key": "e_child.PYTHONCASEOK",
+          "observed": {
+            "state": "present",
+            "value": "1"
+          },
+          "reason": "unlisted_env_key_present_violates_closure"
+        }
+      ],
+      "cut": "stage1a.cut1a_startup",
+      "deferred": [],
+      "details": {
+        "checked_groups": [
+          "e_launch",
+          "e_child",
+          "flags",
+          "resolution"
+        ]
+      },
+      "first_conflict": [
+        "e_child.PYTHONCASEOK"
+      ],
+      "first_finding": [
+        "e_child.PYTHONCASEOK"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "direct-stock Stage-1a startup",
+      "verdict": "M"
+    },
+    "SU_c01_isolated_wrong_flags": {
+      "case_id": "SU_c01_isolated_wrong_flags",
+      "clause": "T2a R-F3",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "flags.hash_randomization",
+        "flags.ignore_environment",
+        "flags.isolated",
+        "flags.utf8_mode"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "expected": 0,
+          "key": "flags.hash_randomization",
+          "observed": 1,
+          "reason": "flag_mismatch"
+        },
+        {
+          "class": "M_field",
+          "expected": 0,
+          "key": "flags.ignore_environment",
+          "observed": 1,
+          "reason": "flag_mismatch"
+        },
+        {
+          "class": "M_field",
+          "expected": 0,
+          "key": "flags.isolated",
+          "observed": 1,
+          "reason": "flag_mismatch"
+        },
+        {
+          "class": "M_field",
+          "expected": 1,
+          "key": "flags.utf8_mode",
+          "observed": 0,
+          "reason": "flag_mismatch"
+        }
+      ],
+      "cut": "stage1a.cut1a_startup",
+      "deferred": [],
+      "details": {
+        "checked_groups": [
+          "e_launch",
+          "e_child",
+          "flags",
+          "resolution"
+        ]
+      },
+      "first_conflict": [
+        "flags.isolated"
+      ],
+      "first_finding": [
+        "flags.isolated"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "direct-stock Stage-1a startup",
+      "verdict": "M"
+    },
+    "SU_c02_dropped_flags_pure_U": {
+      "case_id": "SU_c02_dropped_flags_pure_U",
+      "clause": "T2a R-F3",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage1a.cut1a_startup",
+      "deferred": [],
+      "details": {
+        "checked_groups": [
+          "e_launch",
+          "e_child",
+          "flags",
+          "resolution"
+        ]
+      },
+      "first_conflict": [],
+      "first_finding": [
+        "flags.bytes_warning",
+        "flags.debug",
+        "flags.dev_mode",
+        "flags.dont_write_bytecode",
+        "flags.inspect",
+        "flags.int_max_str_digits",
+        "flags.interactive",
+        "flags.isolated",
+        "flags.no_site",
+        "flags.no_user_site",
+        "flags.optimize",
+        "flags.quiet",
+        "flags.safe_path",
+        "flags.verbose",
+        "flags.warn_default_encoding"
+      ],
+      "missing": [
+        {
+          "key": "flags.bytes_warning",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.debug",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.dev_mode",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.dont_write_bytecode",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.hash_randomization",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.ignore_environment",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.inspect",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.int_max_str_digits",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.interactive",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.isolated",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.no_site",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.no_user_site",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.optimize",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.quiet",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.safe_path",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.utf8_mode",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.verbose",
+          "reason": "flags_block_unobserved"
+        },
+        {
+          "key": "flags.warn_default_encoding",
+          "reason": "flags_block_unobserved"
+        }
+      ],
+      "missing_keys": [
+        "flags.bytes_warning",
+        "flags.debug",
+        "flags.dev_mode",
+        "flags.dont_write_bytecode",
+        "flags.hash_randomization",
+        "flags.ignore_environment",
+        "flags.inspect",
+        "flags.int_max_str_digits",
+        "flags.interactive",
+        "flags.isolated",
+        "flags.no_site",
+        "flags.no_user_site",
+        "flags.optimize",
+        "flags.quiet",
+        "flags.safe_path",
+        "flags.utf8_mode",
+        "flags.verbose",
+        "flags.warn_default_encoding"
+      ],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "direct-stock Stage-1a startup",
+      "verdict": "U"
+    },
+    "SU_old_31_missing_setuptools_guard": {
+      "case_id": "SU_old_31_missing_setuptools_guard",
+      "clause": "T2a R-F3",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "e_child.SETUPTOOLS_USE_DISTUTILS",
+        "e_launch.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "expected": {
+            "state": "present",
+            "value": "stdlib"
+          },
+          "key": "e_child.SETUPTOOLS_USE_DISTUTILS",
+          "observed": {
+            "state": "absent"
+          },
+          "reason": "env_mismatch"
+        },
+        {
+          "class": "M_field",
+          "expected": {
+            "state": "present",
+            "value": "stdlib"
+          },
+          "key": "e_launch.SETUPTOOLS_USE_DISTUTILS",
+          "observed": {
+            "state": "absent"
+          },
+          "reason": "env_mismatch"
+        }
+      ],
+      "cut": "stage1a.cut1a_startup",
+      "deferred": [],
+      "details": {
+        "checked_groups": [
+          "e_launch",
+          "e_child",
+          "flags",
+          "resolution"
+        ]
+      },
+      "first_conflict": [
+        "e_child.SETUPTOOLS_USE_DISTUTILS",
+        "e_launch.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "first_finding": [
+        "e_child.SETUPTOOLS_USE_DISTUTILS",
+        "e_launch.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "direct-stock Stage-1a startup",
+      "verdict": "M"
+    },
+    "SU_pass_32_33_expanded_path": {
+      "case_id": "SU_pass_32_33_expanded_path",
+      "clause": "T2a R-F3",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage1a.cut1a_startup",
+      "deferred": [],
+      "details": {
+        "checked_groups": [
+          "e_launch",
+          "e_child",
+          "flags",
+          "resolution"
+        ]
+      },
+      "first_conflict": [],
+      "first_finding": [],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "direct-stock Stage-1a startup",
+      "verdict": "P"
+    },
+    "XB1_orig_wrong_early": {
+      "case_id": "XB1_orig_wrong_early",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "early",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "present",
+            "value": "GPU-X"
+          },
+          "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "early"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "first_finding": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB1h_r1_scope_1a_deferred": {
+      "case_id": "XB1h_r1_scope_1a_deferred",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [
+        "gate.stage1_to_stage2_bridge"
+      ],
+      "details": {
+        "deferred_below_stage2": true,
+        "joined": false,
+        "scope": "1a"
+      },
+      "first_conflict": [],
+      "first_finding": [],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "1a",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "deferred"
+    },
+    "XB1j_r1_preflight_U": {
+      "case_id": "XB1j_r1_preflight_U",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [],
+      "first_finding": [
+        "bridge.preflight_verdict"
+      ],
+      "missing": [
+        {
+          "key": "bridge.preflight_verdict",
+          "reason": "preflight_verdict_unobserved_or_U"
+        }
+      ],
+      "missing_keys": [
+        "bridge.preflight_verdict"
+      ],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "U"
+    },
+    "XB2_undeclared_diff_os_drift": {
+      "case_id": "XB2_undeclared_diff_os_drift",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.os_passthrough.NUMBER_OF_PROCESSORS"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "key": "bridge.os_passthrough.NUMBER_OF_PROCESSORS",
+          "reason": "undeclared_stage1_to_stage2_delta",
+          "stage1": {
+            "state": "present",
+            "value": "12"
+          },
+          "stage2": {
+            "state": "present",
+            "value": "16"
+          }
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.os_passthrough.NUMBER_OF_PROCESSORS"
+      ],
+      "first_finding": [
+        "bridge.os_passthrough.NUMBER_OF_PROCESSORS"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB3_missing_non_delta": {
+      "case_id": "XB3_missing_non_delta",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [],
+        "endpoint_report": {},
+        "joined": false
+      },
+      "first_conflict": [],
+      "first_finding": [
+        "bridge.debugger_attachment"
+      ],
+      "missing": [
+        {
+          "endpoint": "late",
+          "key": "bridge.debugger_attachment",
+          "reason": "late_endpoint_unobserved"
+        }
+      ],
+      "missing_keys": [
+        "bridge.debugger_attachment"
+      ],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "U"
+    },
+    "XB4_legit_cuda_change": {
+      "case_id": "XB4_legit_cuda_change",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": true
+      },
+      "first_conflict": [],
+      "first_finding": [],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "P"
+    },
+    "XB_missing_plus_mismatch_early_unobs": {
+      "case_id": "XB_missing_plus_mismatch_early_unobs",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "late",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "present",
+            "value": ""
+          },
+          "reason": "declared_delta_late_endpoint_violation:endpoint_prefix_or_empty_violation"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": false,
+            "endpoint_violations": [
+              "late"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "first_finding": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing": [
+        {
+          "endpoint": "early",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "reason": "early_endpoint_unobserved"
+        }
+      ],
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB_missing_plus_mismatch_late_unobs": {
+      "case_id": "XB_missing_plus_mismatch_late_unobs",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "early",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "present",
+            "value": "GPU-X"
+          },
+          "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "early"
+            ],
+            "late_observed": false,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "first_finding": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing": [
+        {
+          "endpoint": "late",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "reason": "late_endpoint_unobserved"
+        }
+      ],
+      "missing_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB_setuptools_guard_legit": {
+      "case_id": "XB_setuptools_guard_legit",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "SETUPTOOLS_USE_DISTUTILS"
+        ],
+        "endpoint_report": {
+          "SETUPTOOLS_USE_DISTUTILS": {
+            "early_observed": true,
+            "endpoint_violations": [],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": true
+      },
+      "first_conflict": [],
+      "first_finding": [],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "P"
+    },
+    "XB_setuptools_guard_wrong_early": {
+      "case_id": "XB_setuptools_guard_wrong_early",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "early",
+          "key": "bridge.SETUPTOOLS_USE_DISTUTILS",
+          "observed": {
+            "state": "absent"
+          },
+          "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "SETUPTOOLS_USE_DISTUTILS"
+        ],
+        "endpoint_report": {
+          "SETUPTOOLS_USE_DISTUTILS": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "early"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "first_finding": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB_unbound_delta_predicate": {
+      "case_id": "XB_unbound_delta_predicate",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [],
+      "conflict_keys": [],
+      "conflicts": [],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "UNBOUND_CUSTOM_DELTA"
+        ],
+        "endpoint_report": {
+          "UNBOUND_CUSTOM_DELTA": {
+            "predicate_bound": false
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [],
+      "first_finding": [
+        "bridge.UNBOUND_CUSTOM_DELTA.predicate"
+      ],
+      "missing": [
+        {
+          "key": "bridge.UNBOUND_CUSTOM_DELTA.predicate",
+          "reason": "declared_delta_predicate_unbound"
+        }
+      ],
+      "missing_keys": [
+        "bridge.UNBOUND_CUSTOM_DELTA.predicate"
+      ],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "U"
+    },
+    "XB_wrong_both": {
+      "case_id": "XB_wrong_both",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "early",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "present",
+            "value": "GPU-X"
+          },
+          "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+        },
+        {
+          "class": "M_field",
+          "endpoint": "late",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "present",
+            "value": ""
+          },
+          "reason": "declared_delta_late_endpoint_violation:endpoint_prefix_or_empty_violation"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "early",
+              "late"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "first_finding": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB_wrong_early_absent": {
+      "case_id": "XB_wrong_early_absent",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "early",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "absent"
+          },
+          "reason": "declared_delta_early_endpoint_violation:endpoint_exact_mismatch"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "early"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "first_finding": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB_wrong_late_absent": {
+      "case_id": "XB_wrong_late_absent",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "late",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "absent"
+          },
+          "reason": "declared_delta_late_endpoint_violation:endpoint_prefix_or_empty_violation"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "late"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "first_finding": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    },
+    "XB_wrong_late_empty": {
+      "case_id": "XB_wrong_late_empty",
+      "clause": "T8a Eq. (12) R-F1 endpoint-predicated bridge",
+      "conflict_classes": [
+        "M_field"
+      ],
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "conflicts": [
+        {
+          "class": "M_field",
+          "endpoint": "late",
+          "key": "bridge.CUDA_VISIBLE_DEVICES",
+          "observed": {
+            "state": "present",
+            "value": ""
+          },
+          "reason": "declared_delta_late_endpoint_violation:endpoint_prefix_or_empty_violation"
+        }
+      ],
+      "cut": "stage2.pre_admission_bridge",
+      "deferred": [],
+      "details": {
+        "declared_deltas": [
+          "CUDA_VISIBLE_DEVICES"
+        ],
+        "endpoint_report": {
+          "CUDA_VISIBLE_DEVICES": {
+            "early_observed": true,
+            "endpoint_violations": [
+              "late"
+            ],
+            "late_observed": true,
+            "predicate_bound": true
+          }
+        },
+        "joined": false
+      },
+      "first_conflict": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "first_finding": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing": [],
+      "missing_keys": [],
+      "order_integrity": null,
+      "stage": "2",
+      "subject": "Stage-1 to Stage-2 Delta(e1, e2) endpoint-predicated bridge",
+      "verdict": "M"
+    }
+  },
+  "cases_count": 42,
+  "frozen_before_r1_execution": true,
+  "schema": "wp0047-stage1a-offline-expected/2"
+}

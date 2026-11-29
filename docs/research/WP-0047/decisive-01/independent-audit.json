@@ -1,0 +1,1749 @@
+{
+  "audited_utc": "2026-11-29T04:48:21.546322+00:00",
+  "capacities": {
+    "all_ceilings_satisfied": true,
+    "candidate_revision": "r2",
+    "ceilings": {
+      "disk_free_during_bytes": 1073741824,
+      "disk_free_initial_bytes": 2147483648,
+      "files": 128,
+      "job_commit_bytes": 536870912,
+      "log_bytes": 4194304,
+      "output_bytes": 33554432,
+      "per_unit_s": 60.0,
+      "preflight_hash_s": 240.0,
+      "retries": 0,
+      "scheduled_units": 5,
+      "wall_s": 300.0
+    },
+    "disk_free_end_bytes": 22330875904,
+    "disk_free_initial_bytes": 22333210624,
+    "disk_free_min_bytes": 22330875904,
+    "elapsed_wall_s": 21.703,
+    "ended_utc": "2026-11-29T04:44:46.888289+00:00",
+    "error_keys": [],
+    "files_before_cap_and_commitments": 95,
+    "files_final_including_cap_and_commitments": 97,
+    "log_bytes": 1253,
+    "output_bytes_before_cap": 651592,
+    "peak_job_commit_bytes": 43442176,
+    "preflight_s": 10.531,
+    "schema": "wp0047-stage1a-capacities/3",
+    "started_utc": "2026-11-29T04:44:25.192855+00:00",
+    "unit_timings": [
+      {
+        "elapsed_s": 2.765,
+        "outer_peak_job_commit_bytes": 43442176,
+        "unit_id": "u01",
+        "verdict": "P",
+        "worker_peak_job_commit_bytes": 20832256
+      },
+      {
+        "elapsed_s": 2.047,
+        "outer_peak_job_commit_bytes": 43171840,
+        "unit_id": "u02",
+        "verdict": "P",
+        "worker_peak_job_commit_bytes": 20807680
+      },
+      {
+        "elapsed_s": 1.922,
+        "outer_peak_job_commit_bytes": 43225088,
+        "unit_id": "c01",
+        "verdict": "M",
+        "worker_peak_job_commit_bytes": 20819968
+      },
+      {
+        "elapsed_s": 2.25,
+        "outer_peak_job_commit_bytes": 43233280,
+        "unit_id": "c02",
+        "verdict": "U",
+        "worker_peak_job_commit_bytes": 20819968
+      },
+      {
+        "elapsed_s": 2.047,
+        "outer_peak_job_commit_bytes": 43421696,
+        "unit_id": "c03",
+        "verdict": "M",
+        "worker_peak_job_commit_bytes": 20819968
+      }
+    ]
+  },
+  "disjoint_rescore": {
+    "control_records": {
+      "c01": {
+        "absent_required_conflicts": [],
+        "expected_verdict": "M",
+        "first_conflict_match": true,
+        "first_finding_match": true,
+        "missing_diff": [],
+        "order_integrity_match": true,
+        "status": "P",
+        "unexpected_conflicts": [],
+        "verdict": "M"
+      },
+      "c02": {
+        "absent_required_conflicts": [],
+        "expected_verdict": "U",
+        "first_conflict_match": true,
+        "first_finding_match": true,
+        "missing_diff": [],
+        "order_integrity_match": true,
+        "status": "P",
+        "unexpected_conflicts": [],
+        "verdict": "U"
+      },
+      "c03": {
+        "absent_required_conflicts": [],
+        "expected_verdict": "M",
+        "first_conflict_match": true,
+        "first_finding_match": true,
+        "missing_diff": [],
+        "order_integrity_match": true,
+        "status": "P",
+        "unexpected_conflicts": [],
+        "verdict": "M"
+      },
+      "u01": {
+        "absent_required_conflicts": [],
+        "expected_verdict": "P",
+        "first_conflict_match": true,
+        "first_finding_match": true,
+        "missing_diff": [],
+        "order_integrity_match": true,
+        "status": "P",
+        "unexpected_conflicts": [],
+        "verdict": "P"
+      },
+      "u02": {
+        "absent_required_conflicts": [],
+        "expected_verdict": "P",
+        "first_conflict_match": true,
+        "first_finding_match": true,
+        "missing_diff": [],
+        "order_integrity_match": true,
+        "status": "P",
+        "unexpected_conflicts": [],
+        "verdict": "P"
+      }
+    },
+    "distinct_protected_ntfs_objects": 14,
+    "distinct_supervisors": 5,
+    "distinct_workers": 5,
+    "observed_unit_verdicts": {
+      "c01": "M",
+      "c02": "U",
+      "c03": "M",
+      "u01": "P",
+      "u02": "P"
+    },
+    "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+    "rescore_run_identical_to_live_results_json": true,
+    "route_qualified_stage1a": true,
+    "score_run_exit_code": 0,
+    "score_unit_checks": {
+      "c01": {
+        "cli_exit_code": 1,
+        "score_identical_to_live": true,
+        "verdict": "M",
+        "witness_identical_to_live": true
+      },
+      "c02": {
+        "cli_exit_code": 1,
+        "score_identical_to_live": true,
+        "verdict": "U",
+        "witness_identical_to_live": true
+      },
+      "c03": {
+        "cli_exit_code": 1,
+        "score_identical_to_live": true,
+        "verdict": "M",
+        "witness_identical_to_live": true
+      },
+      "u01": {
+        "cli_exit_code": 0,
+        "score_identical_to_live": true,
+        "verdict": "P",
+        "witness_identical_to_live": true
+      },
+      "u02": {
+        "cli_exit_code": 0,
+        "score_identical_to_live": true,
+        "verdict": "P",
+        "witness_identical_to_live": true
+      }
+    },
+    "stage1a_route_verdict": "P"
+  },
+  "errors_json": {},
+  "final_disk_totals": {
+    "total_bytes_final": 662618,
+    "total_files": 97,
+    "unmeasured_or_unavailable_quantities": [
+      "per_process_cpu_kernel_user_time_seconds (not collected by Stage-1a harness; wall elapsed & QPC deltas recorded)",
+      "gpu_vram_power_temperature_and_cuda_driver_state (intentionally excluded: CPU-only Stage 1a forbids GPU/CUDA calls)",
+      "peer_role_live_decisive_01_results (intentionally uninspected prior to coordinator exchange and independent review)"
+    ]
+  },
+  "module_origin_rehash": {
+    "c01_extra_initial_modules_vs_u01": [
+      "encodings.cp1252"
+    ],
+    "c01_extra_post_modules_vs_u01": [
+      "encodings.cp1252"
+    ],
+    "c01_missing_initial_modules_vs_u01": [],
+    "file_backed_module_records_checked": 722,
+    "file_backed_module_records_matched": 722,
+    "mismatches": [],
+    "standard_4_units_initial_module_sets_identical": true,
+    "standard_4_units_post_module_sets_identical": true
+  },
+  "offline_companions_summary": {
+    "bridge_exact_cases_matched": "27/27",
+    "bridge_exact_claude_17_challenge_agreement": "16/17 (sole diff XB1g U vs M; XB1b GPU-Y vs GPU-Z fixed to M)",
+    "preserved_old_r2_permissive_default_false_p": true,
+    "preserved_original_wp0046_xb2": "3/4 (XB2 M with missing_keys=['bridge.CUDA_VISIBLE_DEVICES'])",
+    "r2_offline_cases_matched": "44/44"
+  },
+  "pi_1a_obligations_106_live_table": [
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage0.plan_freeze",
+      "direct_stock_stage": "0",
+      "key": "route.design",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage0.plan_freeze",
+      "direct_stock_stage": "0",
+      "key": "writer.scope",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage0.plan_freeze",
+      "direct_stock_stage": "0",
+      "key": "module.coverage",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage0.pre_admission",
+      "direct_stock_stage": "0",
+      "key": "limits",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.process_creation_and_direct_read",
+      "direct_stock_stage": "1a",
+      "key": "cpu.route_rehearsal",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model_revision",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model._sparse_base_impl.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.config.json",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.configuration_deepseek_v2.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.conversation.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.dash_attention.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.deepencoder.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.generation_config.json",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.model-00001-of-00002.safetensors",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.model-00002-of-00002.safetensors",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.model.safetensors.index.json",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.modeling_deepseekv2.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.modeling_unlimitedocr.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.packing_patch.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.sparse_gather_e2e_triton.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.sparse_gather_triton.py",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.special_tokens_map.json",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.tokenizer.json",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.model.tokenizer_config.json",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.transformers",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.huggingface-hub",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.tokenizers",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.safetensors",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.pillow",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.numpy",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.requests",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.tqdm",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.addict",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.einops",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.easydict",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.pypdfium2",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.psutil",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.filelock",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.typing-extensions",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.setuptools",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.sympy",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.mpmath",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.networkx",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.jinja2",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.markupsafe",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.fsspec",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.packaging",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.pyyaml",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.regex",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.charset-normalizer",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.idna",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.urllib3",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.certifi",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.colorama",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.torch",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_wheel_and_cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.torchvision",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.input.F01",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.input.F07",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage0.static_manifest_validation",
+      "direct_stock_stage": "0",
+      "key": "plan.static_consistency",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.hash_effective",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup_and_metadata",
+      "direct_stock_stage": "1a",
+      "key": "cpu.import_resolution",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.seal_through_scorer_read",
+      "direct_stock_stage": "1a",
+      "key": "cpu.original_inventory",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage0.measurement_design",
+      "direct_stock_stage": "0",
+      "key": "plan.loss_model",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage0.crosswalk_and_scorer_contract",
+      "direct_stock_stage": "0",
+      "key": "plan.diagnostics",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight_and_creation",
+      "direct_stock_stage": "1a",
+      "key": "static.python.base_exe",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.python.venv_launcher",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_pre_launch_guard",
+      "direct_stock_stage": "1a",
+      "key": "static.venv.pyvenv_cfg",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_pre_launch_guard",
+      "direct_stock_stage": "1a",
+      "key": "static.venv.pth_inventory",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_disk_hash_and_stage1b_loaded_origin",
+      "direct_stock_stage": "1a",
+      "key": "static.runtime.transformers_cache_utils",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_disk_hash_and_stage1b_loaded_origin",
+      "direct_stock_stage": "1a",
+      "key": "static.runtime.torch_docs",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_disk_hash_and_stage1b_loaded_origin",
+      "direct_stock_stage": "1a",
+      "key": "static.runtime.torch_version",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_disk_hash_and_stage1b_loaded_origin",
+      "direct_stock_stage": "1a",
+      "key": "static.runtime.cudart64_13",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_disk_hash_and_stage1b_loaded_origin",
+      "direct_stock_stage": "1a",
+      "key": "static.runtime.torch_cuda_streams",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.pip",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.closed_set_33",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.triton",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.flash_attn",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_metadata",
+      "direct_stock_stage": "1a",
+      "key": "static.dist.xformers",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.wheelhouse.32_wheels",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.local_closure.timing",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.local_closure.bindings",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.local_closure.capture",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.local_closure.transfer",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.local_closure.native_observer",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_static_preflight",
+      "direct_stock_stage": "1a",
+      "key": "static.local_closure.limits",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.pre_execution_freeze",
+      "direct_stock_stage": "1a",
+      "key": "cpu.entry.stage1a_source_pin",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.coordinator_release",
+      "direct_stock_stage": "1a",
+      "key": "cpu.entry.coordinator_roots_manifest",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.closed_allowlist_31",
+      "live_observed_status_decisive_01": "M_original_31key_incompatibility_documented_P_under_amended_32child_33launch",
+      "original_wp0046_register_r2_compatibility": "M"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.PYTHONUTF8",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.PYTHONIOENCODING",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.PYTHONDONTWRITEBYTECODE",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.PYTHONUNBUFFERED",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.HF_HOME",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.HF_MODULES_CACHE",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.CUDA_VISIBLE_DEVICES",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.CUDA_DEVICE_ORDER",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.PATH",
+      "live_observed_status_decisive_01": "M_original_literal_percent_PATH_P_under_R_F3_expanded_PATH",
+      "original_wp0046_register_r2_compatibility": "M"
+    },
+    {
+      "binding_status": "bound_relational_with_bridge_projection",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.cache_and_os_keys_18",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.forbidden_absent_sentinels",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.live_controls",
+      "direct_stock_stage": "1a",
+      "key": "cpu.controls.stage1a_3_live_controls",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.HF_HUB_OFFLINE",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.TRANSFORMERS_OFFLINE",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.PYTHONHASHSEED",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.PYTHONNOUSERSITE",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1s_pre_launch_guard",
+      "direct_stock_stage": "1a",
+      "key": "static.venv.base_site_packages_inventory",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    },
+    {
+      "binding_status": "bound_static_rule",
+      "cut": "stage1a.cut1a_startup",
+      "direct_stock_stage": "1a",
+      "key": "cpu.env.SETUPTOOLS_USE_DISTUTILS",
+      "live_observed_status_decisive_01": "P_stage1a_amended",
+      "original_wp0046_register_r2_compatibility": "P"
+    }
+  ],
+  "post_opening_diagnostics_attributed_separately": {
+    "D_POST_01_pathext_medium_token_delta": {
+      "note": "11 extensions (omits .CPL seen in elevated RID=12288 authoring CLI). Identical across P1, P2, and all 5 P3 workers; validates R-F4 relational OS pass-through binding.",
+      "observed_under_ordinary_rid_8192": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+      "sha256": "50036ff8f68ed7a3e30dcaa92bbe17a281bd2db333accb5766418e93e4332169"
+    },
+    "D_POST_02_windows_conhost_job_total_processes": {
+      "all_debug_event_pids_equal_child": true,
+      "note": "Windows attaches an implicit conhost.exe console host to console Python processes inside a JobObject (outer job sees supervisor+conhost+worker+conhost=4; worker job sees worker+conhost=2), while DEBUG_ONLY_THIS_PROCESS proves exactly 1 debugged child process per edge.",
+      "observed_create_events_per_edge": 1,
+      "observed_outer_job_total_processes": 4,
+      "observed_worker_job_total_processes": 2
+    },
+    "D_POST_03_coarse_vs_precise_filetime_return_lag": {
+      "birth_le_returned_ft_coarse_u01_worker": false,
+      "birth_le_returned_ft_precise_10_of_10": true,
+      "call_ft_coarse_le_birth_10_of_10": true,
+      "call_ft_precise_le_birth_10_of_10": true,
+      "note": "GetProcessTimes CreateTime uses precise clock; coarse GetSystemTimeAsFileTime lagged CreateTime on return for u01/worker, confirming why r2's returned_filetime = GetSystemTimePreciseAsFileTime was necessary."
+    },
+    "D_POST_04_c01_exact_module_delta": {
+      "c01_initial_modules": 37,
+      "c01_post_metadata_modules": 167,
+      "exact_delta_c01_minus_u01": [
+        "encodings.cp1252"
+      ],
+      "note": "Confirms pre-run prediction note_c01_venv_and_guard: under -I (utf8_mode=0), CPython loads stdlib encodings.cp1252 while SETUPTOOLS_USE_DISTUTILS=stdlib still suppresses _distutils_hack.",
+      "origin": "@base/Lib/encodings/cp1252.py (re-hashed on disk: matched)",
+      "standard_units_initial_modules": 36,
+      "standard_units_post_metadata_modules": 166
+    },
+    "attribution": "Post-opening empirical observations derived after opening decisive-01 (2026-11-29T04:45Z); zero source changes, zero score fitting."
+  },
+  "postrun_immutability": {
+    "base_python_unchanged": true,
+    "distutils_precedence_pth_unchanged": true,
+    "pyvenv_cfg_unchanged": true,
+    "r2_10_sources_all_unchanged": true,
+    "roots_json_unchanged": true,
+    "runtime_5_all_unchanged": true,
+    "venv_launcher_unchanged": true
+  },
+  "private_commitments_audit": {
+    "all_verified": true,
+    "committed_files_count": 96,
+    "mismatched_files": [],
+    "missing_files": [],
+    "private_commitments_sha256": "059ae680631caee394335adc5661b68c4f838112849a69ff07a5f0a2d4bcb8b0",
+    "total_disk_files_including_commitments": 97,
+    "uncommitted_extra_files": []
+  },
+  "provenance_commits": {
+    "bridge_exact_freeze": "bab0e6a502d501abfa6618017dbc39db3e3e16e2",
+    "bridge_exact_results": "64bc9894b718b023b097d30c9435e5fa0536fb49",
+    "coordinator_index_utc_date_update": "d30a9c407e4368af00ca1f13692a5760a42b3d76",
+    "coordinator_limited_wrapper_invocation": "502e196191a7815fa154987616996e0459f53af5",
+    "r1_evidence": "5254cfae3c615078b7432cbbc935012caaf1439e",
+    "r1_freeze": "3504b161c92f824a66ea6eed3e36f3f31fb4b78e",
+    "r2_freeze_executed": "fb7d5a4fa8731d5b005c3a30a3b853bf2b37108a",
+    "r2_prereview_evidence": "2dc63e2a2896ec452fef0db07819441cd09fd9d0",
+    "reservation_base": "9422408e58d22b26ba4da54c7bd9e2f2a5f8306c",
+    "v1_evidence": "d643007c94383fbc8eed4d9e13420be1a8f1883a",
+    "v1_freeze": "a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7"
+  },
+  "register_summary": {
+    "added_stage1a_guard_rows": 1,
+    "deferred_by_stage": {
+      "1b": 2,
+      "2": 61,
+      "3": 2
+    },
+    "deferred_outside_stage1a_count": 65,
+    "pi_1a_binding_status_counts": {
+      "bound_relational_with_bridge_projection": 1,
+      "bound_static_rule": 105
+    },
+    "pi_1a_rows_total": 106,
+    "total_binding_status_counts_171": {
+      "bound_relational_with_bridge_projection": 1,
+      "bound_static_rule": 116,
+      "deferred_stage3": 2,
+      "pending_stage1b_code_or_review_binding": 1,
+      "pending_stage2_code_or_review_binding": 42,
+      "unbound_stage1b": 1,
+      "unbound_stage2": 8
+    },
+    "total_register_rows": 171,
+    "wp0046_pi_1a_original_count": 105
+  },
+  "schema": "wp0047-stage1a-postrun-independent-audit/1",
+  "units_deep_audit": {
+    "c01": {
+      "distributions_count": 33,
+      "distutils_hack_imported": false,
+      "duplicate_distributions": 0,
+      "env_audit": {
+        "child_guard_stdlib": true,
+        "child_os7_matches_process1_receipt": true,
+        "child_path_matches_expanded_stage1a_path": true,
+        "child_stripped_pyvenv_launcher": true,
+        "e_child_upper_count": 32,
+        "e_child_win32_count": 32,
+        "e_launch_count": 33,
+        "launch_guard_stdlib": true,
+        "launch_has_pyvenv_launcher": true,
+        "original_31_key_profile_compatible": false,
+        "original_literal_percent_path_compatible": false,
+        "process2_os7_matches_process1_receipt": true
+      },
+      "filetime_and_job_diagnostics": {
+        "outer": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": true,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 57724,
+          "birth_minus_call_precise_100ns": 5709,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 44,
+          "job_total_processes": 4,
+          "peak_job_commit_bytes": 43225088,
+          "peak_process_commit_bytes": 22568960,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 58954
+        },
+        "worker": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": true,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 42856,
+          "birth_minus_call_precise_100ns": 7339,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 47,
+          "job_total_processes": 2,
+          "peak_job_commit_bytes": 20819968,
+          "peak_process_commit_bytes": 19664896,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 59883
+        }
+      },
+      "hmac_recomputed_valid": true,
+      "loaded_dll_count": 37,
+      "members_direct": {
+        "cut1a-metadata.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 44577,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "6c25c23a4d6270481fdc16547d181fede64e2f7d2512ac7b0249af036115184a",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "3977657df8d8e278068cc3a2ffe64d08c8bd7c01f4505a6b6c64256e25eb7041",
+          "supervisor_write_probe_error": 32
+        },
+        "cut1a-startup.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 14475,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "fadd2cde6af05ee753ecd0f4ed8ede8408787b5149798a049b0ce1a4ddcae836",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "d99b5d772076dcf0c33573bd6930f7916f41c91cca984289cbb429717cbfb4d1",
+          "supervisor_write_probe_error": 32
+        },
+        "rehearsal-payload.bin": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 16,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "dcad5e4c7dad4acf480552217a0903e63403a5c8464108a5b28d0270324c3451",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "8dbb33096266277cd60c69eeb8a2f35ceb369a74107a0d0d5a428317baa24a81",
+          "supervisor_write_probe_error": 32
+        }
+      },
+      "members_direct_count": 3,
+      "meta_path_initial": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "meta_path_post_metadata": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "modules_initial_count": 37,
+      "modules_post_metadata_count": 167,
+      "path_hooks_initial": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "path_hooks_post_metadata": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "raw_commitments_bad": [],
+      "raw_commitments_count": 15,
+      "raw_commitments_sha256": "70d2e1ff8a8a0bf267cfd0755ac7c6d4cf9da4bce6c7bb45ba1d61672d5947ef",
+      "torch_imported": false
+    },
+    "c02": {
+      "distributions_count": 33,
+      "distutils_hack_imported": false,
+      "duplicate_distributions": 0,
+      "env_audit": {
+        "child_guard_stdlib": true,
+        "child_os7_matches_process1_receipt": true,
+        "child_path_matches_expanded_stage1a_path": true,
+        "child_stripped_pyvenv_launcher": true,
+        "e_child_upper_count": 32,
+        "e_child_win32_count": 32,
+        "e_launch_count": 33,
+        "launch_guard_stdlib": true,
+        "launch_has_pyvenv_launcher": true,
+        "original_31_key_profile_compatible": false,
+        "original_literal_percent_path_compatible": false,
+        "process2_os7_matches_process1_receipt": true
+      },
+      "filetime_and_job_diagnostics": {
+        "outer": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": false,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 7045,
+          "birth_minus_call_precise_100ns": 5417,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 44,
+          "job_total_processes": 4,
+          "peak_job_commit_bytes": 43233280,
+          "peak_process_commit_bytes": 22556672,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 53959
+        },
+        "worker": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": false,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 10431,
+          "birth_minus_call_precise_100ns": 7482,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 47,
+          "job_total_processes": 2,
+          "peak_job_commit_bytes": 20819968,
+          "peak_process_commit_bytes": 19640320,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 54788
+        }
+      },
+      "hmac_recomputed_valid": true,
+      "loaded_dll_count": 37,
+      "members_direct": {
+        "cut1a-metadata.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 44329,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "99c328a9119a306926ba89288ea89d0af047379ff068ea0a00824b6b5009b591",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "dc24d95934d028e37e2d36f2630a333dce70f24bdea8fd1ed49a4a0671a81e5b",
+          "supervisor_write_probe_error": 32
+        },
+        "cut1a-startup.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 13749,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "c57e5be6945b46141ddf8eb7eb5d76575eb4dabaa2db90377f353bfe37f30a51",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "f9b373fbea3b54a8b8066346ddc4ad29c5776332d874586ef92c2fd9b7c87fb5",
+          "supervisor_write_probe_error": 32
+        },
+        "rehearsal-payload.bin": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 16,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "919cd96992f2f65d7a455e8b257c69ee9a0139953d91226afea61075982afc62",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "b0865e7713615db6079115be8fe661c8a239915f9e5ccb033601be9ee6aa36c3",
+          "supervisor_write_probe_error": 32
+        }
+      },
+      "members_direct_count": 3,
+      "meta_path_initial": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "meta_path_post_metadata": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "modules_initial_count": 36,
+      "modules_post_metadata_count": 166,
+      "path_hooks_initial": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "path_hooks_post_metadata": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "raw_commitments_bad": [],
+      "raw_commitments_count": 15,
+      "raw_commitments_sha256": "2f3f10a0508fc9df6125af4fab5a281d449eacf6f8b19b125879502bfba63d85",
+      "torch_imported": false
+    },
+    "c03": {
+      "distributions_count": 33,
+      "distutils_hack_imported": false,
+      "duplicate_distributions": 0,
+      "env_audit": {
+        "child_guard_stdlib": true,
+        "child_os7_matches_process1_receipt": true,
+        "child_path_matches_expanded_stage1a_path": true,
+        "child_stripped_pyvenv_launcher": true,
+        "e_child_upper_count": 32,
+        "e_child_win32_count": 32,
+        "e_launch_count": 33,
+        "launch_guard_stdlib": true,
+        "launch_has_pyvenv_launcher": true,
+        "original_31_key_profile_compatible": false,
+        "original_literal_percent_path_compatible": false,
+        "process2_os7_matches_process1_receipt": true
+      },
+      "filetime_and_job_diagnostics": {
+        "outer": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": false,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 22169,
+          "birth_minus_call_precise_100ns": 5484,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 44,
+          "job_total_processes": 4,
+          "peak_job_commit_bytes": 43421696,
+          "peak_process_commit_bytes": 22585344,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 58452
+        },
+        "worker": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": true,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 28662,
+          "birth_minus_call_precise_100ns": 7612,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 47,
+          "job_total_processes": 2,
+          "peak_job_commit_bytes": 20819968,
+          "peak_process_commit_bytes": 19644416,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 56847
+        }
+      },
+      "hmac_recomputed_valid": true,
+      "loaded_dll_count": 37,
+      "members_direct": {
+        "cut1a-metadata.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 44329,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "8a3f0da149b88220f0508547751372ceadbc44d50d29d1544ac751a2ef6181c3",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "604d3b1ec3d2cf990a4964eccb17dd14366c88e5441ddc5f088789c6c50c2b33",
+          "supervisor_write_probe_error": 32
+        },
+        "cut1a-startup.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 14214,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "2c0b77ceb6eafee382c86d1f06c594d6e369f7c2a120d625c90366b263c54df4",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "6ad08aad64496cfaa0bf162228a79f4d1ed54bfd39f48bfb401049ed1b514ec9",
+          "supervisor_write_probe_error": 32
+        }
+      },
+      "members_direct_count": 2,
+      "meta_path_initial": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "meta_path_post_metadata": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "modules_initial_count": 36,
+      "modules_post_metadata_count": 166,
+      "path_hooks_initial": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "path_hooks_post_metadata": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "raw_commitments_bad": [],
+      "raw_commitments_count": 14,
+      "raw_commitments_sha256": "5cfcb459241ccdb4329582c2bd0b175c25667a2f0ec1b37bb0db7d75912828d8",
+      "torch_imported": false
+    },
+    "u01": {
+      "distributions_count": 33,
+      "distutils_hack_imported": false,
+      "duplicate_distributions": 0,
+      "env_audit": {
+        "child_guard_stdlib": true,
+        "child_os7_matches_process1_receipt": true,
+        "child_path_matches_expanded_stage1a_path": true,
+        "child_stripped_pyvenv_launcher": true,
+        "e_child_upper_count": 32,
+        "e_child_win32_count": 32,
+        "e_launch_count": 33,
+        "launch_guard_stdlib": true,
+        "launch_has_pyvenv_launcher": true,
+        "original_31_key_profile_compatible": false,
+        "original_literal_percent_path_compatible": false,
+        "process2_os7_matches_process1_receipt": true
+      },
+      "filetime_and_job_diagnostics": {
+        "outer": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": true,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 40993,
+          "birth_minus_call_precise_100ns": 8303,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 44,
+          "job_total_processes": 4,
+          "peak_job_commit_bytes": 43442176,
+          "peak_process_commit_bytes": 22568960,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 64361
+        },
+        "worker": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": false,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 24319,
+          "birth_minus_call_precise_100ns": 6372,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 47,
+          "job_total_processes": 2,
+          "peak_job_commit_bytes": 20832256,
+          "peak_process_commit_bytes": 19668992,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 59427
+        }
+      },
+      "hmac_recomputed_valid": true,
+      "loaded_dll_count": 37,
+      "members_direct": {
+        "cut1a-metadata.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 44329,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "c98d3b1a44659004245f31f79ee4b411b98f3591d01d9f63e79394bf083210bb",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "9a819bce7e48c2eed04aae0888cbaad66464332f8fa9524704a575bab13181c9",
+          "supervisor_write_probe_error": 32
+        },
+        "cut1a-startup.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 14215,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "5ee3ef11a9212bafc730cbcb8fdfe7f7a87316fb419caf7f888a8582fc5d8d16",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "622fb627d3143a8ecf65649826bda6ad7f895863dbef35a689d1f1a384f421c5",
+          "supervisor_write_probe_error": 32
+        },
+        "rehearsal-payload.bin": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 16,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "183abf2ec0172812747f0c8cebac2e3062acbc67855bf5b7f886a8fffa4f17ad",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "766333df0bdcb450810b0e7b8b5545157c687155cffb65ad6b3923b14973c40d",
+          "supervisor_write_probe_error": 32
+        }
+      },
+      "members_direct_count": 3,
+      "meta_path_initial": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "meta_path_post_metadata": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "modules_initial_count": 36,
+      "modules_post_metadata_count": 166,
+      "path_hooks_initial": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "path_hooks_post_metadata": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "raw_commitments_bad": [],
+      "raw_commitments_count": 15,
+      "raw_commitments_sha256": "7e716b8fcfa865de163642bea4a40a6b91ab9ac62efd7e8a0bf2795ce6f1575e",
+      "torch_imported": false
+    },
+    "u02": {
+      "distributions_count": 33,
+      "distutils_hack_imported": false,
+      "duplicate_distributions": 0,
+      "env_audit": {
+        "child_guard_stdlib": true,
+        "child_os7_matches_process1_receipt": true,
+        "child_path_matches_expanded_stage1a_path": true,
+        "child_stripped_pyvenv_launcher": true,
+        "e_child_upper_count": 32,
+        "e_child_win32_count": 32,
+        "e_launch_count": 33,
+        "launch_guard_stdlib": true,
+        "launch_has_pyvenv_launcher": true,
+        "original_31_key_profile_compatible": false,
+        "original_literal_percent_path_compatible": false,
+        "process2_os7_matches_process1_receipt": true
+      },
+      "filetime_and_job_diagnostics": {
+        "outer": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": true,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 29929,
+          "birth_minus_call_precise_100ns": 5895,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 44,
+          "job_total_processes": 4,
+          "peak_job_commit_bytes": 43171840,
+          "peak_process_commit_bytes": 22556672,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 56013
+        },
+        "worker": {
+          "all_debug_pids_equal_child": true,
+          "birth_le_returned_ft_coarse": true,
+          "birth_le_returned_ft_precise": true,
+          "birth_minus_call_coarse_100ns": 43772,
+          "birth_minus_call_precise_100ns": 6404,
+          "call_ft_coarse_le_birth": true,
+          "call_ft_precise_le_birth": true,
+          "create_events": 1,
+          "debug_event_count": 47,
+          "job_total_processes": 2,
+          "peak_job_commit_bytes": 20807680,
+          "peak_process_commit_bytes": 19640320,
+          "resume_previous_suspend_count": 1,
+          "returned_precise_minus_birth_100ns": 59059
+        }
+      },
+      "hmac_recomputed_valid": true,
+      "loaded_dll_count": 37,
+      "members_direct": {
+        "cut1a-metadata.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 44329,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "d1eb544c617abcdcde630532eb50833cc9a9182d24e52c857ce3e72f176a804f",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "ab75912e74a188d3173fe4a5d2c81bd4e2d6833dec0821b4011eb4473b56d137",
+          "supervisor_write_probe_error": 32
+        },
+        "cut1a-startup.json": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 14215,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "50ee8f3d80e1c5be9a0be2b7de276f3abc1004a5f31e4c3a5f13644468f0a6e9",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "a6e98a55929aa8814bc7725b67d326a8f49ebb434a5cfc9bacaeffc1e1c5fb7d",
+          "supervisor_write_probe_error": 32
+        },
+        "rehearsal-payload.bin": {
+          "all_chain_digests_equal": true,
+          "all_chain_objects_equal": true,
+          "bytes": 16,
+          "filesystem": "NTFS",
+          "n_links": 1,
+          "object_sha256": "af1a4b7aa3124d95ff4f7e3d63a69f8975fec764e317dc0d23f7802d8de577fc",
+          "scorer_write_probe_error": 32,
+          "scorer_write_probe_share": 7,
+          "sha256": "9f609f6db2fd7608d20c53636bab5a5d603c06a6c61c123bee50b995f02f88f7",
+          "supervisor_write_probe_error": 32
+        }
+      },
+      "members_direct_count": 3,
+      "meta_path_initial": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "meta_path_post_metadata": [
+        "_frozen_importlib.BuiltinImporter",
+        "_frozen_importlib.FrozenImporter",
+        "_frozen_importlib_external.PathFinder"
+      ],
+      "modules_initial_count": 36,
+      "modules_post_metadata_count": 166,
+      "path_hooks_initial": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "path_hooks_post_metadata": [
+        "zipimport.zipimporter",
+        "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+      ],
+      "raw_commitments_bad": [],
+      "raw_commitments_count": 15,
+      "raw_commitments_sha256": "ba993b1dc46f309f054c55fc96a9a3c9a237b8a7f9495b930682e94aeee1aded",
+      "torch_imported": false
+    }
+  },
+  "wrapper_and_streams": {
+    "ended_utc": "2026-11-29T04:44:48.402155+00:00",
+    "gemini_finished_sha256": "859dd7f39c46546c30f10c2c020469376be9dc6e1daef3e1bfffe786a675fedf",
+    "launched": true,
+    "native_exit": 0,
+    "plan_sha_matches_receipt": true,
+    "ready_plan_receipt_sha256": "ba0a0dd464d772fd628b76a5133974a794aef3414dc58be2e1f7eb466c672108",
+    "ready_plan_sha256": "c55e4a7c0d2f8e8500ca107456ea91fa02e1e71504fd3174abc1ef0e592da709",
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha_matches_finished": true,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wrapper_elapsed_seconds": 22.514999999999418,
+    "wrapper_exit": 0,
+    "wrapper_token": {
+      "effective_admin": false,
+      "elevated": false,
+      "integrity_rid": 8192
+    }
+  }
+}

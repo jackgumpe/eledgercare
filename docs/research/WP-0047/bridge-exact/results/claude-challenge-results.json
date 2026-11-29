@@ -1,0 +1,311 @@
+{
+  "cases": {
+    "XB1_original_wrong_stage1a_endpoint": {
+      "bridge_exact_conflicts": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1a_permitted_change": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "P",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "P",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1b_wrong_stage2_endpoint": {
+      "bridge_exact_conflicts": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1c_declared_but_unchanged": {
+      "bridge_exact_conflicts": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1d_missing_stage2_value": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "bridge_exact_verdict": "U",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "claude_expected_verdict": "U",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1e_missing_stage1a_value": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "bridge_exact_verdict": "U",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "claude_expected_verdict": "U",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1f_missing_with_conflict": {
+      "bridge_exact_conflicts": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "bridge_exact_missing": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "claude_expected_missing_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1g_delta_without_predicates": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [
+        "bridge.CUDA_VISIBLE_DEVICES.predicate"
+      ],
+      "bridge_exact_verdict": "U",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES.predicate"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": false,
+      "used_empty_bindings_plan_for_unbound_test": true,
+      "verdict_agree": false
+    },
+    "XB1h_scope_stage1a_deferred": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "deferred",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "deferred",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1i_stage2_receipt_absent": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [
+        "bridge.CUDA_VISIBLE_DEVICES",
+        "bridge.route"
+      ],
+      "bridge_exact_verdict": "U",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES",
+        "bridge.route"
+      ],
+      "claude_expected_verdict": "U",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1j_preflight_not_passed": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [
+        "bridge.preflight_verdict"
+      ],
+      "bridge_exact_verdict": "U",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [
+        "bridge.preflight_verdict"
+      ],
+      "claude_expected_verdict": "U",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1k_guard_key_declared_revert": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "P",
+      "candidate_lease_ignored": false,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "P",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1l_guard_key_absent_at_stage1a": {
+      "bridge_exact_conflicts": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": false,
+      "claude_expected_conflicts_norm": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB1m_guard_key_undeclared_change": {
+      "bridge_exact_conflicts": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": false,
+      "claude_expected_conflicts_norm": [
+        "bridge.SETUPTOOLS_USE_DISTUTILS"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB2_undeclared_change": {
+      "bridge_exact_conflicts": [
+        "bridge.PYTHONUTF8"
+      ],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.PYTHONUTF8"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB3_one_sided_key": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [
+        "bridge.debugger_attachment"
+      ],
+      "bridge_exact_verdict": "U",
+      "candidate_lease_ignored": false,
+      "claude_expected_conflicts_norm": [],
+      "claude_expected_missing_norm": [
+        "bridge.debugger_attachment"
+      ],
+      "claude_expected_verdict": "U",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    },
+    "XB4_rev2_false": {
+      "bridge_exact_conflicts": [
+        "bridge.Rev_2"
+      ],
+      "bridge_exact_missing": [],
+      "bridge_exact_verdict": "M",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.Rev_2"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": true,
+      "used_empty_bindings_plan_for_unbound_test": false,
+      "verdict_agree": true
+    }
+  },
+  "cases_total": 17,
+  "contract": "wp0047-bridge-exact/1",
+  "disagreements": {
+    "XB1g_delta_without_predicates": {
+      "bridge_exact_conflicts": [],
+      "bridge_exact_missing": [
+        "bridge.CUDA_VISIBLE_DEVICES.predicate"
+      ],
+      "bridge_exact_verdict": "U",
+      "candidate_lease_ignored": true,
+      "claude_expected_conflicts_norm": [
+        "bridge.CUDA_VISIBLE_DEVICES.predicate"
+      ],
+      "claude_expected_missing_norm": [],
+      "claude_expected_verdict": "M",
+      "keys_agree": false,
+      "used_empty_bindings_plan_for_unbound_test": true,
+      "verdict_agree": false
+    }
+  },
+  "full_agreement": 16,
+  "r2_scorer_sha256": "e493b238077e7372e8348bab0cb98701e2ed9d8412b72f5e625382ee7b0d88eb",
+  "reference_plan_id": "wp0047-offline-exact-gpu-y-v1",
+  "reference_plan_sha256": "98bc37d7e42d71bc75bb511cb96c3a31ba0ce909d16d8d3af49ec14a64a4bfef",
+  "schema": "wp0047-bridge-exact-claude-challenge-results/1",
+  "verdict_agreement": 16,
+  "xb1b_contrast": {
+    "bridge_exact_with_separate_reference_plan": {
+      "conflict_keys": [
+        "bridge.CUDA_VISIBLE_DEVICES"
+      ],
+      "missing_keys": [],
+      "verdict": "M"
+    },
+    "preserved_old_r2_permissive_default": {
+      "conflict_keys": [],
+      "joined": true,
+      "missing_keys": [],
+      "verdict": "P"
+    }
+  }
+}

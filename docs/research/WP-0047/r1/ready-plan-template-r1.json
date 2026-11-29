@@ -1,0 +1,63 @@
+{
+  "author": "eld-owner-probe",
+  "candidate_revision": "r1",
+  "ceilings": {
+    "disk_free_during_bytes": 1073741824,
+    "disk_free_initial_bytes": 2147483648,
+    "files": 128,
+    "job_commit_bytes": 536870912,
+    "log_bytes": 4194304,
+    "output_bytes": 33554432,
+    "per_unit_s": 60,
+    "preflight_hash_s": 240,
+    "retries": 0,
+    "units": 5,
+    "wall_s": 300
+  },
+  "independent_rescore_invocation": {
+    "argv": [
+      "@base/python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "@source/r1/stage1a_scorer.py",
+      "score-run",
+      "--roots",
+      "@speed_root/WP-0047/<role>/roots.json",
+      "--run-dir",
+      "@run_root"
+    ],
+    "cwd": "@worktree",
+    "timeout": 60
+  },
+  "invocation": {
+    "argv": [
+      "@base/python.exe",
+      "-I",
+      "-S",
+      "-B",
+      "@source/r1/stage1a_supervisor.py",
+      "run",
+      "--roots",
+      "@speed_root/WP-0047/<role>/roots.json",
+      "--out",
+      "@run_root"
+    ],
+    "cwd": "@worktree",
+    "timeout": 300
+  },
+  "portability": {
+    "note": "Copy docs/research/WP-0047/r1/ to any standalone directory, pass the role's coordinator-committed roots.json and a fresh non-existent --out directory inside @speed_root.",
+    "works_from_claude_worktree": true,
+    "works_from_gemini_worktree": true,
+    "works_from_git_exported_reviewed_source": true
+  },
+  "preserves_v1_freeze_commit": "a60c5e399cb2dbeb774b834ef9f0ab08f653c4f7",
+  "purpose": "Public host-path-free r1 invocation template. Each role instantiates its private ready-plan.json with concrete paths resolved from its coordinator-issued roots.json.",
+  "required_runtime_token": {
+    "effective_admin": false,
+    "elevated": 0,
+    "integrity_rid": 8192
+  },
+  "schema": "wp0047-stage1a-ready-plan-template/2"
+}

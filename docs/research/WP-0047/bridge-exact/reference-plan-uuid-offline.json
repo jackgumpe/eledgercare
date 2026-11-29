@@ -1,0 +1,31 @@
+{
+  "author": "eld-owner-probe",
+  "bindings": {
+    "CUDA_VISIBLE_DEVICES": {
+      "binding_classification": {
+        "early": "binding_stage1a_register_cpu.env.CUDA_VISIBLE_DEVICES",
+        "late": "constructed_offline_illustrative_exact_binding_only (real leased UUID deferred to Stage-2 Rev_2)"
+      },
+      "early": {
+        "expected": {
+          "state": "present",
+          "value": ""
+        },
+        "op": "exact"
+      },
+      "late": {
+        "expected": {
+          "state": "present",
+          "value": "GPU-11111111-2222-3333-4444-555555555555"
+        },
+        "op": "exact"
+      }
+    }
+  },
+  "constructed_offline_illustrative_only": true,
+  "host_or_device_queried": false,
+  "plan_id": "wp0047-offline-exact-v1-uuid-v1",
+  "purpose": "Second separately pinned offline exact-value reference plan reusing the frozen v1 illustrative UUID tag GPU-11111111-2222-3333-4444-555555555555 to prove binding is plan-driven and never hardcoded in evaluator code.",
+  "schema": "wp0047-bridge-exact-reference-plan/1",
+  "stage2_executed": false
+}
