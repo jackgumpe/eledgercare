@@ -1,0 +1,24 @@
+{
+ "schema": "wp47-claude-bridge-expected/1",
+ "author": "eld-rd-reviewer",
+ "frozen_before_execution": true,
+ "results": {
+  "XB1_original_wrong_stage1a_endpoint": {"verdict": "M", "conflict_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage1a_endpoint"], "missing_keys": []},
+  "XB1a_permitted_change": {"verdict": "P", "conflict_keys": [], "missing_keys": []},
+  "XB1b_wrong_stage2_endpoint": {"verdict": "M", "conflict_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage2_endpoint"], "missing_keys": []},
+  "XB1c_declared_but_unchanged": {"verdict": "M", "conflict_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage2_endpoint"], "missing_keys": []},
+  "XB1d_missing_stage2_value": {"verdict": "U", "conflict_keys": [], "missing_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage2_endpoint"]},
+  "XB1e_missing_stage1a_value": {"verdict": "U", "conflict_keys": [], "missing_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage1a_endpoint"]},
+  "XB1f_missing_with_conflict": {"verdict": "M", "conflict_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage1a_endpoint"], "missing_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage2_endpoint"]},
+  "XB1g_delta_without_predicates": {"verdict": "M", "conflict_keys": ["bridge.CUDA_VISIBLE_DEVICES.undeclared_predicate"], "missing_keys": []},
+  "XB1h_scope_stage1a_deferred": {"verdict": "deferred", "conflict_keys": [], "missing_keys": []},
+  "XB1i_stage2_receipt_absent": {"verdict": "U", "conflict_keys": [], "missing_keys": ["bridge.CUDA_VISIBLE_DEVICES.stage2_endpoint", "bridge.route"]},
+  "XB1j_preflight_not_passed": {"verdict": "U", "conflict_keys": [], "missing_keys": ["bridge.preflight_verdict"]},
+  "XB1k_guard_key_declared_revert": {"verdict": "P", "conflict_keys": [], "missing_keys": []},
+  "XB1l_guard_key_absent_at_stage1a": {"verdict": "M", "conflict_keys": ["bridge.SETUPTOOLS_USE_DISTUTILS.stage1a_endpoint"], "missing_keys": []},
+  "XB1m_guard_key_undeclared_change": {"verdict": "M", "conflict_keys": ["bridge.SETUPTOOLS_USE_DISTUTILS"], "missing_keys": []},
+  "XB2_undeclared_change": {"verdict": "M", "conflict_keys": ["bridge.PYTHONUTF8"], "missing_keys": []},
+  "XB3_one_sided_key": {"verdict": "U", "conflict_keys": [], "missing_keys": ["bridge.debugger_attachment"]},
+  "XB4_rev2_false": {"verdict": "M", "conflict_keys": ["bridge.Rev_2"], "missing_keys": []}
+ }
+}

@@ -1,0 +1,575 @@
+{
+ "bridge": {
+  "XB1_original_wrong_stage1a_endpoint": {
+   "match": true
+  },
+  "XB1a_permitted_change": {
+   "match": true
+  },
+  "XB1b_wrong_stage2_endpoint": {
+   "match": true
+  },
+  "XB1c_declared_but_unchanged": {
+   "match": true
+  },
+  "XB1d_missing_stage2_value": {
+   "match": true
+  },
+  "XB1e_missing_stage1a_value": {
+   "match": true
+  },
+  "XB1f_missing_with_conflict": {
+   "match": true
+  },
+  "XB1g_delta_without_predicates": {
+   "match": true
+  },
+  "XB1h_scope_stage1a_deferred": {
+   "match": true
+  },
+  "XB1i_stage2_receipt_absent": {
+   "match": true
+  },
+  "XB1j_preflight_not_passed": {
+   "match": true
+  },
+  "XB1k_guard_key_declared_revert": {
+   "match": true
+  },
+  "XB1l_guard_key_absent_at_stage1a": {
+   "match": true
+  },
+  "XB1m_guard_key_undeclared_change": {
+   "match": true
+  },
+  "XB2_undeclared_change": {
+   "match": true
+  },
+  "XB3_one_sided_key": {
+   "match": true
+  },
+  "XB4_rev2_false": {
+   "match": true
+  }
+ },
+ "cases": {
+  "F00_standard": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": null,
+   "first_finding": null,
+   "match": true,
+   "status_counts": {
+    "M": 0,
+    "P": 107,
+    "U": 0
+   }
+  },
+  "F01_c01_isolated": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.route_rehearsal::interpreter_options",
+   "first_finding": "cpu.route_rehearsal::interpreter_options",
+   "match": true,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   }
+  },
+  "F02_c02_flags_omitted": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": null,
+   "first_finding": "cpu.hash_effective::flags.bytes_warning",
+   "match": true,
+   "status_counts": {
+    "M": 0,
+    "P": 106,
+    "U": 1
+   }
+  },
+  "F03_c03_member_omitted": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+   "first_finding": "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F04_c03_member_unsealed_on_disk": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+   "first_finding": "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F05_old_31_key_profile": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.import_resolution::module._distutils_hack.origin",
+   "first_finding": "cpu.import_resolution::module._distutils_hack.origin",
+   "match": true,
+   "status_counts": {
+    "M": 4,
+    "P": 103,
+    "U": 0
+   }
+  },
+  "F06_extra_PYTHONPATH": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.env.forbidden_absent_sentinels::child.PYTHONPATH",
+   "first_finding": "cpu.env.forbidden_absent_sentinels::child.PYTHONPATH",
+   "match": true,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   }
+  },
+  "F07_empty_string_not_absent": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.env.forbidden_absent_sentinels::child.PYTHONWARNINGS",
+   "first_finding": "cpu.env.forbidden_absent_sentinels::child.PYTHONWARNINGS",
+   "match": true,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   }
+  },
+  "F08_path_literal_template": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.env.PATH_concrete::frozen_concrete",
+   "first_finding": "cpu.env.PATH_concrete::frozen_concrete",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F09_stray_module_origin": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.import_resolution::module.yaml.origin",
+   "first_finding": "cpu.import_resolution::module.yaml.origin",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F10_extra_distribution": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "static.dist.closed_set_33::dist.count",
+   "first_finding": "static.dist.closed_set_33::dist.count",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F11_base_site_on_sys_path": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.import_resolution::sys_path.6",
+   "first_finding": "cpu.import_resolution::sys_path.6",
+   "match": true,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   }
+  },
+  "F12_caller_mismatch": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.route_rehearsal::caller",
+   "first_finding": "cpu.route_rehearsal::caller",
+   "match": true,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   }
+  },
+  "F13_worker_instance_mismatch": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.route_rehearsal::child_join",
+   "first_finding": "cpu.route_rehearsal::child_join",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F14_birth_outside_call": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.route_rehearsal::order.call_brackets_birth",
+   "first_finding": "cpu.route_rehearsal::order.call_brackets_birth",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F15_scorer_identity_mismatch": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.original_inventory::member.rehearsal-payload.bin.identity_chain",
+   "first_finding": "cpu.original_inventory::member.rehearsal-payload.bin.identity_chain",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F16_scorer_share_write": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.original_inventory::member.cut1a-metadata.json.scorer_share",
+   "first_finding": "cpu.original_inventory::member.cut1a-metadata.json.scorer_share",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F17_missing_supervisor_identity": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": null,
+   "first_finding": "cpu.original_inventory::member.rehearsal-payload.bin.identity_chain",
+   "match": true,
+   "status_counts": {
+    "M": 0,
+    "P": 106,
+    "U": 1
+   }
+  },
+  "F18_missing_with_conflict": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "static.dist.closed_set_33::dist.count",
+   "first_finding": "static.dist.closed_set_33::dist.count",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 105,
+    "U": 1
+   }
+  },
+  "F19_worker_elevated": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "writer.scope::token.worker",
+   "first_finding": "writer.scope::token.worker",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F20_non_filetime_clock": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": null,
+   "first_finding": "cpu.route_rehearsal::order.call_brackets_birth",
+   "match": true,
+   "status_counts": {
+    "M": 0,
+    "P": 106,
+    "U": 1
+   }
+  },
+  "F21_os_passthrough_drift": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.env.os_passthrough_frozen::ComSpec.child_env",
+   "first_finding": "cpu.env.os_passthrough_frozen::ComSpec.child_env",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F22_sha_chain_mismatch": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.original_inventory::member.cut1a-startup.json.sha_chain",
+   "first_finding": "cpu.original_inventory::member.cut1a-startup.json.sha_chain",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F23_hmac_invalid": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.original_inventory::seal.hmac",
+   "first_finding": "cpu.original_inventory::seal.hmac",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F24_pyvenv_cfg_digest": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "static.venv.pyvenv_cfg::sha256",
+   "first_finding": "static.venv.pyvenv_cfg::sha256",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F25_extra_pth": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "static.venv.pth_inventory::pth.@venv/Lib/site-packages",
+   "first_finding": "static.venv.pth_inventory::pth.@venv/Lib/site-packages",
+   "match": true,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   }
+  },
+  "F26_triton_present": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "static.dist.triton::find_spec",
+   "first_finding": "static.dist.triton::find_spec",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F27_extra_meta_path_finder": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.startup.pth_branch::meta_path",
+   "first_finding": "cpu.startup.pth_branch::meta_path",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F28_unknown_module_origin": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": null,
+   "first_finding": "cpu.import_resolution::module._testmod.origin",
+   "match": true,
+   "status_counts": {
+    "M": 0,
+    "P": 106,
+    "U": 1
+   }
+  },
+  "F29_c01_I_alone": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.route_rehearsal::interpreter_options",
+   "first_finding": "cpu.route_rehearsal::interpreter_options",
+   "match": true,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   }
+  },
+  "F30_duplicate_sealed_key": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": "cpu.original_inventory::inventory.duplicate_keys",
+   "first_finding": "cpu.original_inventory::inventory.duplicate_keys",
+   "match": true,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   }
+  },
+  "F31_admission_missing": {
+   "decision_obligations": 107,
+   "diffs": {},
+   "exit": 0,
+   "first_conflict": null,
+   "first_finding": "route.design::receipt.reviewed_plan_digest",
+   "match": true,
+   "status_counts": {
+    "M": 0,
+    "P": 97,
+    "U": 10
+   }
+  }
+ },
+ "routes": {
+  "R1_all_expected": {
+   "diffs": {},
+   "exit": 0,
+   "match": true,
+   "observed": {
+    "controls": {
+     "c01": "P",
+     "c02": "P",
+     "c03": "P",
+     "u01": "P",
+     "u02": "P"
+    },
+    "distinct_original_objects": "P",
+    "distinct_process_instances": "P",
+    "stage1a_route_verdict": "P"
+   }
+  },
+  "R2_reused_instance": {
+   "diffs": {
+    "controls": {
+     "expected": {
+      "c01": "P",
+      "c02": "P",
+      "c03": "P",
+      "u01": "P",
+      "u02": "P"
+     },
+     "observed": {
+      "c01": "P",
+      "c02": "P",
+      "c03": "P",
+      "u01": "P",
+      "u02": "M"
+     }
+    }
+   },
+   "exit": 0,
+   "match": false,
+   "observed": {
+    "controls": {
+     "c01": "P",
+     "c02": "P",
+     "c03": "P",
+     "u01": "P",
+     "u02": "M"
+    },
+    "distinct_original_objects": "P",
+    "distinct_process_instances": "M",
+    "stage1a_route_verdict": "M"
+   }
+  },
+  "R3_c01_wrong_argv": {
+   "diffs": {},
+   "exit": 0,
+   "match": true,
+   "observed": {
+    "controls": {
+     "c01": "M",
+     "c02": "P",
+     "c03": "P",
+     "u01": "P",
+     "u02": "P"
+    },
+    "distinct_original_objects": "P",
+    "distinct_process_instances": "P",
+    "stage1a_route_verdict": "M"
+   }
+  },
+  "R4_c03_unattempted": {
+   "diffs": {},
+   "exit": 0,
+   "match": true,
+   "observed": {
+    "controls": {
+     "c01": "P",
+     "c02": "P",
+     "c03": "U",
+     "u01": "P",
+     "u02": "P"
+    },
+    "distinct_original_objects": "P",
+    "distinct_process_instances": "P",
+    "stage1a_route_verdict": "U"
+   }
+  }
+ },
+ "schema": "wp47-claude-selftest/1",
+ "summary": {
+  "bridge": [
+   17,
+   17
+  ],
+  "cases": [
+   32,
+   32
+  ],
+  "routes": [
+   3,
+   4
+  ]
+ }
+}

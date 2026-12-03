@@ -1,0 +1,21 @@
+{
+  "schema": "wp47-claude-dev-fixture-D0/1",
+  "author": "eld-rd-reviewer",
+  "outside_five_unit_count": true,
+  "q0_touched": false,
+  "what": "Inert derivation of CPython 3.12.10 sys.flags under the frozen env (6 PYTHON* keys + SETUPTOOLS_USE_DISTUTILS=stdlib + SystemRoot) with -S added so that no site directory is processed. Launched directly from @base/python.exe with no venv selector. Only no_site differs from a real Stage-1a launch (real launches omit -S, so no_site=0).",
+  "interpreter": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "runs": {
+    "standard_a_star_plus_S": {"argv_options": ["-S", "-s", "-P", "-B", "-u"], "exit": 0,
+      "flags": {"bytes_warning": 0, "debug": 0, "dev_mode": false, "dont_write_bytecode": 1, "hash_randomization": 0, "ignore_environment": 0, "inspect": 0, "int_max_str_digits": 4300, "interactive": 0, "isolated": 0, "no_site": 1, "no_user_site": 1, "optimize": 0, "quiet": 0, "safe_path": true, "utf8_mode": 1, "verbose": 0, "warn_default_encoding": 0}},
+    "c01_I_prepended_plus_S": {"argv_options": ["-I", "-S", "-s", "-P", "-B", "-u"], "exit": 0,
+      "flags": {"bytes_warning": 0, "debug": 0, "dev_mode": false, "dont_write_bytecode": 1, "hash_randomization": 1, "ignore_environment": 1, "inspect": 0, "int_max_str_digits": 4300, "interactive": 0, "isolated": 1, "no_site": 1, "no_user_site": 1, "optimize": 0, "quiet": 0, "safe_path": true, "utf8_mode": 0, "verbose": 0, "warn_default_encoding": 0}},
+    "c01_I_alone_plus_S": {"argv_options": ["-I", "-S"], "exit": 0,
+      "flags": {"bytes_warning": 0, "debug": 0, "dev_mode": false, "dont_write_bytecode": 0, "hash_randomization": 1, "ignore_environment": 1, "inspect": 0, "int_max_str_digits": 4300, "interactive": 0, "isolated": 1, "no_site": 1, "no_user_site": 1, "optimize": 0, "quiet": 0, "safe_path": true, "utf8_mode": 0, "verbose": 0, "warn_default_encoding": 0}}
+  },
+  "consequences": [
+    "Apart from no_site, the standard run equals register-r2 cpu.hash_effective sys_flags_18_exact_typed in all 17 remaining fields.",
+    "With -I prepended to a*, four fields differ from the frozen tuple: isolated, ignore_environment, hash_randomization and utf8_mode. register-r2 cpu.controls.stage1a_3_live_controls lists only three (it omits flags.isolated).",
+    "If c01 used -I without -B, dont_write_bytecode would also differ, because -E makes the interpreter ignore PYTHONDONTWRITEBYTECODE."
+  ]
+}

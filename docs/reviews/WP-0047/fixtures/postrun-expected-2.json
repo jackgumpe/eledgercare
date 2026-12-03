@@ -1,0 +1,12 @@
+{
+ "schema": "wp47-claude-postrun-expected/1",
+ "post_run": true,
+ "blind": false,
+ "reason": "After selftest-01, inspection showed check.py returned the first conflict as first_finding whenever any conflict existed, contrary to plan.diagnostics (first_finding = min over X union U). These are regression expectations for the fix. They were written before the fixed code ran.",
+ "first_keys": {
+  "F00_standard": {"first_conflict": null, "first_finding": null},
+  "F02_c02_flags_omitted": {"first_conflict": null, "first_finding": "cpu.hash_effective::flags.bytes_warning"},
+  "F05_old_31_key_profile": {"first_conflict": "cpu.import_resolution::module._distutils_hack.origin", "first_finding": "cpu.import_resolution::module._distutils_hack.origin"},
+  "F18_missing_with_conflict": {"first_conflict": "static.dist.closed_set_33::dist.count", "first_finding": "cpu.hash_effective::flags.bytes_warning"}
+ }
+}

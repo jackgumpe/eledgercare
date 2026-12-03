@@ -1,0 +1,65 @@
+{
+ "schema": "wp47-claude-prerun-raw-expected/1",
+ "author": "eld-rd-reviewer",
+ "post_exposure": true,
+ "blind": false,
+ "frozen_before_execution": true,
+ "basis": "Reading d643007c stage1a_scorer.score_unit/score_run and the reviewer's adapt_gemini.py + check.py; written before either is executed on the raw fixtures produced by tools/raw_fixtures.py.",
+ "author_scorer": {
+  "as_frozen": {
+   "unit_verdicts": {"u01": "M", "u02": "M", "c01": "M", "c02": "M", "c03": "M"},
+   "must_include_conflicts": {"u01": ["meta_path.0", "meta_path.1", "meta_path.2"], "c02": ["meta_path.0"]},
+   "per_unit_verdict_matches_expected": {"u01": false, "u02": false, "c01": true, "c02": false, "c03": true},
+   "route_qualified_stage1a": false,
+   "reason": "B1: worker renders the stdlib meta-path finder classes as builtins.type"
+  },
+  "repaired": {
+   "unit_verdicts": {"u01": "P", "u02": "P", "c01": "M", "c02": "U", "c03": "M"},
+   "exact_conflicts": {"u01": [], "u02": [], "c01": ["command.orig_argv", "flags.hash_randomization", "flags.ignore_environment", "flags.isolated", "flags.utf8_mode"], "c02": [], "c03": ["inventory.omit:rehearsal-payload.bin"]},
+   "route_qualified_stage1a": true
+  },
+  "wrongcause": {
+   "unit_verdicts": {"u01": "P", "u02": "P", "c01": "M", "c02": "U", "c03": "M"},
+   "route_qualified_stage1a": true,
+   "reason": "R1: score_run matches control verdicts only; c01 carries an extra PYTHONPATH and c03 omits the wrong member"
+  },
+  "old_profile_u01": {
+   "unit_verdicts": {"u01": "M", "u02": "P", "c01": "M", "c02": "U", "c03": "M"},
+   "must_include_conflicts": {"u01": ["e_child.SETUPTOOLS_USE_DISTUTILS", "e_launch.SETUPTOOLS_USE_DISTUTILS", "forbidden_module._distutils_hack", "meta_path.length", "module._distutils_hack.origin"]},
+   "route_qualified_stage1a": false
+  }
+ },
+ "reviewer_checker": {
+  "as_frozen": {
+   "unit_verdicts": {"u01": "M", "u02": "M", "c01": "M", "c02": "M", "c03": "M"},
+   "exact_u01": {
+    "conflict_keys": ["cpu.startup.pth_branch::meta_path"],
+    "missing_keys": ["cpu.original_inventory::member.cut1a-metadata.json.write_denied", "cpu.original_inventory::member.cut1a-startup.json.write_denied", "cpu.original_inventory::member.rehearsal-payload.bin.write_denied", "cpu.route_rehearsal::order.call_brackets_birth", "cpu.route_rehearsal::suspend_count", "cpu.startup.pth_branch::path_hooks"]
+   },
+   "route_verdict": "M"
+  },
+  "repaired": {
+   "unit_verdicts": {"u01": "P", "u02": "P", "c01": "M", "c02": "U", "c03": "M"},
+   "control_records": {"u01": "P", "u02": "P", "c01": "P", "c02": "P", "c03": "P"},
+   "route_verdict": "P"
+  },
+  "wrongcause": {
+   "control_records": {"u01": "P", "u02": "P", "c01": "M", "c02": "P", "c03": "M"},
+   "route_verdict": "M"
+  },
+  "old_profile_u01": {
+   "must_include_u01": ["cpu.env.SETUPTOOLS_USE_DISTUTILS::e_child", "cpu.env.SETUPTOOLS_USE_DISTUTILS::e_launch", "cpu.import_resolution::module._distutils_hack.origin", "cpu.startup.pth_branch::meta_path", "cpu.startup.pth_branch::module._distutils_hack.absent"],
+   "unit_verdicts": {"u01": "M", "u02": "P"},
+   "route_verdict": "M"
+  }
+ },
+ "bridge_on_author_evaluator": {
+  "note": "Reviewer's 17 bridge truth cases converted to the author's bridge_delta schema with explicit delta_predicates (eq -> exact; eq_lease -> exact present(lease)). Key names compared after stripping the reviewer's .stage1a_endpoint/.stage2_endpoint suffixes.",
+  "expected_differences": {
+   "XB1g_delta_without_predicates": "author U (bridge.<k>.predicate missing) vs reviewer M (static-plan); both fail closed",
+   "XB1h_scope_stage1a_deferred": "author evaluator has no scope input; returns an evaluated verdict where the reviewer returns deferred",
+   "XB1i_stage2_receipt_absent": "case adapted with an empty stage-2 projection because the author's evaluator requires the stage2 object"
+  },
+  "default_predicate_probe": "With the author's DEFAULT predicates, XB1b (stage-2 GPU-Z where the lease is GPU-Y) is expected to PASS: the default late predicate only requires the prefix GPU-. Stage-2 finding, deferred."
+ }
+}

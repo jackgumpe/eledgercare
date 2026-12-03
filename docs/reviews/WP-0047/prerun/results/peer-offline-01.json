@@ -1,0 +1,121 @@
+{
+ "export_commit": "d643007c94383fbc8eed4d9e13420be1a8f1883a",
+ "runs": {
+  "build_verify": {
+   "ended_utc": "2026-11-28T18:18:30.583573+00:00",
+   "exit": 0,
+   "started_utc": "2026-11-28T18:18:30.338793+00:00",
+   "stdout": {
+    "digests": {
+     "expected-live-schema.json": "85d354c4a80648eea6906e809177227a5ddd9d1032cdea68a0258e3d4aca1c0b",
+     "offline-cases.json": "ffbd8600d0b294e3e37e0822c0ea132bc52a57f14161a1bd53474d42afce20dd",
+     "offline-expected.json": "9883dcd8ac1fcad8291710b99f700bb1ea05d2ae5dee6d74b376ba2e24dac77b",
+     "ready-plan-template.json": "76cd063f2a7d87c524b6d33bf943608eb0c464db0452d92e3fa1df4e0e939cb9",
+     "register-wp0047-stage1a.json": "8c4eb0506c76340c0cabab42e470723dd2329cfa218003bcd5b2f32d2541401b"
+    },
+    "offline_cases_total": 35,
+    "pi_1a_hard_unbound": 0,
+    "pi_1a_total": 106,
+    "pi_3_deferred_stage3": 2,
+    "pi_3_hard_unbound_strict": 9,
+    "private_ready_plan_sha256": "db1690aca31f4b1a6113dccac546dd2ac1a70ba8446b1a1cdc097f9c3b16274b",
+    "source_manifest_files": 13,
+    "source_manifest_sha256": "ed006a0e69c3aa1c711f3c6de9c0b44b32a9bef4199cb14934546756b5f57dda",
+    "verified": true
+   }
+  },
+  "check_token": {
+   "ended_utc": "2026-11-28T18:18:31.495740+00:00",
+   "exit": 3,
+   "started_utc": "2026-11-28T18:18:31.349906+00:00",
+   "stdout": {
+    "ordinary_ok": false,
+    "token": {
+     "effective_admin": true,
+     "elevated": 1,
+     "integrity_rid": 12288
+    }
+   }
+  },
+  "eval_offline": {
+   "ended_utc": "2026-11-28T18:18:31.069133+00:00",
+   "exit": 0,
+   "started_utc": "2026-11-28T18:18:30.583573+00:00"
+  },
+  "eval_wp46_bridge": {
+   "ended_utc": "2026-11-28T18:18:31.349906+00:00",
+   "exit": 1,
+   "started_utc": "2026-11-28T18:18:31.069133+00:00"
+  },
+  "offline-evidence.json": {
+   "all_required_matched": null,
+   "cases_total": 35,
+   "expected_matches": 35,
+   "expected_mismatches": 0,
+   "mismatch_ids": [],
+   "required_matches": null
+  },
+  "verify_manifest": {
+   "ended_utc": "2026-11-28T18:18:31.714700+00:00",
+   "exit": 0,
+   "started_utc": "2026-11-28T18:18:31.495740+00:00",
+   "stdout": {
+    "distutils_precedence_pth_sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224",
+    "frozen_source_files_verified": 13,
+    "private_ready_plan_verified": null,
+    "public_hygiene_files_clean": 17,
+    "pyvenv_cfg_sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655",
+    "q0_children_launched": 0,
+    "roots_manifest_sha256": "60d57a282d4e266b3a95a28bcef022ea64fbf4484161f30cfc28af1cb4e006e9",
+    "verified": true
+   }
+  },
+  "wp46-bridge-repro.json": {
+   "all_required_matched": false,
+   "cases_total": 4,
+   "expected_matches": null,
+   "expected_mismatches": null,
+   "mismatch_ids": null,
+   "required_matches": 3,
+   "rows": [
+    {
+     "actual_conflict_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "actual_missing_keys": [],
+     "actual_verdict": "M",
+     "case_id": "XB1",
+     "required_matched": true
+    },
+    {
+     "actual_conflict_keys": [
+      "bridge.PYTHONUTF8"
+     ],
+     "actual_missing_keys": [
+      "bridge.CUDA_VISIBLE_DEVICES"
+     ],
+     "actual_verdict": "M",
+     "case_id": "XB2",
+     "required_matched": false
+    },
+    {
+     "actual_conflict_keys": [],
+     "actual_missing_keys": [
+      "bridge.debugger_attachment"
+     ],
+     "actual_verdict": "U",
+     "case_id": "XB3",
+     "required_matched": true
+    },
+    {
+     "actual_conflict_keys": [],
+     "actual_missing_keys": [],
+     "actual_verdict": "P",
+     "case_id": "XB4",
+     "required_matched": true
+    }
+   ]
+  }
+ },
+ "schema": "wp47-claude-peer-offline/1"
+}

@@ -1,0 +1,2302 @@
+{
+ "a5_os_passthrough": {
+  "ComSpec": {
+   "equal": true,
+   "frozen_admission": "@system_root/system32/cmd.exe",
+   "route_recorder": "@system_root/system32/cmd.exe"
+  },
+  "NUMBER_OF_PROCESSORS": {
+   "equal": true,
+   "frozen_admission": "12",
+   "route_recorder": "12"
+  },
+  "OS": {
+   "equal": true,
+   "frozen_admission": "Windows_NT",
+   "route_recorder": "Windows_NT"
+  },
+  "PATHEXT": {
+   "equal": false,
+   "frozen_admission": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+   "route_recorder": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC"
+  },
+  "PROCESSOR_ARCHITECTURE": {
+   "equal": true,
+   "frozen_admission": "AMD64",
+   "route_recorder": "AMD64"
+  },
+  "SystemRoot": {
+   "equal": true,
+   "frozen_admission": "@system_root",
+   "route_recorder": "@system_root"
+  },
+  "windir": {
+   "equal": true,
+   "frozen_admission": "@system_root",
+   "route_recorder": "@system_root"
+  }
+ },
+ "a5_os_passthrough_reviewer_session": {
+  "intake_post_PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+  "intake_pre_PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+  "route_PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC"
+ },
+ "author": "eld-rd-reviewer",
+ "author_labels_separate": {
+  "inline_results": {
+   "control_records": {
+    "c01": "P",
+    "c02": "P",
+    "c03": "P",
+    "u01": "P",
+    "u02": "P"
+   },
+   "observed_unit_verdicts": {
+    "c01": "M",
+    "c02": "U",
+    "c03": "M",
+    "u01": "P",
+    "u02": "P"
+   },
+   "original_register_compatibility": {
+    "c01": {
+     "cpu.env.PATH": "M",
+     "cpu.env.closed_allowlist_31": "M"
+    },
+    "c02": {
+     "cpu.env.PATH": "M",
+     "cpu.env.closed_allowlist_31": "M"
+    },
+    "c03": {
+     "cpu.env.PATH": "M",
+     "cpu.env.closed_allowlist_31": "M"
+    },
+    "u01": {
+     "cpu.env.PATH": "M",
+     "cpu.env.closed_allowlist_31": "M"
+    },
+    "u02": {
+     "cpu.env.PATH": "M",
+     "cpu.env.closed_allowlist_31": "M"
+    }
+   },
+   "route_qualified_stage1a": true,
+   "unit_conflicts": {
+    "c01": [
+     "command.orig_argv",
+     "flags.hash_randomization",
+     "flags.ignore_environment",
+     "flags.isolated",
+     "flags.utf8_mode"
+    ],
+    "c02": [],
+    "c03": [
+     "inventory.omit:rehearsal-payload.bin"
+    ],
+    "u01": [],
+    "u02": []
+   },
+   "unit_missing": {
+    "c01": [],
+    "c02": [
+     "flags.bytes_warning",
+     "flags.debug",
+     "flags.dev_mode",
+     "flags.dont_write_bytecode",
+     "flags.hash_randomization",
+     "flags.ignore_environment",
+     "flags.inspect",
+     "flags.int_max_str_digits",
+     "flags.interactive",
+     "flags.isolated",
+     "flags.no_site",
+     "flags.no_user_site",
+     "flags.optimize",
+     "flags.quiet",
+     "flags.safe_path",
+     "flags.utf8_mode",
+     "flags.verbose",
+     "flags.warn_default_encoding"
+    ],
+    "c03": [],
+    "u01": [],
+    "u02": []
+   }
+  },
+  "offline_rescore_equal_to_inline": true
+ },
+ "candidate": "r2 2dc63e2a (source fb7d5a4f)",
+ "creation_and_custody": {
+  "c01": {
+   "application": "@base/python.exe",
+   "birth_bracket": true,
+   "caller_instance_sha256": "c6161bf0c13a853a6da9b8b6279a701c1563636091eb475482385e4dc7802ce5",
+   "child_instance_sha256": "ab978f9bdfd85fab3e2c4679ad68a6af606b80ff4fbabe98db683b156dbf1dc5",
+   "create_events": 1,
+   "debug_event_pids_distinct": 1,
+   "exit_code": 0,
+   "flags": 134217734,
+   "hmac_recomputed": true,
+   "image_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+   "inherit": false,
+   "interpreter_options": [
+    "-I",
+    "-s",
+    "-P",
+    "-B",
+    "-u"
+   ],
+   "job": {
+    "limit_flags": 8704,
+    "member": true,
+    "memory_limit": 536870912
+   },
+   "members": {
+    "cut1a-metadata.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "d2549b89285e61b5c3ac044ca8485b32eafcf22ee0ed83cb418a264706eea7cd",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "25530d8045b461eea87e89aa6e8cbaddd11463a842aa362b09e2f5cebd28fcfa",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "cut1a-startup.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "9ca17443de11d7a56a5cc3f0e123c8b6af6af5a6eb00b7112618cd939aa32e7e",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "27497677b3e7f0070ecffe0706f8957c3ab8fc1702dd9c72ac33401b5a8eafb3",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "rehearsal-payload.bin": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "20acbd6e0e12e1259d15471123c8c08392b834ff3024c9995e38ddfcd914cb92",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "8dbb33096266277cd60c69eeb8a2f35ceb369a74107a0d0d5a428317baa24a81",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    }
+   },
+   "present_on_disk": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "read": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "same_object": true,
+   "sealed": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "suspend_count": 1,
+   "tokens": {
+    "recorder": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "scorer": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "supervisor": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "worker": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    }
+   }
+  },
+  "c02": {
+   "application": "@base/python.exe",
+   "birth_bracket": true,
+   "caller_instance_sha256": "8a8bac921adc861df315ea043ba481df1de546005c95a8bbfd432187e0a5b294",
+   "child_instance_sha256": "644ff6dfa1f3bb39dcd3e2bd6357f8dbfdfd5c090e9948fcb859babd80b138d3",
+   "create_events": 1,
+   "debug_event_pids_distinct": 1,
+   "exit_code": 0,
+   "flags": 134217734,
+   "hmac_recomputed": true,
+   "image_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+   "inherit": false,
+   "interpreter_options": [
+    "-s",
+    "-P",
+    "-B",
+    "-u"
+   ],
+   "job": {
+    "limit_flags": 8704,
+    "member": true,
+    "memory_limit": 536870912
+   },
+   "members": {
+    "cut1a-metadata.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "dcce676e3e574542a662729302fdcc24af2525614e0bbfccdfe68f9c9a01900c",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "943bb949be149545866aee23bf623751a1052c58842378c3746cabaf6e8f475e",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "cut1a-startup.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "e06fa66800d546d63d768e078671b02ca919b2a738f7c72f8a81d1431ae38d63",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "e5d921553da58c6e3b13678e5c782c0774766b5331a7b0b66e2aa8af59645382",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "rehearsal-payload.bin": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "e0759455bc9bfdf11e6eb252b9a8d7b988f4ce00154ebd0407cce941f9ba1fb4",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "b0865e7713615db6079115be8fe661c8a239915f9e5ccb033601be9ee6aa36c3",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    }
+   },
+   "present_on_disk": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "read": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "same_object": true,
+   "sealed": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "suspend_count": 1,
+   "tokens": {
+    "recorder": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "scorer": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "supervisor": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "worker": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    }
+   }
+  },
+  "c03": {
+   "application": "@base/python.exe",
+   "birth_bracket": true,
+   "caller_instance_sha256": "acc96102d8c653cb7d098ba694600b2946ac1d51dcc9db4e87e80374879acaab",
+   "child_instance_sha256": "818b4746803a3016a58b7c40e2acc7987318278e5ed77f286c74a21eaa3c7ec1",
+   "create_events": 1,
+   "debug_event_pids_distinct": 1,
+   "exit_code": 0,
+   "flags": 134217734,
+   "hmac_recomputed": true,
+   "image_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+   "inherit": false,
+   "interpreter_options": [
+    "-s",
+    "-P",
+    "-B",
+    "-u"
+   ],
+   "job": {
+    "limit_flags": 8704,
+    "member": true,
+    "memory_limit": 536870912
+   },
+   "members": {
+    "cut1a-metadata.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "912ab1a2a999b794f849c041ba477306a058d8659a9b8c8e47b47f1023d5c57e",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "d162a6957dabd4e51d1457f637853cb2a1de0ab8a014bd76b12f146463dbc924",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "cut1a-startup.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "d55d1eeccb26b14263af33ebc36f44985d836bdaeb895a5ea9f2ce7260f063ba",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "05cb91828431ede3161203df7798c6081728553156f18f102bde50971d9fc782",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    }
+   },
+   "present_on_disk": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json"
+   ],
+   "read": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json"
+   ],
+   "same_object": true,
+   "sealed": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json"
+   ],
+   "suspend_count": 1,
+   "tokens": {
+    "recorder": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "scorer": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "supervisor": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "worker": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    }
+   }
+  },
+  "u01": {
+   "application": "@base/python.exe",
+   "birth_bracket": true,
+   "caller_instance_sha256": "48b27ea0a0f47253566f2d5c80ea30e1119f5e1b079a0830ea3e3e3c0ed6c113",
+   "child_instance_sha256": "6b3b6f5d9e1b0b2f35d67612bd1bec7af808a24a3615ecb4fa291491dc69a170",
+   "create_events": 1,
+   "debug_event_pids_distinct": 1,
+   "exit_code": 0,
+   "flags": 134217734,
+   "hmac_recomputed": true,
+   "image_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+   "inherit": false,
+   "interpreter_options": [
+    "-s",
+    "-P",
+    "-B",
+    "-u"
+   ],
+   "job": {
+    "limit_flags": 8704,
+    "member": true,
+    "memory_limit": 536870912
+   },
+   "members": {
+    "cut1a-metadata.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "f838816ed7dd4e727ee928883ab5bd04e81d95c0a3084b81c075fb72fb3501e2",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "aacd71eac4625e14c57c2b8e9c7a5f17eff5ccd99b10704470c6184702c6595d",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "cut1a-startup.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "f462844066c6de4d64269bf962034b853bec5c3cf1ca89a198bd95b7573f98e5",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "5e19e593b50b8eaeeb62d97ba5019bbd84793ef8ac8ebdfd3fd80ae2ea25369e",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "rehearsal-payload.bin": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "ea4bb17c17089c8639bdc53dfe034d6c860ecbc2053e3f71f9c677cad9b70d09",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "766333df0bdcb450810b0e7b8b5545157c687155cffb65ad6b3923b14973c40d",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    }
+   },
+   "present_on_disk": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "read": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "same_object": true,
+   "sealed": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "suspend_count": 1,
+   "tokens": {
+    "recorder": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "scorer": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "supervisor": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "worker": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    }
+   }
+  },
+  "u02": {
+   "application": "@base/python.exe",
+   "birth_bracket": true,
+   "caller_instance_sha256": "a661ac3155d4bcb8bbb2bf96f0c1998a2f496fcedf6e40ab2eeb9d4ffa5fc316",
+   "child_instance_sha256": "06fe7f1b9799c90a60a7c4810348c86ef930292791a41deda8156c127aafaf4b",
+   "create_events": 1,
+   "debug_event_pids_distinct": 1,
+   "exit_code": 0,
+   "flags": 134217734,
+   "hmac_recomputed": true,
+   "image_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+   "inherit": false,
+   "interpreter_options": [
+    "-s",
+    "-P",
+    "-B",
+    "-u"
+   ],
+   "job": {
+    "limit_flags": 8704,
+    "member": true,
+    "memory_limit": 536870912
+   },
+   "members": {
+    "cut1a-metadata.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "eb873efbd83f41c736f0b228c55c7778520aa26ac5fcc747caf75b4bae31b2ba",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "d8b1218da5674399eb15c0af92efbc722fd2a3c90dcbff1908c46efefbd6bc04",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "cut1a-startup.json": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "4c0b8f7b60aeee0a34657f3891895138c53ff31d58c5ce1b85a9548304bf4820",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "6623031353192df0beafce3e86d6d4993045f356ab3d474f2c822baf1ed9a802",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    },
+    "rehearsal-payload.bin": {
+     "chain_equal": true,
+     "disposition": "CREATE_NEW",
+     "filesystem": "NTFS",
+     "identity_chain_equal": true,
+     "identity_sha256": "dd5a2974641606473a246089c57c660de031678dbf0c77804428c9e11a4a31d9",
+     "links": 1,
+     "scorer_share": "FILE_SHARE_READ",
+     "sha256": "9f609f6db2fd7608d20c53636bab5a5d603c06a6c61c123bee50b995f02f88f7",
+     "share": "FILE_SHARE_READ",
+     "write_probe_error": 32
+    }
+   },
+   "present_on_disk": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "read": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "same_object": true,
+   "sealed": [
+    "cut1a-metadata.json",
+    "cut1a-startup.json",
+    "rehearsal-payload.bin"
+   ],
+   "suspend_count": 1,
+   "tokens": {
+    "recorder": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "scorer": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "supervisor": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    },
+    "worker": {
+     "effective_admin": false,
+     "elevated": 0,
+     "integrity_rid": 8192
+    }
+   }
+  }
+ },
+ "denominator": {
+  "attempted_unit_dirs": [
+   "c01",
+   "c02",
+   "c03",
+   "u01",
+   "u02"
+  ],
+  "retries": 0,
+  "route_errors_json": {},
+  "scheduled": 5,
+  "timeouts": 0,
+  "unattempted": [],
+  "wrapper": {
+   "elapsed_seconds": 20.93800000000192,
+   "exit": 0,
+   "launched": true,
+   "plan_sha256": "58d181a1a13201f50ff47f659cd17ecb4a99fcf20584b6f114ecb32af6d17361",
+   "token": {
+    "effective_admin": false,
+    "elevated": false,
+    "integrity_rid": 8192
+   }
+  }
+ },
+ "inputs": {
+  "check_json_sha256": "dfcce28892919dc6abf0faa2354c98f167ff56fa8312466439b195c1ab667f4b",
+  "profile_sha256": "41f45286c0e5c24cbd2d77c68f3a2d77ff7c2f9afeb9c7edcdcbc1ba3f3b35bc",
+  "raw_manifest_sha256": "6b5a599cf45b8404558452c3fb468eeee43045472e77b8632c917e41d5874e80",
+  "units_json_sha256": "829f3068377783c0112a71a664ee278014b1e70edb71ffc4108ca9d61017f8d8"
+ },
+ "post_opening_diagnostics": {
+  "error_files_on_clean_exit": {
+   "c01": {
+    "error-supervisor.json": true,
+    "error-worker.json": true
+   },
+   "c02": {
+    "error-supervisor.json": true,
+    "error-worker.json": true
+   },
+   "c03": {
+    "error-supervisor.json": true,
+    "error-worker.json": true
+   },
+   "u01": {
+    "error-supervisor.json": true,
+    "error-worker.json": true
+   },
+   "u02": {
+    "error-supervisor.json": true,
+    "error-worker.json": true
+   }
+  },
+  "note": "Both entries wrap `raise SystemExit(main())` in `except BaseException`, so a clean exit writes a traceback of SystemExit: 0. Diagnostic noise; no failure."
+ },
+ "resources": {
+  "bytes_reviewer_manifest": 662407,
+  "ceilings": {
+   "disk_free_during_bytes": 1073741824,
+   "disk_free_initial_bytes": 2147483648,
+   "files": 128,
+   "job_commit_bytes": 536870912,
+   "log_bytes": 4194304,
+   "output_bytes": 33554432,
+   "per_unit_s": 60,
+   "preflight_hash_s": 240,
+   "wall_s": 300
+  },
+  "collector_elapsed_wall_s": 20.141,
+  "cuda_dll_loads": 0,
+  "disk_free_initial_bytes": 22330859520,
+  "disk_free_min_bytes": 22329217024,
+  "files_reviewer_manifest": 97,
+  "gpu_leases": 0,
+  "log_bytes": 1252,
+  "peak_job_commit_bytes": 43405312,
+  "preflight_observed": {
+   "all_static_pins_matched": true,
+   "failed": [],
+   "model_18": 18,
+   "model_revision_witness": {
+    "distinct_revisions": [
+     "0480966938291445591f69f08a13b041c073a96a"
+    ],
+    "matches_pin": true,
+    "metadata_files": 18
+   },
+   "registry_pythonpath": {
+    "HKCU": {
+     "default_entries": [
+      "@base/Lib",
+      "@base/DLLs"
+     ],
+     "exists": true,
+     "subkeys": []
+    },
+    "HKLM": {
+     "exists": false
+    },
+    "available": true
+   },
+   "venv_startup_files": {
+    "base_unexpected_startup_files": {},
+    "pyvenv_cfg": {
+     "bytes": 328,
+     "sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655"
+    },
+    "underscore_pth": {
+     "@base": [],
+     "@venv/Scripts": []
+    },
+    "venv_customize_files": [],
+    "venv_pth_files": {
+     "Lib/site-packages/distutils-precedence.pth": {
+      "bytes": 151,
+      "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+     }
+    }
+   },
+   "wheels_32": 32
+  },
+  "preflight_s": 10.265,
+  "process_cpu_time": "unavailable (not recorded by the shared collector)",
+  "torch_imports": 0,
+  "unit_elapsed_s": {
+   "c01": 1.907,
+   "c02": 1.984,
+   "c03": 1.984,
+   "u01": 2.0,
+   "u02": 1.859
+  },
+  "within_ceilings": {
+   "disk": true,
+   "files": true,
+   "job_commit": true,
+   "logs": true,
+   "output": true,
+   "per_unit": true,
+   "preflight": true,
+   "wall": true
+  },
+  "worker_peak_job_commit_bytes": {
+   "c01": 20836352,
+   "c02": 20799488,
+   "c03": 20791296,
+   "u01": 20811776,
+   "u02": 20844544
+  },
+  "wrapper_elapsed_s_independent": 20.93800000000192
+ },
+ "reviewer_route": {
+  "control_records": {
+   "c01": "M",
+   "c02": "M",
+   "c03": "M",
+   "u01": "M",
+   "u02": "M"
+  },
+  "distinct_original_objects": "P",
+  "distinct_process_instances": "P",
+  "stage1a_route_verdict": "M"
+ },
+ "reviewer_supplement": {
+  "run_supplement": {
+   "static_unchanged_pre_post": "P"
+  },
+  "units": {
+   "c01": {
+    "notes": [],
+    "supplement": {
+     "dll.no_cuda_or_torch": "P",
+     "dll.origins_within_system_root_or_base": "P",
+     "member.cut1a-metadata.json.reviewer_post_run_read": "P",
+     "member.cut1a-startup.json.reviewer_post_run_read": "P",
+     "member.rehearsal-payload.bin.reviewer_post_run_read": "P",
+     "raw_commitments": "P",
+     "supervisor_os7_equals_recorder_receipt": "P"
+    }
+   },
+   "c02": {
+    "notes": [],
+    "supplement": {
+     "dll.no_cuda_or_torch": "P",
+     "dll.origins_within_system_root_or_base": "P",
+     "member.cut1a-metadata.json.reviewer_post_run_read": "P",
+     "member.cut1a-startup.json.reviewer_post_run_read": "P",
+     "member.rehearsal-payload.bin.reviewer_post_run_read": "P",
+     "raw_commitments": "P",
+     "supervisor_os7_equals_recorder_receipt": "P"
+    }
+   },
+   "c03": {
+    "notes": [],
+    "supplement": {
+     "dll.no_cuda_or_torch": "P",
+     "dll.origins_within_system_root_or_base": "P",
+     "member.cut1a-metadata.json.reviewer_post_run_read": "P",
+     "member.cut1a-startup.json.reviewer_post_run_read": "P",
+     "raw_commitments": "P",
+     "supervisor_os7_equals_recorder_receipt": "P"
+    }
+   },
+   "u01": {
+    "notes": [],
+    "supplement": {
+     "dll.no_cuda_or_torch": "P",
+     "dll.origins_within_system_root_or_base": "P",
+     "member.cut1a-metadata.json.reviewer_post_run_read": "P",
+     "member.cut1a-startup.json.reviewer_post_run_read": "P",
+     "member.rehearsal-payload.bin.reviewer_post_run_read": "P",
+     "raw_commitments": "P",
+     "supervisor_os7_equals_recorder_receipt": "P"
+    }
+   },
+   "u02": {
+    "notes": [],
+    "supplement": {
+     "dll.no_cuda_or_torch": "P",
+     "dll.origins_within_system_root_or_base": "P",
+     "member.cut1a-metadata.json.reviewer_post_run_read": "P",
+     "member.cut1a-startup.json.reviewer_post_run_read": "P",
+     "member.rehearsal-payload.bin.reviewer_post_run_read": "P",
+     "raw_commitments": "P",
+     "supervisor_os7_equals_recorder_receipt": "P"
+    }
+   }
+  }
+ },
+ "reviewer_units": {
+  "c01": {
+   "absent_required_conflicts": [],
+   "conflict_keys": [
+    "cpu.route_rehearsal::interpreter_options",
+    "cpu.hash_effective::flags.hash_randomization",
+    "cpu.hash_effective::flags.ignore_environment",
+    "cpu.hash_effective::flags.isolated",
+    "cpu.hash_effective::flags.utf8_mode",
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "decision_obligations": 107,
+   "diagnostic_without_A5_PATHEXT": {
+    "record_matches_frozen": true,
+    "verdict": "M"
+   },
+   "expected_verdict": "M",
+   "first_conflict": "cpu.route_rehearsal::interpreter_options",
+   "first_finding": "cpu.route_rehearsal::interpreter_options",
+   "missing_diff": [],
+   "missing_keys": [],
+   "obligation_status": {
+    "cpu.controls.stage1a_3_live_controls": "route_level",
+    "cpu.entry.coordinator_roots_manifest": "P",
+    "cpu.entry.stage1a_source_pin": "P",
+    "cpu.env.CUDA_DEVICE_ORDER": "P",
+    "cpu.env.CUDA_VISIBLE_DEVICES": "P",
+    "cpu.env.HF_HOME": "P",
+    "cpu.env.HF_HUB_OFFLINE": "P",
+    "cpu.env.HF_MODULES_CACHE": "P",
+    "cpu.env.PATH": "M",
+    "cpu.env.PATH_concrete": "P",
+    "cpu.env.PYTHONDONTWRITEBYTECODE": "P",
+    "cpu.env.PYTHONHASHSEED": "P",
+    "cpu.env.PYTHONIOENCODING": "P",
+    "cpu.env.PYTHONNOUSERSITE": "P",
+    "cpu.env.PYTHONUNBUFFERED": "P",
+    "cpu.env.PYTHONUTF8": "P",
+    "cpu.env.SETUPTOOLS_USE_DISTUTILS": "P",
+    "cpu.env.TRANSFORMERS_OFFLINE": "P",
+    "cpu.env.cache_and_os_keys_18": "P",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.env.closed_allowlist_32": "P",
+    "cpu.env.forbidden_absent_sentinels": "P",
+    "cpu.env.os_passthrough_frozen": "M",
+    "cpu.hash_effective": "M",
+    "cpu.import_resolution": "P",
+    "cpu.original_inventory": "P",
+    "cpu.route_rehearsal": "M",
+    "cpu.startup.pth_branch": "P",
+    "limits": "P",
+    "module.coverage": "P",
+    "plan.diagnostics": "P",
+    "plan.loss_model": "P",
+    "plan.static_consistency": "P",
+    "route.design": "P",
+    "static.dist.addict": "P",
+    "static.dist.certifi": "P",
+    "static.dist.charset-normalizer": "P",
+    "static.dist.closed_set_33": "P",
+    "static.dist.colorama": "P",
+    "static.dist.easydict": "P",
+    "static.dist.einops": "P",
+    "static.dist.filelock": "P",
+    "static.dist.flash_attn": "P",
+    "static.dist.fsspec": "P",
+    "static.dist.huggingface-hub": "P",
+    "static.dist.idna": "P",
+    "static.dist.jinja2": "P",
+    "static.dist.markupsafe": "P",
+    "static.dist.mpmath": "P",
+    "static.dist.networkx": "P",
+    "static.dist.numpy": "P",
+    "static.dist.packaging": "P",
+    "static.dist.pillow": "P",
+    "static.dist.pip": "P",
+    "static.dist.psutil": "P",
+    "static.dist.pypdfium2": "P",
+    "static.dist.pyyaml": "P",
+    "static.dist.regex": "P",
+    "static.dist.requests": "P",
+    "static.dist.safetensors": "P",
+    "static.dist.setuptools": "P",
+    "static.dist.sympy": "P",
+    "static.dist.tokenizers": "P",
+    "static.dist.torch": "P",
+    "static.dist.torchvision": "P",
+    "static.dist.tqdm": "P",
+    "static.dist.transformers": "P",
+    "static.dist.triton": "P",
+    "static.dist.typing-extensions": "P",
+    "static.dist.urllib3": "P",
+    "static.dist.xformers": "P",
+    "static.input.F01": "P",
+    "static.input.F07": "P",
+    "static.local_closure.bindings": "P",
+    "static.local_closure.capture": "P",
+    "static.local_closure.limits": "P",
+    "static.local_closure.native_observer": "P",
+    "static.local_closure.timing": "P",
+    "static.local_closure.transfer": "P",
+    "static.model._sparse_base_impl.py": "P",
+    "static.model.config.json": "P",
+    "static.model.configuration_deepseek_v2.py": "P",
+    "static.model.conversation.py": "P",
+    "static.model.dash_attention.py": "P",
+    "static.model.deepencoder.py": "P",
+    "static.model.generation_config.json": "P",
+    "static.model.model-00001-of-00002.safetensors": "P",
+    "static.model.model-00002-of-00002.safetensors": "P",
+    "static.model.model.safetensors.index.json": "P",
+    "static.model.modeling_deepseekv2.py": "P",
+    "static.model.modeling_unlimitedocr.py": "P",
+    "static.model.packing_patch.py": "P",
+    "static.model.sparse_gather_e2e_triton.py": "P",
+    "static.model.sparse_gather_triton.py": "P",
+    "static.model.special_tokens_map.json": "P",
+    "static.model.tokenizer.json": "P",
+    "static.model.tokenizer_config.json": "P",
+    "static.model_revision": "P",
+    "static.python.base_exe": "P",
+    "static.python.venv_launcher": "P",
+    "static.runtime.cudart64_13": "P",
+    "static.runtime.torch_cuda_streams": "P",
+    "static.runtime.torch_docs": "P",
+    "static.runtime.torch_version": "P",
+    "static.runtime.transformers_cache_utils": "P",
+    "static.venv.base_site_packages_inventory": "P",
+    "static.venv.pth_inventory": "P",
+    "static.venv.pyvenv_cfg": "P",
+    "static.wheelhouse.32_wheels": "P",
+    "writer.scope": "P"
+   },
+   "original_register_nonP": {
+    "cpu.env.PATH": "M",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.hash_effective": "M",
+    "cpu.route_rehearsal": "M"
+   },
+   "record_matches_frozen": false,
+   "status_counts": {
+    "M": 3,
+    "P": 104,
+    "U": 0
+   },
+   "unexpected_conflicts": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "verdict": "M"
+  },
+  "c02": {
+   "absent_required_conflicts": [],
+   "conflict_keys": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "decision_obligations": 107,
+   "diagnostic_without_A5_PATHEXT": {
+    "record_matches_frozen": true,
+    "verdict": "U"
+   },
+   "expected_verdict": "U",
+   "first_conflict": "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+   "first_finding": "cpu.hash_effective::flags.bytes_warning",
+   "missing_diff": [],
+   "missing_keys": [
+    "cpu.hash_effective::flags.bytes_warning",
+    "cpu.hash_effective::flags.debug",
+    "cpu.hash_effective::flags.dev_mode",
+    "cpu.hash_effective::flags.dont_write_bytecode",
+    "cpu.hash_effective::flags.hash_randomization",
+    "cpu.hash_effective::flags.ignore_environment",
+    "cpu.hash_effective::flags.inspect",
+    "cpu.hash_effective::flags.int_max_str_digits",
+    "cpu.hash_effective::flags.interactive",
+    "cpu.hash_effective::flags.isolated",
+    "cpu.hash_effective::flags.no_site",
+    "cpu.hash_effective::flags.no_user_site",
+    "cpu.hash_effective::flags.optimize",
+    "cpu.hash_effective::flags.quiet",
+    "cpu.hash_effective::flags.safe_path",
+    "cpu.hash_effective::flags.utf8_mode",
+    "cpu.hash_effective::flags.verbose",
+    "cpu.hash_effective::flags.warn_default_encoding"
+   ],
+   "obligation_status": {
+    "cpu.controls.stage1a_3_live_controls": "route_level",
+    "cpu.entry.coordinator_roots_manifest": "P",
+    "cpu.entry.stage1a_source_pin": "P",
+    "cpu.env.CUDA_DEVICE_ORDER": "P",
+    "cpu.env.CUDA_VISIBLE_DEVICES": "P",
+    "cpu.env.HF_HOME": "P",
+    "cpu.env.HF_HUB_OFFLINE": "P",
+    "cpu.env.HF_MODULES_CACHE": "P",
+    "cpu.env.PATH": "M",
+    "cpu.env.PATH_concrete": "P",
+    "cpu.env.PYTHONDONTWRITEBYTECODE": "P",
+    "cpu.env.PYTHONHASHSEED": "P",
+    "cpu.env.PYTHONIOENCODING": "P",
+    "cpu.env.PYTHONNOUSERSITE": "P",
+    "cpu.env.PYTHONUNBUFFERED": "P",
+    "cpu.env.PYTHONUTF8": "P",
+    "cpu.env.SETUPTOOLS_USE_DISTUTILS": "P",
+    "cpu.env.TRANSFORMERS_OFFLINE": "P",
+    "cpu.env.cache_and_os_keys_18": "P",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.env.closed_allowlist_32": "P",
+    "cpu.env.forbidden_absent_sentinels": "P",
+    "cpu.env.os_passthrough_frozen": "M",
+    "cpu.hash_effective": "U",
+    "cpu.import_resolution": "P",
+    "cpu.original_inventory": "P",
+    "cpu.route_rehearsal": "P",
+    "cpu.startup.pth_branch": "P",
+    "limits": "P",
+    "module.coverage": "P",
+    "plan.diagnostics": "P",
+    "plan.loss_model": "P",
+    "plan.static_consistency": "P",
+    "route.design": "P",
+    "static.dist.addict": "P",
+    "static.dist.certifi": "P",
+    "static.dist.charset-normalizer": "P",
+    "static.dist.closed_set_33": "P",
+    "static.dist.colorama": "P",
+    "static.dist.easydict": "P",
+    "static.dist.einops": "P",
+    "static.dist.filelock": "P",
+    "static.dist.flash_attn": "P",
+    "static.dist.fsspec": "P",
+    "static.dist.huggingface-hub": "P",
+    "static.dist.idna": "P",
+    "static.dist.jinja2": "P",
+    "static.dist.markupsafe": "P",
+    "static.dist.mpmath": "P",
+    "static.dist.networkx": "P",
+    "static.dist.numpy": "P",
+    "static.dist.packaging": "P",
+    "static.dist.pillow": "P",
+    "static.dist.pip": "P",
+    "static.dist.psutil": "P",
+    "static.dist.pypdfium2": "P",
+    "static.dist.pyyaml": "P",
+    "static.dist.regex": "P",
+    "static.dist.requests": "P",
+    "static.dist.safetensors": "P",
+    "static.dist.setuptools": "P",
+    "static.dist.sympy": "P",
+    "static.dist.tokenizers": "P",
+    "static.dist.torch": "P",
+    "static.dist.torchvision": "P",
+    "static.dist.tqdm": "P",
+    "static.dist.transformers": "P",
+    "static.dist.triton": "P",
+    "static.dist.typing-extensions": "P",
+    "static.dist.urllib3": "P",
+    "static.dist.xformers": "P",
+    "static.input.F01": "P",
+    "static.input.F07": "P",
+    "static.local_closure.bindings": "P",
+    "static.local_closure.capture": "P",
+    "static.local_closure.limits": "P",
+    "static.local_closure.native_observer": "P",
+    "static.local_closure.timing": "P",
+    "static.local_closure.transfer": "P",
+    "static.model._sparse_base_impl.py": "P",
+    "static.model.config.json": "P",
+    "static.model.configuration_deepseek_v2.py": "P",
+    "static.model.conversation.py": "P",
+    "static.model.dash_attention.py": "P",
+    "static.model.deepencoder.py": "P",
+    "static.model.generation_config.json": "P",
+    "static.model.model-00001-of-00002.safetensors": "P",
+    "static.model.model-00002-of-00002.safetensors": "P",
+    "static.model.model.safetensors.index.json": "P",
+    "static.model.modeling_deepseekv2.py": "P",
+    "static.model.modeling_unlimitedocr.py": "P",
+    "static.model.packing_patch.py": "P",
+    "static.model.sparse_gather_e2e_triton.py": "P",
+    "static.model.sparse_gather_triton.py": "P",
+    "static.model.special_tokens_map.json": "P",
+    "static.model.tokenizer.json": "P",
+    "static.model.tokenizer_config.json": "P",
+    "static.model_revision": "P",
+    "static.python.base_exe": "P",
+    "static.python.venv_launcher": "P",
+    "static.runtime.cudart64_13": "P",
+    "static.runtime.torch_cuda_streams": "P",
+    "static.runtime.torch_docs": "P",
+    "static.runtime.torch_version": "P",
+    "static.runtime.transformers_cache_utils": "P",
+    "static.venv.base_site_packages_inventory": "P",
+    "static.venv.pth_inventory": "P",
+    "static.venv.pyvenv_cfg": "P",
+    "static.wheelhouse.32_wheels": "P",
+    "writer.scope": "P"
+   },
+   "original_register_nonP": {
+    "cpu.env.PATH": "M",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.hash_effective": "U"
+   },
+   "record_matches_frozen": false,
+   "status_counts": {
+    "M": 1,
+    "P": 105,
+    "U": 1
+   },
+   "unexpected_conflicts": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "verdict": "M"
+  },
+  "c03": {
+   "absent_required_conflicts": [],
+   "conflict_keys": [
+    "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "decision_obligations": 107,
+   "diagnostic_without_A5_PATHEXT": {
+    "record_matches_frozen": true,
+    "verdict": "M"
+   },
+   "expected_verdict": "M",
+   "first_conflict": "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+   "first_finding": "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+   "missing_diff": [],
+   "missing_keys": [],
+   "obligation_status": {
+    "cpu.controls.stage1a_3_live_controls": "route_level",
+    "cpu.entry.coordinator_roots_manifest": "P",
+    "cpu.entry.stage1a_source_pin": "P",
+    "cpu.env.CUDA_DEVICE_ORDER": "P",
+    "cpu.env.CUDA_VISIBLE_DEVICES": "P",
+    "cpu.env.HF_HOME": "P",
+    "cpu.env.HF_HUB_OFFLINE": "P",
+    "cpu.env.HF_MODULES_CACHE": "P",
+    "cpu.env.PATH": "M",
+    "cpu.env.PATH_concrete": "P",
+    "cpu.env.PYTHONDONTWRITEBYTECODE": "P",
+    "cpu.env.PYTHONHASHSEED": "P",
+    "cpu.env.PYTHONIOENCODING": "P",
+    "cpu.env.PYTHONNOUSERSITE": "P",
+    "cpu.env.PYTHONUNBUFFERED": "P",
+    "cpu.env.PYTHONUTF8": "P",
+    "cpu.env.SETUPTOOLS_USE_DISTUTILS": "P",
+    "cpu.env.TRANSFORMERS_OFFLINE": "P",
+    "cpu.env.cache_and_os_keys_18": "P",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.env.closed_allowlist_32": "P",
+    "cpu.env.forbidden_absent_sentinels": "P",
+    "cpu.env.os_passthrough_frozen": "M",
+    "cpu.hash_effective": "P",
+    "cpu.import_resolution": "P",
+    "cpu.original_inventory": "M",
+    "cpu.route_rehearsal": "P",
+    "cpu.startup.pth_branch": "P",
+    "limits": "P",
+    "module.coverage": "P",
+    "plan.diagnostics": "P",
+    "plan.loss_model": "P",
+    "plan.static_consistency": "P",
+    "route.design": "P",
+    "static.dist.addict": "P",
+    "static.dist.certifi": "P",
+    "static.dist.charset-normalizer": "P",
+    "static.dist.closed_set_33": "P",
+    "static.dist.colorama": "P",
+    "static.dist.easydict": "P",
+    "static.dist.einops": "P",
+    "static.dist.filelock": "P",
+    "static.dist.flash_attn": "P",
+    "static.dist.fsspec": "P",
+    "static.dist.huggingface-hub": "P",
+    "static.dist.idna": "P",
+    "static.dist.jinja2": "P",
+    "static.dist.markupsafe": "P",
+    "static.dist.mpmath": "P",
+    "static.dist.networkx": "P",
+    "static.dist.numpy": "P",
+    "static.dist.packaging": "P",
+    "static.dist.pillow": "P",
+    "static.dist.pip": "P",
+    "static.dist.psutil": "P",
+    "static.dist.pypdfium2": "P",
+    "static.dist.pyyaml": "P",
+    "static.dist.regex": "P",
+    "static.dist.requests": "P",
+    "static.dist.safetensors": "P",
+    "static.dist.setuptools": "P",
+    "static.dist.sympy": "P",
+    "static.dist.tokenizers": "P",
+    "static.dist.torch": "P",
+    "static.dist.torchvision": "P",
+    "static.dist.tqdm": "P",
+    "static.dist.transformers": "P",
+    "static.dist.triton": "P",
+    "static.dist.typing-extensions": "P",
+    "static.dist.urllib3": "P",
+    "static.dist.xformers": "P",
+    "static.input.F01": "P",
+    "static.input.F07": "P",
+    "static.local_closure.bindings": "P",
+    "static.local_closure.capture": "P",
+    "static.local_closure.limits": "P",
+    "static.local_closure.native_observer": "P",
+    "static.local_closure.timing": "P",
+    "static.local_closure.transfer": "P",
+    "static.model._sparse_base_impl.py": "P",
+    "static.model.config.json": "P",
+    "static.model.configuration_deepseek_v2.py": "P",
+    "static.model.conversation.py": "P",
+    "static.model.dash_attention.py": "P",
+    "static.model.deepencoder.py": "P",
+    "static.model.generation_config.json": "P",
+    "static.model.model-00001-of-00002.safetensors": "P",
+    "static.model.model-00002-of-00002.safetensors": "P",
+    "static.model.model.safetensors.index.json": "P",
+    "static.model.modeling_deepseekv2.py": "P",
+    "static.model.modeling_unlimitedocr.py": "P",
+    "static.model.packing_patch.py": "P",
+    "static.model.sparse_gather_e2e_triton.py": "P",
+    "static.model.sparse_gather_triton.py": "P",
+    "static.model.special_tokens_map.json": "P",
+    "static.model.tokenizer.json": "P",
+    "static.model.tokenizer_config.json": "P",
+    "static.model_revision": "P",
+    "static.python.base_exe": "P",
+    "static.python.venv_launcher": "P",
+    "static.runtime.cudart64_13": "P",
+    "static.runtime.torch_cuda_streams": "P",
+    "static.runtime.torch_docs": "P",
+    "static.runtime.torch_version": "P",
+    "static.runtime.transformers_cache_utils": "P",
+    "static.venv.base_site_packages_inventory": "P",
+    "static.venv.pth_inventory": "P",
+    "static.venv.pyvenv_cfg": "P",
+    "static.wheelhouse.32_wheels": "P",
+    "writer.scope": "P"
+   },
+   "original_register_nonP": {
+    "cpu.env.PATH": "M",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.original_inventory": "M"
+   },
+   "record_matches_frozen": false,
+   "status_counts": {
+    "M": 2,
+    "P": 105,
+    "U": 0
+   },
+   "unexpected_conflicts": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "verdict": "M"
+  },
+  "u01": {
+   "absent_required_conflicts": [],
+   "conflict_keys": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "decision_obligations": 107,
+   "diagnostic_without_A5_PATHEXT": {
+    "record_matches_frozen": true,
+    "verdict": "P"
+   },
+   "expected_verdict": "P",
+   "first_conflict": "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+   "first_finding": "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+   "missing_diff": [],
+   "missing_keys": [],
+   "obligation_status": {
+    "cpu.controls.stage1a_3_live_controls": "route_level",
+    "cpu.entry.coordinator_roots_manifest": "P",
+    "cpu.entry.stage1a_source_pin": "P",
+    "cpu.env.CUDA_DEVICE_ORDER": "P",
+    "cpu.env.CUDA_VISIBLE_DEVICES": "P",
+    "cpu.env.HF_HOME": "P",
+    "cpu.env.HF_HUB_OFFLINE": "P",
+    "cpu.env.HF_MODULES_CACHE": "P",
+    "cpu.env.PATH": "M",
+    "cpu.env.PATH_concrete": "P",
+    "cpu.env.PYTHONDONTWRITEBYTECODE": "P",
+    "cpu.env.PYTHONHASHSEED": "P",
+    "cpu.env.PYTHONIOENCODING": "P",
+    "cpu.env.PYTHONNOUSERSITE": "P",
+    "cpu.env.PYTHONUNBUFFERED": "P",
+    "cpu.env.PYTHONUTF8": "P",
+    "cpu.env.SETUPTOOLS_USE_DISTUTILS": "P",
+    "cpu.env.TRANSFORMERS_OFFLINE": "P",
+    "cpu.env.cache_and_os_keys_18": "P",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.env.closed_allowlist_32": "P",
+    "cpu.env.forbidden_absent_sentinels": "P",
+    "cpu.env.os_passthrough_frozen": "M",
+    "cpu.hash_effective": "P",
+    "cpu.import_resolution": "P",
+    "cpu.original_inventory": "P",
+    "cpu.route_rehearsal": "P",
+    "cpu.startup.pth_branch": "P",
+    "limits": "P",
+    "module.coverage": "P",
+    "plan.diagnostics": "P",
+    "plan.loss_model": "P",
+    "plan.static_consistency": "P",
+    "route.design": "P",
+    "static.dist.addict": "P",
+    "static.dist.certifi": "P",
+    "static.dist.charset-normalizer": "P",
+    "static.dist.closed_set_33": "P",
+    "static.dist.colorama": "P",
+    "static.dist.easydict": "P",
+    "static.dist.einops": "P",
+    "static.dist.filelock": "P",
+    "static.dist.flash_attn": "P",
+    "static.dist.fsspec": "P",
+    "static.dist.huggingface-hub": "P",
+    "static.dist.idna": "P",
+    "static.dist.jinja2": "P",
+    "static.dist.markupsafe": "P",
+    "static.dist.mpmath": "P",
+    "static.dist.networkx": "P",
+    "static.dist.numpy": "P",
+    "static.dist.packaging": "P",
+    "static.dist.pillow": "P",
+    "static.dist.pip": "P",
+    "static.dist.psutil": "P",
+    "static.dist.pypdfium2": "P",
+    "static.dist.pyyaml": "P",
+    "static.dist.regex": "P",
+    "static.dist.requests": "P",
+    "static.dist.safetensors": "P",
+    "static.dist.setuptools": "P",
+    "static.dist.sympy": "P",
+    "static.dist.tokenizers": "P",
+    "static.dist.torch": "P",
+    "static.dist.torchvision": "P",
+    "static.dist.tqdm": "P",
+    "static.dist.transformers": "P",
+    "static.dist.triton": "P",
+    "static.dist.typing-extensions": "P",
+    "static.dist.urllib3": "P",
+    "static.dist.xformers": "P",
+    "static.input.F01": "P",
+    "static.input.F07": "P",
+    "static.local_closure.bindings": "P",
+    "static.local_closure.capture": "P",
+    "static.local_closure.limits": "P",
+    "static.local_closure.native_observer": "P",
+    "static.local_closure.timing": "P",
+    "static.local_closure.transfer": "P",
+    "static.model._sparse_base_impl.py": "P",
+    "static.model.config.json": "P",
+    "static.model.configuration_deepseek_v2.py": "P",
+    "static.model.conversation.py": "P",
+    "static.model.dash_attention.py": "P",
+    "static.model.deepencoder.py": "P",
+    "static.model.generation_config.json": "P",
+    "static.model.model-00001-of-00002.safetensors": "P",
+    "static.model.model-00002-of-00002.safetensors": "P",
+    "static.model.model.safetensors.index.json": "P",
+    "static.model.modeling_deepseekv2.py": "P",
+    "static.model.modeling_unlimitedocr.py": "P",
+    "static.model.packing_patch.py": "P",
+    "static.model.sparse_gather_e2e_triton.py": "P",
+    "static.model.sparse_gather_triton.py": "P",
+    "static.model.special_tokens_map.json": "P",
+    "static.model.tokenizer.json": "P",
+    "static.model.tokenizer_config.json": "P",
+    "static.model_revision": "P",
+    "static.python.base_exe": "P",
+    "static.python.venv_launcher": "P",
+    "static.runtime.cudart64_13": "P",
+    "static.runtime.torch_cuda_streams": "P",
+    "static.runtime.torch_docs": "P",
+    "static.runtime.torch_version": "P",
+    "static.runtime.transformers_cache_utils": "P",
+    "static.venv.base_site_packages_inventory": "P",
+    "static.venv.pth_inventory": "P",
+    "static.venv.pyvenv_cfg": "P",
+    "static.wheelhouse.32_wheels": "P",
+    "writer.scope": "P"
+   },
+   "original_register_nonP": {
+    "cpu.env.PATH": "M",
+    "cpu.env.closed_allowlist_31": "M"
+   },
+   "record_matches_frozen": false,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   },
+   "unexpected_conflicts": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "verdict": "M"
+  },
+  "u02": {
+   "absent_required_conflicts": [],
+   "conflict_keys": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "decision_obligations": 107,
+   "diagnostic_without_A5_PATHEXT": {
+    "record_matches_frozen": true,
+    "verdict": "P"
+   },
+   "expected_verdict": "P",
+   "first_conflict": "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+   "first_finding": "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+   "missing_diff": [],
+   "missing_keys": [],
+   "obligation_status": {
+    "cpu.controls.stage1a_3_live_controls": "route_level",
+    "cpu.entry.coordinator_roots_manifest": "P",
+    "cpu.entry.stage1a_source_pin": "P",
+    "cpu.env.CUDA_DEVICE_ORDER": "P",
+    "cpu.env.CUDA_VISIBLE_DEVICES": "P",
+    "cpu.env.HF_HOME": "P",
+    "cpu.env.HF_HUB_OFFLINE": "P",
+    "cpu.env.HF_MODULES_CACHE": "P",
+    "cpu.env.PATH": "M",
+    "cpu.env.PATH_concrete": "P",
+    "cpu.env.PYTHONDONTWRITEBYTECODE": "P",
+    "cpu.env.PYTHONHASHSEED": "P",
+    "cpu.env.PYTHONIOENCODING": "P",
+    "cpu.env.PYTHONNOUSERSITE": "P",
+    "cpu.env.PYTHONUNBUFFERED": "P",
+    "cpu.env.PYTHONUTF8": "P",
+    "cpu.env.SETUPTOOLS_USE_DISTUTILS": "P",
+    "cpu.env.TRANSFORMERS_OFFLINE": "P",
+    "cpu.env.cache_and_os_keys_18": "P",
+    "cpu.env.closed_allowlist_31": "M",
+    "cpu.env.closed_allowlist_32": "P",
+    "cpu.env.forbidden_absent_sentinels": "P",
+    "cpu.env.os_passthrough_frozen": "M",
+    "cpu.hash_effective": "P",
+    "cpu.import_resolution": "P",
+    "cpu.original_inventory": "P",
+    "cpu.route_rehearsal": "P",
+    "cpu.startup.pth_branch": "P",
+    "limits": "P",
+    "module.coverage": "P",
+    "plan.diagnostics": "P",
+    "plan.loss_model": "P",
+    "plan.static_consistency": "P",
+    "route.design": "P",
+    "static.dist.addict": "P",
+    "static.dist.certifi": "P",
+    "static.dist.charset-normalizer": "P",
+    "static.dist.closed_set_33": "P",
+    "static.dist.colorama": "P",
+    "static.dist.easydict": "P",
+    "static.dist.einops": "P",
+    "static.dist.filelock": "P",
+    "static.dist.flash_attn": "P",
+    "static.dist.fsspec": "P",
+    "static.dist.huggingface-hub": "P",
+    "static.dist.idna": "P",
+    "static.dist.jinja2": "P",
+    "static.dist.markupsafe": "P",
+    "static.dist.mpmath": "P",
+    "static.dist.networkx": "P",
+    "static.dist.numpy": "P",
+    "static.dist.packaging": "P",
+    "static.dist.pillow": "P",
+    "static.dist.pip": "P",
+    "static.dist.psutil": "P",
+    "static.dist.pypdfium2": "P",
+    "static.dist.pyyaml": "P",
+    "static.dist.regex": "P",
+    "static.dist.requests": "P",
+    "static.dist.safetensors": "P",
+    "static.dist.setuptools": "P",
+    "static.dist.sympy": "P",
+    "static.dist.tokenizers": "P",
+    "static.dist.torch": "P",
+    "static.dist.torchvision": "P",
+    "static.dist.tqdm": "P",
+    "static.dist.transformers": "P",
+    "static.dist.triton": "P",
+    "static.dist.typing-extensions": "P",
+    "static.dist.urllib3": "P",
+    "static.dist.xformers": "P",
+    "static.input.F01": "P",
+    "static.input.F07": "P",
+    "static.local_closure.bindings": "P",
+    "static.local_closure.capture": "P",
+    "static.local_closure.limits": "P",
+    "static.local_closure.native_observer": "P",
+    "static.local_closure.timing": "P",
+    "static.local_closure.transfer": "P",
+    "static.model._sparse_base_impl.py": "P",
+    "static.model.config.json": "P",
+    "static.model.configuration_deepseek_v2.py": "P",
+    "static.model.conversation.py": "P",
+    "static.model.dash_attention.py": "P",
+    "static.model.deepencoder.py": "P",
+    "static.model.generation_config.json": "P",
+    "static.model.model-00001-of-00002.safetensors": "P",
+    "static.model.model-00002-of-00002.safetensors": "P",
+    "static.model.model.safetensors.index.json": "P",
+    "static.model.modeling_deepseekv2.py": "P",
+    "static.model.modeling_unlimitedocr.py": "P",
+    "static.model.packing_patch.py": "P",
+    "static.model.sparse_gather_e2e_triton.py": "P",
+    "static.model.sparse_gather_triton.py": "P",
+    "static.model.special_tokens_map.json": "P",
+    "static.model.tokenizer.json": "P",
+    "static.model.tokenizer_config.json": "P",
+    "static.model_revision": "P",
+    "static.python.base_exe": "P",
+    "static.python.venv_launcher": "P",
+    "static.runtime.cudart64_13": "P",
+    "static.runtime.torch_cuda_streams": "P",
+    "static.runtime.torch_docs": "P",
+    "static.runtime.torch_version": "P",
+    "static.runtime.transformers_cache_utils": "P",
+    "static.venv.base_site_packages_inventory": "P",
+    "static.venv.pth_inventory": "P",
+    "static.venv.pyvenv_cfg": "P",
+    "static.wheelhouse.32_wheels": "P",
+    "writer.scope": "P"
+   },
+   "original_register_nonP": {
+    "cpu.env.PATH": "M",
+    "cpu.env.closed_allowlist_31": "M"
+   },
+   "record_matches_frozen": false,
+   "status_counts": {
+    "M": 1,
+    "P": 106,
+    "U": 0
+   },
+   "unexpected_conflicts": [
+    "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+    "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+   ],
+   "verdict": "M"
+  }
+ },
+ "route": "claude decisive-01",
+ "schema": "wp47-claude-live-analysis/1",
+ "startup_archive": {
+  "c01": {
+   "child_keys": 32,
+   "cuda_or_torch_dll": [],
+   "distributions": 33,
+   "distutils_hack_initial": false,
+   "distutils_hack_post_metadata": false,
+   "dll_basenames": [
+    "_bz2.pyd",
+    "_ctypes.pyd",
+    "_hashlib.pyd",
+    "_lzma.pyd",
+    "_socket.pyd",
+    "advapi32.dll",
+    "bcrypt.dll",
+    "bcryptprimitives.dll",
+    "combase.dll",
+    "gdi32.dll",
+    "gdi32full.dll",
+    "imm32.dll",
+    "iphlpapi.dll",
+    "kernel.appcore.dll",
+    "kernel32.dll",
+    "kernelbase.dll",
+    "libcrypto-3.dll",
+    "libffi-8.dll",
+    "msvcp_win.dll",
+    "msvcrt.dll",
+    "ntdll.dll",
+    "ole32.dll",
+    "oleaut32.dll",
+    "python3.dll",
+    "python312.dll",
+    "rpcrt4.dll",
+    "sechost.dll",
+    "select.pyd",
+    "shell32.dll",
+    "ucrtbase.dll",
+    "user32.dll",
+    "vcruntime140.dll",
+    "version.dll",
+    "win32u.dll",
+    "windows.storage.dll",
+    "ws2_32.dll"
+   ],
+   "dll_loads": 37,
+   "dll_roots": [
+    "@base",
+    "@system_root"
+   ],
+   "forbidden_loaded_initial_true": [],
+   "forbidden_loaded_post_true": [],
+   "forbidden_specs": {
+    "flash_attn": {
+     "origin": null,
+     "state": "absent"
+    },
+    "triton": {
+     "origin": null,
+     "state": "absent"
+    },
+    "xformers": {
+     "origin": null,
+     "state": "absent"
+    }
+   },
+   "guard_child": "stdlib",
+   "guard_launch": "stdlib",
+   "launch_keys": 33,
+   "launcher_in_child": false,
+   "launcher_in_launch": true,
+   "meta_path_initial": [
+    "_frozen_importlib.BuiltinImporter",
+    "_frozen_importlib.FrozenImporter",
+    "_frozen_importlib_external.PathFinder"
+   ],
+   "module_origin_roots": [
+    "@base/DLLs",
+    "@base/Lib",
+    "@source",
+    "built-in",
+    "stdlib_synthetic_alias:@base/Lib"
+   ],
+   "modules_initial": 37,
+   "modules_post_metadata": 167,
+   "orig_argv": [
+    "@base/python.exe",
+    "-I",
+    "-s",
+    "-P",
+    "-B",
+    "-u",
+    "@source/stage1a_worker.py"
+   ],
+   "path_hooks_initial": [
+    "zipimport.zipimporter",
+    "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+   ],
+   "resolution": {
+    "_base_executable": "@base/python.exe",
+    "base_prefix": "@base",
+    "enable_user_site": false,
+    "executable": "@venv/Scripts/python.exe",
+    "prefix": "@venv",
+    "site_loaded": true,
+    "sys_path": [
+     "@base/python312.zip",
+     "@base/DLLs",
+     "@base/Lib",
+     "@base",
+     "@venv",
+     "@venv/Lib/site-packages"
+    ]
+   },
+   "sys_flags": {
+    "state": "present",
+    "values": {
+     "bytes_warning": 0,
+     "debug": 0,
+     "dev_mode": false,
+     "dont_write_bytecode": 1,
+     "hash_randomization": 1,
+     "ignore_environment": 1,
+     "inspect": 0,
+     "int_max_str_digits": 4300,
+     "interactive": 0,
+     "isolated": 1,
+     "no_site": 0,
+     "no_user_site": 1,
+     "optimize": 0,
+     "quiet": 0,
+     "safe_path": true,
+     "utf8_mode": 0,
+     "verbose": 0,
+     "warn_default_encoding": 0
+    }
+   },
+   "torch_imported": false,
+   "venv_pth_files": {
+    "Lib/site-packages/distutils-precedence.pth": {
+     "bytes": 151,
+     "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+    }
+   }
+  },
+  "c02": {
+   "child_keys": 32,
+   "cuda_or_torch_dll": [],
+   "distributions": 33,
+   "distutils_hack_initial": false,
+   "distutils_hack_post_metadata": false,
+   "dll_basenames": [
+    "_bz2.pyd",
+    "_ctypes.pyd",
+    "_hashlib.pyd",
+    "_lzma.pyd",
+    "_socket.pyd",
+    "advapi32.dll",
+    "bcrypt.dll",
+    "bcryptprimitives.dll",
+    "combase.dll",
+    "gdi32.dll",
+    "gdi32full.dll",
+    "imm32.dll",
+    "iphlpapi.dll",
+    "kernel.appcore.dll",
+    "kernel32.dll",
+    "kernelbase.dll",
+    "libcrypto-3.dll",
+    "libffi-8.dll",
+    "msvcp_win.dll",
+    "msvcrt.dll",
+    "ntdll.dll",
+    "ole32.dll",
+    "oleaut32.dll",
+    "python3.dll",
+    "python312.dll",
+    "rpcrt4.dll",
+    "sechost.dll",
+    "select.pyd",
+    "shell32.dll",
+    "ucrtbase.dll",
+    "user32.dll",
+    "vcruntime140.dll",
+    "version.dll",
+    "win32u.dll",
+    "windows.storage.dll",
+    "ws2_32.dll"
+   ],
+   "dll_loads": 37,
+   "dll_roots": [
+    "@base",
+    "@system_root"
+   ],
+   "forbidden_loaded_initial_true": [],
+   "forbidden_loaded_post_true": [],
+   "forbidden_specs": {
+    "flash_attn": {
+     "origin": null,
+     "state": "absent"
+    },
+    "triton": {
+     "origin": null,
+     "state": "absent"
+    },
+    "xformers": {
+     "origin": null,
+     "state": "absent"
+    }
+   },
+   "guard_child": "stdlib",
+   "guard_launch": "stdlib",
+   "launch_keys": 33,
+   "launcher_in_child": false,
+   "launcher_in_launch": true,
+   "meta_path_initial": [
+    "_frozen_importlib.BuiltinImporter",
+    "_frozen_importlib.FrozenImporter",
+    "_frozen_importlib_external.PathFinder"
+   ],
+   "module_origin_roots": [
+    "@base/DLLs",
+    "@base/Lib",
+    "@source",
+    "built-in",
+    "stdlib_synthetic_alias:@base/Lib"
+   ],
+   "modules_initial": 36,
+   "modules_post_metadata": 166,
+   "orig_argv": [
+    "@base/python.exe",
+    "-s",
+    "-P",
+    "-B",
+    "-u",
+    "@source/stage1a_worker.py"
+   ],
+   "path_hooks_initial": [
+    "zipimport.zipimporter",
+    "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+   ],
+   "resolution": {
+    "_base_executable": "@base/python.exe",
+    "base_prefix": "@base",
+    "enable_user_site": false,
+    "executable": "@venv/Scripts/python.exe",
+    "prefix": "@venv",
+    "site_loaded": true,
+    "sys_path": [
+     "@base/python312.zip",
+     "@base/DLLs",
+     "@base/Lib",
+     "@base",
+     "@venv",
+     "@venv/Lib/site-packages"
+    ]
+   },
+   "sys_flags": {
+    "state": "unobserved"
+   },
+   "torch_imported": false,
+   "venv_pth_files": {
+    "Lib/site-packages/distutils-precedence.pth": {
+     "bytes": 151,
+     "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+    }
+   }
+  },
+  "c03": {
+   "child_keys": 32,
+   "cuda_or_torch_dll": [],
+   "distributions": 33,
+   "distutils_hack_initial": false,
+   "distutils_hack_post_metadata": false,
+   "dll_basenames": [
+    "_bz2.pyd",
+    "_ctypes.pyd",
+    "_hashlib.pyd",
+    "_lzma.pyd",
+    "_socket.pyd",
+    "advapi32.dll",
+    "bcrypt.dll",
+    "bcryptprimitives.dll",
+    "combase.dll",
+    "gdi32.dll",
+    "gdi32full.dll",
+    "imm32.dll",
+    "iphlpapi.dll",
+    "kernel.appcore.dll",
+    "kernel32.dll",
+    "kernelbase.dll",
+    "libcrypto-3.dll",
+    "libffi-8.dll",
+    "msvcp_win.dll",
+    "msvcrt.dll",
+    "ntdll.dll",
+    "ole32.dll",
+    "oleaut32.dll",
+    "python3.dll",
+    "python312.dll",
+    "rpcrt4.dll",
+    "sechost.dll",
+    "select.pyd",
+    "shell32.dll",
+    "ucrtbase.dll",
+    "user32.dll",
+    "vcruntime140.dll",
+    "version.dll",
+    "win32u.dll",
+    "windows.storage.dll",
+    "ws2_32.dll"
+   ],
+   "dll_loads": 37,
+   "dll_roots": [
+    "@base",
+    "@system_root"
+   ],
+   "forbidden_loaded_initial_true": [],
+   "forbidden_loaded_post_true": [],
+   "forbidden_specs": {
+    "flash_attn": {
+     "origin": null,
+     "state": "absent"
+    },
+    "triton": {
+     "origin": null,
+     "state": "absent"
+    },
+    "xformers": {
+     "origin": null,
+     "state": "absent"
+    }
+   },
+   "guard_child": "stdlib",
+   "guard_launch": "stdlib",
+   "launch_keys": 33,
+   "launcher_in_child": false,
+   "launcher_in_launch": true,
+   "meta_path_initial": [
+    "_frozen_importlib.BuiltinImporter",
+    "_frozen_importlib.FrozenImporter",
+    "_frozen_importlib_external.PathFinder"
+   ],
+   "module_origin_roots": [
+    "@base/DLLs",
+    "@base/Lib",
+    "@source",
+    "built-in",
+    "stdlib_synthetic_alias:@base/Lib"
+   ],
+   "modules_initial": 36,
+   "modules_post_metadata": 166,
+   "orig_argv": [
+    "@base/python.exe",
+    "-s",
+    "-P",
+    "-B",
+    "-u",
+    "@source/stage1a_worker.py"
+   ],
+   "path_hooks_initial": [
+    "zipimport.zipimporter",
+    "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+   ],
+   "resolution": {
+    "_base_executable": "@base/python.exe",
+    "base_prefix": "@base",
+    "enable_user_site": false,
+    "executable": "@venv/Scripts/python.exe",
+    "prefix": "@venv",
+    "site_loaded": true,
+    "sys_path": [
+     "@base/python312.zip",
+     "@base/DLLs",
+     "@base/Lib",
+     "@base",
+     "@venv",
+     "@venv/Lib/site-packages"
+    ]
+   },
+   "sys_flags": {
+    "state": "present",
+    "values": {
+     "bytes_warning": 0,
+     "debug": 0,
+     "dev_mode": false,
+     "dont_write_bytecode": 1,
+     "hash_randomization": 0,
+     "ignore_environment": 0,
+     "inspect": 0,
+     "int_max_str_digits": 4300,
+     "interactive": 0,
+     "isolated": 0,
+     "no_site": 0,
+     "no_user_site": 1,
+     "optimize": 0,
+     "quiet": 0,
+     "safe_path": true,
+     "utf8_mode": 1,
+     "verbose": 0,
+     "warn_default_encoding": 0
+    }
+   },
+   "torch_imported": false,
+   "venv_pth_files": {
+    "Lib/site-packages/distutils-precedence.pth": {
+     "bytes": 151,
+     "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+    }
+   }
+  },
+  "u01": {
+   "child_keys": 32,
+   "cuda_or_torch_dll": [],
+   "distributions": 33,
+   "distutils_hack_initial": false,
+   "distutils_hack_post_metadata": false,
+   "dll_basenames": [
+    "_bz2.pyd",
+    "_ctypes.pyd",
+    "_hashlib.pyd",
+    "_lzma.pyd",
+    "_socket.pyd",
+    "advapi32.dll",
+    "bcrypt.dll",
+    "bcryptprimitives.dll",
+    "combase.dll",
+    "gdi32.dll",
+    "gdi32full.dll",
+    "imm32.dll",
+    "iphlpapi.dll",
+    "kernel.appcore.dll",
+    "kernel32.dll",
+    "kernelbase.dll",
+    "libcrypto-3.dll",
+    "libffi-8.dll",
+    "msvcp_win.dll",
+    "msvcrt.dll",
+    "ntdll.dll",
+    "ole32.dll",
+    "oleaut32.dll",
+    "python3.dll",
+    "python312.dll",
+    "rpcrt4.dll",
+    "sechost.dll",
+    "select.pyd",
+    "shell32.dll",
+    "ucrtbase.dll",
+    "user32.dll",
+    "vcruntime140.dll",
+    "version.dll",
+    "win32u.dll",
+    "windows.storage.dll",
+    "ws2_32.dll"
+   ],
+   "dll_loads": 37,
+   "dll_roots": [
+    "@base",
+    "@system_root"
+   ],
+   "forbidden_loaded_initial_true": [],
+   "forbidden_loaded_post_true": [],
+   "forbidden_specs": {
+    "flash_attn": {
+     "origin": null,
+     "state": "absent"
+    },
+    "triton": {
+     "origin": null,
+     "state": "absent"
+    },
+    "xformers": {
+     "origin": null,
+     "state": "absent"
+    }
+   },
+   "guard_child": "stdlib",
+   "guard_launch": "stdlib",
+   "launch_keys": 33,
+   "launcher_in_child": false,
+   "launcher_in_launch": true,
+   "meta_path_initial": [
+    "_frozen_importlib.BuiltinImporter",
+    "_frozen_importlib.FrozenImporter",
+    "_frozen_importlib_external.PathFinder"
+   ],
+   "module_origin_roots": [
+    "@base/DLLs",
+    "@base/Lib",
+    "@source",
+    "built-in",
+    "stdlib_synthetic_alias:@base/Lib"
+   ],
+   "modules_initial": 36,
+   "modules_post_metadata": 166,
+   "orig_argv": [
+    "@base/python.exe",
+    "-s",
+    "-P",
+    "-B",
+    "-u",
+    "@source/stage1a_worker.py"
+   ],
+   "path_hooks_initial": [
+    "zipimport.zipimporter",
+    "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+   ],
+   "resolution": {
+    "_base_executable": "@base/python.exe",
+    "base_prefix": "@base",
+    "enable_user_site": false,
+    "executable": "@venv/Scripts/python.exe",
+    "prefix": "@venv",
+    "site_loaded": true,
+    "sys_path": [
+     "@base/python312.zip",
+     "@base/DLLs",
+     "@base/Lib",
+     "@base",
+     "@venv",
+     "@venv/Lib/site-packages"
+    ]
+   },
+   "sys_flags": {
+    "state": "present",
+    "values": {
+     "bytes_warning": 0,
+     "debug": 0,
+     "dev_mode": false,
+     "dont_write_bytecode": 1,
+     "hash_randomization": 0,
+     "ignore_environment": 0,
+     "inspect": 0,
+     "int_max_str_digits": 4300,
+     "interactive": 0,
+     "isolated": 0,
+     "no_site": 0,
+     "no_user_site": 1,
+     "optimize": 0,
+     "quiet": 0,
+     "safe_path": true,
+     "utf8_mode": 1,
+     "verbose": 0,
+     "warn_default_encoding": 0
+    }
+   },
+   "torch_imported": false,
+   "venv_pth_files": {
+    "Lib/site-packages/distutils-precedence.pth": {
+     "bytes": 151,
+     "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+    }
+   }
+  },
+  "u02": {
+   "child_keys": 32,
+   "cuda_or_torch_dll": [],
+   "distributions": 33,
+   "distutils_hack_initial": false,
+   "distutils_hack_post_metadata": false,
+   "dll_basenames": [
+    "_bz2.pyd",
+    "_ctypes.pyd",
+    "_hashlib.pyd",
+    "_lzma.pyd",
+    "_socket.pyd",
+    "advapi32.dll",
+    "bcrypt.dll",
+    "bcryptprimitives.dll",
+    "combase.dll",
+    "gdi32.dll",
+    "gdi32full.dll",
+    "imm32.dll",
+    "iphlpapi.dll",
+    "kernel.appcore.dll",
+    "kernel32.dll",
+    "kernelbase.dll",
+    "libcrypto-3.dll",
+    "libffi-8.dll",
+    "msvcp_win.dll",
+    "msvcrt.dll",
+    "ntdll.dll",
+    "ole32.dll",
+    "oleaut32.dll",
+    "python3.dll",
+    "python312.dll",
+    "rpcrt4.dll",
+    "sechost.dll",
+    "select.pyd",
+    "shell32.dll",
+    "ucrtbase.dll",
+    "user32.dll",
+    "vcruntime140.dll",
+    "version.dll",
+    "win32u.dll",
+    "windows.storage.dll",
+    "ws2_32.dll"
+   ],
+   "dll_loads": 37,
+   "dll_roots": [
+    "@base",
+    "@system_root"
+   ],
+   "forbidden_loaded_initial_true": [],
+   "forbidden_loaded_post_true": [],
+   "forbidden_specs": {
+    "flash_attn": {
+     "origin": null,
+     "state": "absent"
+    },
+    "triton": {
+     "origin": null,
+     "state": "absent"
+    },
+    "xformers": {
+     "origin": null,
+     "state": "absent"
+    }
+   },
+   "guard_child": "stdlib",
+   "guard_launch": "stdlib",
+   "launch_keys": 33,
+   "launcher_in_child": false,
+   "launcher_in_launch": true,
+   "meta_path_initial": [
+    "_frozen_importlib.BuiltinImporter",
+    "_frozen_importlib.FrozenImporter",
+    "_frozen_importlib_external.PathFinder"
+   ],
+   "module_origin_roots": [
+    "@base/DLLs",
+    "@base/Lib",
+    "@source",
+    "built-in",
+    "stdlib_synthetic_alias:@base/Lib"
+   ],
+   "modules_initial": 36,
+   "modules_post_metadata": 166,
+   "orig_argv": [
+    "@base/python.exe",
+    "-s",
+    "-P",
+    "-B",
+    "-u",
+    "@source/stage1a_worker.py"
+   ],
+   "path_hooks_initial": [
+    "zipimport.zipimporter",
+    "_frozen_importlib_external.FileFinder.path_hook.<locals>.path_hook_for_FileFinder"
+   ],
+   "resolution": {
+    "_base_executable": "@base/python.exe",
+    "base_prefix": "@base",
+    "enable_user_site": false,
+    "executable": "@venv/Scripts/python.exe",
+    "prefix": "@venv",
+    "site_loaded": true,
+    "sys_path": [
+     "@base/python312.zip",
+     "@base/DLLs",
+     "@base/Lib",
+     "@base",
+     "@venv",
+     "@venv/Lib/site-packages"
+    ]
+   },
+   "sys_flags": {
+    "state": "present",
+    "values": {
+     "bytes_warning": 0,
+     "debug": 0,
+     "dev_mode": false,
+     "dont_write_bytecode": 1,
+     "hash_randomization": 0,
+     "ignore_environment": 0,
+     "inspect": 0,
+     "int_max_str_digits": 4300,
+     "interactive": 0,
+     "isolated": 0,
+     "no_site": 0,
+     "no_user_site": 1,
+     "optimize": 0,
+     "quiet": 0,
+     "safe_path": true,
+     "utf8_mode": 1,
+     "verbose": 0,
+     "warn_default_encoding": 0
+    }
+   },
+   "torch_imported": false,
+   "venv_pth_files": {
+    "Lib/site-packages/distutils-precedence.pth": {
+     "bytes": 151,
+     "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+    }
+   }
+  }
+ }
+}

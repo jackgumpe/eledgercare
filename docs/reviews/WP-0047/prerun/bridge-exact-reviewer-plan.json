@@ -1,0 +1,14 @@
+{
+ "schema": "wp0047-bridge-exact-reference-plan/1",
+ "plan_id": "eld-rd-reviewer-offline-exact-v1",
+ "author": "eld-rd-reviewer",
+ "constructed_offline_illustrative_only": true,
+ "host_or_device_queried": false,
+ "note": "Independent reviewer plan. The late CUDA value is a reviewer-chosen tag (not the author's GPU-Y), so a pass can only come from reading this file.",
+ "bindings": {
+  "CUDA_VISIBLE_DEVICES": {"early": {"op": "exact", "expected": {"state": "present", "value": ""}},
+                           "late": {"op": "exact", "expected": {"state": "present", "value": "GPU-7d1f-reviewer"}}},
+  "SETUPTOOLS_USE_DISTUTILS": {"early": {"op": "exact", "expected": {"state": "present", "value": "stdlib"}},
+                               "late": {"op": "exact", "expected": {"state": "absent"}}}
+ }
+}

@@ -1,0 +1,833 @@
+{
+  "author": "eld-rd-reviewer",
+  "base_site_distributions": {
+    "pip-25.0.1.dist-info": {
+      "name": "pip",
+      "normalized": "pip",
+      "version": "25.0.1"
+    }
+  },
+  "base_site_py": {
+    "bytes": 23891,
+    "rules": {
+      "addpackage_exec_call": true,
+      "addpackage_exec_rule": true,
+      "addpackage_skips_hidden": true,
+      "addsitedir_sorts_pth": true,
+      "getsitepackages_windows_adds_prefix_root": true,
+      "main_calls": [
+        "venv",
+        "addusersitepackages",
+        "addsitepackages",
+        "execsitecustomize",
+        "execusercustomize",
+        "enablerlcompleter"
+      ],
+      "venv_reads_include_system_site_packages": true
+    },
+    "sha256": "f8d58aca8dcbcd193bd8650fb8939b6312e64c6d4a7e5e3f7cc3ca2fb60c2daa"
+  },
+  "customize_search_space": [
+    {
+      "dir": "@base/python312.zip",
+      "exists": false
+    },
+    {
+      "customize_entries": [],
+      "dir": "@base/DLLs",
+      "exists": true,
+      "pth_files": []
+    },
+    {
+      "customize_entries": [],
+      "dir": "@base/Lib",
+      "exists": true,
+      "pth_files": []
+    },
+    {
+      "customize_entries": [],
+      "dir": "@base",
+      "exists": true,
+      "pth_files": []
+    },
+    {
+      "customize_entries": [],
+      "dir": "@venv",
+      "exists": true,
+      "pth_files": []
+    },
+    {
+      "customize_entries": [],
+      "dir": "@venv/Lib/site-packages",
+      "exists": true,
+      "pth_files": [
+        "distutils-precedence.pth"
+      ]
+    }
+  ],
+  "distutils_hack": {
+    "bytes": 6755,
+    "override_py": {
+      "bytes": 44,
+      "sha256": "12efecf8d17a5486780aa774b5b6c0e70b56932d8864f35df1eb7a18bb759b3a",
+      "text": "__import__('_distutils_hack').do_override()\n"
+    },
+    "path": "@venv/Lib/site-packages/_distutils_hack/__init__.py",
+    "rules": {
+      "add_shim": "def add_shim():\n    DISTUTILS_FINDER in sys.meta_path or insert_shim()",
+      "do_override": "def do_override():\n    \"\"\"\n    Ensure that the local copy of distutils is preferred over stdlib.\n\n    See https://github.com/pypa/setuptools/issues/417#issuecomment-392298401\n    for more motivation.\n    \"\"\"\n    if enabled():\n        warn_distutils_present()\n        ensure_local_distutils()",
+      "enabled": "def enabled():\n    \"\"\"\n    Allow selection of distutils by environment variable.\n    \"\"\"\n    which = os.environ.get('SETUPTOOLS_USE_DISTUTILS', 'local')\n    if which == 'stdlib':\n        import warnings\n        warnings.warn(f'Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at {report_url}')\n    return which == 'local'",
+      "functions": [
+        "_remove_shim",
+        "add_shim",
+        "clear_distutils",
+        "do_override",
+        "enabled",
+        "ensure_local_distutils",
+        "insert_shim",
+        "warn_distutils_present"
+      ],
+      "insert_shim": "def insert_shim():\n    sys.meta_path.insert(0, DISTUTILS_FINDER)",
+      "module_scope_imports": [
+        "import os",
+        "import sys"
+      ]
+    },
+    "sha256": "df81e6bcba34ee3e3952f776551fb669143b9490fdd6c4caeb32609f97e985b4"
+  },
+  "distutils_precedence_matches_coordinator_intake": {
+    "bytes": true,
+    "sha256": true
+  },
+  "elapsed_seconds": 8.141,
+  "interpreter_used_for_inspection": {
+    "flags_isolated": 1,
+    "no_site": 1,
+    "version": "3.12.10"
+  },
+  "manifest_sha256": "60d57a282d4e266b3a95a28bcef022ea64fbf4484161f30cfc28af1cb4e006e9",
+  "mode": "read-only; no import/exec of inspected files",
+  "model_revision_witness": {
+    "distinct_revisions": [
+      "0480966938291445591f69f08a13b041c073a96a"
+    ],
+    "matches_pin": true,
+    "metadata_files": 18
+  },
+  "os_passthrough_this_session": {
+    "ComSpec": "C:\\WINDOWS\\system32\\cmd.exe",
+    "NUMBER_OF_PROCESSORS": "12",
+    "OS": "Windows_NT",
+    "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+    "PROCESSOR_ARCHITECTURE": "AMD64",
+    "SystemRoot": "C:\\WINDOWS",
+    "windir": "C:\\WINDOWS"
+  },
+  "pyvenv_cfg": {
+    "bytes": 328,
+    "home_equals_base": true,
+    "keys": [
+      "command",
+      "executable",
+      "home",
+      "include-system-site-packages",
+      "version"
+    ],
+    "matches_coordinator_intake": {
+      "bytes": true,
+      "sha256": true
+    },
+    "sha256": "351dd6985511bbb43411276eec21b5fefbb9b6d73c0b3011612462d91e280655",
+    "symbolic_values": {
+      "command": "@base/python.exe -m venv @venv",
+      "executable": "@base/python.exe",
+      "home": "@base",
+      "include-system-site-packages": "false",
+      "version": "3.12.10"
+    }
+  },
+  "registry_pythonpath": {
+    "HKCU": {
+      "default_entries": [
+        "@base/Lib",
+        "@base/DLLs"
+      ],
+      "exists": true,
+      "subkeys": []
+    },
+    "HKLM": {
+      "exists": false
+    }
+  },
+  "schema": "wp47-claude-static-intake/1",
+  "setuptools_init": {
+    "bytes": 9004,
+    "module_scope_imports": [
+      "from __future__ import annotations",
+      "import functools",
+      "import os",
+      "import sys",
+      "from abc import abstractmethod",
+      "from collections.abc import Mapping",
+      "from typing import TYPE_CHECKING, TypeVar, overload",
+      "import _distutils_hack.override",
+      "from . import logging, monkey",
+      "from .depends import Require",
+      "from .discovery import PackageFinder, PEP420PackageFinder",
+      "from .dist import Distribution"
+    ],
+    "sha256": "eddb9a7016889b1ceb51ad0e821233f25560689d5f230efeb8bdafd7abd8fd21"
+  },
+  "site_dirs": {
+    "base_site_packages_excluded": {
+      "customize_entries": [],
+      "dir": "@base/Lib/site-packages",
+      "exists": true,
+      "pth": [],
+      "pth_files": []
+    },
+    "venv_root": {
+      "customize_entries": [],
+      "dir": "@venv",
+      "exists": true,
+      "pth": [],
+      "pth_files": []
+    },
+    "venv_site_packages": {
+      "customize_entries": [],
+      "dir": "@venv/Lib/site-packages",
+      "exists": true,
+      "pth": [
+        {
+          "bytes": 151,
+          "hidden": false,
+          "lines": [
+            {
+              "ast": {
+                "assignments": {
+                  "enabled": "os.environ.get(var, 'local') == 'local'",
+                  "var": "'SETUPTOOLS_USE_DISTUTILS'"
+                },
+                "calls": [
+                  {
+                    "args": [
+                      "var",
+                      "'local'"
+                    ],
+                    "func": "os.environ.get"
+                  },
+                  {
+                    "args": [],
+                    "func": "__import__('_distutils_hack').add_shim"
+                  },
+                  {
+                    "args": [
+                      "'_distutils_hack'"
+                    ],
+                    "func": "__import__"
+                  }
+                ],
+                "compares": [
+                  "os.environ.get(var, 'local') == 'local'"
+                ],
+                "environ_get_args": [
+                  [
+                    "var",
+                    "'local'"
+                  ]
+                ],
+                "imports": [
+                  "os",
+                  "dynamic:_distutils_hack"
+                ],
+                "parse": "ok",
+                "short_circuit_guards": [
+                  {
+                    "guard": "enabled",
+                    "guarded_call": "__import__('_distutils_hack').add_shim()"
+                  }
+                ],
+                "statements": 4,
+                "unparsed": "import os\nvar = 'SETUPTOOLS_USE_DISTUTILS'\nenabled = os.environ.get(var, 'local') == 'local'\nenabled and __import__('_distutils_hack').add_shim()"
+              },
+              "kind": "exec",
+              "line": 1
+            }
+          ],
+          "path": "@venv/Lib/site-packages/distutils-precedence.pth",
+          "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+        }
+      ],
+      "pth_files": [
+        "distutils-precedence.pth"
+      ]
+    }
+  },
+  "static_pin_summary": {
+    "absent": [],
+    "bytes_mismatch": [],
+    "sha256_match": 65,
+    "sha256_mismatch": [],
+    "skipped": [],
+    "total": 65
+  },
+  "static_pins": {
+    "static.dist.addict": {
+      "bytes_match": true,
+      "path": "@wheelhouse/addict-2.4.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.certifi": {
+      "bytes_match": true,
+      "path": "@wheelhouse/certifi-2025.11.12-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.charset-normalizer": {
+      "bytes_match": true,
+      "path": "@wheelhouse/charset_normalizer-3.4.4-cp312-cp312-win_amd64.whl",
+      "seconds": 0.016,
+      "sha256_match": true
+    },
+    "static.dist.colorama": {
+      "bytes_match": true,
+      "path": "@wheelhouse/colorama-0.4.6-py2.py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.easydict": {
+      "bytes_match": true,
+      "path": "@wheelhouse/easydict-1.13-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.einops": {
+      "bytes_match": true,
+      "path": "@wheelhouse/einops-0.8.2-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.filelock": {
+      "bytes_match": true,
+      "path": "@wheelhouse/filelock-3.20.0-py3-none-any.whl",
+      "seconds": 0.015,
+      "sha256_match": true
+    },
+    "static.dist.fsspec": {
+      "bytes_match": true,
+      "path": "@wheelhouse/fsspec-2025.10.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.huggingface-hub": {
+      "bytes_match": true,
+      "path": "@wheelhouse/huggingface_hub-0.36.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.idna": {
+      "bytes_match": true,
+      "path": "@wheelhouse/idna-3.11-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.jinja2": {
+      "bytes_match": true,
+      "path": "@wheelhouse/jinja2-3.1.6-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.markupsafe": {
+      "bytes_match": true,
+      "path": "@wheelhouse/markupsafe-3.0.3-cp312-cp312-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.mpmath": {
+      "bytes_match": true,
+      "path": "@wheelhouse/mpmath-1.3.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.networkx": {
+      "bytes_match": true,
+      "path": "@wheelhouse/networkx-3.5-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.numpy": {
+      "bytes_match": true,
+      "path": "@wheelhouse/numpy-2.2.6-cp312-cp312-win_amd64.whl",
+      "seconds": 0.032,
+      "sha256_match": true
+    },
+    "static.dist.packaging": {
+      "bytes_match": true,
+      "path": "@wheelhouse/packaging-25.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.pillow": {
+      "bytes_match": true,
+      "path": "@wheelhouse/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.psutil": {
+      "bytes_match": true,
+      "path": "@wheelhouse/psutil-7.1.3-cp37-abi3-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.pypdfium2": {
+      "bytes_match": true,
+      "path": "@wheelhouse/pypdfium2-5.15.2-py3-none-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.pyyaml": {
+      "bytes_match": true,
+      "path": "@wheelhouse/pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.regex": {
+      "bytes_match": true,
+      "path": "@wheelhouse/regex-2025.11.3-cp312-cp312-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.requests": {
+      "bytes_match": true,
+      "path": "@wheelhouse/requests-2.32.5-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.safetensors": {
+      "bytes_match": true,
+      "path": "@wheelhouse/safetensors-0.6.2-cp38-abi3-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.setuptools": {
+      "bytes_match": true,
+      "path": "@wheelhouse/setuptools-80.9.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.sympy": {
+      "bytes_match": true,
+      "path": "@wheelhouse/sympy-1.14.0-py3-none-any.whl",
+      "seconds": 0.016,
+      "sha256_match": true
+    },
+    "static.dist.tokenizers": {
+      "bytes_match": true,
+      "path": "@wheelhouse/tokenizers-0.21.4-cp39-abi3-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.torch": {
+      "bytes_match": true,
+      "path": "@wheelhouse/torch-2.13.0+cu130-cp312-cp312-win_amd64.whl",
+      "seconds": 1.796,
+      "sha256_match": true
+    },
+    "static.dist.torchvision": {
+      "bytes_match": true,
+      "path": "@wheelhouse/torchvision-0.28.0+cu130-cp312-cp312-win_amd64.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.tqdm": {
+      "bytes_match": true,
+      "path": "@wheelhouse/tqdm-4.67.1-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.transformers": {
+      "bytes_match": true,
+      "path": "@wheelhouse/transformers-4.52.1-py3-none-any.whl",
+      "seconds": 0.015,
+      "sha256_match": true
+    },
+    "static.dist.typing-extensions": {
+      "bytes_match": true,
+      "path": "@wheelhouse/typing_extensions-4.15.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.dist.urllib3": {
+      "bytes_match": true,
+      "path": "@wheelhouse/urllib3-2.5.0-py3-none-any.whl",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.input.F01": {
+      "path": "@worktree/evaluation/synthetic/pdfs/F01/SYN-WO-01-v0-clean.pdf",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.input.F07": {
+      "path": "@worktree/evaluation/synthetic/pdfs/F07/SYN-MP-01-v0-clean.pdf",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.local_closure.bindings": {
+      "path": "@worktree/docs/research/WP-0043/bindings.py",
+      "seconds": 0.016,
+      "sha256_match": true
+    },
+    "static.local_closure.capture": {
+      "path": "@worktree/docs/research/WP-0043/capture.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.local_closure.limits": {
+      "path": "@worktree/docs/research/WP-0043/limits.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.local_closure.native_observer": {
+      "path": "@worktree/docs/research/WP-0043/native_observer.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.local_closure.timing": {
+      "path": "@worktree/docs/research/WP-0043/timing.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.local_closure.transfer": {
+      "path": "@worktree/docs/research/WP-0043/transfer.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model._sparse_base_impl.py": {
+      "bytes_match": true,
+      "path": "@model/_sparse_base_impl.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.config.json": {
+      "bytes_match": true,
+      "path": "@model/config.json",
+      "seconds": 0.016,
+      "sha256_match": true
+    },
+    "static.model.configuration_deepseek_v2.py": {
+      "bytes_match": true,
+      "path": "@model/configuration_deepseek_v2.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.conversation.py": {
+      "bytes_match": true,
+      "path": "@model/conversation.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.dash_attention.py": {
+      "bytes_match": true,
+      "path": "@model/dash_attention.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.deepencoder.py": {
+      "bytes_match": true,
+      "path": "@model/deepencoder.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.generation_config.json": {
+      "bytes_match": true,
+      "path": "@model/generation_config.json",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.model-00001-of-00002.safetensors": {
+      "bytes_match": true,
+      "path": "@model/model-00001-of-00002.safetensors",
+      "seconds": 4.594,
+      "sha256_match": true
+    },
+    "static.model.model-00002-of-00002.safetensors": {
+      "bytes_match": true,
+      "path": "@model/model-00002-of-00002.safetensors",
+      "seconds": 1.547,
+      "sha256_match": true
+    },
+    "static.model.model.safetensors.index.json": {
+      "bytes_match": true,
+      "path": "@model/model.safetensors.index.json",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.modeling_deepseekv2.py": {
+      "bytes_match": true,
+      "path": "@model/modeling_deepseekv2.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.modeling_unlimitedocr.py": {
+      "bytes_match": true,
+      "path": "@model/modeling_unlimitedocr.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.packing_patch.py": {
+      "bytes_match": true,
+      "path": "@model/packing_patch.py",
+      "seconds": 0.015,
+      "sha256_match": true
+    },
+    "static.model.sparse_gather_e2e_triton.py": {
+      "bytes_match": true,
+      "path": "@model/sparse_gather_e2e_triton.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.sparse_gather_triton.py": {
+      "bytes_match": true,
+      "path": "@model/sparse_gather_triton.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.special_tokens_map.json": {
+      "bytes_match": true,
+      "path": "@model/special_tokens_map.json",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.tokenizer.json": {
+      "bytes_match": true,
+      "path": "@model/tokenizer.json",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.model.tokenizer_config.json": {
+      "bytes_match": true,
+      "path": "@model/tokenizer_config.json",
+      "seconds": 0.016,
+      "sha256_match": true
+    },
+    "static.python.base_exe": {
+      "path": "@base/python.exe",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.python.venv_launcher": {
+      "path": "@venv/Scripts/python.exe",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.runtime.cudart64_13": {
+      "path": "@venv/Lib/site-packages/torch/lib/cudart64_13.dll",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.runtime.torch_cuda_streams": {
+      "path": "@venv/Lib/site-packages/torch/cuda/streams.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.runtime.torch_docs": {
+      "path": "@venv/Lib/site-packages/torch/_torch_docs.py",
+      "seconds": 0.016,
+      "sha256_match": true
+    },
+    "static.runtime.torch_version": {
+      "path": "@venv/Lib/site-packages/torch/version.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    },
+    "static.runtime.transformers_cache_utils": {
+      "path": "@venv/Lib/site-packages/transformers/cache_utils.py",
+      "seconds": 0.0,
+      "sha256_match": true
+    }
+  },
+  "stdlib_distutils_present": {
+    "Lib/distutils": false
+  },
+  "underscore_pth": {
+    "@base": [],
+    "@venv/Scripts": []
+  },
+  "user_site": {
+    "customize_entries": [],
+    "entry_count": 2,
+    "exists": true,
+    "pth_files": [],
+    "symbol": "<APPDATA>/Python/Python312/site-packages"
+  },
+  "venv_distributions": {
+    "addict-2.4.0.dist-info": {
+      "name": "addict",
+      "normalized": "addict",
+      "version": "2.4.0"
+    },
+    "certifi-2025.11.12.dist-info": {
+      "name": "certifi",
+      "normalized": "certifi",
+      "version": "2025.11.12"
+    },
+    "charset_normalizer-3.4.4.dist-info": {
+      "name": "charset-normalizer",
+      "normalized": "charset-normalizer",
+      "version": "3.4.4"
+    },
+    "colorama-0.4.6.dist-info": {
+      "name": "colorama",
+      "normalized": "colorama",
+      "version": "0.4.6"
+    },
+    "easydict-1.13.dist-info": {
+      "name": "easydict",
+      "normalized": "easydict",
+      "version": "1.13"
+    },
+    "einops-0.8.2.dist-info": {
+      "name": "einops",
+      "normalized": "einops",
+      "version": "0.8.2"
+    },
+    "filelock-3.20.0.dist-info": {
+      "name": "filelock",
+      "normalized": "filelock",
+      "version": "3.20.0"
+    },
+    "fsspec-2025.10.0.dist-info": {
+      "name": "fsspec",
+      "normalized": "fsspec",
+      "version": "2025.10.0"
+    },
+    "huggingface_hub-0.36.0.dist-info": {
+      "name": "huggingface-hub",
+      "normalized": "huggingface-hub",
+      "version": "0.36.0"
+    },
+    "idna-3.11.dist-info": {
+      "name": "idna",
+      "normalized": "idna",
+      "version": "3.11"
+    },
+    "jinja2-3.1.6.dist-info": {
+      "name": "Jinja2",
+      "normalized": "jinja2",
+      "version": "3.1.6"
+    },
+    "markupsafe-3.0.3.dist-info": {
+      "name": "MarkupSafe",
+      "normalized": "markupsafe",
+      "version": "3.0.3"
+    },
+    "mpmath-1.3.0.dist-info": {
+      "name": "mpmath",
+      "normalized": "mpmath",
+      "version": "1.3.0"
+    },
+    "networkx-3.5.dist-info": {
+      "name": "networkx",
+      "normalized": "networkx",
+      "version": "3.5"
+    },
+    "numpy-2.2.6.dist-info": {
+      "name": "numpy",
+      "normalized": "numpy",
+      "version": "2.2.6"
+    },
+    "packaging-25.0.dist-info": {
+      "name": "packaging",
+      "normalized": "packaging",
+      "version": "25.0"
+    },
+    "pillow-13.0.0.dist-info": {
+      "name": "pillow",
+      "normalized": "pillow",
+      "version": "13.0.0"
+    },
+    "pip-25.0.1.dist-info": {
+      "name": "pip",
+      "normalized": "pip",
+      "version": "25.0.1"
+    },
+    "psutil-7.1.3.dist-info": {
+      "name": "psutil",
+      "normalized": "psutil",
+      "version": "7.1.3"
+    },
+    "pypdfium2-5.15.2.dist-info": {
+      "name": "pypdfium2",
+      "normalized": "pypdfium2",
+      "version": "5.15.2"
+    },
+    "pyyaml-6.0.3.dist-info": {
+      "name": "PyYAML",
+      "normalized": "pyyaml",
+      "version": "6.0.3"
+    },
+    "regex-2025.11.3.dist-info": {
+      "name": "regex",
+      "normalized": "regex",
+      "version": "2025.11.3"
+    },
+    "requests-2.32.5.dist-info": {
+      "name": "requests",
+      "normalized": "requests",
+      "version": "2.32.5"
+    },
+    "safetensors-0.6.2.dist-info": {
+      "name": "safetensors",
+      "normalized": "safetensors",
+      "version": "0.6.2"
+    },
+    "setuptools-80.9.0.dist-info": {
+      "name": "setuptools",
+      "normalized": "setuptools",
+      "version": "80.9.0"
+    },
+    "sympy-1.14.0.dist-info": {
+      "name": "sympy",
+      "normalized": "sympy",
+      "version": "1.14.0"
+    },
+    "tokenizers-0.21.4.dist-info": {
+      "name": "tokenizers",
+      "normalized": "tokenizers",
+      "version": "0.21.4"
+    },
+    "torch-2.13.0+cu130.dist-info": {
+      "name": "torch",
+      "normalized": "torch",
+      "version": "2.13.0+cu130"
+    },
+    "torchvision-0.28.0+cu130.dist-info": {
+      "name": "torchvision",
+      "normalized": "torchvision",
+      "version": "0.28.0+cu130"
+    },
+    "tqdm-4.67.1.dist-info": {
+      "name": "tqdm",
+      "normalized": "tqdm",
+      "version": "4.67.1"
+    },
+    "transformers-4.52.1.dist-info": {
+      "name": "transformers",
+      "normalized": "transformers",
+      "version": "4.52.1"
+    },
+    "typing_extensions-4.15.0.dist-info": {
+      "name": "typing_extensions",
+      "normalized": "typing-extensions",
+      "version": "4.15.0"
+    },
+    "urllib3-2.5.0.dist-info": {
+      "name": "urllib3",
+      "normalized": "urllib3",
+      "version": "2.5.0"
+    }
+  },
+  "wheelhouse_wheel_count": 32
+}

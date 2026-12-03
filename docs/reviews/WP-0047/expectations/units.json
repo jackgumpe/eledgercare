@@ -1,0 +1,80 @@
+{
+ "assumptions": {
+  "PATH": "one concrete string without % (A4); proposal C:\\Windows\\System32;C:\\Windows",
+  "c01_argv_options": [
+   "-I",
+   "-s",
+   "-P",
+   "-B",
+   "-u"
+  ],
+  "c02_omission": "the startup receipt carries no sys.flags field",
+  "c03_omitted_member": "rehearsal-payload.bin",
+  "evidence": "the observer emits every raw field of wp47-claude-obs/1; an absent witness yields U (plan.md section 4)",
+  "guard_key": "SETUPTOOLS_USE_DISTUTILS=stdlib in launch and child env"
+ },
+ "author": "eld-rd-reviewer",
+ "frozen_before_exposure": true,
+ "schema": "wp47-claude-unit-records/1",
+ "units": {
+  "c01": {
+   "may_conflicts": [],
+   "must_conflicts": [
+    "cpu.hash_effective::flags.hash_randomization",
+    "cpu.hash_effective::flags.ignore_environment",
+    "cpu.hash_effective::flags.isolated",
+    "cpu.hash_effective::flags.utf8_mode",
+    "cpu.route_rehearsal::interpreter_options"
+   ],
+   "must_missing": [],
+   "verdict": "M"
+  },
+  "c02": {
+   "may_conflicts": [],
+   "must_conflicts": [],
+   "must_missing": [
+    "cpu.hash_effective::flags.bytes_warning",
+    "cpu.hash_effective::flags.debug",
+    "cpu.hash_effective::flags.dev_mode",
+    "cpu.hash_effective::flags.dont_write_bytecode",
+    "cpu.hash_effective::flags.hash_randomization",
+    "cpu.hash_effective::flags.ignore_environment",
+    "cpu.hash_effective::flags.inspect",
+    "cpu.hash_effective::flags.int_max_str_digits",
+    "cpu.hash_effective::flags.interactive",
+    "cpu.hash_effective::flags.isolated",
+    "cpu.hash_effective::flags.no_site",
+    "cpu.hash_effective::flags.no_user_site",
+    "cpu.hash_effective::flags.optimize",
+    "cpu.hash_effective::flags.quiet",
+    "cpu.hash_effective::flags.safe_path",
+    "cpu.hash_effective::flags.utf8_mode",
+    "cpu.hash_effective::flags.verbose",
+    "cpu.hash_effective::flags.warn_default_encoding"
+   ],
+   "verdict": "U"
+  },
+  "c03": {
+   "may_conflicts": [
+    "cpu.original_inventory::inventory.unsealed.rehearsal-payload.bin"
+   ],
+   "must_conflicts": [
+    "cpu.original_inventory::inventory.omit.rehearsal-payload.bin"
+   ],
+   "must_missing": [],
+   "verdict": "M"
+  },
+  "u01": {
+   "may_conflicts": [],
+   "must_conflicts": [],
+   "must_missing": [],
+   "verdict": "P"
+  },
+  "u02": {
+   "may_conflicts": [],
+   "must_conflicts": [],
+   "must_missing": [],
+   "verdict": "P"
+  }
+ }
+}
