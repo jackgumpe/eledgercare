@@ -1689,3 +1689,13 @@ Parent a7a4184062a3cddd90b067ea6bba81a5cfdeb0a5. [Release and scoped gates](docs
 ### WP-0047 disposition
 
 Stage 1a completed at the CPU metadata cut. The independent literal environment binding failed on PATHEXT. Both original scoring predicates and all ten units are preserved. [Reviewed disposition](docs/coordination/WP-0047/disposition.json) · [Independent evidence](docs/reviews/WP-0047/live/results.md) · [Execution receipts](docs/coordination/WP-0047/native-receipts.json).
+
+### WP-0047 publication
+
+| Immutable report | Original publication |
+| --- | --- |
+| [eld-owner-probe](https://github.com/jackgumpe/eledgercare/blob/09a3f5f252bf1dfac7dea9fe113cb030edd3b044/docs/agent-reports/eld-owner-probe/WP-0047/001_2026-11-29_research_eld-owner-probe.md) | 09a3f5f252bf1dfac7dea9fe113cb030edd3b044 |
+| [eld-rd-reviewer](https://github.com/jackgumpe/eledgercare/blob/19bea51b0a02d89ae0627d2c9c35e8559cffc8d6/docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-12-03_review_eld-rd-reviewer.md) | 19bea51b0a02d89ae0627d2c9c35e8559cffc8d6 |
+| [eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/c5d5ca623ef493030209d8333692b674bc934f18/docs/agent-reports/eld-coordinator/WP-0047/003_2026-12-03_verification_eld-coordinator.md) | c5d5ca623ef493030209d8333692b674bc934f18 |
+
+All 218 changed files were downloaded from the public report revision c5d5ca623ef493030209d8333692b674bc934f18. [Byte receipt](docs/coordination/WP-0047/publication-receipt.json)
