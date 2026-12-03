@@ -1,0 +1,217 @@
+{
+  "decision": "Accept the Stage 1a CPU rehearsal, its bounded propagation and custody findings, and the independent measurement of a cross-session mismatch. Withhold joint literal runtime qualification. All native execution ended at the metadata cut.",
+  "scope": "Windows ordinary-user direct base CPython 3.12.10, pinned Q0 venv selected prospectively, five cold units per route with guarded stdlib startup. CPU metadata cut only.",
+  "scheduled": {
+    "routes": 2,
+    "units_per_route": 5,
+    "completed": 10,
+    "timeouts": 0,
+    "retries": 0,
+    "unattempted": 0
+  },
+  "shared_r2_by_route": {
+    "gemini": {
+      "c01": "M",
+      "c02": "U",
+      "c03": "M",
+      "u01": "P",
+      "u02": "P"
+    },
+    "claude": {
+      "c01": "M",
+      "c02": "U",
+      "c03": "M",
+      "u01": "P",
+      "u02": "P"
+    }
+  },
+  "independent_reviewer_own_route": {
+    "c01": {
+      "conflicts": [
+        "cpu.route_rehearsal::interpreter_options",
+        "cpu.hash_effective::flags.hash_randomization",
+        "cpu.hash_effective::flags.ignore_environment",
+        "cpu.hash_effective::flags.isolated",
+        "cpu.hash_effective::flags.utf8_mode",
+        "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+        "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+      ],
+      "missing": [],
+      "verdict": "M"
+    },
+    "c02": {
+      "conflicts": [
+        "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+        "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+      ],
+      "missing": [
+        "cpu.hash_effective::flags.bytes_warning",
+        "cpu.hash_effective::flags.debug",
+        "cpu.hash_effective::flags.dev_mode",
+        "cpu.hash_effective::flags.dont_write_bytecode",
+        "cpu.hash_effective::flags.hash_randomization",
+        "cpu.hash_effective::flags.ignore_environment",
+        "cpu.hash_effective::flags.inspect",
+        "cpu.hash_effective::flags.int_max_str_digits",
+        "cpu.hash_effective::flags.interactive",
+        "cpu.hash_effective::flags.isolated",
+        "cpu.hash_effective::flags.no_site",
+        "cpu.hash_effective::flags.no_user_site",
+        "cpu.hash_effective::flags.optimize",
+        "cpu.hash_effective::flags.quiet",
+        "cpu.hash_effective::flags.safe_path",
+        "cpu.hash_effective::flags.utf8_mode",
+        "cpu.hash_effective::flags.verbose",
+        "cpu.hash_effective::flags.warn_default_encoding"
+      ],
+      "verdict": "M"
+    },
+    "c03": {
+      "conflicts": [
+        "cpu.original_inventory::inventory.omit.rehearsal-payload.bin",
+        "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+        "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+      ],
+      "missing": [],
+      "verdict": "M"
+    },
+    "u01": {
+      "conflicts": [
+        "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+        "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+      ],
+      "missing": [],
+      "verdict": "M"
+    },
+    "u02": {
+      "conflicts": [
+        "cpu.env.os_passthrough_frozen::PATHEXT.child_env",
+        "cpu.env.os_passthrough_frozen::PATHEXT.supervisor_env"
+      ],
+      "missing": [],
+      "verdict": "M"
+    }
+  },
+  "independent_full_record_match_count": 0,
+  "independent_projected_verdict_matches": 2,
+  "independent_comparison_denominator": 5,
+  "independent_distinct_instances": "P",
+  "independent_distinct_original_objects": "P",
+  "independent_route_verdict": "M",
+  "actor_environment": {
+    "native_value": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC",
+    "native_sha256_utf8": "50036ff8f68ed7a3e30dcaa92bbe17a281bd2db333accb5766418e93e4332169",
+    "provenance": "Both live routes, first at recorder entry before preflight; supervisor capture, worker launch environment and worker capture matched. Claude subsequently found the identical machine registry value and no user-level PATHEXT override.",
+    "blind_reference": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+    "reference_sha256_utf8": "a6e17897274808450499132f0802335799834f33795cbeca1c073278b006b650",
+    "reference_source": "Pre-run static intake in the elevated reviewer CLI, independently frozen. The CLI also had that value after the run. Which ancestor supplied the additional entry remains unobserved.",
+    "supervisor_relative": "P. The observer tested equality to the recorder value from which the launch environment was built. All seven values propagated on both routes.",
+    "literal_expected_value": "M. The PATHEXT difference affects the supervisor and child atom in every unit. The other six values agree. No evidence attributes the difference to elevation.",
+    "diagnostic_order": "The first temporal observation is recorder entry. For c02 the independent first conflict is PATHEXT.child_env and first finding is flags.bytes_warning."
+  },
+  "bindings": {
+    "four_hard_bindings_supplied": [
+      "exact versioned observer bytes",
+      "coordinator-owned allowed roots",
+      "actual immutable pyvenv.cfg",
+      "actual venv .pth inventory and guarded startup branch"
+    ],
+    "five_pending_observed": [
+      "direct CPU rehearsal",
+      "protected original membership and direct scorer acquisition",
+      "per-origin stdlib import resolution and prospective CPU metadata",
+      "three actual typed controls",
+      "measured operational ceilings"
+    ],
+    "historical_environment": "The earlier 31-key closed environment and literal PATH rows remained incompatible with this prospective profile. No historical qualification."
+  },
+  "offline_bridge": {
+    "source": "bab0e6a502d501abfa6618017dbc39db3e3e16e2",
+    "evidence": "64bc9894b718b023b097d30c9435e5fa0536fb49",
+    "fixed_entry": "Separate frozen expected endpoints, exact typed equality, missing evidence retained. Historical default false P on a different equally prefixed identifier preserved.",
+    "author_original_finite": [
+      27,
+      27
+    ],
+    "reviewer_historical_challenge": [
+      16,
+      17
+    ],
+    "residual": "XB1g (no predicate supplied) is U versus M under the compared conventions; both fail closed. Historical XB2 has additional missing endpoint diagnostics at r2, leaving 3/4 historical record agreement. The real Stage 2 binding is unobserved."
+  },
+  "limits": [
+    "Cooperative ordinary-user same-machine original custody. Shared live recorder with independently implemented reviewer checks.",
+    "Timing covers the CPU rehearsal only. No stock forward pass, torch import, device, CUDA, private replay, production or Stage 1b run.",
+    "Existing quorum does not establish exact runtime equivalence to historical Q0. No model quality metric.",
+    "One shared live collector can carry common observation errors. Separate processes, originals, static intakes and independent checks do not remove that limitation."
+  ],
+  "next_owner": "eld-owner-probe, proposal only: specify a prospective literal OS-7 reference from the same limited launch context and distinguish fixed vs relational equivalence. A future exact decision and independent freeze are needed before any new runs. WP-0037 stays parked.",
+  "independent_review": {
+    "canonical_report": "docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-12-03_review_eld-rd-reviewer.md",
+    "report_revision": "19bea51b0a02d89ae0627d2c9c35e8559cffc8d6",
+    "comparison_revision": "d0c40a226a57aa84e09ae9153eca46f318c74e66",
+    "comparison_path": "docs/reviews/WP-0047/comparison/comparison.md",
+    "machine_rows": "docs/reviews/WP-0047/comparison/unit-summary.json",
+    "authorship": "Claude Opus 5.5, high requested, independent non-author. Same original authenticated session. Offline comparison only during December closeout."
+  },
+  "post_opening_cross_check": {
+    "route": "Gemini originals, read-only, after independent evidence froze",
+    "reviewer_verdicts": [
+      "M",
+      "M",
+      "M",
+      "M",
+      "M"
+    ],
+    "full_matches": 0,
+    "verdict_matches": 2,
+    "denominator": 5,
+    "additional_role_root_differences": [
+      "entry script path",
+      "coordinator roots-manifest digest"
+    ],
+    "blind_denominator_added": 0,
+    "reclassification": "None. Removing the discrepant atoms explains the verdicts retrospectively. It earns no blind pass."
+  },
+  "secondary_findings": [
+    "15 ordinary-token records represent 11 distinct Python processes per route (1 recorder, 5 supervisors, 5 workers).",
+    "The job counters report additional members. No image enumeration identifies conhost.exe.",
+    "The admitted coarse-before, precise-after birth bracket passed all 20 edges. The coarse-return comparison failed on four author edges and one reviewer edge.",
+    "Machine preflight records govern the base executable size (104952 bytes), launcher size (274424 bytes) and pyvenv.cfg size (328 bytes). The author prose transcribed different values.",
+    "20 SystemExit: 0 error files across both routes accompanied normal worker and supervisor exits."
+  ],
+  "carry_forward": [
+    "Source/fixture-reviewed r2 direct launch and creator witnesses for the amended Windows stdlib profile.",
+    "Observed original membership and protected acquisition within the declared cooperative trust model, including 14 distinct original members per route.",
+    "Frozen control evidence with all conflicts and missing flags, independent reference and raw commitments.",
+    "Offline exact-value XB1 entry with separately frozen endpoints."
+  ],
+  "next_decision": "For a future literal equality claim, bind the expected values before execution from the intended limited launch context. A supervisor-relative propagation claim can be carried separately. A new release is required for any follow-up measurement or later stage.",
+  "closed_utc": "2026-12-03T20:18:33.888772+00:00",
+  "packet": "WP-0047",
+  "coordinator_thread": "01a20a53-eec1-72c1-864c-9f8be8f4aff5",
+  "reservation": "9422408e58d22b26ba4da54c7bd9e2f2a5f8306c",
+  "admission": "502e196191a7815fa154987616996e0459f53af5",
+  "precomparison_freezes": {
+    "author_evidence_and_report": "09a3f5f252bf1dfac7dea9fe113cb030edd3b044",
+    "reviewer_independent_evidence_before_comparison": "1c1b361dcb4bbdb21719f53a770e81ac3febea3c",
+    "admission": "502e196191a7815fa154987616996e0459f53af5",
+    "frozen_utc": "2026-11-29T04:54:20.015328+00:00"
+  },
+  "pre_run_review": "5c804b988a3a6eada966a62d4c9e096956b6a873",
+  "raw_native_receipts": "docs/coordination/WP-0047/native-receipts.json",
+  "preservation": "docs/coordination/WP-0047/preservation.json",
+  "provider_receipts": "docs/coordination/WP-0047/provider-receipts.json",
+  "branches": {
+    "gemini": {
+      "tip": "3d556081c014bc10d8ec5ef00ae9d9d665ba1f02",
+      "report_publication": "09a3f5f252bf1dfac7dea9fe113cb030edd3b044",
+      "report": "docs/agent-reports/eld-owner-probe/WP-0047/001_2026-11-29_research_eld-owner-probe.md"
+    },
+    "claude": {
+      "tip": "19bea51b0a02d89ae0627d2c9c35e8559cffc8d6",
+      "report_publication": "19bea51b0a02d89ae0627d2c9c35e8559cffc8d6",
+      "report": "docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-12-03_review_eld-rd-reviewer.md"
+    }
+  }
+}

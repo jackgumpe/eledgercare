@@ -1685,3 +1685,7 @@ Parent a7a4184062a3cddd90b067ea6bba81a5cfdeb0a5. [Release and scoped gates](docs
 | eld-owner-probe | research/wp-0047-stage1a / w047-gemini | docs/research/WP-0047 | gemini-4-neon-xhigh; xhigh requested | docs/agent-reports/eld-owner-probe/WP-0047/001_2026-11-29_research_eld-owner-probe.md |
 | eld-rd-reviewer | review/wp-0047-stage1a / w047-claude | docs/reviews/WP-0047 | claude-opus-5-5; high requested | docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-12-03_review_eld-rd-reviewer.md |
 | eld-coordinator | coordination/bootstrap / primary | docs/coordination/WP-0047 | existing sole coordinator | docs/agent-reports/eld-coordinator/WP-0047/003_2026-12-03_verification_eld-coordinator.md |
+
+### WP-0047 disposition
+
+Stage 1a completed at the CPU metadata cut. The independent literal environment binding failed on PATHEXT. Both original scoring predicates and all ten units are preserved. [Reviewed disposition](docs/coordination/WP-0047/disposition.json) · [Independent evidence](docs/reviews/WP-0047/live/results.md) · [Execution receipts](docs/coordination/WP-0047/native-receipts.json).

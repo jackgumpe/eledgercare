@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0047 Stage 1a active
+## WP-0047 Stage 1a closed
 
-All ten cold CPU units are complete. Both independent results and Gemini's response are frozen. Claude is assigned the final offline comparison. [Native receipts](docs/coordination/WP-0047/native-receipts.json) and [review continuation](docs/coordination/WP-0047/final-review-continuation.json).
+Both five-unit CPU routes completed. The shared observer matched its five frozen records on each route. Independent fixed-value verification returned M on all five reviewer units because the observed 11-entry PATHEXT matched the machine registry value, while the independent CLI reference also included .CPL. Joint qualification remains held. The exact-value bridge was accepted offline. eld-owner-probe owns a prospective binding proposal only. Stage 1b and WP-0037 remain held. [Disposition](docs/coordination/WP-0047/disposition.json) · [Independent review](docs/agent-reports/eld-rd-reviewer/WP-0047/002_2026-12-03_review_eld-rd-reviewer.md) · [Native receipts](docs/coordination/WP-0047/native-receipts.json)
 
 ## WP-0046 stock OCR Stage 0 closed
 
