@@ -17,7 +17,7 @@ REPO = "jackgumpe/eledgercare"
 BASE = "f5087544066ebc8f7aeb327772b357ade29b065e"
 BRANCHES = ("coordination/bootstrap", "research/wp-0049-fit-depth", "review/wp-0049-fit-depth", "coordination/wp-0049-native-runtime")
 ROLES = ("eld-owner-probe", "eld-rd-reviewer", "eld-coordinator")
-REPORT_SLOTS = {"001": ROLES[0], "002": ROLES[1], "003": ROLES[2]}
+REPORT_SLOTS = {"001": ROLES[0], "002": ROLES[1], "003": ROLES[2], "004": ROLES[1]}
 
 
 def git(*args):
@@ -67,36 +67,20 @@ def verify(head):
         raise ValueError("The packet must preserve the prior authority bytes.")
     reports = [p for p in changed if p.startswith(report_dirs)]
     disposition = json.loads(git("show", head + ":docs/coordination/WP-0049/disposition.json"))
-    required_slots = dict(REPORT_SLOTS)
-    author_status = disposition["canonical_author_report"]["status"]
-    if author_status == "withheld":
-        if disposition["canonical_author_report"]["reason"] != "Authenticated author subscription unavailable at filing":
-            raise ValueError("An absent author report requires a specific recorded disposition")
-        filing = json.loads(git("show", head + ":docs/coordination/WP-0049/author-filing-attempts.json"))
-        source = filing["implementation"]
-        if source != heads[BRANCHES[1]] or len(filing["attempts"]) < 2 or any(t["exit"] == 0 for t in filing["attempts"]):
-            raise ValueError("Unverified author branch or filing exception")
-        git("cat-file", "-e", source + ":docs/research/WP-0049/native.py")
-        git("cat-file", "-e", source + ":docs/research/WP-0049/continuation.py")
-        del required_slots["001"]
-    elif author_status != "published":
-        raise ValueError("Unrecognized author report disposition")
-    late_review = disposition.get("independent_author_report_check")
-    if late_review:
-        if author_status != "published":
-            raise ValueError("A review of a late author filing requires the published original")
-        slot = late_review["report"]
-        if slot not in git("show", head + ":INDEX.md").decode():
-            raise ValueError("Missing ledger reservation for the supplemental independent review")
-        if not slot.startswith("docs/agent-reports/eld-rd-reviewer/WP-0049/004_"):
-            raise ValueError("Unexpected supplemental review slot")
-        publication = git("log", "-1", "--format=%H", head, "--", slot).decode().strip()
-        if publication != late_review["publication"]:
-            raise ValueError("Supplemental review publication differs from the disposition")
-        required_slots["004"] = ROLES[1]
-    if len(reports) != len(required_slots):
+    if disposition["canonical_author_report"]["status"] != "published":
+        raise ValueError("The recovered original author report must be present")
+    additional = disposition["independent_author_report_check"]
+    supplement = additional["report"]
+    if not supplement.startswith("docs/agent-reports/eld-rd-reviewer/WP-0049/004_"):
+        raise ValueError("Unexpected supplemental review slot")
+    if supplement not in git("show", head + ":INDEX.md").decode():
+        raise ValueError("Missing supplemental review reservation")
+    publication = git("log", "-1", "--format=%H", head, "--", supplement).decode().strip()
+    if publication != additional["publication"]:
+        raise ValueError("Supplemental review differs from the disposition")
+    if len(reports) != len(REPORT_SLOTS):
         raise ValueError(f"Unexpected canonical report inventory: {reports}")
-    for number, role in required_slots.items():
+    for number, role in REPORT_SLOTS.items():
         prefix = f"docs/agent-reports/{role}/WP-0049/{number}_"
         if sum(p.startswith(prefix) for p in reports) != 1:
             raise ValueError(f"Missing or duplicate canonical report for {number} and {role}")
