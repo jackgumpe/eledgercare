@@ -1,0 +1,120 @@
+{
+  "candidate": "c016e92c01eecfb17d5fbe5808b7c34591bdae66",
+  "review": "890449e93f6486ad3ce6f1b7f045e985dde1c3a0",
+  "receipt_sha256": "b3f4385058ab2a32862f486e59d927e005d2d3a1085bf24a1f007e4876c12a7d",
+  "A0_sha256": "152d84790729f4cd222ab50a67fbc58e47bdce37b6d7bb634b8d31251e85955a",
+  "eos_observed": 1,
+  "gates": {
+    "G1_stock_repeatable": true,
+    "G2_theta0_sidecar_output_equal": true,
+    "G3_tf_replay_exact_observed_eos": true,
+    "G4_theta0_logits_identical": true
+  },
+  "lm_head_sha256": "462ba7ee67baa4c7045ffd854209e52bf506acb1511a7105576387bd58f473b9",
+  "replay": [
+    {
+      "emitted": 241,
+      "eos_observed": 1,
+      "error": null,
+      "guarded_match": 242,
+      "page": "T1-p0",
+      "pass": true,
+      "raw_match": 242,
+      "steps": 242,
+      "terminal_guarded_win": 1
+    },
+    {
+      "emitted": 222,
+      "eos_observed": 1,
+      "error": null,
+      "guarded_match": 223,
+      "page": "T3-p0",
+      "pass": true,
+      "raw_match": 223,
+      "steps": 223,
+      "terminal_guarded_win": 1
+    }
+  ],
+  "passes": 9,
+  "cold_load_s": 11.579367199999979,
+  "warm_rows": [
+    {
+      "page_id": "T2-p0",
+      "label": "warmup",
+      "warm": false,
+      "status": "ok",
+      "finish_reason": "stop",
+      "n_tokens": 170,
+      "wall_s": 36.60451279999688,
+      "peak_allocated_bytes": 7293321728,
+      "peak_reserved_bytes": 7480541184
+    },
+    {
+      "page_id": "T1-p0",
+      "label": "S1",
+      "warm": true,
+      "status": "ok",
+      "finish_reason": "stop",
+      "n_tokens": 241,
+      "wall_s": 26.235432999994373,
+      "peak_allocated_bytes": 7293326848,
+      "peak_reserved_bytes": 7480541184
+    },
+    {
+      "page_id": "T3-p0",
+      "label": "S1",
+      "warm": true,
+      "status": "ok",
+      "finish_reason": "stop",
+      "n_tokens": 222,
+      "wall_s": 24.05918469998869,
+      "peak_allocated_bytes": 7293326848,
+      "peak_reserved_bytes": 7480541184
+    },
+    {
+      "page_id": "T1-p0",
+      "label": "S2",
+      "warm": true,
+      "status": "ok",
+      "finish_reason": "stop",
+      "n_tokens": 241,
+      "wall_s": 26.27494079997996,
+      "peak_allocated_bytes": 7293326848,
+      "peak_reserved_bytes": 7480541184
+    },
+    {
+      "page_id": "T3-p0",
+      "label": "S2",
+      "warm": true,
+      "status": "ok",
+      "finish_reason": "stop",
+      "n_tokens": 222,
+      "wall_s": 24.216534499981208,
+      "peak_allocated_bytes": 7293326848,
+      "peak_reserved_bytes": 7480541184
+    },
+    {
+      "page_id": "T1-p0",
+      "label": "Z",
+      "warm": true,
+      "status": "ok",
+      "finish_reason": "stop",
+      "n_tokens": 241,
+      "wall_s": 25.81591559998924,
+      "peak_allocated_bytes": 7301797376,
+      "peak_reserved_bytes": 7480541184
+    },
+    {
+      "page_id": "T3-p0",
+      "label": "Z",
+      "warm": true,
+      "status": "ok",
+      "finish_reason": "stop",
+      "n_tokens": 222,
+      "wall_s": 24.247995599987917,
+      "peak_allocated_bytes": 7301797376,
+      "peak_reserved_bytes": 7480541184
+    }
+  ],
+  "decision": "All four prospectively reviewed gates passed on both designated development pages; release the separately scoped conventional stock-depth fit. The earlier cold-smoke 239/242 stays recorded. Its cause is unestablished."
+}
