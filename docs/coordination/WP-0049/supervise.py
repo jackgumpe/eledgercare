@@ -24,6 +24,9 @@ from limited_runner import token_state
 sys.path.insert(0,str(BASE/"docs/research/WP-0043"))
 from limits import device_lock, job, job_member
 
+sys.path.insert(0,str(HERE))
+from resident_identity import observe, same_resident
+
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
@@ -39,7 +42,7 @@ def sample():
     g=smi(["--query-gpu=uuid,memory.used,memory.free,utilization.gpu"])
     if len(g)!=1 or g[0][0]!=UUID:raise ValueError("device identity")
     p=smi(["--query-compute-apps=pid,process_name"])
-    return {"utc":now(),"used_MiB":int(g[0][1]),"free_MiB":int(g[0][2]),"utilization_pct":int(g[0][3]),"contexts":{row[0]:Path(row[1]).name for row in p if len(row)==2}}
+    return {"utc":now(),"used_MiB":int(g[0][1]),"free_MiB":int(g[0][2]),"utilization_pct":int(g[0][3]),"contexts":{row[0]:Path(row[1]).name for row in p if len(row)==2},"identities":{pid:observe(pid,name) for pid,name in p}}
 
 def machine_pathext():
     with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment") as key:
@@ -96,6 +99,11 @@ def run(path):
         env=env_for(directory,gpu)
         report["supervisor_pathext"]=os.environ.get("PATHEXT");report["registry_pathext"]=env["PATHEXT"]
         report["runtime"]=runtime(env,directory)
+        if plan["kind"]=="resident-census":
+            reading=sample()
+            report["passive_device_census"]=reading
+            report["exit"]=0
+            return 0
         if plan["kind"]=="receipt-controls":
             candidate=BASE.parent/"eledgercare-worktrees/w049-native"
             actual=sp.check_output([str(Path(os.environ["ProgramFiles"])/"Git/cmd/git.exe"),"rev-parse","HEAD"],cwd=candidate,text=True,creationflags=sp.CREATE_NO_WINDOW).strip()
@@ -123,8 +131,8 @@ def run(path):
             start=sample();report["initial_device"]=start
             if start["free_MiB"]<lease["start_free_MiB"] or shutil.disk_usage(directory).free<3*GIB:
                 raise RuntimeError("initial headroom")
-            allowed={str(v["pid"]):v["exe"].casefold() for v in lease["observed_contexts"]}
-            if any(allowed.get(pid)!=n.casefold() for pid,n in start["contexts"].items()):
+            allowed={str(v["pid"]):v for v in lease["observed_contexts"]}
+            if any(not same_resident(allowed.get(pid),origin) for pid,origin in start["identities"].items()):
                 raise RuntimeError("unclassified resident device client")
             with (directory/"stdout").open("xb") as o,(directory/"stderr").open("xb") as e,(directory/"telemetry.jsonl").open("x",encoding="utf8") as telemetry:
                 p=sp.Popen(cmd,cwd=cwd,env=env,stdin=sp.DEVNULL,stdout=o,stderr=e,creationflags=sp.CREATE_NO_WINDOW|4)
@@ -136,9 +144,10 @@ def run(path):
                             telemetry.write(json.dumps(reading)+"\n")
                             telemetry.flush()
                             for pid,name in reading["contexts"].items():
-                                if allowed.get(pid)==name.casefold() or job_member(int(pid),handle):
+                                if same_resident(allowed.get(pid),reading["identities"][pid]) or job_member(int(pid),handle):
                                     continue
-                                report["unadmitted_context"]={"utc":reading["utc"],"pid":int(pid),"image":name}
+                                report["offending_sample"]=reading
+                                report["unadmitted_context"]=observe(pid,name,details=True)
                                 raise RuntimeError(f"other compute client encountered: {pid} {name}")
                             if time.time()>expires or time.monotonic()-t>plan["seconds"]:raise TimeoutError("lease ceiling")
                             if reading["free_MiB"]<2048 or shutil.disk_usage(directory).free<2*GIB:raise RuntimeError("remaining memory/disk ceiling")
