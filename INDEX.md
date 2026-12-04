@@ -1699,3 +1699,13 @@ Stage 1a completed at the CPU metadata cut. The independent literal environment 
 | [eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/c5d5ca623ef493030209d8333692b674bc934f18/docs/agent-reports/eld-coordinator/WP-0047/003_2026-12-03_verification_eld-coordinator.md) | c5d5ca623ef493030209d8333692b674bc934f18 |
 
 All 218 changed files were downloaded from the public report revision c5d5ca623ef493030209d8333692b674bc934f18. [Byte receipt](docs/coordination/WP-0047/publication-receipt.json)
+
+## WP-0048 Targeted OCR mathematical manuscripts and independent review
+
+Parent ab87698f28960454c15622015d300e9cb69dc135. [Assignment](docs/coordination/WP-0048/assignment.md).
+
+| Owner | Branch / worktree | Owned area | Provider | Reserved report |
+| --- | --- | --- | --- | --- |
+| eld-owner-probe | research/wp-0048-papers / w048-author | docs/research/WP-0048 | Claude Code claude-opus-5-5, high requested | docs/agent-reports/eld-owner-probe/WP-0048/001_2026-12-04_research_eld-owner-probe.md |
+| eld-rd-reviewer | review/wp-0048-papers / w048-referee | docs/reviews/WP-0048 | fresh agy gemini-4-neon-xhigh, xhigh requested | docs/agent-reports/eld-rd-reviewer/WP-0048/002_2026-12-04_review_eld-rd-reviewer.md |
+| eld-coordinator | coordination/bootstrap / primary | docs/coordination/WP-0048 | existing bound local Codex coordinator | docs/agent-reports/eld-coordinator/WP-0048/003_2026-12-04_verification_eld-coordinator.md |
