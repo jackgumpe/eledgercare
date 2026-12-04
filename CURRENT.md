@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0050 located-field study active
+## WP-0050 located-field study closed
 
-Jack released a six-family local comparison of native stopping, reading at independently marked locations, and field ownership. Claude owns implementation and Gemini owns independent custody and verification. The coordinator releases each serial native unit. [Assignment](docs/coordination/WP-0050/assignment.md)
+Retain original stock. All 48 primary decodes stopped. Repeat corrected zero emitted target literals and introduced zero confirmed wrong-owner assignments. There were zero initially wrong readings at uniquely comparable marked value locations. On 12 assigned fields the governing extractor returned 12 exact for original stock and 11 for the archived fitted checkpoint, unchanged by repeat. The three changed fitted sequences differed only in native box coordinates. The independent recheck adds zero families. [Disposition](docs/coordination/WP-0050/disposition.json) · [Independent scoring](docs/reviews/WP-0050/primary-scoring-summary.md) · [Paired audit](docs/coordination/WP-0050/paired-field-audit.json)
 
 ## WP-0049 empirical pilot closed
 

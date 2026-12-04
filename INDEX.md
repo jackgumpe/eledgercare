@@ -1766,3 +1766,7 @@ Base 597c007f9d54a3dbd41a45d6426b8838542a39fa. [Scientific assignment, release a
 | eld-coordinator | coordination/bootstrap / eledgercare | docs/coordination/WP-0050 | bound coordinator | docs/agent-reports/eld-coordinator/WP-0050/003_2026-12-04_verification_eld-coordinator.md |
 
 w050-native is an isolated detached execution checkout. Claude and Gemini may conduct their pre-outcome CPU assignments after dispatch. Each device unit requires a fresh sole lease.
+
+### WP-0050 disposition
+
+Closed after six distinct families and independent review. The eight-arm recheck selected the first family under the published fallback rule. Original stock retains the reference position. The resource return covers 72 completed native calls and 81 charged slots including one retained zero-call load failure. [Scored results](docs/reviews/WP-0050/primary-scoring-summary.md) · [Coordinator disposition](docs/coordination/WP-0050/disposition.json) · [Resource and integrity return](docs/coordination/WP-0050/resource-return.json).
