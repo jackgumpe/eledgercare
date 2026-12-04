@@ -1754,3 +1754,15 @@ WP-0049 closed after the complete six-arm trial and independent verification. Th
 | [eld-rd-reviewer /004](https://github.com/jackgumpe/eledgercare/blob/aae05403f6b4d31e5702b926e90e4119dd15dd1d/docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md) | aae05403f6b4d31e5702b926e90e4119dd15dd1d |
 
 Downloaded and compared 144 changed public files at 51ffcfe52f78974b75734a16b8ebc4ca057a2b7f. The receipt includes 4 canonical report publications, the explicit author filing status and all four live branch heads. [Public byte receipt](docs/coordination/WP-0049/publication-receipt.json).
+
+## WP-0050 · Native termination, located reading and field ownership
+
+Base 597c007f9d54a3dbd41a45d6426b8838542a39fa. [Scientific assignment, release and caps](docs/coordination/WP-0050/assignment.md).
+
+| Owner | Branch and worktree | Owned area | Provider | Reserved report |
+| --- | --- | --- | --- | --- |
+| eld-owner-probe | research/wp-0050-located-fields / w050-author | docs/research/WP-0050 | Claude Opus 5.5 / high requested | docs/agent-reports/eld-owner-probe/WP-0050/001_2026-12-04_research_eld-owner-probe.md |
+| eld-rd-reviewer | review/wp-0050-located-fields / w050-review | docs/reviews/WP-0050 | Gemini 4 Neon / xhigh requested | docs/agent-reports/eld-rd-reviewer/WP-0050/002_2026-12-04_review_eld-rd-reviewer.md |
+| eld-coordinator | coordination/bootstrap / eledgercare | docs/coordination/WP-0050 | bound coordinator | docs/agent-reports/eld-coordinator/WP-0050/003_2026-12-04_verification_eld-coordinator.md |
+
+w050-native is an isolated detached execution checkout. Claude and Gemini may conduct their pre-outcome CPU assignments after dispatch. Each device unit requires a fresh sole lease.
