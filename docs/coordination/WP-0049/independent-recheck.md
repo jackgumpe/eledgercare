@@ -1,0 +1,5 @@
+# Independent prediction verification
+
+Before any held-out predictions, the coordinator designates the first opaque page in the custodian's previously frozen order for a second, isolated execution after the primary predictions are committed. The role is eld-rd-reviewer. It compares returned token sequences, parsed field decisions and the appropriate duplicate or state checks at each admitted checkpoint. The primary estimate counts the page only once. It must independently score the complete primary schedule from frozen rows even if the second hardware check is unavailable.
+
+The recheck may use up to one development warm-up and six blind page passes, in the same arm schedule admitted for the main study, under its own numbered sole lease. Within the 120-pass and four-hour ceilings, complete the primary scientific arms first. If fewer passes are available, prioritize the two stock-depth checkpoint outputs on the designated page; state which comparisons were executed and which remain unavailable. Keep the first-opened cohort fixed. Timing from this single recheck is separate from the primary per-page timings.
