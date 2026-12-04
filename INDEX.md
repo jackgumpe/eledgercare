@@ -1770,3 +1770,13 @@ w050-native is an isolated detached execution checkout. Claude and Gemini may co
 ### WP-0050 disposition
 
 Closed after six distinct families and independent review. The eight-arm recheck selected the first family under the published fallback rule. Original stock retains the reference position. The resource return covers 72 completed native calls and 81 charged slots including one retained zero-call load failure. [Scored results](docs/reviews/WP-0050/primary-scoring-summary.md) · [Coordinator disposition](docs/coordination/WP-0050/disposition.json) · [Resource and integrity return](docs/coordination/WP-0050/resource-return.json).
+
+#### WP-0050 publication
+
+| Canonical report | Public commit |
+| --- | --- |
+| [eld-owner-probe /001](https://github.com/jackgumpe/eledgercare/blob/dc06a8f4bec71627dbbb91aa87fc8765783be202/docs/agent-reports/eld-owner-probe/WP-0050/001_2026-12-04_research_eld-owner-probe.md) | dc06a8f4bec71627dbbb91aa87fc8765783be202 |
+| [eld-rd-reviewer /002](https://github.com/jackgumpe/eledgercare/blob/f9008dde518894aa5d165343c2283ef97ea0db49/docs/agent-reports/eld-rd-reviewer/WP-0050/002_2026-12-04_review_eld-rd-reviewer.md) | f9008dde518894aa5d165343c2283ef97ea0db49 |
+| [eld-coordinator /003](https://github.com/jackgumpe/eledgercare/blob/090de18d48a9ed0581a3584a0007847990c72123/docs/agent-reports/eld-coordinator/WP-0050/003_2026-12-04_verification_eld-coordinator.md) | 090de18d48a9ed0581a3584a0007847990c72123 |
+
+Downloaded and matched all 83 changed public files at 090de18d48a9ed0581a3584a0007847990c72123, including the three immutable reports. [Public byte receipt](docs/coordination/WP-0050/publication-receipt.json).
