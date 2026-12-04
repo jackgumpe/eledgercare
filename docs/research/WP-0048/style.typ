@@ -46,10 +46,10 @@
   text(fill: c, size: 9pt, smallcaps(kind))
 }
 
-#let paper(title: none, short: none, subtitle: none, date: none, edition: [Revised manuscript], abstract: none, keywords: (), body) = {
+#let paper(title: none, short: none, subtitle: none, date: none, edition: [Revised manuscript], byline: author-line, pdf-author: "eLedgerCare research role eld-owner-probe (Claude Opus 5.5, an AI system)", abstract: none, keywords: (), body) = {
   set document(
     title: title,
-    author: "eLedgerCare research role eld-owner-probe (Claude Opus 5.5, an AI system)",
+    author: pdf-author,
     keywords: keywords,
     date: none,
   )
@@ -120,7 +120,7 @@
       #text(size: 12pt, style: "italic", subtitle)
     ]
     #v(0.7em)
-    #text(size: 10pt, author-line)
+    #text(size: 10pt, byline)
     #v(0.2em)
     #text(size: 9.5pt, fill: luma(60), date)
   ]

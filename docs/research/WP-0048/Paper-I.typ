@@ -186,7 +186,7 @@ The privacy assumption is not decorative. Suppose the duplicate's branches share
   Any observed difference between the stock and duplicate arms on the same input (a token, a committed cache entry, a guard state, a halt) refutes (D1), (D2) or (D3) for that run. It is evidence of nondeterminism or a defect, not of a treatment effect.
 ] <cor-dup>
 
-Determinism must hold for the whole step, not only for the repeated block: a nondeterministic prefill or reduction order in an earlier block breaks the induction at its first step. The duplicate therefore serves two purposes. Its cost relative to the stock arm is the cost of one extra call per selected position, so the repeat-versus-duplicate contrast holds physical computation fixed. And it is an implementation test whose expected outcome is known exactly in advance.
+Determinism must hold for the whole step, not only for the repeated block: a nondeterministic prefill or reduction order in an earlier block breaks the induction at its first step. The duplicate therefore serves two purposes. Its cost relative to the stock arm is the cost of one extra call per selected position, so repeat and duplicate match the number of final-block evaluations at a selected position. Actual free-running document totals can differ if the arms reach different lengths or select different positions. And it is an implementation test whose expected outcome is known exactly in advance.
 
 == Physical calls and cost
 
@@ -234,12 +234,12 @@ A field is a sequence of decisions, and an arm's later decisions are made in tha
 
 == Gold encodings and the field-local event
 
-Let $"dec"$ map a sequence of ordinary tokens to the concatenation of their strings, each of which is nonempty. End of sequence (EOS) and other special tokens have no string and occur in no encoding. Let $e$ denote the closing-delimiter _string_ (for example `</td>`), which may be emitted as several tokens.
+Ordinary tokens have nonempty byte strings, concatenated by $"dec"$. Work in the declared encoding; the delimiter $e$ is a nonempty byte string. EOS, invalid steps and special tokens without declared ordinary output stop an unclosed field as a failure. A decoder state exists after a committed _token_, even when no state exists at the byte ending the opening delimiter. Let $c$ be the suffix already emitted by that token after the opening, possibly empty. The start state is the first real snapshot after that token. No additional decision is needed if the field has also closed inside it.
 
 #definition(title: [Gold encodings, forced linked states and the field-local event])[
-  For a printed label $v$, the set of _gold encodings_ is
-  $ cal(Z) (v) = {zeta in (cal(V) without {"EOS"})^+ : "dec"(zeta) = u e "for some" u "with" nu(u) = v, "and" e "occurs in" "dec"(zeta) "only as its suffix"}. $ <eq-gold>
-  For an arm $r$, a start state $sigma_"start"^r$ (the arm's state just after the field's opening delimiter) and a token sequence $zeta$, the _forced linked states_ are $sigma_1^r = sigma_"start"^r$ and $sigma_(i+1)^r = op("Commit")_r (sigma_i^r, zeta_i)$, where $op("Commit")_r$ performs arm $r$'s full computation at $sigma_i^r$ (including any branches) but commits the token $zeta_i$ together with the selected branch's cache entry and the guard successor $Gamma (g, zeta_i)$. Let $omega_i^r (zeta)$ be the arm's own winner at $sigma_i^r$, or $bot$ if the step is invalid. The _field-local event_ $E^r (v)$ holds if the arm's free-running emission from $sigma_"start"^r$, read until the first step at which its decoding contains $e$, until EOS or until the length cap $T_"rem"$, is an element of $cal(Z) (v)$.
+  For an ordinary token sequence $zeta$, concatenate $c$ and $"dec"(zeta)$. Let $tau_e (c,zeta)$ be the least prefix length, including zero, by which the first occurrence of $e$ is complete; use $infinity$ if it never completes. At a hit, let $u$ be the bytes preceding the first occurrence and $r_"tail"$ the already-emitted bytes after it in the same prefix. Those trailing bytes are retained by the subsequent parse. Let $V_o$ be the ordinary tokens. For fixed carry $c$ define
+  $ cal(Z)_c (v) = { zeta in V_o^*: tau_e (c,zeta)=abs(zeta), nu(u)=v }. $ <eq-gold>
+  Here $u$ is defined at the hit and its bytes must decode to a valid value string under the declared encoding. If $e$ is already complete in $c$, only the empty sequence can qualify. We suppress the fixed subscript $c$ below.   For an arm $r$, a start state $sigma_"start"^r$ (the arm's token-boundary snapshot carrying $c$) and a token sequence $zeta$, the _forced linked states_ are $sigma_1^r = sigma_"start"^r$ and $sigma_(i+1)^r = op("Commit")_r (sigma_i^r, zeta_i)$, where $op("Commit")_r$ performs arm $r$'s full computation at $sigma_i^r$ (including any branches) but commits the token $zeta_i$ together with the selected branch's cache entry and the guard successor $Gamma (g, zeta_i)$. Let $omega_i^r (zeta)$ be the arm's own winner at $sigma_i^r$, or $bot$ only if the step halts (both candidates invalid). A valid rollback uses the stock winner and its stock cache entry. The _field-local event_ $E^r (v)$ holds if the arm's free-running emission from $sigma_"start"^r$, read from carry $c$ until the first closing hit, EOS, failure or the remaining token cap $T_"rem"$, is an element of $cal(Z) (v)$.
 ] <def-forced>
 
 #lemma(title: [Gold encodings are prefix-free])[
@@ -247,7 +247,7 @@ Let $"dec"$ map a sequence of ordinary tokens to the concatenation of their stri
 ] <lem-prefix>
 
 #proof[
-  Let $zeta$ be a proper prefix of $zeta' in cal(Z) (v)$, and suppose $zeta in cal(Z) (v)$. Then $"dec"(zeta)$ ends with $e$, and $"dec"(zeta') = "dec"(zeta) thin w$ with $w$ nonempty because token strings are nonempty. So $e$ occurs in $"dec"(zeta')$ ending before its end, contradicting the suffix-only condition for $zeta'$.
+  If $zeta$ is a proper prefix of $zeta'$ and $zeta in cal(Z)_c (v)$, the first closing hit along $zeta'$ already occurred at $abs(zeta)<abs(zeta')$. This contradicts the defining first-hit equality for $zeta'$. The argument includes the empty prefix.
 ]
 
 #theorem(title: [Linked-state characterisation of the field-local event])[
@@ -255,29 +255,29 @@ Let $"dec"$ map a sequence of ordinary tokens to the concatenation of their stri
 ] <thm-field>
 
 #proof[
-  ($arrow.l.double$) Induction on $i$: while the arm's winners equal $zeta_1, dots, zeta_(i-1)$, free running commits exactly what forcing commits, so the free-running state equals $sigma_i^r$ and its winner is $zeta_i$. No winner is EOS, since EOS occurs in no gold encoding. By the suffix-only condition, no proper prefix of $zeta$ decodes to a string containing $e$, so the reading stops exactly at step $|zeta| <= T_"rem"$, and the emission read so far is $zeta in cal(Z) (v)$. ($arrow.r.double$) If $E^r (v)$ holds, the emission read until the stopping rule is some $zeta in cal(Z) (v)$ of length at most $T_"rem"$, and along it the free-running states are the forced linked states, so the winners are the tokens of $zeta$. Uniqueness: two such sequences are both prefixes of the single emission, so one is a prefix of the other, and @lem-prefix makes them equal.
+  ($arrow.l.double$) Induction on $i$: while the arm's winners equal $zeta_1, dots, zeta_(i-1)$, free running commits exactly what forcing commits, so the free-running state equals $sigma_i^r$ and its winner is $zeta_i$. No required winner is EOS, since EOS occurs in no gold encoding. For an empty encoding the winner tests are vacuous and the carry already determines the local value. By the first-hit condition, no earlier prefix together with the carry has completed $e$, so the local scanner stops exactly at step $|zeta| <= T_"rem"$, and the emission read so far is $zeta in cal(Z) (v)$. ($arrow.r.double$) If $E^r (v)$ holds, the emission read until the stopping rule is some $zeta in cal(Z) (v)$ of length at most $T_"rem"$, and along it the free-running states are the forced linked states, so the winners are the tokens of $zeta$. Uniqueness: two such sequences are both prefixes of the single emission, so one is a prefix of the other, and @lem-prefix makes them equal.
 ]
 
-The characterisation covers four failure modes at once. A gold token outside the allowed support cannot be a winner, so guard exclusion makes $E^r (v)$ fail rather than removing the field. If EOS wins before $e$ is complete, the emission is not a gold encoding. If the cap is reached first, $|zeta| > T_"rem"$. If a step is invalid, $omega_i^r = bot$, and by @thm-commit the arm commits the stock tuple or halts.
+The characterisation covers four failure modes at once. A gold token outside the allowed support cannot be a winner, so guard exclusion makes $E^r (v)$ fail rather than removing the field. If EOS wins before $e$ is complete, the emission is not a gold encoding. If the cap is reached first, $|zeta| > T_"rem"$. If the selected branch is invalid but the stock call is valid, @thm-commit rolls back: $omega_i^r$ is the stock winner, committed with the stock cache entry. Only if both are invalid does the step halt, with $omega_i^r = bot$, which no gold encoding matches.
 
 _Tokenisation and normalisation._ When $|cal(Z) (v)| > 1$, checking only a canonical encoding $zeta^*(v)$ gives a sufficient condition, not a necessary one. Suppose a vocabulary contains both `17` and the pieces `1` and `7`, with canonical encoding (`17`). If at the first position the reader assigns probability $2\/5$ to `17` and $3\/5$ to `1`, and after `1` assigns $9\/10$ to `7`, then the greedy path is (`1`, `7`), which decodes to `17` and is exact, although the canonical first token is not the arg max. A per-token accuracy measured along canonical encodings would report an error where the field is correct. Because $nu$ may be non-injective, $cal(Z) (v)$ also contains the encodings of every normalisation preimage of $v$.
 
-_A single delimiter token._ The worked decoder of @sec-worked uses one delimiter token "|". That analysis agrees with the actual tokenisation whenever (i) the delimiter string is always emitted as one fixed token sequence $(e_1, dots, e_q)$ that no vocabulary token straddles together with value characters, and (ii) $e$ does not occur inside any normalised value string. Then $cal(Z) (v) = {z thin (e_1, dots, e_q) : "dec"(z) = u, nu(u) = v}$, and @thm-field checks $n + q$ forced positions, of which the last $q$ are delimiter tokens. If tokens may straddle the boundary (for example a byte-level token `7<`), $cal(Z) (v)$ contains such merged sequences and @thm-field applies to them verbatim; only the factorisation fails.
+_Boundary examples._ From an empty carry, emit tokens with byte strings `1` and `7|x`. The first hit gives $u="17"$ and residual $"x"$; the field is locally exact although its final token does not end in the delimiter. If the token ending the opening already emitted a trailing `1`, only `7|x` remains. A token containing the entire fragment `>17|x` at the end of the opening can close the field without another call. Conversely, if the closing delimiter is `aa` and the content ends in `a`, the intended join can create an earlier overlapping occurrence; the first hit governs. A delimiter-token factorization is available when the correct raw serialization contains no earlier closing hit, the opening and closing boundaries align with token edges on both sides, and the delimiter has a unique legal tokenization. Otherwise @eq-gold handles split and crossing tokens directly.
 
 == From the field to the document
 
 #proposition(title: [Document-level exactness])[
-  Assume the parser locates each field at a segment that begins just after an opening delimiter, ends at the first subsequent occurrence of $e$, and returns $nu$ of the segment's content. For field $phi$ in arm $r$, $Y_phi = 1$ if and only if (W) the complete emission parses and locates $phi$ at a segment beginning at some state $sigma_"start"^r$, and (L) $E^r (v_phi)$ holds from that state. If the parser is _prefix-local_ (the value it returns for $phi$ depends only on the emission through the end of $phi$'s segment whenever the complete emission parses), then (W) reduces to "the emission parses and the prefix up to $sigma_"start"^r$ places $phi$ there".
+  Assume the parser locates each field at a segment that begins just after an opening delimiter, ends at the first subsequent occurrence of $e$, and returns $nu$ of the segment's content. For field $phi$ in arm $r$, $Y_phi = 1$ if and only if (W) the complete emission parses and locates $phi$ at a segment whose opening determines a real snapshot $sigma_"start"^r$ and carry $c$, and (L) $E^r (v_phi)$ holds from that state. If the parser is _prefix-local_ (the value it returns for $phi$ depends only on the emission through the end of $phi$'s segment whenever the complete emission parses), then (W) reduces to "the emission parses and the prefix up to that snapshot places $phi$ at the specified byte offset".
 ] <prop-doc>
 
 #proof[
-  By the assumption on $Pi$, $Pi(y) = v_phi$ holds exactly when the parse succeeds, locates $phi$ at some segment, and that segment's content $u$, read up to the first $e$, satisfies $nu(u) = v_phi$. The last condition says that the emission from the segment's start, read until $e$ first appears, lies in $cal(Z) (v_phi)$, which is $E^r (v_phi)$. Under prefix-locality, decisions after the segment can affect $Y_phi$ only through whether the whole emission parses.
+  By the assumption on $Pi$, $Pi(y) = v_phi$ holds exactly when the parse succeeds, locates $phi$ at some segment, and that segment's content $u$, read up to the first $e$, satisfies $nu(u) = v_phi$. The last condition says that the minimal token prefix completing the first closing hit, starting from the opening carry, lies in $cal(Z)_c (v_phi)$, which is $E^r (v_phi)$. Under prefix-locality, decisions after the segment can affect $Y_phi$ only through whether the whole emission parses.
 ]
 
 @thm-field decides (L) from the field's own decisions. (W) depends on decisions before the field, which fix its start state and alignment, and on decisions after it, which can make the document unparseable, truncated or misaligned. @sec-twofield constructs a document in which both arms emit field 1 exactly with positive margins at every step, and the committed cache entry changes the first token after the delimiter.
 
 #corollary(title: [Linked stability and the limits of local agreement])[
-  (a) Let the stock arm and an arm $r'$ start field $phi$ from the same state, and let $zeta$ be the stock arm's field-local path with step margins $m_i$. If, for every $i <= |zeta|$, the deciding scores of $r'$ at its own forced linked state $sigma_i^(r')(zeta)$ differ from the stock deciding scores at $sigma_i^"stock" (zeta)$ by less than $m_i \/ 2$ in the maximum norm on a common support, then $r'$ emits the same field-local path $zeta$. (b) Agreement at $i = 1$, or any bound on first-position score differences, implies nothing about $i >= 2$; and agreement on a whole field implies nothing about later fields. After a selected position the arms' final-block caches differ ($kappa^((1)) != kappa^((0))$ in general), so $sigma_i^r != sigma_i^(r')$ even when the tokens agree.
+  (a) Let the stock arm and an arm $r'$ start field $phi$ from the same state and with the same opening carry, and let $zeta$ be the stock arm's field-local path with step margins $m_i$. If, for every $i <= |zeta|$, the deciding scores of $r'$ at its own forced linked state $sigma_i^(r')(zeta)$ differ from the stock deciding scores at $sigma_i^"stock" (zeta)$ by less than $m_i \/ 2$ in the maximum norm on a common support, then $r'$ emits the same field-local path $zeta$. (b) Agreement at $i = 1$, or any bound on first-position score differences, implies nothing about $i >= 2$; and agreement on a whole field implies nothing about later fields. After a selected position the arms' final-block caches differ ($kappa^((1)) != kappa^((0))$ in general), so $sigma_i^r != sigma_i^(r')$ even when the tokens agree.
 ] <cor-linked>
 
 #proof[
@@ -352,7 +352,7 @@ If the repeat reads its token from $h^((1))$ but commits the stock entry $kappa^
 
 = Teacher-forced loss versus the field decision <sec-tf>
 
-Supervised post-training minimises a teacher-forced conditional log loss. For a gold encoding $zeta^* = (zeta_1^*, dots, zeta_n^*) in cal(Z) (v)$, which ends with the delimiter tokens, and with the document prefix forced to its gold serialisation through the field's opening delimiter,
+Supervised post-training minimises a teacher-forced conditional log loss. For a gold encoding $zeta^* = (zeta_1^*, dots, zeta_n^*) in cal(Z) (v)$, which completes the closing delimiter, and with the document prefix forced to its gold serialisation through the field's opening delimiter,
 $ ell_"TF" (theta; phi) = - sum_(i=1)^(n) ln p_theta (zeta_i^* | X, "prefix", zeta_(<i)^*) quad "(nats)", $ <eq-tf>
 where $p_theta$ is the softmax of the _raw_ scores over the full vocabulary and $X$ the page image. The field-local event of @def-forced is a different function of $theta$.
 
@@ -361,7 +361,7 @@ where $p_theta$ is the softmax of the _raw_ scores over the full vocabulary and 
   + If moreover (iv) $cal(Z) (v) = {zeta^*}$, then $E(v)$ holds if and only if $zeta_i^* = op("win")(s_i, cal(A)_i)$ for every $i = 1, dots, n$, where $s_i$ are the deciding scores at the teacher-forced states. This is a condition on arg maxes, not on the value of $ell_"TF"$.
   + If $ell_"TF" (theta; phi) < ln 2$, then $E(v)$ holds; (iv) is not needed.
   + Neither direction of monotonicity holds. $ell_"TF"$ can decrease while $E(v)$ is lost, and $E(v)$ is compatible with $ell_"TF"$ arbitrarily large.
-  Document-level exactness additionally requires condition (W) of @prop-doc.
+  Document-level literal exactness additionally requires condition (W) of @prop-doc. If the endpoint requires a correct post, the predeclared posting gate must also accept the correct literal; an accurate but withheld string is not a correct posting.
 ] <prop-tf>
 
 #proof[
@@ -378,7 +378,7 @@ For selection the proposition is decisive. A checkpoint chosen by validation los
 
 == A shared starting point and quarantined evaluation
 
-Both post-training recipes start from byte-identical copies of the stable checkpoint $theta_0$, verified by hash; $theta_0$ itself is kept unchanged as the untrained reference. The conventional recipe never executes the repeat. It is an ordinary single-pass supervised fine-tune and can be trained independently of, and in parallel with, the depth-aware recipe, because the two share no mutable state. Each recipe reads only training families. Validation families are read only by the selector, after a trajectory's checkpoints are saved. Test families are read by no process until the selected checkpoints, gates, routing rules and analysis plan are frozen and their hashes recorded. The training-compute matching convention and the inference-compute pairing (duplicate against repeat, @sec-design) are declared before training starts.
+Both post-training recipes start from byte-identical copies of the stable checkpoint $theta_0$, verified by hash; $theta_0$ itself is kept unchanged as the untrained reference. The conventional training pass never executes the repeat. It is an ordinary single-pass supervised fine-tune and can be trained independently of, and in parallel with, the depth-aware recipe, because the two share no mutable state. Each recipe reads only training families. Validation families are read only by the selector, after a trajectory's checkpoints are saved. Test families are read by no process until the selected checkpoints, gates, routing rules and analysis plan are frozen and their hashes recorded. The training-compute matching convention and the inference-compute pairing (duplicate against repeat, @sec-design) are declared before training starts.
 
 == The conventional recipe, specified
 
@@ -389,11 +389,11 @@ $ cal(L)_S (theta) = sum_(f in frak(F)_"tr") omega_f 1/(|cal(D)_f|) sum_(D in ca
 The normalisation by $sum_t lambda_t$ keeps long documents, and larger field weights, from changing a family's share of the objective.
 
 #lemma(title: [One pass with importance weights])[
-  Let the $N_"tr"$ training documents be visited once, in a uniformly random order, in minibatches of size $b_"mb"$, and give document $D$ of family $f$ the weight $u_D = N_"tr" omega_f \/ |cal(D)_f|$. Then for each position in the order, $bb(E)[u_D ell_D (theta)] = cal(L)_S (theta)$, so every minibatch mean of $u_D ell_D$ is an unbiased estimate of $cal(L)_S$, and one pass takes $S = ceil(N_"tr" \/ b_"mb")$ steps.
+  Let the $N_"tr"$ training documents be visited once, in a uniformly random order, in minibatches of size $b_"mb"$, and give document $D$ of family $f$ the weight $u_D = N_"tr" omega_f \/ |cal(D)_f|$. For any parameter vector fixed independently of the permutation, at each position in that order, $bb(E)[u_D ell_D (theta)] = cal(L)_S (theta)$, so every minibatch mean of $u_D ell_D$ is an unbiased estimate of $cal(L)_S$, and one pass takes $S = ceil(N_"tr" \/ b_"mb")$ steps.
 ] <lem-onepass>
 
 #proof[
-  Each position of a uniformly random permutation holds a uniformly random document, so $bb(E)[u_D ell_D] = sum_f sum_(D in cal(D)_f) N_"tr"^(-1) (N_"tr" omega_f \/ |cal(D)_f|) ell_D = cal(L)_S$. Linearity extends this to minibatch means.
+  Each position of a uniformly random permutation holds a uniformly random document, so $bb(E)[u_D ell_D] = sum_f sum_(D in cal(D)_f) N_"tr"^(-1) (N_"tr" omega_f \/ |cal(D)_f|) ell_D = cal(L)_S$. Linearity extends this to minibatch means at those fixed parameters. Once an optimizer updates its parameters using earlier documents, its next gradient need not be conditionally unbiased under sampling without replacement. The identity defines the weighting objective; it is not a convergence theorem for reshuffled SGD.
 ]
 
 The weights are all $1$ when $omega_f$ is proportional to $|cal(D)_f|$ (document weighting). Under equal family weights they vary with family size and increase gradient variance. Family-stratified sampling with replacement for a fixed number of steps is also unbiased but is not a single pass. The choice is predeclared and identical in both recipes.
@@ -405,9 +405,9 @@ $ sans(m)_k = beta_1 sans(m)_(k-1) + (1 - beta_1) g_k, quad sans(v)_k = beta_2 s
 $ psi_(k+1) = psi_k - eta_k ( (sans(m)_k \/ (1 - beta_1^k)) / (sqrt(sans(v)_k \/ (1 - beta_2^k)) + epsilon_"adam") + chi psi_k ), $ <eq-adam2>
 with elementwise operations, weight-decay coefficient $chi$, a learning-rate schedule $eta_k$ (linear warm-up then cosine decay) and gradient-norm clipping.
 
-_Selector._ Checkpoints are saved at a predeclared grid $cal(K)$ of $M$ steps. Each trajectory's selected checkpoint maximises the _arm-symmetric_ criterion, the mean of its validation equal-family exact-field rates under the stock arm and under the repeat arm (both free running), with ties going to the earliest step. Applying the same criterion to both recipes removes the asymmetry that would arise if each recipe were selected under a different arm. Selection of each recipe under its own deployment arm is a secondary analysis, reported with that asymmetry disclosed.
+_Selector._ Checkpoints are saved at a predeclared grid $cal(K)$ of $M$ steps. Each trajectory's selected checkpoint maximises the _arm-symmetric_ criterion, the mean of its validation equal-family exact-field rates under the stock arm and under the repeat arm (both free running), with ties going to the earliest step. Applying the same criterion to both recipes removes the asymmetry that would arise if each recipe were selected under a different arm. Save also a deployment checkpoint for each trajectory: $theta_S^"dep"$ maximises stock-only validation exactness and $theta_D^"dep"$ maximises repeat-arm validation exactness, with the same candidate grid and earliest-checkpoint tie rule. These answer which conventional or depth-aware recipe to deploy. In the factorial use the arm-symmetrically selected checkpoints $theta_S,theta_D$ throughout, including the main effect of training at fixed stock inference. Report both sets of means if the selected checkpoints differ, and label the selector. The deployment results can include a selection-procedure effect; the factorial interaction uses identical selectors.
 
-_Deployment._ The selected parameters $theta_S$ are frozen and decoded with the stock arm, the same guards and greedy decoding. Nothing is adapted at test time.
+_Deployment._ The deployment-selected parameters $theta_S^"dep"$ are frozen and decoded with the stock arm, the same guards and greedy decoding. Nothing is adapted at test time.
 
 _Selection optimism._ Let $hat(A)_k$ be the validation estimate of checkpoint $k$'s population criterion $A_k$, each a mean of $n_v$ independent family-level values in $[0, 1]$. Hoeffding's inequality and a union bound give
 $ bb(P)(max_(k in cal(K)) |hat(A)_k - A_k| >= t) <= 2 M exp(-2 n_v t^2). $ <eq-select>
@@ -415,7 +415,7 @@ With $M = 10$, $n_v = 200$ and level $0.05$, $t = 0.1224$. The selected checkpoi
 
 == The depth-aware recipe with controlled capacity
 
-_Forward graph._ The depth-aware recipe uses @eq-ls with one change. At training positions $t in P_"tr" (D)$, defined from the gold target as the value tokens of numeric fields together with the tokens of their closing delimiters (the same positions that the inference rule of @sec-smallest selects), the scores are read from $N(h_t^((1)))$ of @eq-repeat, and later positions attend to $kappa_t^((1))$ instead of $kappa_t^((0))$ in the final block. Everything else is matched: initial checkpoint, trainable subset $psi$, data, weights and document order, optimiser and its hyperparameters, step count, checkpoint grid, random seeds where the framework allows, and the selector.
+_Forward graph._ The depth-aware recipe uses @eq-ls with one change. At training positions $t in P_"tr" (D)$, defined from the gold target as the value tokens of numeric fields together with the tokens of their closing delimiters (the same syntactic rule that deployment applies to its own history; realized positions can differ), the scores are read from $N(h_t^((1)))$ of @eq-repeat, and later positions attend to $kappa_t^((1))$ instead of $kappa_t^((0))$ in the final block. Everything else is matched: initial checkpoint, trainable subset $psi$, data, weights and document order, optimiser and its hyperparameters, step count, checkpoint grid, random seeds where the framework allows, and the selector.
 
 _Loss of sequence parallelism._ In the stock graph every layer-$L$ cache entry is a function of block $L - 1$'s output and is available for all positions at once. In the depth-aware graph, $kappa_t^((1))$ is computed from $h_t^((0)) = B_L (a_t; C_(<t)^L, t, E)$, which depends on the earlier entries of $P_"tr" (D)$. The final block therefore forms a serial chain of length $|P_"tr" (D)|$ within each document, while blocks $1, dots, L-1$ stay parallel.
 
@@ -431,7 +431,7 @@ _Exposure._ The depth-aware objective is still teacher-forced and its positions 
 
 == Cells and contrasts
 
-Let $theta_0$ be the stable checkpoint, $theta_S$ the selected conventional checkpoint and $theta_D$ the selected depth-aware one. Let $r in {0, "dup", 1}$ denote the stock, duplicate and repeat arms. For each cell let $mu(theta, r)$ be the population equal-family exact-field rate on $frak(F)$ (@sec-inference). Every test family is evaluated in all nine cells, so all contrasts below are paired.
+Let $theta_0$ be the stable checkpoint, $theta_S$ the selected conventional checkpoint and $theta_D$ the selected depth-aware one. Let $r in {0, "dup", 1}$ denote the stock, duplicate and repeat arms. For each cell let $mu(theta, r)$ be the population equal-family exact-field rate on $frak(F)$ (@sec-inference). Every test family is evaluated in all nine symmetrically selected factorial cells and in the additional deployment-selected comparisons below. The same family contributes all paired differences.
 
 #figure(
   booktab(
@@ -439,15 +439,15 @@ Let $theta_0$ be the stable checkpoint, $theta_S$ the selected conventional chec
     align: (left, left, left),
     header: ([Contrast], [Definition], [Question answered]),
     [$Delta_"dup" (theta)$], [$mu(theta, "dup") - mu(theta, 0)$], [Implementation check. It is exactly $0$ by @thm-dup.],
-    [$Delta_"rep" (theta)$], [$mu(theta, 1) - mu(theta, "dup")$], [Depth at a fixed checkpoint, physical calls held fixed],
-    [$Delta_"train"$], [$mu(theta_S, 0) - mu(theta_0, 0)$], [Conventional post-training],
+    [$Delta_"rep" (theta)$], [$mu(theta, 1) - mu(theta, "dup")$], [Depth at a fixed checkpoint; calls matched per selected position],
+    [$Delta_"train"$], [$mu(theta_S^"dep", 0) - mu(theta_0, 0)$], [Deployment-selected conventional training],
     [$I_S$], [$Delta_"rep" (theta_S) - Delta_"rep" (theta_0)$], [Does conventional post-training change the value of depth?],
     [$Delta_"obj"$], [$mu(theta_D, 0) - mu(theta_S, 0)$], [Does training with the repeat give weights that help without it?],
     [$I_D$], [$Delta_"rep" (theta_D) - Delta_"rep" (theta_S)$], [Does the training objective change the value of depth?],
-    [$Delta_"recipe"^=$], [$mu(theta_D, 1) - mu(theta_S, "dup")$], [Recipes compared at equal training convention and equal inference calls],
-    [$Delta_"recipe"$], [$mu(theta_D, 1) - mu(theta_S, 0)$], [Deployable recipes; inference cost differs by $n_P$ calls per document],
+    [$Delta_"recipe"^=$], [$mu(theta_D^"dep", 1) - mu(theta_S^"dep", "dup")$], [Deployment-selected recipes; equal calls per selected position],
+    [$Delta_"recipe"$], [$mu(theta_D^"dep", 1) - mu(theta_S^"dep", 0)$], [Deployable recipes; compare actual total calls],
   ),
-  caption: [Contrasts of the $3 times 3$ design. Every row is a fixed linear combination of cell means.],
+  caption: [Factorial and deployment-selected comparisons. Every row is a fixed linear combination of cell means.],
 ) <tab-contrasts>
 
 The two interactions are the architecture-by-training effects. Written out,
@@ -468,7 +468,7 @@ At $alpha = 0.05$ and $m = 400$ families the two-sided half-width is $0.1358$ fo
 
 == What a fixed-checkpoint pilot can and cannot answer <sec-pilot>
 
-The experiment of @sec-smallest runs only $theta_0$. It identifies $Delta_"dup" (theta_0)$ and $Delta_"rep" (theta_0)$ on $frak(F)$ and nothing else in @tab-contrasts. It cannot identify $Delta_"train"$, $I_S$, $Delta_"obj"$, $I_D$ or either recipe contrast, all of which need the conventional checkpoint $theta_S$. Three consequences follow.
+The experiment of @sec-smallest runs only $theta_0$. It identifies $Delta_"dup" (theta_0)$ and $Delta_"rep" (theta_0)$ on $frak(F)$ and nothing else in @tab-contrasts. It cannot identify $Delta_"train"$, $I_S$, $Delta_"obj"$, $I_D$ or either recipe contrast, all of which need a conventionally trained checkpoint ($theta_S$ or $theta_S^"dep"$). Three consequences follow.
 
 - A positive $Delta_"rep" (theta_0)$ does not show that the repeat is worth its inference cost. Conventional post-training might obtain the same gain with no added inference compute ($Delta_"train" >= Delta_"rep" (theta_0)$ is possible) and might absorb it ($I_S < 0$).
 - A null $Delta_"rep" (theta_0)$ does not show that the repeat is useless. The output-fed input lies outside what $B_L$ saw in training at $theta_0$ (@lem-type), and a model trained with the repeat may need it ($Delta_"rep" (theta_D) > 0$).
@@ -501,31 +501,32 @@ is the pooled exact-field change. Abstentions and failures stay in $N$. Coverage
 Families are drawn independently from $frak(F)$. For deterministic arms on fixed checkpoints, a family's outcomes are deterministic functions of the family, so all randomness in the estimators comes from which families are sampled. Sampled family $j$ contributes its number of assigned fields $n_j$ and its difference
 $ D_j = 1/n_j sum_(i in f_j) (Y_i^"T" - Y_i^"C") in [-1, 1], $ <eq-df>
 and the pairs $(n_j, D_j)$ are independent and identically distributed. Three estimands must be kept apart:
-$ Delta_"eq" = bb(E)[D], quad Delta_"pool" = bb(E)[n D] \/ bb(E)[n], quad Delta_w (n_1, dots, n_m) = sum_j w_j mu_D (n_j), quad w_j = n_j \/ sum_k n_k, $ <eq-estimands>
-where $mu_D (n) = bb(E)[D | n_f = n]$. The equal-family mean $overline(D) = m^(-1) sum_j D_j$ estimates $Delta_"eq"$. The pooled change @eq-delta equals $sum_j w_j D_j$; conditional on the sizes it is unbiased for the size-conditional target $Delta_w$, which is random because it depends on the sampled sizes, and it is consistent for the population ratio $Delta_"pool"$. For example, let half of the families have one field with $mu_D (1) = 1\/2$ and half have nine with $mu_D (9) = -1\/2$. Then $Delta_"eq" = 0$ and $Delta_"pool" = -2\/5$, while with $m = 2$ the target $Delta_w$ is $1\/2$, $-2\/5$ or $-1\/2$ with expectation $-1\/5$. The estimand must be predeclared.
+$ Delta_"eq" &= bb(E)[D], quad Delta_"pool" = bb(E)[n D] \/ bb(E)[n], \
+  Delta_w (n_1,dots,n_m) &= sum_j w_j mu_D (n_j), quad w_j = n_j \/ sum_k n_k. $ <eq-estimands>
+where $mu_D (n) = bb(E)[D | n_f = n]$. The equal-family mean $overline(D) = m^(-1) sum_j D_j$ estimates $Delta_"eq"$. The pooled change @eq-delta equals $sum_j w_j D_j$; conditional on the sizes it is unbiased for the size-conditional target $Delta_w$, which is random because it depends on the sampled sizes, and, if $0<bb(E)[n]<infinity$, it is consistent by the law of large numbers for the population ratio $Delta_"pool"$. For example, let half of the families have one field with $mu_D (1) = 1\/2$ and half have nine with $mu_D (9) = -1\/2$. Then $Delta_"eq" = 0$ and $Delta_"pool" = -2\/5$, while with $m = 2$ the target $Delta_w$ is $1\/2$, $-2\/5$ or $-1\/2$ with expectation $-1\/5$. The estimand must be predeclared.
 
 == Confidence statements
 
 #proposition(title: [Hoeffding intervals at the family level])[
   + $bb(P)(|overline(D) - Delta_"eq"| >= t) <= 2 exp(-m t^2 \/ 2)$, so $overline(D) plus.minus t_alpha$ with $t_alpha = sqrt(2 ln(2\/alpha) \/ m)$ is a conservative $1 - alpha$ interval.
   + Conditional on the sizes, $bb(P)(|hat(Delta) - Delta_w| >= t | n_1, dots, n_m) <= 2 exp(-t^2 \/ (2 sum_j w_j^2))$, so unequal sizes act like $m_"eff" = 1 \/ sum_j w_j^2 <= m$ families.
-  + If $n_f <= n_max$ almost surely, then with probability at least $1 - alpha$, $|hat(Delta) - Delta_"pool"| <= (4 n_max \/ overline(n)) sqrt(ln(2\/alpha) \/ (2 m))$, where $overline(n) = m^(-1) sum_j n_j$.
+  + If $1 <= n_f <= n_max$ almost surely, then with probability at least $1 - alpha$, $|hat(Delta) - Delta_"pool"| <= (2 n_max \/ overline(n)) sqrt(ln(2\/alpha) \/ (2 m))$, where $overline(n) = m^(-1) sum_j n_j$.
   Fields within a family may be arbitrarily dependent.
 ] <prop-hoeff>
 
 #proof[
-  Hoeffding's inequality @hoeffding1963 for independent $X_j in [a_j, b_j]$ states $bb(P)(sum_j (X_j - bb(E) X_j) >= s) <= exp(-2 s^2 \/ sum_j (b_j - a_j)^2)$; double it for two sides. (1) Take $X_j = D_j$ with range $2$ and $s = m t$. (2) Given the sizes, the $D_j$ are independent with $bb(E)[D_j | n_j] = mu_D (n_j)$ because the pairs are independent; take $X_j = w_j D_j$ with range $2 w_j$. By Cauchy–Schwarz, $sum_j w_j^2 >= 1\/m$. (3) $hat(Delta) - Delta_"pool" = (m^(-1) sum_j n_j (D_j - Delta_"pool")) \/ overline(n)$. The summands are independent, have mean $bb(E)[n D] - Delta_"pool" bb(E)[n] = 0$, and lie in $[-2 n_max, 2 n_max]$ because $|D_j - Delta_"pool"| <= 2$. Hoeffding's inequality with range $4 n_max$ bounds the numerator. Only independence across families is used.
+  Hoeffding's inequality @hoeffding1963 for independent $X_j in [a_j, b_j]$ states $bb(P)(sum_j (X_j - bb(E) X_j) >= s) <= exp(-2 s^2 \/ sum_j (b_j - a_j)^2)$; double it for two sides. (1) Take $X_j = D_j$ with range $2$ and $s = m t$. (2) Given the sizes, the $D_j$ are independent with $bb(E)[D_j | n_j] = mu_D (n_j)$ because the pairs are independent; take $X_j = w_j D_j$ with range $2 w_j$. By Cauchy–Schwarz, $sum_j w_j^2 >= 1\/m$. (3) $hat(Delta) - Delta_"pool" = (m^(-1) sum_j n_j (D_j - Delta_"pool")) \/ overline(n)$. The summands are independent, have mean $bb(E)[n D] - Delta_"pool" bb(E)[n] = 0$, and lie in $[-n_max (1+Delta_"pool"), n_max (1-Delta_"pool")]$ because $0<n_j<=n_max$ and $D_j in [-1,1]$. At each fixed population ratio this interval has width $2 n_max$. Applying Hoeffding to the numerator proves the stated ratio bound. Only independence across families is used.
 ]
 
 The interval is conservative and wide. At $alpha = 0.05$ the half-width in part 1 is $1.3581$ for $m = 4$ (wider than the whole range, so it says nothing), $0.3507$ for $m = 60$ and $0.1358$ for $m = 400$. A half-width of $0.05$ needs $2952$ families, $0.02$ needs $18 thin 445$ and $0.01$ needs $73 thin 778$. Variance-adaptive intervals can be much narrower when discordance is rare, but they must be predeclared.
 
 _Multiplicity._ For $k$ co-primary contrasts, simultaneous intervals use Bonferroni's correction (level $alpha\/k$ each): at $k = 4$ and $m = 400$ the half-width is $0.1593$, and a half-width of $0.05$ needs $4061$ families. Decisions of the form "contrast $j$ exceeds $delta_"min"$" are tests of $H_(0,j): Delta_j <= delta_"min"$. For a range-$Lambda$ contrast, $p_j = exp(-2 m (overline(D)_j - delta_"min")_+^2 \/ Lambda^2)$ is a valid one-sided $p$-value, because under $H_(0,j)$, $bb(P)(overline(D)_j - delta_"min" >= s) <= bb(P)(overline(D)_j - Delta_j >= s)$. Holm's step-down procedure @holm1979 applied to $p_1, dots, p_k$ controls the familywise error rate of these tests. It is a testing procedure and does not yield simultaneous intervals.
 
-_Direction by the sign test._ When $n_f = 1$, $D_f in {-1, 0, 1}$ and $Delta_"eq" = bb(P)(D_f != 0)(2 varrho - 1)$, where $varrho = bb(P)(D_f = 1 | D_f != 0)$; so $Delta_"eq" > 0$ if and only if $varrho > 1\/2$. Given the number $n_"dis"$ of discordant families, the number $R_+$ of positive ones is binomial with parameters $(n_"dis", varrho)$, and under $varrho <= 1\/2$, $bb(P)(R_+ >= r) <= sum_(k >= r) binom(n_"dis", k) 2^(-n_"dis")$. The exact one-sided sign test is therefore a test of $Delta_"eq" <= 0$, and far more economical than Hoeffding's interval when discordance is rare. For example, $7$ positive of $8$ gives $9\/256$ and $3$ of $4$ gives $5\/16$. When $n_f > 1$ the sign test concerns the sign of the median discordant family, not the mean. If three quarters of discordant families have $D_f = 1\/10$ and one quarter have $D_f = -4\/5$, the mean is $-1\/8$, yet at $n_"dis" = 20$ the one-sided $5%$ test (critical value $15$) rejects in the positive direction with probability $0.6172$.
+_Direction by the sign test._ When $n_f = 1$, $D_f in {-1, 0, 1}$ and $Delta_"eq" = bb(P)(D_f != 0)(2 rho.alt - 1)$, where $rho.alt = bb(P)(D_f = 1 | D_f != 0)$; so $Delta_"eq" > 0$ if and only if $rho.alt > 1\/2$. Given the number $n_"dis"$ of discordant families, the number $R_+$ of positive ones is binomial with parameters $(n_"dis", rho.alt)$, and under $rho.alt <= 1\/2$, $bb(P)(R_+ >= r) <= sum_(k >= r) binom(n_"dis", k) 2^(-n_"dis")$. The exact one-sided sign test is therefore a test of $Delta_"eq" <= 0$, and far more economical than Hoeffding's interval when discordance is rare. For example, $7$ positive of $8$ gives $9\/256$ and $3$ of $4$ gives $5\/16$. When $n_f > 1$ the sign test concerns the sign of the median discordant family, not the mean. If three quarters of discordant families have $D_f = 1\/10$ and one quarter have $D_f = -4\/5$, the mean is $-1\/8$, yet at $n_"dis" = 20$ the one-sided $5%$ test (critical value $15$) rejects in the positive direction with probability $0.6172$.
 
 == Rare harms <sec-rare>
 
-A decision rule must also bound harm, and harm is rare. Let $B_f = bb(1)["family" f "has at least one new critical posting"]$, and let $pi_"new" = bb(E)[B_f]$. The equal-family change in critical rate satisfies $Delta_"crit" <= bb(E)["fraction of new critical postings"] <= pi_"new"$, because repaired critical postings only lower it and a fraction is at most its indicator. The $B_f$ are independent Bernoulli variables, so the exact one-sided Clopper–Pearson upper bound applies. With no events among $m$ families it is $1 - alpha^(1\/m)$. Bounding $pi_"new" <= 0.001$ at one-sided $alpha = 0.05$ therefore needs $2995$ families without a new critical posting. Bounding the signed change in critical rate by Hoeffding's inequality instead would need $2 ln(1\/alpha) \/ 0.001^2 = 5 thin 991 thin 465$ families, which is why the rare-harm bound is stated on $pi_"new"$.
+A decision rule must also bound harm, and harm is rare. Let $B_f = bb(1)["family" f "has at least one new critical posting"]$, and let $pi_"new" = bb(E)[B_f]$. The equal-family change in critical rate satisfies $Delta_"crit" <= bb(E)["fraction of new critical postings"] <= pi_"new"$, because repaired critical postings only lower it and a fraction is at most its indicator. The $B_f$ are independent Bernoulli variables, so the exact one-sided Clopper–Pearson upper bound applies @clopper1934. With no events among $m$ families it is $1 - alpha^(1\/m)$. Bounding $pi_"new" <= 0.001$ at one-sided $alpha = 0.05$ therefore needs $2995$ families without a new critical posting. Bounding the signed change in critical rate by Hoeffding's inequality instead would need $2 ln(1\/alpha) \/ 0.001^2 = 5 thin 991 thin 465$ families, which is why the rare-harm bound is stated on $pi_"new"$.
 
 == A worked accounting example
 
@@ -556,7 +557,7 @@ _Post-selection._ Choosing among $M$ position rules or thresholds by test perfor
 
 = Costs, latency and a decision policy <sec-cost>
 
-_Inference cost_, in device-independent units, is block evaluations per document ($L T$ for stock and $L T + n_P$ for duplicate and repeat), plus bytes of private branch state per selected position. _Latency_ is wall-clock time per page measured prospectively on declared hardware and software, with median and 95th percentile and warm and cold starts reported separately. _Training cost_ is token positions processed times forward and backward block evaluations (about $3 |P_"tr" (D)|$ extra final-block forward-equivalents per document for the depth-aware recipe), with accelerator hours and peak memory measured prospectively, since the serial chain of @sec-train changes both. Training cost is paid once and amortised over deployment volume; inference cost recurs on every page. This paper reports no latency or quality observation.
+_Inference cost_, in device-independent units, is block evaluations per document ($L T_r$ for stock and $L T_r+n_(P,r)$ for duplicate or repeat, where $T_r$ and $n_(P,r)$ are the realized token count and selected-position count of arm $r$; report each arm’s own counts), plus bytes of private branch state per selected position. _Latency_ is wall-clock time per page measured prospectively on declared hardware and software, with median and 95th percentile and warm and cold starts reported separately. _Training cost_ is token positions processed times forward and backward block evaluations (about $3 |P_"tr" (D)|$ extra final-block forward-equivalents per document for the depth-aware recipe), with accelerator hours and peak memory measured prospectively, since the serial chain of @sec-train changes both. Training cost is paid once and amortised over deployment volume; inference cost recurs on every page. This paper reports no latency or quality observation.
 
 A decision rule must weigh conditional benefits against latency and critical postings. A hypothetical rule, whose numbers are placeholders to be fixed before data, adopts a treatment for population $frak(F)$ only if all of the following hold.
 
@@ -574,7 +575,7 @@ _Falsifiers._ Each is evaluated by the predeclared rule at level $alpha$; a poin
 - (F3) The hypothesis that depth-aware training beats conventional post-training at equal inference calls is refuted if the upper bound on $Delta_"recipe"^=$ lies below $delta_"min"$ under the primary matching convention. A hypothesised interaction ($I_S > 0$ or $I_D > 0$) is refuted if its upper bound lies below $0$.
 - (F4) A treatment fails (D3) on measured latency regardless of quality.
 
-A non-positive point estimate is not a refutation. With $m = 100$ families, $10%$ discordance and recoveries making up a share $varrho$ of discordant families, the probability that $R <= G$ is $0.3173$ when $varrho = 0.6$ (so $Delta = +0.02$), $0.2122$ when $varrho = 0.65$, $0.1291$ when $varrho = 0.7$ and $0.0331$ when $varrho = 0.8$ (so $Delta = +0.06$).
+A non-positive point estimate is not a refutation. With $m = 100$ families, $10%$ discordance and recoveries making up a share $rho.alt$ of discordant families, the probability that $R <= G$ is $0.3173$ when $rho.alt = 0.6$ (so $Delta = +0.02$), $0.2122$ when $rho.alt = 0.65$, $0.1291$ when $rho.alt = 0.7$ and $0.0331$ when $rho.alt = 0.8$ (so $Delta = +0.06$).
 
 = What earlier project records do and do not show <sec-evidence>
 
@@ -601,7 +602,7 @@ _Step 1, parity._ Compare the complete emitted sequences of stock and duplicate,
 _Step 2, outcomes._ For stock and repeat, record ungated exactness of the sampled field, the transition table, $R$, $G$, the number $n_"dis" = R + G$ of discordant families, the number of fields whose emitted string changed without a change in correctness, the posting outcomes at a predeclared gate $tau$, and new critical postings.
 
 _Step 3, the predeclared decision rule_ (one-sided level $alpha = 0.05$).
-- Direction: the exact sign test of $varrho <= 1\/2$ on the $n_"dis"$ discordant families, which here tests $Delta_"rep" (theta_0) <= 0$.
+- Direction: the exact sign test of $rho.alt <= 1\/2$ on the $n_"dis"$ discordant families, which here tests $Delta_"rep" (theta_0) <= 0$.
 - Magnitude: $(R - G)\/m$ with its two-sided Hoeffding interval.
 - Harm: the exact upper bound on $pi_"new"$ for the repeat, and the sign test in the harmful direction.
 - Cost: physical calls counted exactly, and latency measured if the run is timed on declared hardware.
@@ -613,12 +614,13 @@ _Readings of the outcome._
 - _$n_"dis" = 0$._ No sampled field changed correctness. Emitted strings may still have changed (from one wrong value to another, or between posting and abstaining) and are reported separately. With confidence $1 - alpha$, $bb(P)(D_f != 0) <= 1 - alpha^(1\/m)$, hence $|Delta_"rep" (theta_0)| <= 1 - alpha^(1\/m)$, which is $0.0295$ at $m = 100$.
 - _The sign test rejects and the harm bound is within $kappa_"max"$._ Evidence of a positive frozen-checkpoint effect on this population and rule. It justifies the training factorial, not deployment.
 - _The sign test does not reject._ No positive evidence. This is not a refutation of a positive effect: even $R <= G$ occurs with probability $0.3173$ when $Delta = +0.02$ at $m = 100$. A benefit of at least $delta_"min"$ is refuted only when the upper confidence bound lies below $delta_"min"$ (F2).
-- _Harm._ A rejection of the harmful-direction sign test, or a harm bound above $kappa_"max"$, is evidence that the repeat harms this population under this rule.
+- _Harm._ A significant excess of regressions in the prespecified harmful direction supports a negative exactness effect. A lower bound above the critical-harm tolerance supports excess critical risk. An upper bound above that tolerance alone leaves safety uncertified.
 
 #v(1em)
 #block(inset: (x: 0em))[
   #set text(size: 9.5pt)
-  #strong[Note on sources.] The project records consulted were a controlled structured-coverage diagnosis (17 November 2026), a one-field feasibility study (26 November 2026), a stock-only score verification (27 November 2026) and a runtime-provenance record (3 December 2026); they were read, not rerun. Every constructed number is reproduced by the accompanying script `finite-checks.py` in exact rational arithmetic, using only the Python standard library. No model, OCR engine, accelerator or document was executed for this paper, and none of its examples is a measurement. An earlier internal edition treated related mechanisms; it is an antecedent only, and no argument here depends on it.
+  #strong[Note on sources.] The manuscript base was #link("https://github.com/jackgumpe/eledgercare/commit/ab87698f28960454c15622015d300e9cb69dc135")[ab87698f28960454c15622015d300e9cb69dc135], and the manuscript assignment was #link("https://github.com/jackgumpe/eledgercare/commit/b592da6f9abcffdfd7645c5f3c07e5cccef1e2a2")[b592da6f9abcffdfd7645c5f3c07e5cccef1e2a2]. The coordinator edited the typesetting and clarified the harm decision and the scope of the fixed-parameter weighting identity. The project records consulted were a controlled structured-coverage diagnosis (17 November 2026), a one-field feasibility study (26 November 2026), a stock-only score verification (27 November 2026) and a runtime-provenance record (3 December 2026); they were read, not rerun. Every constructed number is reproduced by the accompanying script `finite-checks.py` in exact rational arithmetic, using only the Python standard library. No model, OCR engine, accelerator or document was executed for this paper, and none of its examples is a measurement. An earlier internal edition treated related mechanisms; it is an antecedent only, and no argument here depends on it.
 ]
 
+#set text(size: 10pt)
 #bibliography("refs.bib", title: [References], style: "ieee")
