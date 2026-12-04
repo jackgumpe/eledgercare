@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0049 empirical pilot active
+
+Jack released the native stock-depth supervised fit and the separately qualified final-block repeat comparison. Claude owns implementation and Gemini owns independent custody and verification. Device use requires a current, candidate-specific sole lease. [Assignment](docs/coordination/WP-0049/assignment.md)
+
 ## WP-0048 theory papers closed
 
 The two mathematical papers, author response and independent AI referee decisions are public. [Paper I](docs/research/WP-0048/Paper-I.pdf) · [Paper II](docs/research/WP-0048/Paper-II.pdf) · [Referee report](docs/reviews/WP-0048/Referee-report.pdf) · [Disposition](docs/coordination/WP-0048/disposition.json). Empirical work requires a separate release.

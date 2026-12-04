@@ -1725,3 +1725,13 @@ The revised standalone papers were returned to the same non-author for exact-edi
 | [eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/233da0f0dfa4b209d0b47eb07a0457cc2c2f8ca0/docs/agent-reports/eld-coordinator/WP-0048/003_2026-12-04_verification_eld-coordinator.md) | 233da0f0dfa4b209d0b47eb07a0457cc2c2f8ca0 |
 
 Both papers, the referee report and all 44 changed files at report revision 233da0f0dfa4b209d0b47eb07a0457cc2c2f8ca0 were downloaded from their immutable public URLs and compared to Git. [Byte receipt](docs/coordination/WP-0048/publication-receipt.json).
+
+## WP-0049 · Native supervised fit and final-block depth pilot
+
+Parent f5087544066ebc8f7aeb327772b357ade29b065e. [Assignment and resource bounds](docs/coordination/WP-0049/assignment.md).
+
+| Owner | Branch / worktree | Owned area | Provider | Reserved report |
+| --- | --- | --- | --- | --- |
+| eld-owner-probe | research/wp-0049-fit-depth / w049-author | docs/research/WP-0049 | fresh Claude Opus 5.5, high requested | docs/agent-reports/eld-owner-probe/WP-0049/001_2026-12-04_research_eld-owner-probe.md |
+| eld-rd-reviewer | review/wp-0049-fit-depth / w049-review | docs/reviews/WP-0049 | fresh Gemini 4 Neon, xhigh requested | docs/agent-reports/eld-rd-reviewer/WP-0049/002_2026-12-04_review_eld-rd-reviewer.md |
+| eld-coordinator | coordination/bootstrap / eledgercare | docs/coordination/WP-0049 | existing bound coordinator | docs/agent-reports/eld-coordinator/WP-0049/003_2026-12-04_verification_eld-coordinator.md |
