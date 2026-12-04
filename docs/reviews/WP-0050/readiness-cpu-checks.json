@@ -1,0 +1,339 @@
+{
+  "schema": "wp50-readiness-cpu-checks/1",
+  "reviewer_freeze_commit": "5e9272788d20163b94c542e9ededb5c71be5ade3",
+  "author_candidate_commit": "6ad9c0d1eba8a40d7b0951054eb52c4eba640068",
+  "coordinator_release_commit": "e361bcf014361a9c968ea51cd58ba90bb00176e1",
+  "git_and_deliveries": {
+    "author_commit": "6ad9c0d1eba8a40d7b0951054eb52c4eba640068",
+    "coord_commit": "e361bcf014361a9c968ea51cd58ba90bb00176e1",
+    "delivered_author_matches_git_blobs": {
+      "count": 6,
+      "all_exact": true,
+      "mismatches": []
+    },
+    "delivered_coord_matches_git_blobs": {
+      "count": 20,
+      "all_exact": true,
+      "mismatches": []
+    },
+    "w050_native_head_exact": true,
+    "w050_native_clean": true,
+    "w050_native_wp50_tree_exact": true,
+    "w050_native_wp49_tree_exact": true,
+    "w050_native_matches_delivered_bytes": true,
+    "wp49_supervisor_blob_matches_frozen_runtime": true
+  },
+  "isolated_author_cpu": {
+    "author_unittest_exit": 0,
+    "author_unittest_summary": [
+      "Ran 16 tests in 0.918s",
+      "",
+      "OK"
+    ],
+    "author_selftest_exit": 0,
+    "author_selftest_controls_all_pass": true,
+    "author_selftest_count": 13,
+    "runner_verify_qual01_exit": 0,
+    "runner_verify_qual01_result": {
+      "ok": true,
+      "plan_digest": "acf2aca71612f07836574498e2b3beb7f6688cd850558d1aec490d15e0507fe2",
+      "ledger_used": 0
+    },
+    "outer_plan_all_pins_match": true,
+    "outer_plan_pins_count": 9,
+    "outer_plan_candidate_matches": true,
+    "outer_plan_passes_and_wall": {
+      "passes": 9,
+      "seconds": 2250
+    },
+    "cand_plan_cap_and_selector": {
+      "max_new_tokens": 1536,
+      "expected_cap": 1536,
+      "selector": "field-v1",
+      "max_selected": 96
+    },
+    "fitted_adapter_bytes_and_sha_exact": true,
+    "dev_T1_p0_anchor_token_sha_matches": true,
+    "q0_venv_sys_executable_matches_env_ok": true,
+    "base_18_objects_sizes_match": true,
+    "base_16_nonweight_objects_sha_match": true
+  },
+  "exposed_dev_real_parsing": {
+    "qualify-depth-01": {
+      "present": true,
+      "reviewer_parse_stats": {
+        "rows_total": 10,
+        "rows_non_empty_text": 10,
+        "all_valid_boxes_in_0_999": true,
+        "total_valid_blocks_rev": 79,
+        "total_invalid_blocks_rev": 0,
+        "total_absent_blocks_rev": 0,
+        "total_html_tables_rev": 10,
+        "v1_1_wrapper_identity_assertions_passed": 10,
+        "wp49_v1_1_posted_fields": 20,
+        "total_fields_checked": 20
+      },
+      "author_parse_stats": {
+        "present": true,
+        "total_elements": 79,
+        "total_boxed": 79,
+        "total_table_elements": 10,
+        "posted_fields": 20,
+        "checked_fields": 20
+      },
+      "reviewer_vs_author_posted_values_hash_equal": true,
+      "audit_traces_pass_by_page": {
+        "T1-p0": true,
+        "T3-p0": true
+      }
+    },
+    "qualify-fitted-depth-01": {
+      "present": true,
+      "reviewer_parse_stats": {
+        "rows_total": 9,
+        "rows_non_empty_text": 9,
+        "all_valid_boxes_in_0_999": true,
+        "total_valid_blocks_rev": 100,
+        "total_invalid_blocks_rev": 0,
+        "total_absent_blocks_rev": 0,
+        "total_html_tables_rev": 2,
+        "v1_1_wrapper_identity_assertions_passed": 9,
+        "wp49_v1_1_posted_fields": 18,
+        "total_fields_checked": 18
+      },
+      "author_parse_stats": {
+        "present": true,
+        "total_elements": 100,
+        "total_boxed": 100,
+        "total_table_elements": 2,
+        "posted_fields": 18,
+        "checked_fields": 18
+      },
+      "reviewer_vs_author_posted_values_hash_equal": true,
+      "audit_traces_pass_by_page": {
+        "T1-p0": true,
+        "T3-p0": true
+      }
+    }
+  },
+  "discrepancies_and_edges": {
+    "D1_runner_resume_build_plan_crash": {
+      "reproduced": true,
+      "error": "AttributeError: 'NoneType' object has no attribute 'get'"
+    },
+    "D2a_artificial_correction_from_vertical_table_flattening": {
+      "author": {
+        "table_located_cls": "wrong",
+        "table_reading_is_other_label": true,
+        "corrected_misread_unique": true
+      },
+      "reviewer": {
+        "table_located_status": "merged_multi_item",
+        "table_e2e_outcome": "C_UNION",
+        "corrected_misread_same_location": false
+      }
+    },
+    "D2b_artificial_correction_from_low_precision_drifted_box": {
+      "author": {
+        "drifted_located_cls": "wrong",
+        "corrected_misread_unique": true
+      },
+      "reviewer": {
+        "drifted_located_status": "merged_multi_item",
+        "corrected_misread_same_location": false
+      }
+    },
+    "D3_recheck_p2_distractor_wrong_owner_gap": {
+      "author_selected": {
+        "page_id": "p1",
+        "priority": 4,
+        "reason": "first_family"
+      },
+      "reviewer_selected": {
+        "selected_page_id": "p2",
+        "priority_rank": 2,
+        "priority_code": "P2_newly_wrong_owner_selected_bind"
+      }
+    },
+    "D4_union_strict_and_bbox_tag_split": {
+      "author": {
+        "union_region_strict": [
+          "own_value",
+          true
+        ],
+        "bbox_located_cls_vs_e2e_region": [
+          "exact",
+          "nonspatial"
+        ]
+      },
+      "reviewer_3item_union": [
+        "union_multi_item_includes_target",
+        "C_UNION"
+      ]
+    },
+    "D5_parity_controls_comparison": {
+      "capped_exact_match": {
+        "runner_unit_gates_D0": false,
+        "coord_audit_traces_pass": true,
+        "reviewer_parity_admissible": true
+      },
+      "tampered_dup_finish_calls_rollbacks": {
+        "author_located_parity": {
+          "observe_whole_output_equals_stock": true,
+          "observe_selected": 4,
+          "duplicate_whole_output_equals_stock": true,
+          "duplicate_trace_equals_observe": true,
+          "duplicate_branch_equal_all": true
+        },
+        "coord_audit_traces_pass": false,
+        "reviewer_parity_passed": false
+      },
+      "zero_selected_opportunities": {
+        "coord_audit_traces_pass": false,
+        "reviewer_parity_admissible": false
+      },
+      "lawful_repeat_rollback_control_coupling": {
+        "coord_audit_traces_controls_pass": false,
+        "coord_audit_single_commit_and_alias": false
+      }
+    },
+    "D6_stacked_kpi_selector_divergence_prospective": {
+      "author_v2": {
+        "ref": [
+          "X",
+          "distractor"
+        ],
+        "amt": [
+          "C",
+          "own_value"
+        ]
+      },
+      "reviewer_v1_1": {
+        "ref": [
+          "C",
+          "C_CELL"
+        ],
+        "amt": [
+          "C",
+          "C_CELL"
+        ]
+      }
+    },
+    "D7_recheck_choice_key_mismatch": {
+      "rejected_only_selected_page_id": true,
+      "error": "ValueError: recheck page differs from the frozen choice"
+    },
+    "edge_matrix": {
+      "E1_stop_omitted_content": {
+        "author": {
+          "term": "stop",
+          "covered_total": 4,
+          "items": 9
+        },
+        "reviewer": {
+          "termination": "clean_native_stop",
+          "clean_stop_omitted_flag": true,
+          "omitted_count": 5
+        }
+      },
+      "E2_cap_only_prefix": {
+        "author": {
+          "auth": [
+            "F",
+            "F"
+          ],
+          "prefix": [
+            "exact",
+            "truncated_prefix"
+          ]
+        },
+        "reviewer": {
+          "auth": [
+            "Fl",
+            "Fl"
+          ],
+          "prefix": [
+            "L_EXACT",
+            "L_WRONG"
+          ]
+        }
+      },
+      "E3_repeated_shared_equal": {
+        "author": {
+          "dup_eq_ref": [
+            "exact",
+            false
+          ],
+          "shared_amt": "A"
+        },
+        "reviewer": {
+          "dup_eq_ref": "ambiguous_spatial_tie",
+          "shared_amt": "X"
+        }
+      },
+      "E4_wrong_owner_matching_literal": {
+        "author": [
+          "C",
+          "distractor",
+          false
+        ],
+        "reviewer": [
+          "C",
+          "X_WRONG_OWNER_SAME_LITERAL",
+          "wrong_owner_distractor"
+        ]
+      },
+      "E5_lost_added_markers": {
+        "author": {
+          "ref_cls": "missing_unboxed",
+          "unaligned": 1
+        },
+        "reviewer": {
+          "ref_loc": "omitted_or_unlocated",
+          "ref_e2e": "C_UNPROVENANCED",
+          "invalid_boxes": 1,
+          "spurious_valid_blocks": 1
+        }
+      },
+      "E6_error_halted": {
+        "author": {
+          "err": "F",
+          "halted": "F"
+        },
+        "reviewer": {
+          "err": "Fl",
+          "halted": "Fl"
+        }
+      }
+    }
+  },
+  "sealed_oracle_recheck": {
+    "oracle_full_passed": true,
+    "oracle_intrinsic_passed": true,
+    "live_freeze_sha_matches_committed": true,
+    "live_freeze_sha": "67e4982e110003be56a3d59756b47f03a1cbe71af5aba9a83c0c9ef8242c679f",
+    "pages_json_sha_matches_first_freezes": true,
+    "truth_json_sha_matches_first_freezes": true,
+    "whole_result_sha_matches_coord_mark_verification": true,
+    "image_verified_regions": 227,
+    "overlap_pairs": 0,
+    "undeclared_ink_pixels": 0,
+    "author_located_truth_compatibility": {
+      "structural_ok": true,
+      "structural_error_codes": [],
+      "heuristic_raster_ok": false,
+      "heuristic_raster_error_codes": [
+        "clipped_component",
+        "undeclared_ink_component"
+      ],
+      "heuristic_raster_pages_with_err": 6
+    }
+  },
+  "redaction_audit": {
+    "protected_literals_checked": 194,
+    "non_hash_string_leaves_scanned": 283,
+    "leaks_found": 0,
+    "currency_symbol_found": false,
+    "passed": true
+  }
+}
