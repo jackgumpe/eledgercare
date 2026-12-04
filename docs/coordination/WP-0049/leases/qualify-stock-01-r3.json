@@ -1,0 +1,327 @@
+{
+  "owner": "eld-coordinator",
+  "session": "01a20a53-eec1-72c1-864c-9f8be8f4aff5",
+  "utc": "2026-12-04T11:05:20.224241+00:00",
+  "unit": "qualify-stock-01-r3",
+  "plan_sha256": "466724bd7f07ebe23141a4c245f972a76bd583c659cc83f3d0ea036d51273907",
+  "review_commit": "890449e93f6486ad3ce6f1b7f045e985dde1c3a0",
+  "review_path": "docs/reviews/WP-0049/operational-readiness.md",
+  "review_sha256": "a683b0a7b5b5d17b076ef1bcd31f90c8d23419ce0404bd047957b0669916cc7b",
+  "reservation": "424e295074ca149b2898b214366769f0444343a4",
+  "supervisor_tree": "1514b3af3da5f104f8e4cbd0bffd3330e9ac7ae9",
+  "worktree_commit": "c016e92c01eecfb17d5fbe5808b7c34591bdae66",
+  "uuid": "GPU-9d2642d1-db40-49ad-1a0e-0fb10f9c857d",
+  "driver": "621.01",
+  "start_free_MiB": 11264,
+  "observed_free_MiB": 14520,
+  "host_commit_GiB": 18,
+  "expires_utc": "2026-12-04T11:36:50.224241+00:00",
+  "prior_active_seconds": 113.23399999996764,
+  "resident_executables": [
+    "CrossDeviceResume.exe",
+    "DevHub.exe",
+    "Docker Desktop.exe",
+    "ProtonDrive.exe",
+    "SearchHost.exe",
+    "ShellExperienceHost.exe",
+    "ShellHost.exe",
+    "StartMenuExperienceHost.exe",
+    "TextInputHost.exe",
+    "chrome.exe",
+    "copilotapp.exe",
+    "copilotapphost.exe",
+    "devenv.exe",
+    "dwm.exe",
+    "explorer.exe",
+    "msedge.exe",
+    "msedgewebview2.exe",
+    "steam.exe",
+    "steamwebhelper.exe"
+  ],
+  "observed_contexts": [
+    {
+      "pid": 1636,
+      "exe": "dwm.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 8628,
+      "exe": "explorer.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 8908,
+      "exe": "CrossDeviceResume.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 5812,
+      "exe": "SearchHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 5904,
+      "exe": "StartMenuExperienceHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 11060,
+      "exe": "msedgewebview2.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 12760,
+      "exe": "TextInputHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 12036,
+      "exe": "steamwebhelper.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 14984,
+      "exe": "ProtonDrive.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 16164,
+      "exe": "chrome.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 7224,
+      "exe": "steam.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 20060,
+      "exe": "chrome.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 6400,
+      "exe": "ShellExperienceHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 20568,
+      "exe": "msedge.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 15292,
+      "exe": "copilotapp.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 14952,
+      "exe": "copilotapphost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 3712,
+      "exe": "msedge.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 8940,
+      "exe": "ShellHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 21840,
+      "exe": "explorer.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 15456,
+      "exe": "devenv.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 9272,
+      "exe": "DevHub.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 22532,
+      "exe": "msedgewebview2.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 24796,
+      "exe": "Docker Desktop.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 4544,
+      "exe": "msedgewebview2.exe",
+      "type": "C+G"
+    }
+  ],
+  "resource_scope": "Cooperative sole ML workload while desktop WDDM clients remain. The job additionally acquires the same product device lock and checks device, disk, time and new clients.",
+  "plan": {
+    "kind": "gpu",
+    "operator": "author",
+    "purpose": "qualify-stock",
+    "seconds": 1800,
+    "cwd": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native",
+    "argv": [
+      "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+      "-B",
+      "-s",
+      "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+      "launch",
+      "qualify-stock",
+      "--attempt",
+      "1"
+    ],
+    "worktree_commit": "c016e92c01eecfb17d5fbe5808b7c34591bdae66",
+    "author_phase": "qualify-stock",
+    "author_plan_sha256": "fd06473747539a13915b2b9b1fe8e0673e8a02efc825225b02d3c08d6cc27f0b",
+    "author_plan": {
+      "args": {},
+      "argv": [
+        "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+        "-B",
+        "-s",
+        "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "launch",
+        "qualify-stock",
+        "--attempt",
+        "1"
+      ],
+      "attempt": 1,
+      "candidate_tree": "76ac5eaf5ab034eaad7660f1f9b25ac408dc05c1",
+      "cwd": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native",
+      "inputs": {
+        "manifest_sha256": "42da52277653dde069838d55ed7791cf69ffc34e2ce15acf3f0f9da696f37ae5"
+      },
+      "kwargs": {
+        "base_size": 1024,
+        "crop_mode": false,
+        "dash_topm": 16,
+        "eval_mode": false,
+        "image_size": 640,
+        "max_crops": 16,
+        "max_length": 131072,
+        "max_new_tokens": 1536,
+        "max_page_tokens": 20000,
+        "ngram_whitelist_token_ids": null,
+        "ngram_window": 128,
+        "no_repeat_ngram_size": 35,
+        "output_path": "",
+        "page_count_guard": true,
+        "save_results": false,
+        "temperature": 0.0,
+        "test_compress": false,
+        "tps_interval": 0
+      },
+      "limits": {
+        "allocator_bytes": 10737418240,
+        "call_s": 300,
+        "device_free_during": 2147483648,
+        "device_free_initial": 12884901888,
+        "disk_free_during": 2147483648,
+        "disk_free_initial": 4294967296,
+        "host_rss_bytes": 16106127360,
+        "identity_wait_s": 120,
+        "load_s": 900,
+        "max_attempts": 3,
+        "poll_s": 2,
+        "smi_every_s": 10
+      },
+      "model": "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\models\\Unlimited_OCR_2_04809669",
+      "model_revision": "0480966938291445591f69f08a13b041c073a96a",
+      "output": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01",
+      "packet": "WP-0049",
+      "phase": "qualify-stock",
+      "phase_limits": {
+        "output_bytes": 268435456,
+        "passes": 9,
+        "wall_s": 1800
+      },
+      "primary_selector": "field-v1",
+      "prompt": "Multi page parsing.",
+      "recipe": {
+        "A_init": "normal(0, 1/d) from torch.Generator(cpu).manual_seed(49)",
+        "B_init": "zeros",
+        "alpha": 16.0,
+        "batch": "full batch: all training documents every update (deterministic, no sampling)",
+        "checkpoint_grid": [
+          8,
+          16
+        ],
+        "clip_norm": 1.0,
+        "init_seed": 49,
+        "lr": 0.005,
+        "lr_min_ratio": 0.1,
+        "objective": "L = sum_f (1/F) mean_{D in f} [sum_t lam_t CE_t / sum_t lam_t]; lam=4 field value, 0 box coordinate, 1 other incl. EOS",
+        "optimizer": "AdamW betas (0.9, 0.999) eps 1e-8 weight_decay 0.0 foreach False",
+        "parameterisation": "lm_head low-rank FP32 sidecar on detached native post-norm features",
+        "rank": 16,
+        "schedule": "eta_k = lr*k/warmup for k<=warmup; else lr_min + (lr-lr_min)*(1+cos(pi*(k-warmup)/(updates-warmup)))/2",
+        "schema": "wp49-recipe/1",
+        "selector": "max validation equal-family exact-field rate, stock arm, free running; ties -> earliest; loss reported beside",
+        "token_chunk": 256,
+        "updates": 16,
+        "warmup_updates": 2
+      },
+      "schema": "wp49-plan/1",
+      "selectors": {
+        "field-v1": "decode call k is selected iff the decoded text of the last 32 committed generated tokens contains a case-insensitive whole-word 'Reference' or 'Amount', and the text s after the last such occurrence satisfies count('\\n') + count('</td>') <= 1 and len(s) <= 64",
+        "fixed-1-2": "decode calls with index k in {1, 2} (k = 0 consumes the first generated token)"
+      },
+      "uuid": "GPU-9d2642d1-db40-49ad-1a0e-0fb10f9c857d",
+      "worker_argv": [
+        "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+        "-B",
+        "-s",
+        "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "_worker",
+        "qualify-stock",
+        "--attempt",
+        "1"
+      ]
+    },
+    "pins": [
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "sha256": "ba09f23aae7ef67ff1bf3086cb53b351304eb39aa1e7d9e183077b4a507ebc7b"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\common.py",
+        "sha256": "e02474d2140733d6e0f61eb4d1b37b5170ae1bff17ad115a6dd88720d93b2cf6"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\depth.py",
+        "sha256": "9e3e7ccf46c352fd420f792d69d7965ef8072bbc04dcf7f60ff2f445ec2b6c88"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\fixtures.py",
+        "sha256": "19b3b08cecf5369884cc57469b7e3a2b0d3eaffd5eb9d4d0d6902ff216a62d33"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\gate.py",
+        "sha256": "687e1e666fe93b594bb16884be895d2b8a0d14f37ee1f05ca8bed95955faad75"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\native.py",
+        "sha256": "32b668646a97c81f1096062150d8a36ea3d3a59e69c86b6be39c60527f40ef3e"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\scorer.py",
+        "sha256": "8c5840d7724f2b0f892c48ec91dbeb96dd9d98e0139d766510dbdde0ceed8a86"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\sidecar.py",
+        "sha256": "a06c63d80e944ec87a10a4402fd69d1911085a56311ae943f700a7774a5d5aec"
+      },
+      {
+        "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\fixtures-v2\\manifest.json",
+        "sha256": "42da52277653dde069838d55ed7791cf69ffc34e2ce15acf3f0f9da696f37ae5"
+      }
+    ]
+  }
+}
