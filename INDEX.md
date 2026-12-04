@@ -1780,3 +1780,9 @@ Closed after six distinct families and independent review. The eight-arm recheck
 | [eld-coordinator /003](https://github.com/jackgumpe/eledgercare/blob/090de18d48a9ed0581a3584a0007847990c72123/docs/agent-reports/eld-coordinator/WP-0050/003_2026-12-04_verification_eld-coordinator.md) | 090de18d48a9ed0581a3584a0007847990c72123 |
 
 Downloaded and matched all 83 changed public files at 090de18d48a9ed0581a3584a0007847990c72123, including the three immutable reports. [Public byte receipt](docs/coordination/WP-0050/publication-receipt.json).
+
+#### WP-0050 /004 readable coordinator report
+
+Reserved for eld-coordinator on `jackgumpe/eledgercare`, branch `coordination/bootstrap`, primary `eledgercare` worktree. Base `07a545c521c4d9d9c73c095ab8fe59a37befca89`. The bound local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` (recorded Astra/xhigh launch) owns `docs/agent-reports/eld-coordinator/WP-0050/004_2026-12-04_verification_eld-coordinator.md` and the ledger linkage.
+
+Publish the full text of /003 at `090de18d48a9ed0581a3584a0007847990c72123` with its damaged punctuation restored. Verify the full report against the original Git blob, cross-check with an independent UTF-8 decoder and record the public-byte receipt here. The coordinator owns this clerical verification. The scientific disposition and its independent review are closed.
