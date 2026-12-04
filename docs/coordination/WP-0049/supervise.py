@@ -98,7 +98,7 @@ def run(path):
         report["runtime"]=runtime(env,directory)
         if plan["kind"]=="receipt-controls":
             candidate=BASE.parent/"eledgercare-worktrees/w049-native"
-            actual=sp.check_output([str(Path(os.environ["ProgramFiles"])/"Git/cmd/git.exe"),"rev-parse","HEAD"],cwd=candidate,text=True).strip()
+            actual=sp.check_output([str(Path(os.environ["ProgramFiles"])/"Git/cmd/git.exe"),"rev-parse","HEAD"],cwd=candidate,text=True,creationflags=sp.CREATE_NO_WINDOW).strip()
             assert actual==plan["candidate"]
             cmd=[str(PYTHON),"-B","-s",str(HERE/"runtime_controls.py"),str(candidate)]
             ret=sp.run(cmd,cwd=candidate,env=env,text=True,capture_output=True,timeout=65,creationflags=sp.CREATE_NO_WINDOW)
@@ -115,7 +115,7 @@ def run(path):
         expires=dt.datetime.fromisoformat(lease["expires_utc"]).timestamp()
         cwd=Path(plan["cwd"]);cmd=plan["argv"]
         assert Path(cmd[0])==PYTHON and time.time()<expires
-        head=sp.check_output([str(Path(os.environ["ProgramFiles"])/"Git/cmd/git.exe"),"rev-parse","HEAD"],cwd=cwd,text=True).strip()
+        head=sp.check_output([str(Path(os.environ["ProgramFiles"])/"Git/cmd/git.exe"),"rev-parse","HEAD"],cwd=cwd,text=True,creationflags=sp.CREATE_NO_WINDOW).strip()
         assert head==lease["worktree_commit"]
         for pin in plan.get("pins",[]):
             assert digest(Path(pin["path"]))==pin["sha256"],"frozen input/source digest mismatch"
