@@ -27,17 +27,32 @@ import time
 from common import (BASE, DIR, GIB, MIB, Q0, RELEASE_PATH, RELEASE_REF, REPO, RUNS, SMI, SOURCE_RECEIPT, UUID,
                     VENV_PYTHON, digest, git, read_json, sha256_file, tree_of)
 
-# Per-phase bounded jobs. passes = page-level native passes (free-running decodes and teacher-forced passes,
-# warm-ups included). predict's pass count is computed by the plan from the matrix and page count.
+# Per-run ceilings. passes = page-level native passes (free-running decodes and teacher-forced passes,
+# warm-ups included). predict/recheck pass counts are computed by the plan from the admitted schedule and
+# never exceed these ceilings. Packet totals (120 passes, 4 h) are enforced cumulatively by within_packet
+# over every run directory, charging a run its full ceiling when its receipts are absent. 'fit' completed
+# at c016e92c and is refused by the plan; its row stays so the ledger can read the historical run.
 PHASES = {
     "smoke": {"passes": 2, "wall_s": 600, "output_bytes": 64 * MIB},
+    "smoke-depth": {"passes": 2, "wall_s": 600, "output_bytes": 64 * MIB},
     "qualify-stock": {"passes": 9, "wall_s": 1800, "output_bytes": 256 * MIB},
     "qualify-depth": {"passes": 10, "wall_s": 1500, "output_bytes": 256 * MIB},
     "fit": {"passes": 41, "wall_s": 4800, "output_bytes": 1024 * MIB},
     "qualify-fitted-depth": {"passes": 9, "wall_s": 1500, "output_bytes": 256 * MIB},
     "predict": {"passes": 37, "wall_s": 3600, "output_bytes": 256 * MIB},
+    "recheck": {"passes": 7, "wall_s": 600, "output_bytes": 64 * MIB},
 }
 PACKET_CAPS = {"passes": 120, "wall_s": 4 * 3600}
+# Until a primary predict run has finished, development phases may start only if the packet can still
+# afford the primary paired stock block (theta0 + fitted stock on six pages + warm-up = 13 passes) under
+# its planned ceiling, so depth work can never consume the stock-depth comparison.
+PRIMARY_RESERVE = {"passes": 13, "wall_s": 1800}
+RESERVE_BEFORE = ("smoke", "smoke-depth", "qualify-stock", "qualify-depth", "qualify-fitted-depth")
+
+
+def blind_wall(passes, phase):
+    """Planned wall ceiling of a blind run: 600 s fixed (load, hashing, warm-up) + 90 s per pass, capped."""
+    return min(PHASES[phase]["wall_s"], 600 + 90 * passes)
 LIMITS = {"allocator_bytes": 10 * GIB, "device_free_initial": 12 * GIB, "device_free_during": 2 * GIB,
           "disk_free_initial": 4 * GIB, "disk_free_during": 2 * GIB, "host_rss_bytes": 15 * GIB,
           "load_s": 900, "call_s": 300, "poll_s": 2, "smi_every_s": 10, "max_attempts": 3,
@@ -93,9 +108,17 @@ def snapshot_tree(pid):
     return ident(root), desc
 
 
-def verify_worker_identity(receipt, owned, interp):
-    """The worker's self-reported identity must equal an observed owned descendant (pid, create time, exe),
-    its interpreter must be the pinned base interpreter, and its parent must be owned (launcher relation)."""
+def verify_worker_identity(receipt, owned, interp, supervisor_pid=None):
+    """The worker's self-reported identity must equal an observed owned process (pid, create time, exe),
+    its interpreter must be the pinned base interpreter or the venv interpreter, and its parent must be
+    owned (launcher relation) or, when the worker is the launched root itself, this supervisor."""
+    if owned and receipt.get("pid") == owned[0]["pid"]:
+        o = owned[0]
+        if abs(o["create_time"] - receipt["create_time"]) > 1e-3 or norm_path(o["exe"]) != norm_path(receipt["exe"]):
+            return False, "worker create time or executable differs from observation"
+        if norm_path(receipt["exe"]) != norm_path(interp["venv_launcher"]) or receipt["ppid"] != supervisor_pid:
+            return False, "root worker is not the venv interpreter launched by this supervisor"
+        return True, "ok (direct venv interpreter)"
     match = [o for o in owned if o["pid"] == receipt["pid"]]
     if len(match) != 1:
         return False, "worker pid not an observed owned descendant"
@@ -159,15 +182,20 @@ def packet_usage(runs=RUNS):
         wall = sup["elapsed_s"] if sup and isinstance(sup.get("elapsed_s"), (int, float)) else cap["wall_s"]
         used["passes"] += passes
         used["wall_s"] += wall
-        used["runs"].append({"run": d.name, "passes": passes, "wall_s": wall, "charged_cap": sup is None or wrk is None})
+        used["runs"].append({"run": d.name, "phase": plan.get("phase"), "passes": passes, "wall_s": wall,
+                             "charged_cap": sup is None or wrk is None,
+                             "finished": bool(wrk and wrk.get("status") == "finished")})
     return used
 
 
 def within_packet(plan_obj, runs=RUNS):
     used = packet_usage(runs)
     cap = plan_obj["phase_limits"]
-    ok = (used["passes"] + cap["passes"] <= PACKET_CAPS["passes"] and
-          used["wall_s"] + cap["wall_s"] <= PACKET_CAPS["wall_s"])
+    primary_done = any(r["phase"] == "predict" and r["finished"] for r in used["runs"])
+    res = PRIMARY_RESERVE if plan_obj["phase"] in RESERVE_BEFORE and not primary_done else {"passes": 0, "wall_s": 0}
+    ok = (used["passes"] + cap["passes"] + res["passes"] <= PACKET_CAPS["passes"] and
+          used["wall_s"] + cap["wall_s"] + res["wall_s"] <= PACKET_CAPS["wall_s"])
+    used["reserve_applied"] = res
     return ok, used
 
 
@@ -243,7 +271,7 @@ def supervise(phase, plan_obj, worker_argv, out):
                "start_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "observations": []}
     phase_lim = plan_obj["phase_limits"]
     start = time.monotonic()
-    last_smi, worker_ok, owned = 0.0, False, []
+    last_smi, worker_ok, owned, last_rejected = 0.0, False, [], None
     with open(out / "worker.stdout.log", "xb") as so, open(out / "worker.stderr.log", "xb") as se:
         proc = subprocess.Popen(worker_argv, cwd=str(REPO), env=env, stdin=subprocess.PIPE, stdout=so, stderr=se,
                                 creationflags=subprocess.CREATE_NO_WINDOW)
@@ -264,11 +292,20 @@ def supervise(phase, plan_obj, worker_argv, out):
                 except psutil.NoSuchProcess:
                     break
                 owned, rejected = classify(root, desc, interp)
-                if rejected:
+                seen = sorted((d["pid"], d["exe"]) for d in rejected)
+                if rejected and seen != last_rejected:      # record each distinct unowned set once
                     receipt["observations"].append({"t": elapsed, "unowned_descendants": rejected})
+                last_rejected = seen
                 ident_file = out / "worker-identity.json"
                 if not worker_ok and ident_file.exists():
-                    worker_ok, why = verify_worker_identity(read_json(ident_file), owned, interp)
+                    try:
+                        ident = read_json(ident_file)
+                    except (ValueError, OSError):          # partially written; read again next poll
+                        ident = None
+                    if ident is None:
+                        time.sleep(0.2)
+                        continue
+                    worker_ok, why = verify_worker_identity(ident, owned, interp, os.getpid())
                     receipt["worker_identity"] = {"verified": worker_ok, "why": why, "owned": owned}
                     if not worker_ok:
                         reason = "worker identity: " + why

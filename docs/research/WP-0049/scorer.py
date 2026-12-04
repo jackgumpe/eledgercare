@@ -10,12 +10,18 @@ label L in {Reference, Amount} collects candidate literal values from four struc
                 bands (stacked label/value). Without boxes: the next emitted block on the page.
   B3 table row: a label-only cell in a row containing a digit (key/value row): the next cell in the row
   B4 table col: a label-only cell in a row without digits (header row): cell k of the next row
+  B5 stacked:   inside one multi-line block, a label-only line followed by another line: that next line
 Label-only means the text equals L, optionally followed by ':' (case-insensitive word match). Label-like
 means label-only for either field, or any text ending in ':'. A value is the candidate text stripped of
-surrounding whitespace, unchanged otherwise; empty and label-like candidates are dropped. Exactly one
-distinct candidate posts it; zero abstains (missing); two or more distinct abstain (ambiguous).
+surrounding whitespace, unchanged otherwise; empty and label-like candidates are dropped.
+
+Uniqueness (scorer v2, successor amendment 2; supersedes the 3d4b119c rule that posted repeated identical
+values). Every structural occurrence of a label is a sighting, whether or not it yields a value. Exactly
+one sighting with a valid value posts it; zero sightings abstain (missing); two or more sightings abstain
+(duplicate_label) even when their values are identical; one sighting without a value abstains
+(label_without_value); a value bound to both fields abstains both (shared_value_collision).
 Outcomes: C correct post, X wrong post (critical), A abstain, F runtime failure (status != ok or a
-truncated stop). Every assigned field stays in the denominator.
+truncated stop, or a missing scheduled row). Every assigned field stays in the denominator.
 """
 import html
 import math
@@ -89,7 +95,12 @@ def _right_or_below(b, text_blocks):
     return below
 
 
-def candidates(blocks, label):
+def _valid(v):
+    return v is not None and v.strip() != "" and not any_label_only(v)
+
+
+def sightings(blocks, label):
+    """Every structural occurrence of label: [(rule, value or None)]."""
     found = []
     text_blocks = [b for b in blocks if b["rows"] is None]
     for i, b in enumerate(blocks):
@@ -103,39 +114,52 @@ def candidates(blocks, label):
                         found.append(("B1", v))
                     if not is_label(cell, label):
                         continue
-                    if keyed and k + 1 < len(row):
-                        found.append(("B3", row[k + 1]))
-                    elif not keyed and r + 1 < len(rows) and k < len(rows[r + 1]):
-                        found.append(("B4", rows[r + 1][k]))
+                    if keyed:
+                        found.append(("B3", row[k + 1] if k + 1 < len(row) else None))
+                    else:
+                        found.append(("B4", rows[r + 1][k] if r + 1 < len(rows) and k < len(rows[r + 1]) else None))
             continue
-        for line in b["text"].split("\n"):
+        lines = b["text"].split("\n")
+        for j, line in enumerate(lines):
             v = inline_value(line, label)
             if v is not None:
                 found.append(("B1", v))
-        if not is_label(b["text"], label):
+            elif len(lines) > 1 and is_label(line, label):
+                found.append(("B5", lines[j + 1] if j + 1 < len(lines) else None))
+        if len(lines) > 1 or not is_label(b["text"], label):
             continue
         if b["box"] is None:
             nxt = next((c for c in blocks[i + 1:] if c["page"] == b["page"]), None)
-            if nxt is not None and nxt["rows"] is None:
-                found.append(("B2", nxt["text"]))
+            found.append(("B2", nxt["text"] if nxt is not None and nxt["rows"] is None else None))
             continue
         hit = _right_or_below(b, text_blocks)
-        if hit is not None:
-            found.append(("B2", hit["text"]))
-    return [(rule, v.strip()) for rule, v in found if v.strip() and not any_label_only(v)]
+        found.append(("B2", hit["text"] if hit is not None else None))
+    return [(rule, v.strip() if _valid(v) else None) for rule, v in found]
+
+
+def candidates(blocks, label):
+    """Valid literal values among the sightings (kept for diagnostics)."""
+    return [(rule, v) for rule, v in sightings(blocks, label) if v is not None]
 
 
 def bind(raw):
     blocks = parse_blocks(raw)
     out = {}
     for label in FIELDS:
-        cands = candidates(blocks, label)
-        distinct = sorted({v for _, v in cands})
-        if len(distinct) == 1:
-            out[label] = {"status": "posted", "value": distinct[0], "rules": sorted({r for r, _ in cands})}
+        s = sightings(blocks, label)
+        rules = [r for r, _ in s]
+        if not s:
+            out[label] = {"status": "missing", "value": None, "rules": rules}
+        elif len(s) > 1:
+            out[label] = {"status": "duplicate_label", "value": None, "rules": rules, "sightings": len(s)}
+        elif s[0][1] is None:
+            out[label] = {"status": "label_without_value", "value": None, "rules": rules}
         else:
-            out[label] = {"status": "missing" if not distinct else "ambiguous", "value": None,
-                          "candidates": distinct[:8]}
+            out[label] = {"status": "posted", "value": s[0][1], "rules": rules}
+    posted = [out[f]["value"] for f in FIELDS if out[f]["status"] == "posted"]
+    if len(posted) == len(FIELDS) and len(set(posted)) < len(posted):
+        for f in FIELDS:
+            out[f] = {"status": "shared_value_collision", "value": None, "rules": out[f]["rules"]}
     return out
 
 

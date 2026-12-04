@@ -156,6 +156,158 @@ Rows with `warm=false` are excluded warm-ups. The truth for `score` is either th
 * **Conditional:** F3 depends on G3; Claim D on the live device depends on D0–D6. The canonical-target choice and the box convention are assumptions. Qualification measures box agreement (`score` → `box_agreement`) as a diagnostic.
 * **Open (unmeasured):** every native token, timing, memory figure, gradient on real features, fit effect and repeat effect.
 
+## 8. Successor amendments 1–2 (supersede §6 commands and budgets; §1–§7 stay as submitted at 3d4b119c)
+
+### 8.1 What changed, and why
+
+| # | Premise in 3d4b119c | Changed premise | Consequence |
+|---|---|---|---|
+| A1 | The process `Popen` returned is the worker | The Q0 venv `python.exe` is a launcher. The coordinator observed supervisor → launcher → base interpreter. | `gate.classify` builds the owned set from psutil descendants created no earlier than the launcher whose exe is exactly the pinned base interpreter or the launcher. `verify_worker_identity` joins the worker's self-report (pid, create time, exe, parent) to that observation. RSS, device census and kill use the owned set; no process is admitted by name. No device lock is taken (the outer supervisor holds the mutex and job). |
+| A2 | G3 assumed EOS = 1 | EOS is read from the tokenizer and must equal the targets' EOS. G3 needs a native stop, a replay of every emitted step plus the terminal step, guarded winners equal everywhere, and a terminal winner equal to the observed EOS. | A `length` stop or an incomplete replay fails G3 and is retained. Raw (pre-guard) agreement is reported, not gated. |
+| A3 | One 6-arm predict matrix | Six predeclared matrices are assembled from independently admitted components (§8.3). | A failed or held depth gate never blocks the stock-depth comparison, and an unavailable fit never blocks frozen depth. Mixed outcomes in either direction are supported. |
+| A4 | Depth qualification at θ0 only | `qualify-fitted-depth` runs the same gates at the frozen fitted checkpoint. | A fitted repeat can enter held-out only through its own receipt. |
+| A5 | `branch_equal_all` was vacuously true with no selections, and parity omitted fields | Summaries are non-vacuous. D2 is position-matched. Held-out parity separates whole output, committed state vs branch 0, raw winners, operator facts and selections. | See §8.2. |
+| A6 | `probe.last` was attached after truncation; branch validity used block output only | No deciding facts are attached to a never-scored step. Validity requires a finite block output and finite post-norm head scores. Branch-1 failure rolls back with provenance; failure of both branches halts. Winners use `argmax` (first maximum). At most 96 positions are selected per page. | D6 cannot read stale scores, and NaN cannot enter JSON. |
+| A7 | The author scorer posted repeated identical labels | Every label sighting counts. More than one sighting abstains (`duplicate_label`), as do a label without a value and a value bound to both fields. B5 adds stacked lines inside a block. | All 44 target fields stay C. The fit-01 validation counts are unchanged (§8.5). The reviewer's scorer still governs held-out. |
+| A8 | `fit` was re-runnable | The fit ran once at c016e92c (fit-01; k=8, `e66457db…`) and `cli.plan` refuses `fit`. Prior stock and fit receipts are admitted from tree 76ac5eaf only through `receipts.inspect`, which checks the bound digest and the actual gate contents. | No rerun or reselection is possible from this tree. |
+| A9 | — | Added `smoke-depth`: a measurement-first 2-pass diagnostic (warm-up plus one θ0 duplicate). | A controller failure surfaces in minutes, before the 10-pass qualification. |
+| A10 | — | Added `recheck`: one page (the first committed page), bound to the primary predict plan and the coordinator freeze receipt, under its own lease and run directory, with label `RC`. | The recheck is never counted in the primary estimate. Scope `stock` prioritises the two stock checkpoints when passes are short. |
+| A11 | Packet usage was not enforced across runs | `within_packet` charges every run directory (its full ceiling if receipts are missing). Until a predict has finished, development phases must also leave room for the primary stock block (§8.4). | Depth work can never consume the stock-depth comparison. |
+| A12 | Receipts recorded no inner runtime | `worker-identity.json` records pid, ppid, exe, create time, `sys.executable`, `_base_executable`, prefix, parent/grandparent, venv relation and the effective `PATHEXT`, `PATH`, `CUDA_VISIBLE_DEVICES` and thread variables. `worker.json["load"]` records the CUDA device name, UUID, capability and cuDNN flags. | Coordinator c016 contribution (attributed): BF16 byte hashing, worker ancestry join, deterministic environment propagation. |
+
+### 8.2 Duplicate parity: what is proved, what is measured, and where
+
+**Notation.** For a decode position $t$, write $C_{<t}$ for the committed layer-11 state before $t$. It consists of the key and value caches, `_dash_idx_k[11]` and `_page_rope_state[11]`. Write $a_t$ for the final-block input, $B$ for the final block, and $P\subseteq\{0,\dots,T-1\}$ for the selected decode calls. The duplicate computes:
+
+* $(h^{(0)},\kappa^{(0)})=B(a_t;C_{<t})$;
+* then restores $C_{<t}$ (the snapshot is a complete private copy because every write is a reassignment; §3);
+* then $(h^{(1)},\kappa^{(1)})=B(a_t;C_{<t})$, and commits $\kappa^{(1)}$.
+
+**Claim P (conditional).** Suppose:
+
+1. at every $t\in P$, $h^{(1)}=h^{(0)}$ and $\kappa^{(1)}=\kappa^{(0)}$ bitwise (D3, measured on every page and arm);
+2. the stock run at the same weights is reproducible call to call (G1, measured on development).
+
+Then the duplicate's committed state at each selected $t$ equals the stock run's committed state at $t$, and its whole output equals the stock output.
+
+*Proof sketch.* Induct on $t$. Assume equal committed states and tokens before $t$. If $t\notin P$, both runs make the identical single call. If $t\in P$, branch 0 is that same stock call, by 2. By 1, the committed $\kappa^{(1)}$ equals $\kappa^{(0)}$, and $h^{(1)}$ equals the stock output. The head and guards are then identical, so the next token is equal. ∎
+
+**Boundary.** If premise 2 fails (run-to-run nondeterminism), whole-output inequality between two runs says nothing about the controller. That is why D2 compares the duplicate against an **observer** run, a single stock call that records the same digests. The development gates measure the full chain:
+
+* D0: observer = stock;
+* D1: duplicate = stock;
+* D2: the duplicate's $[(k,\text{token}_\text{in},\text{pos},\kappa)]$ list equals the observer's and is non-empty.
+
+In held-out runs there is no observer. Parity there consists of:
+
+* whole output (measured);
+* committed state vs branch 0 (measured);
+* raw winners (measured);
+* zero rollbacks;
+* the call increment $=|P|$.
+
+`committed_vs_stock_run` is labelled "not observed held-out (development D2 only)".
+
+**Worked example (CPU, `NativePureGates`).** Two pages each with one selection $(k{=}4,\text{token}{=}7,\text{pos}{=}300)$ pass D0–D7. The following variants are rejected:
+
+* the same rows with $|P|=0$ fail D0, D2, D3 and D5;
+* changing one committed K digest fails D2;
+* one extra physical call fails D4;
+* equal ids but different text fails D1.
+
+**Counterexample guarded.** A duplicate with $|P|=0$ is output-identical to stock for trivial reasons. 3d4b119c scored it as a parity pass; this tree reports `repeat_interpretable=false` for that checkpoint unless some page has $|P|>0$.
+
+### 8.3 Matrices, receipts, schedule and passes
+
+Let $n=6$ pages and $W=1$ warm-up.
+
+| Matrix | Stock arms | Depth arms | Required receipts | Passes $=W+n\cdot(\text{arms})$ |
+|---|---|---|---|---|
+| `stock` | θ0 | — | stock_qual | 7 |
+| `conventional` | θ0, fitted | — | stock_qual, fit_receipt | 13 |
+| `frozen` | θ0 | θ0 dup/rep | stock_qual, depth_qual | 19 |
+| `fit-and-frozen-depth` | θ0, fitted | θ0 dup/rep | + fit_receipt, depth_qual | 25 |
+| `fit-and-fitted-depth` | θ0, fitted | fitted dup/rep | + fit_receipt, fitted_depth_qual | 25 |
+| `full` | θ0, fitted | both | all four | 37 |
+
+The schedule runs the stock block first (every admitted checkpoint's stock arm on all six pages in `pages.json` order), then the depth block. A row-level failure (error, halt or truncation) is recorded and the schedule continues. Only safety stops end a run: the pass budget, the device-free floor or the allocator high-water mark. Rows already written persist. `predict.json` is written in `finally`.
+
+The coordinator chooses the largest matrix whose receipts all passed, **before** the single blind opening. The main schedule needs exactly the six committed pages. No interim held-out output is scored or used for tuning.
+
+### 8.4 Packet arithmetic
+
+**Used at c016** (coordinator returns):
+
+* smoke-01: 2 passes / 108.4 s;
+* qualify-stock-01: 9 passes / 262.4 s;
+* fit-01: 41 passes / 1293.4 s.
+
+That totals **52 passes / 1664.2 s**.
+
+**Planned remainder** (at most): smoke-depth 2, qualify-depth 10, qualify-fitted-depth 9, predict 37 and recheck 7. That is 65 passes, so the packet total is 117 ≤ 120.
+
+**Wall ceilings** for the remainder are 600 + 1500 + 1500 + 3600 + 600 s. Added to the 1664.2 s already used, that is 9464 s ≤ 14 400 s. The blind-run wall cap is $\min(\text{ceiling}, 600+90\cdot\text{passes})$, so a `conventional` predict plans 1770 s.
+
+**Reserve rule.** Before a predict has finished, a development phase starts only if
+
+$$u+c+13\le120 \quad\text{and}\quad u_s+c_s+1800\le14\,400,$$
+
+where $u$ and $u_s$ are the passes and seconds used so far, and $c$ and $c_s$ are the phase's ceilings. For example, three qualify-depth attempts and three qualify-fitted-depth attempts would use $52+30+27=109$ passes. The third fitted attempt is then refused, because $82+9+13>120$, while `conventional` (13 passes) stays available.
+
+### 8.5 Observed, conditional and open (as of this candidate)
+
+**Observed (coordinator-published records at c550d268, all from source c016e92c)**
+
+* smoke-01 matched 239/242 replay steps: 241 emitted tokens plus EOS, terminal winner = EOS, G4-like true. This negative result is retained. Its cause is **not established**.
+* qualify-stock-01 passed G1–G4, with 242/242 (T1-p0) and 223/223 (T3-p0) guarded and raw steps.
+* fit-01 passed all 6 integrity and gradient checks; the base was unchanged.
+* Validation equal-family exact rate was θ0 12/12, k8 11/12 and k16 9/12. k=8 was selected and frozen (`e66457db…`). Teacher-forced validation loss fell, from 0.0132 to 0.0049 (k8) and 0.0046 (k16), while free-running exactness did not improve.
+
+**Observed on CPU (this tree)**
+
+* All 26 CPU contracts (`cli.py check`) pass.
+* The prior c016 receipts are admitted by digest and gate contents.
+* Author scorer v2 rescoring of the fit-01 validation rows reproduces 12/12, 11/12 and 9/12. Abstention reasons change from `missing` to `label_without_value` for k16; the counts are identical to v1.
+
+**Conditional**
+
+* The meaning of any held-out repeat contrast depends on D0–D7 at its checkpoint and on held-out duplicate parity.
+* The fit effect is a single-recipe, single-seed pilot on authored families (see the reviewer's fixed-design caveat).
+
+**Open**
+
+* Every depth measurement on the device.
+* The cause of the cold-smoke 3/242 disagreement.
+* All held-out outcomes.
+
+**Timing scope of a row**
+
+* `wall_s` is CUDA-synchronised around `model.infer`. It includes native preprocessing, prefill, decode, guards, the file-backed streamer and controller bookkeeping.
+* `depth.bookkeeping_s` separates the instrumentation, including the device-to-host digest copies that synchronise CUDA.
+* `image_open_s` (PNG read and decode), `cold_load_s` and the warm-up row are excluded.
+* Order effects are visible through `call_index` and `schedule_position`. The stock block always precedes the depth block.
+
+### 8.6 Commands (run by the coordinator in the isolated native worktree at this exact candidate)
+
+```text
+PY=C:\Users\jackg\eLedgerCare-Q0\WP-0005\venv\Scripts\python.exe
+R=C:\Users\jackg\eLedgerCare-Speed\WP-0049\author\runs
+F=--fitted %R%\fit-01\sidecar-0008.safetensors --fitted-sha256 e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d --fit-receipt %R%\fit-01\fit.json
+%PY% -B -s docs\research\WP-0049\cli.py plan smoke-depth --attempt 1                      # optional diagnostic, 2 passes, 600 s
+%PY% -B -s docs\research\WP-0049\cli.py plan qualify-depth --attempt 1                    # theta0 D0-D7, 10 passes, 1500 s
+%PY% -B -s docs\research\WP-0049\cli.py plan qualify-fitted-depth --attempt 1 %F%         # fitted D0-D7, 9 passes, 1500 s
+%PY% -B -s docs\research\WP-0049\cli.py plan predict --attempt 1 --input <sealed\input> --stock-qual %R%\qualify-stock-01\qualify-stock.json --matrix <M> [receipts for M]
+     M=stock                                        (no further flags)
+     M=conventional                                 %F%
+     M=frozen                                       --depth-qual %R%\qualify-depth-01\qualify-depth.json
+     M=fit-and-frozen-depth                         %F% --depth-qual ...
+     M=fit-and-fitted-depth                         %F% --fitted-depth-qual %R%\qualify-fitted-depth-01\qualify-fitted-depth.json
+     M=full                                         %F% --depth-qual ... --fitted-depth-qual ...
+%PY% -B -s docs\research\WP-0049\cli.py plan recheck --attempt 1 --input <sealed\input> --page <first page id> --prior-plan %R%\predict-01\plan.json --prior-freeze <coordinator freeze receipt> [--scope stock]
+```
+
+Replace `plan` with `launch` using identical arguments once the coordinator's release binds that plan digest. `python -B -s docs\research\WP-0049\cli.py check` runs the CPU contracts.
+
 ## Appendix · custody and incidents
 
 **Areas.** Owned areas are `docs/research/WP-0049` and `C:/Users/jackg/eLedgerCare-Speed/WP-0049/author`. Private material lives at `fixtures-v2/`, which holds PNGs, truth, targets and the manifest (`42da5227…`). The public commitment is `commitments/fixtures.json`, which contains only hashes and family designs.

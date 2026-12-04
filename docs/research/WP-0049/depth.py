@@ -18,9 +18,32 @@ Arms at a selected decode position (P1-P3 of Paper I):
   repeat     Q=2: call(a_t) on the snapshot; restore; call(h0) with h0 the first call's block output;
              commit (token from N(h1), kappa1). Invalid second branch -> commit the stock tuple (rollback).
 Unselected positions and prefill always take the single stock call.
+
+Successor amendment 2 (after independent readiness review of 3d4b119c / 233dec5d / c016e92c):
+  * at most MAX_SELECTED positions per page are selected (predeclared bound); later matches are counted
+    as capped and take the single stock call;
+  * branch validity = finite block output AND finite post-norm head scores (probe present); an invalid
+    branch 1 rolls back to the already computed branch-0 tuple with full provenance; an invalid branch 0
+    (the stock computation itself) halts the decode by raising Halt (recorded as status 'halted');
+  * a selected position whose token is never chosen (finish 'length') attaches no deciding facts;
+  * first-maximum tie semantics: winners use torch.argmax (native rule), never topk indices;
+  * summaries are non-vacuous: branch_equal_all is False when nothing was selected, and n_selected is
+    reported beside it; committed_state_sha256 binds (k, token_in, pos, committed entry) of all selected
+    positions in order, so observer and duplicate runs can be compared position-matched;
+  * bookkeeping_s accumulates host time spent in selection, snapshots, digests and raw probes (device to
+    host digest copies synchronise CUDA, so this is wall time attributable to the instrumentation).
 """
 import hashlib
+import json
+import math
 import re
+import time
+
+MAX_SELECTED = 96
+
+
+class Halt(RuntimeError):
+    """Both the stock computation and the alternate branch are invalid at a selected position."""
 
 SELECTORS = {
     "fixed-1-2": "decode calls with index k in {1, 2} (k = 0 consumes the first generated token)",
@@ -70,20 +93,33 @@ class FinalBlockController:
         self.rollbacks = 0
         self.prefills = 0
         self.pending = None
+        self.capped = 0
+        self.deciding_unavailable = 0
+        self.bookkeeping_s = 0.0
+
+    @staticmethod
+    def _num(x):
+        return x if math.isfinite(x) else None
 
     def _deciding(self, chosen):
-        """Attach post-guard deciding-score facts of the pending selected position."""
+        """Attach post-guard deciding-score facts of the pending selected position. When the position's
+        token was never chosen (truncation), no facts are attached: probe.last would be stale."""
         rec, self.pending = self.pending, None
-        if rec is None or self.probe is None or self.probe.last is None:
+        if rec is None:
+            return
+        if chosen is None or self.probe is None or self.probe.last is None:
+            rec["deciding"] = None
+            self.deciding_unavailable += 1
             return
         s = self.probe.last.reshape(-1)
         finite = self.torch.isfinite(s)
         top = self.torch.topk(s, 2)
-        win = int(self.torch.argmax(s))
-        margin = float(top.values[0] - top.values[1])
+        win = int(self.torch.argmax(s))          # native first-maximum rule
+        t1, t2 = float(top.values[0]), float(top.values[1])
+        margin = t1 - t2 if math.isfinite(t1) and math.isfinite(t2) else None
         rec["deciding"] = {"win": win, "chosen": chosen, "win_is_chosen": win == chosen,
-                           "top1": float(top.values[0]), "margin": margin if margin != float("inf") else None,
-                           "single_allowed": margin == float("inf"),
+                           "top1": self._num(t1), "margin": margin,
+                           "single_allowed": math.isfinite(t1) and t2 == float("-inf"),
                            "n_finite": int(finite.sum()), "n_masked": int((~finite).sum())}
 
     def install(self):
@@ -131,7 +167,8 @@ class FinalBlockController:
                 "rope": None if st is None else [int(st["tok"].reshape(-1)[0]), int(st["page"].reshape(-1)[0])]}
 
     def _raw(self, h):
-        """Raw (pre-guard) winner and margin of a branch output, without disturbing probe.last."""
+        """Raw (pre-guard) winner, margin and finiteness of a branch output's head scores, computed on the
+        post-norm feature exactly as the native loop would, without disturbing probe.last."""
         if self.probe is None or self.norm is None:
             return None
         cap, self.probe.capture = self.probe.capture, False
@@ -139,14 +176,18 @@ class FinalBlockController:
             s = self.probe(self.norm(h))[0, -1].float()
         finally:
             self.probe.capture = cap
+        finite = bool(self.torch.isfinite(s).all())
         top = self.torch.topk(s, 2)
-        return {"win": int(top.indices[0]), "margin": float(top.values[0] - top.values[1])}
+        t1, t2 = float(top.values[0]), float(top.values[1])
+        return {"win": int(self.torch.argmax(s)), "margin": t1 - t2 if math.isfinite(t1) and math.isfinite(t2) else None,
+                "finite": finite}
 
-    def finish(self, token_ids, finish_reason):
-        """Close the last pending selected position after the native loop returned."""
+    def finish(self, token_ids, finish_reason, eos):
+        """Close the last pending selected position after the native loop returned. Under 'stop' the last
+        decode call's output produced the observed EOS; under 'length' its output was never scored."""
         if self.pending is not None:
             k = self.pending["k"]
-            chosen = token_ids[k + 1] if k + 1 < len(token_ids) else (1 if finish_reason == "stop" else None)
+            chosen = token_ids[k + 1] if k + 1 < len(token_ids) else (eos if finish_reason == "stop" else None)
             self._deciding(chosen)
 
     # --- the wrapped forward ------------------------------------------------------------------------
@@ -157,6 +198,7 @@ class FinalBlockController:
             self.history, self.decode_calls = [], 0
             self.calls += 1
             return self._orig(hidden_states, *args, **kwargs)
+        t_book = time.perf_counter()
         k = self.decode_calls
         self.decode_calls += 1
         tok = int(self.layer.self_attn._sparse_source_input_ids[0, -1])
@@ -164,65 +206,97 @@ class FinalBlockController:
             self._deciding(tok)
         self.history.append(tok)
         text = self.decode(self.history[-32:])
-        if not self.selector(k, text):
+        chosen_here = self.selector(k, text)
+        if chosen_here and len(self.records) >= MAX_SELECTED:
+            self.capped += 1
+            chosen_here = False
+        if not chosen_here:
+            self.bookkeeping_s += time.perf_counter() - t_book
             self.calls += 1
             return self._orig(hidden_states, *args, **kwargs)
         rec = {"k": k, "token_in": tok, "pos": int(kwargs["position_ids"].reshape(-1)[0])
                if kwargs.get("position_ids") is not None else None}
         if self.arm == "observe":
+            self.bookkeeping_s += time.perf_counter() - t_book
             self.calls += 1
             out = self._orig(hidden_states, *args, **kwargs)
+            t_book = time.perf_counter()
             rec.update(committed=self.entry(cache), h=self._dig(out[0]), q=1)
             self.records.append(rec)
             self.pending = rec
+            self.bookkeeping_s += time.perf_counter() - t_book
             return out
         pre = self.snapshot(cache)
         pre_len = int(pre["k"].shape[-2])
         pre_tail = (self._dig(pre["k"][..., -1:, :]), self._dig(pre["v"][..., -1:, :]))
+        self.bookkeeping_s += time.perf_counter() - t_book
         self.calls += 1
         out0 = self._orig(hidden_states, *args, **kwargs)
+        t_book = time.perf_counter()
         e0, post0 = self.entry(cache), self.snapshot(cache)
         self.restore(cache, pre)
         # Cache alias check: branch 0 wrote new storage and left the snapshot's bytes untouched.
         alias_ok = (post0["k"].data_ptr() != pre["k"].data_ptr() and post0["v"].data_ptr() != pre["v"].data_ptr()
                     and int(cache.key_cache[self.li].shape[-2]) == pre_len
                     and (self._dig(pre["k"][..., -1:, :]), self._dig(pre["v"][..., -1:, :])) == pre_tail)
+        raw0 = self._raw(out0[0])
+        valid0 = bool(self.torch.isfinite(out0[0]).all()) and (raw0 is None or raw0["finite"])
         arg = hidden_states if self.arm == "duplicate" else out0[0]
-        valid, err = True, None
+        self.bookkeeping_s += time.perf_counter() - t_book
+        err, out1, raw1 = None, None, None
         try:
             self.calls += 1
             out1 = self._orig(arg, *args, **kwargs)
-            valid = bool(self.torch.isfinite(out1[0]).all())
+            t_book = time.perf_counter()
+            raw1 = self._raw(out1[0])
+            valid1 = bool(self.torch.isfinite(out1[0]).all()) and (raw1 is None or raw1["finite"])
         except Exception as exc:  # P3: an invalid branch rolls back to the stock tuple
-            valid, err, out1 = False, repr(exc)[:200], None
-        if not valid:
+            t_book = time.perf_counter()
+            valid1, err = False, repr(exc)[:200]
+        rec.update(q=2, alias_restored=alias_ok, branch0=e0, branch0_valid=valid0, raw0=raw0, raw1=raw1,
+                   h0=self._dig(out0[0]))
+        if not valid1:
             self.restore(cache, post0)
-            self.rollbacks += 1
-            rec.update(q=2, rollback=True, error=err, committed=self.entry(cache), branch0=e0)
+            committed = self.entry(cache)
+            rec.update(rollback=True, error=err, committed=committed, committed_len_delta=committed["len"] - pre_len,
+                       h1=None if out1 is None else self._dig(out1[0]))
             self.records.append(rec)
             self.pending = rec
+            self.bookkeeping_s += time.perf_counter() - t_book
+            if not valid0:
+                self.rollbacks += 1
+                raise Halt(f"stock and alternate branch both invalid at decode call {k}")
+            self.rollbacks += 1
             return out0
         e1 = self.entry(cache)
-        rec.update(q=2, rollback=False, alias_restored=alias_ok, committed=e1, branch0=e0,
-                   h0=self._dig(out0[0]), h1=self._dig(out1[0]), committed_len_delta=e1["len"] - pre_len)
+        rec.update(rollback=False, error=None, committed=e1, h1=self._dig(out1[0]), committed_len_delta=e1["len"] - pre_len)
         if self.arm == "duplicate":
             rec["branch_equal"] = rec["h0"] == rec["h1"] and e0 == e1
-        raw0, raw1 = self._raw(out0[0]), self._raw(out1[0])
-        if raw0 is not None:
-            rec.update(raw0=raw0, raw1=raw1)
         self.records.append(rec)
         self.pending = rec
+        self.bookkeeping_s += time.perf_counter() - t_book
         return out1
+
+    def committed_state_sha256(self):
+        """Position-matched witness over (k, token_in, pos, committed layer-11 entry) at selected steps."""
+        trace = [[r["k"], r["token_in"], r["pos"], r["committed"]] for r in self.records]
+        return hashlib.sha256(json.dumps(trace, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
     def summary(self):
         sel = len(self.records)
         out = {"arm": self.arm, "selector": self.selector_name, "final_block_calls": self.calls,
                "decode_calls": self.decode_calls, "prefills": self.prefills, "n_selected": sel,
-               "rollbacks": self.rollbacks, "selected": self.records,
+               "non_vacuous": sel > 0, "max_selected": MAX_SELECTED, "capped": self.capped,
+               "rollbacks": self.rollbacks, "deciding_unavailable": self.deciding_unavailable,
+               "committed_state_sha256": self.committed_state_sha256(), "bookkeeping_s": self.bookkeeping_s,
+               "selected": self.records,
                "calls_identity": self.calls == self.prefills + self.decode_calls + (sel if self.arm != "observe" else 0)}
         if self.arm == "duplicate":
-            out["branch_equal_all"] = all(r.get("branch_equal") for r in self.records)
+            out["branch_equal_all"] = sel > 0 and all(r.get("branch_equal") is True for r in self.records)
+            out["raw_winner_equal_all"] = sel > 0 and all(
+                r.get("raw0") is not None and r.get("raw1") is not None and r["raw0"]["win"] == r["raw1"]["win"]
+                for r in self.records)
         if self.arm != "observe":
-            out["one_entry_per_position"] = all(r.get("committed_len_delta", 1) == 1 for r in self.records if not r.get("rollback"))
-            out["alias_restored_all"] = all(r.get("alias_restored", True) for r in self.records)
+            out["one_entry_per_position"] = all(r.get("committed_len_delta") == 1 for r in self.records)
+            out["alias_restored_all"] = all(r.get("alias_restored") is True for r in self.records)
         return out

@@ -1,5 +1,5 @@
 """WP-0049 device worker. Imported only inside an admitted child (gate.supervise); CPU checks import it only
-for its pure gate functions (no torch import at module level).
+for its pure gate/schedule functions (no torch import at module level).
 
 Every free-running decode is the unmodified native model.infer(tok, prompt, image_file=[page],
 return_dict=True, **Q0 kwargs, max_new_tokens, ngram_window). Arms differ only by what is installed for the
@@ -8,6 +8,14 @@ call and removed afterwards:
   duplicate  FinalBlockController(arm='duplicate') on layer 11 (+ a capturing head probe)
   repeat     FinalBlockController(arm='repeat') on layer 11 (+ a capturing head probe)
   observe    FinalBlockController(arm='observe') (qualification only)
+
+Row timing scope (wall_s): CUDA-synchronised before and after model.infer; includes native preprocessing
+(_uocr_build_inputs: resize/pad/normalise, tokenisation), prefill, every decode step, the native guards,
+the native TextStreamer writing to a file, and, for controller arms, all controller bookkeeping (selector
+decoding, snapshots, digests whose device-to-host copies synchronise CUDA, raw-score probes); the latter is
+also reported separately as depth.bookkeeping_s. It excludes reading/decoding the PNG (image_open_s,
+measured once per page in load_pages), model load (cold_load_s in worker.json) and the excluded warm-up
+decode. call_index/schedule_position record order; all depth arms run after all stock arms.
 """
 import contextlib
 import datetime as dt
@@ -22,28 +30,51 @@ from common import (BASE, EOS_ID, FIELDS, FIXTURES, MAX_NEW_TOKENS, MODEL, NGRAM
                     write_new)
 import depth
 import gate
+import receipts
 import scorer
 import sidecar
 
-SCHEMA = "wp49-raw/1"
+SCHEMA = "wp49-raw/2"
 ACTIVE_RUNTIME = {"torch/lib/cudart64_13.dll": "58c509047f9dd1879cf82c6d5375a95c02c7bd295ae6c8362c745c936e2afc31",
                   "torch/cuda/streams.py": "44762c1ec5b741b6430812e37fcc7364c6a5556834caa6ba2f15b1154fad699d"}
 QUAL_PAGES, WARM_PAGE, FIT_WARM_PAGE, SMOKE_PAGE = ("T1-p0", "T3-p0"), "T2-p0", "T4-p0", "T1-p0"
 THETA0 = {"name": "theta0-stock", "sha256": None}
-# Predeclared blind matrices. Each may run only when its required qualification receipts pass (cli.plan).
+BLIND_PAGES = 6                      # the main schedule requires exactly the six committed held-out pages
+TIMING_SCOPE = ("cuda-synchronised model.infer: native preprocessing, prefill, decode, guards, streamer-to-file, "
+                "controller bookkeeping; excludes PNG read/decode, model load and the excluded warm-up")
+
+# Predeclared blind matrices built from independently admitted components. Stock arms of every admitted
+# checkpoint form the primary block and run first; depth arms of a checkpoint appear only when that
+# checkpoint's own development depth qualification passed (and, at 'fitted', the fitted stock arm exists).
 MATRICES = {
-    "stock": [("theta0", "stock")],
-    "frozen": [("theta0", "stock"), ("theta0", "duplicate"), ("theta0", "repeat")],
-    "conventional": [("theta0", "stock"), ("fitted", "stock")],
-    "fit-and-frozen-depth": [("theta0", "stock"), ("theta0", "duplicate"), ("theta0", "repeat"), ("fitted", "stock")],
-    "full": [("theta0", "stock"), ("theta0", "duplicate"), ("theta0", "repeat"),
-             ("fitted", "stock"), ("fitted", "duplicate"), ("fitted", "repeat")],
+    "stock":                 {"stock": ["theta0"], "depth": []},
+    "conventional":          {"stock": ["theta0", "fitted"], "depth": []},
+    "frozen":                {"stock": ["theta0"], "depth": ["theta0"]},
+    "fit-and-frozen-depth":  {"stock": ["theta0", "fitted"], "depth": ["theta0"]},
+    "fit-and-fitted-depth":  {"stock": ["theta0", "fitted"], "depth": ["fitted"]},
+    "full":                  {"stock": ["theta0", "fitted"], "depth": ["theta0", "fitted"]},
 }
-MATRIX_RECEIPTS = {"stock": {"stock_qual"}, "frozen": {"stock_qual", "depth_qual"},
-                   "conventional": {"stock_qual", "fit_receipt"},
-                   "fit-and-frozen-depth": {"stock_qual", "depth_qual", "fit_receipt"},
-                   "full": {"stock_qual", "depth_qual", "fit_receipt", "fitted_depth_qual"}}
-MAX_BLIND_PAGES = 6
+
+
+def matrix_receipts(name):
+    m = MATRICES[name]
+    need = {"stock_qual"}
+    if "fitted" in m["stock"]:
+        need.add("fit_receipt")
+    if "theta0" in m["depth"]:
+        need.add("depth_qual")
+    if "fitted" in m["depth"]:
+        need.add("fitted_depth_qual")
+    return need
+
+
+def schedule(name, pages, scope="all"):
+    """Ordered (page, checkpoint, arm) list: the stock block over all pages, then the depth block."""
+    m = MATRICES[name]
+    out = [(p, c, "stock") for p in pages for c in m["stock"]]
+    if scope == "all":
+        out += [(p, c, a) for p in pages for c in m["depth"] for a in ("duplicate", "repeat")]
+    return out
 
 
 # --- pure gate evaluation (CPU-testable) ------------------------------------------------------------------
@@ -51,89 +82,141 @@ def ok_stop(r):
     return r.get("status") == "ok" and r.get("finish_reason") == "stop" and r.get("token_ids") is not None
 
 
+def same_output(a, b):
+    """Whole-output parity: token ids, decoded text, status and stop reason all identical, both completed."""
+    return (a is not None and b is not None and a.get("token_ids") is not None and a.get("status") == b.get("status")
+            and a.get("token_ids") == b.get("token_ids") and a.get("raw_text") == b.get("raw_text")
+            and a.get("finish_reason") == b.get("finish_reason") and a.get("status") in ("ok", "length"))
+
+
 def stock_gates(first, second, side, replay, eos):
     """replay[i]: {steps:[[raw, guarded], ...], target:[...], error} for the teacher-forced replay of first[i].
     G3 requires an observed native stop on the reference, a replay of every emitted token plus the terminal
     step, guarded winners equal to the targets everywhere, and a terminal guarded winner equal to the
     tokenizer's observed EOS id. Raw (pre-guard) agreement is reported, not gated."""
-    g = {"G1_stock_repeatable": bool(first) and all(ok_stop(a) and ok_stop(b) and a["token_ids"] == b["token_ids"]
-                                                    for a, b in zip(first, second)),
-         "G2_theta0_sidecar_output_equal": bool(first) and all(ok_stop(a) and ok_stop(c) and a["token_ids"] == c["token_ids"]
-                                                               for a, c in zip(first, side))}
-    g3, detail = bool(first), []
+    n = len(first)
+    g = {"G1_stock_repeatable": n > 0 and len(second) == n and all(ok_stop(a) and ok_stop(b) and a["token_ids"] == b["token_ids"]
+                                                                   for a, b in zip(first, second)),
+         "G2_theta0_sidecar_output_equal": n > 0 and len(side) == n and all(ok_stop(a) and ok_stop(c) and a["token_ids"] == c["token_ids"]
+                                                                            for a, c in zip(first, side))}
+    g3, detail = n > 0 and len(replay) == n, []
     for ref, r in zip(first, replay):
         steps = r.get("steps") or []
         target = r.get("target") or []
-        n = len(ref["token_ids"] or []) if ref.get("token_ids") is not None else None
-        good = (ok_stop(ref) and r.get("error") is None and n is not None and len(steps) == n + 1 == len(target)
+        m = len(ref["token_ids"]) if ref.get("token_ids") is not None else None
+        good = (ok_stop(ref) and r.get("error") is None and m is not None and len(steps) == m + 1 == len(target)
                 and target[-1] == eos and target[:-1] == ref["token_ids"]
                 and all(s[1] == t for s, t in zip(steps, target)) and steps[-1][1] == eos)
-        detail.append({"page": r.get("page"), "pass": good, "steps": len(steps), "emitted": n,
+        detail.append({"page": r.get("page"), "pass": good, "steps": len(steps), "emitted": m,
                        "guarded_match": sum(s[1] == t for s, t in zip(steps, target)),
                        "raw_match": sum(s[0] == t for s, t in zip(steps, target)),
+                       "first_mismatch": next((i for i, (s, t) in enumerate(zip(steps, target)) if s[1] != t), None),
                        "terminal_guarded_win": steps[-1][1] if steps else None, "eos_observed": eos,
                        "error": r.get("error")})
         g3 = g3 and good
     g["G3_tf_replay_exact_observed_eos"] = g3
-    g["G4_theta0_logits_identical"] = bool(replay) and all(r.get("theta0_logits_equal") is True for r in replay)
+    g["G4_theta0_logits_identical"] = n > 0 and len(replay) == n and all(r.get("theta0_logits_equal") is True for r in replay)
     return g, detail
 
 
-def committed_map(row):
-    return {r["k"]: r["committed"] for r in (row.get("depth") or {}).get("selected", [])}
+def trace(row):
+    """Position-matched committed state at selected steps: [(k, token_in, pos, committed entry)]."""
+    return [[r["k"], r["token_in"], r["pos"], r["committed"]] for r in ((row or {}).get("depth") or {}).get("selected", [])]
+
+
+def deciding_ok(row):
+    """Every selected position's post-guard winner (first maximum) is the token the native loop chose. Only
+    the last selected position of a truncated ('length') decode may lack deciding facts (never scored)."""
+    sel = ((row or {}).get("depth") or {}).get("selected", [])
+    for i, s in enumerate(sel):
+        dec = s.get("deciding")
+        if dec is None:
+            if not (i == len(sel) - 1 and row.get("finish_reason") == "length"):
+                return False
+        elif dec.get("win_is_chosen") is not True:
+            return False
+    return True
 
 
 def depth_gates(pure, obs, dup, rep, extra_dup=()):
-    same = lambda a, b: ok_stop(a) and ok_stop(b) and a["token_ids"] == b["token_ids"] and \
-        a.get("raw_text") == b.get("raw_text") and a["finish_reason"] == b["finish_reason"]
+    """Development depth qualification at one checkpoint. pure/obs/dup/rep are per-page rows (same order)."""
+    n = len(pure)
+    d = lambda r: (r or {}).get("depth") or {}
     dups = list(dup) + list(extra_dup)
-    d = lambda r: r.get("depth") or {}
+    aligned = n > 0 and len(obs) == len(dup) == len(rep) == n
+
+    def increment(x, p):
+        return (x.get("final_block_calls") is not None and p.get("model_forward_calls") is not None
+                and x["final_block_calls"] == p["model_forward_calls"] + (d(x).get("n_selected") or 0))
+
     return {
-        "D0_observer_neutral": bool(pure) and all(same(o, p) for o, p in zip(obs, pure)),
-        "D1_duplicate_whole_output": bool(pure) and all(same(x, p) for x, p in zip(dup, pure))
-        and all(same(x, pure[0]) for x in extra_dup),
-        "D2_committed_state_vs_observed_stock": bool(dup) and all(committed_map(x) == committed_map(o) and committed_map(x)
-                                                                 for x, o in zip(dup, obs)),
-        "D3_branch_equal": bool(dups) and all(d(x).get("branch_equal_all") is True for x in dups),
-        "D4_one_entry_alias_calls_no_rollback": bool(dups) and all(
-            d(x).get("one_entry_per_position") and d(x).get("alias_restored_all") and d(x).get("calls_identity")
-            and d(x).get("rollbacks") == 0 for x in dups)
-        and all(d(x).get("one_entry_per_position") and d(x).get("alias_restored_all") and d(x).get("calls_identity")
-                for x in rep),
-        "D5_selector_fired": bool(dup) and all((d(x).get("n_selected") or 0) > 0 for x in list(dup) + list(rep)),
-        "D6_deciding_win_is_chosen": bool(dups) and all(s.get("deciding", {}).get("win_is_chosen") is True
-                                                        for x in dups + list(rep) for s in d(x).get("selected", [])),
+        "D0_observer_neutral_nonvacuous": aligned and all(same_output(o, p) and ok_stop(p) and d(o).get("n_selected", 0) > 0
+                                                          for o, p in zip(obs, pure)),
+        "D1_duplicate_whole_output": aligned and all(same_output(x, p) for x, p in zip(dup, pure))
+        and all(same_output(x, pure[0]) for x in extra_dup),
+        "D2_committed_state_position_matched": aligned and all(
+            trace(x) and trace(x) == trace(o) and d(x).get("committed_state_sha256") == d(o).get("committed_state_sha256")
+            for x, o in zip(dup, obs)),
+        "D3_branch_equal_nonvacuous": bool(dups) and all(d(x).get("branch_equal_all") is True and
+                                                         d(x).get("raw_winner_equal_all") is True for x in dups),
+        "D4_entry_alias_calls_increment": aligned and all(
+            d(x).get("one_entry_per_position") is True and d(x).get("alias_restored_all") is True
+            and d(x).get("calls_identity") is True and d(x).get("rollbacks") == 0 for x in dups)
+        and all(increment(x, p) for x, p in zip(dup, pure)) and all(increment(x, pure[0]) for x in extra_dup)
+        and all(d(x).get("one_entry_per_position") is True and d(x).get("alias_restored_all") is True
+                and d(x).get("calls_identity") is True for x in rep),
+        "D5_selector_fired_all_arms": aligned and all((d(x).get("n_selected") or 0) > 0 for x in list(obs) + dups + list(rep)),
+        "D6_deciding_win_is_chosen": aligned and all(deciding_ok(x) for x in dups + list(rep)),
+        "D7_repeat_completed": aligned and all(x.get("status") in ("ok", "length") for x in rep),
     }
 
 
 def parity_summary(rows):
-    """Held-out parity per (page, checkpoint), keeping four kinds of evidence apart:
-    whole_output (measured: ids, text, stop of duplicate vs stock), duplicate_branch_equal (measured: branch-0
-    stock call vs committed branch at each selected step), committed_vs_stock_selected (NOT observed held-out;
-    measured on development by qualify-*-depth D2) and the operator facts (rollbacks, zero selections)."""
-    out = {}
-    keys = sorted({(r["page_id"], r["checkpoint"]) for r in rows})
-    for page, ck in keys:
+    """Held-out parity per (page, checkpoint), keeping distinct kinds of evidence apart:
+      whole_output            measured: ids, text, status and stop of the duplicate equal its stock arm
+      committed_vs_branch0    measured: at each selected step the committed entry and block output equal the
+                              branch-0 (stock computation from the same snapshot) entry and output
+      raw_winner_equal        measured: pre-guard argmax of both duplicate branches equal
+      committed_vs_stock_run  NOT observed held-out (no observer arm); measured on development by D2
+      operator facts          rollbacks, halts, call increment, alias restore, one entry per position
+      selections              n_selected per arm; zero selections are reported, never a parity pass
+    A checkpoint's repeat contrast is interpretable only if every page's duplicate passes every measured
+    parity check and at least one page has a real selection."""
+    pages = {}
+    for page, ck in sorted({(r["page_id"], r["checkpoint"]) for r in rows}):
         get = lambda arm: next((r for r in rows if r["page_id"] == page and r["checkpoint"] == ck and r["arm"] == arm), None)
         st, du, re_ = get("stock"), get("duplicate"), get("repeat")
         if du is None and re_ is None:
             continue
         dd, rd = (du or {}).get("depth") or {}, (re_ or {}).get("depth") or {}
-        out[f"{page}|{ck}"] = {
-            "whole_output": None if du is None else bool(st and ok_stop(st) and ok_stop(du) and du["token_ids"] == st["token_ids"]
-                                                         and du.get("raw_text") == st.get("raw_text")),
-            "duplicate_branch_equal": dd.get("branch_equal_all"),
-            "committed_vs_stock_selected": "not observed held-out (development D2 only)",
-            "duplicate_rollbacks": dd.get("rollbacks"), "duplicate_n_selected": dd.get("n_selected"),
-            "repeat_rollbacks": rd.get("rollbacks"), "repeat_n_selected": rd.get("n_selected"),
-            "repeat_zero_selected": None if re_ is None else rd.get("n_selected") == 0,
-            "repeat_status": None if re_ is None else re_.get("status")}
+        inc = (du is not None and st is not None and du.get("final_block_calls") is not None and st.get("model_forward_calls") is not None
+               and du["final_block_calls"] == st["model_forward_calls"] + (dd.get("n_selected") or 0))
+        v = {"whole_output": same_output(du, st),
+             "committed_vs_branch0": dd.get("branch_equal_all") is True,
+             "raw_winner_equal": dd.get("raw_winner_equal_all") is True,
+             "committed_vs_stock_run": "not observed held-out (development D2 only)",
+             "one_entry_per_position": dd.get("one_entry_per_position") is True,
+             "alias_restored": dd.get("alias_restored_all") is True, "calls_identity": dd.get("calls_identity") is True,
+             "call_increment": inc, "duplicate_rollbacks": dd.get("rollbacks"),
+             "duplicate_n_selected": dd.get("n_selected"), "duplicate_capped": dd.get("capped"),
+             "repeat_n_selected": rd.get("n_selected"), "repeat_rollbacks": rd.get("rollbacks"),
+             "repeat_zero_selected": None if re_ is None else rd.get("n_selected") == 0,
+             "repeat_status": None if re_ is None else re_.get("status"),
+             "duplicate_status": None if du is None else du.get("status")}
+        v["duplicate_parity"] = (v["whole_output"] and v["committed_vs_branch0"] and v["raw_winner_equal"]
+                                 and v["one_entry_per_position"] and v["alias_restored"] and v["calls_identity"]
+                                 and inc and v["duplicate_rollbacks"] == 0)
+        pages[f"{page}|{ck}"] = v
     by_ck = {}
-    for key, v in out.items():
+    for key, v in pages.items():
         ck = key.split("|")[1]
-        ok = v["whole_output"] is True and v["duplicate_branch_equal"] is True and v["duplicate_rollbacks"] == 0
-        by_ck[ck] = by_ck.get(ck, True) and ok
-    return {"pages": out, "repeat_interpretable": by_ck}
+        b = by_ck.setdefault(ck, {"pages": 0, "duplicate_parity_all": True, "pages_with_selection": 0})
+        b["pages"] += 1
+        b["duplicate_parity_all"] = b["duplicate_parity_all"] and v["duplicate_parity"] is True
+        b["pages_with_selection"] += bool(v["duplicate_n_selected"])
+    for b in by_ck.values():
+        b["repeat_interpretable"] = b["duplicate_parity_all"] and b["pages_with_selection"] > 0
+    return {"pages": pages, "checkpoints": by_ck}
 
 
 # --- worker -----------------------------------------------------------------------------------------------
@@ -259,8 +342,11 @@ class Worker:
             "layer11_param_dtype": str(next(last.parameters()).dtype), "layer11_device": str(next(last.parameters()).device),
             "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
             "tf32_matmul": torch.backends.cuda.matmul.allow_tf32, "cudnn_tf32": torch.backends.cudnn.allow_tf32,
+            "cudnn_deterministic": torch.backends.cudnn.deterministic, "cudnn_benchmark": torch.backends.cudnn.benchmark,
             "grad_enabled_params": sum(p.requires_grad for p in self.model.parameters()),
-            "tokenizer_class": type(self.tok).__name__, "eos_observed": self.eos}
+            "tokenizer_class": type(self.tok).__name__, "eos_observed": self.eos,
+            "note": "native defaults kept unchanged (no determinism flags set): the qualified stock reader is the "
+                    "one that ran qualify-stock-01 and fit-01"}
         self.lm_sha = sidecar.tensor_sha(torch, lm)
 
     # --- calls ----------------------------------------------------------------------------------------
@@ -278,7 +364,7 @@ class Worker:
     def decode_ids(self, ids):
         return self.tok.decode(ids, skip_special_tokens=False)
 
-    def call(self, page, arm, ckpt, warm=True, selector=None, label=""):
+    def call(self, page, arm, ckpt, warm=True, selector=None, label="", position=None):
         """One free-running page decode through the native infer(). Returns the JSONL row (failures included)."""
         torch = self.torch
         if arm not in ("stock", "duplicate", "repeat", "observe"):
@@ -296,9 +382,10 @@ class Worker:
             ctrl = depth.FinalBlockController(torch, self.model, self.decode_ids, arm, selector, probe=probe,
                                               norm=self.model.model.norm)
         row = {"schema": SCHEMA, "phase": self.phase, "label": label, "page_id": page["id"], "image": page["image"],
-               "image_sha256": page["sha256"], "image_size": list(page["img"].size), "arm": arm,
-               "checkpoint": ckpt["name"], "checkpoint_sha256": ckpt.get("sha256"), "selector": selector,
-               "call_index": self.passes, "warm": warm, "kwargs": self.kwargs()}
+               "image_sha256": page["sha256"], "image_size": list(page["img"].size), "image_open_s": page.get("open_s"),
+               "arm": arm, "checkpoint": ckpt["name"], "checkpoint_sha256": ckpt.get("sha256"), "selector": selector,
+               "call_index": self.passes, "schedule_position": position, "warm": warm, "kwargs": self.kwargs(),
+               "timing_scope": TIMING_SCOPE}
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
         t0 = time.perf_counter()
@@ -316,7 +403,10 @@ class Worker:
                        prompt_sha256=sha256_bytes(canon(res["prompt_token_ids"])), expected_pages=res["expected_pages"],
                        num_pages_out=res["num_pages_out"], native_time_s=res["time"], native_prefill_s=res["prefill_time"])
             if ctrl is not None:
-                ctrl.finish(res["token_ids"], res["finish_reason"])
+                ctrl.finish(res["token_ids"], res["finish_reason"], self.eos)
+        except depth.Halt as exc:
+            torch.cuda.synchronize()
+            row.update(status="halted", error=repr(exc)[:500], finish_reason="halted", raw_text=None, token_ids=None, n_tokens=None)
         except Exception as exc:
             torch.cuda.synchronize()
             row.update(status="error", error=repr(exc)[:500], finish_reason=None, raw_text=None, token_ids=None, n_tokens=None)
@@ -331,6 +421,9 @@ class Worker:
         row["device_free_after"] = torch.cuda.mem_get_info()[0]
         n = row.get("n_tokens")
         row["model_forward_calls"] = None if n is None else 1 + n
+        row["raw_text_sha256"] = None if row.get("raw_text") is None else sha256_bytes(row["raw_text"].encode("utf8"))
+        row["token_ids_sha256"] = None if row.get("token_ids") is None else \
+            sha256_bytes(json.dumps(row["token_ids"], separators=(",", ":")).encode())
         if ctrl is None:
             row["final_block_calls"], row["final_block_basis"] = row["model_forward_calls"], "derived from native loop source"
         else:
@@ -432,10 +525,13 @@ def load_pages(input_dir, ids=None):
         name = p["image"]
         if Path(name).name != name or not name.lower().endswith(".png"):
             raise ValueError("image must be a PNG basename")
+        t0 = time.perf_counter()
         data = (input_dir / name).read_bytes()
         img = Image.open(input_dir / name)
         img.load()
-        pages.append({"id": p["id"], "image": name, "sha256": sha256_bytes(data), "img": img.convert("RGB")})
+        rgb = img.convert("RGB")
+        pages.append({"id": p["id"], "image": name, "sha256": sha256_bytes(data), "img": rgb,
+                      "open_s": time.perf_counter() - t0})
     if ids is not None and [p["id"] for p in pages] != list(ids):
         raise ValueError("requested pages missing or out of order")
     return pages
@@ -454,18 +550,20 @@ def fixture_target(page_id, manifest):
     return tgt
 
 
-def recheck_receipts(plan_obj):
-    """Bound qualification/fit receipts must be byte-identical to those the plan committed."""
-    for key, rec in (plan_obj.get("receipts") or {}).items():
-        if sha256_file(rec["path"]) != rec["sha256"]:
-            raise RuntimeError("receipt changed since plan: " + key)
-
-
 def fitted_ckpt(w):
     torch = w.torch
     sel = w.plan["receipts"]["fit_receipt"]["selected"]
+    if sel["path"] != w.plan["args"]["fitted"] or sel["sha256"] != w.plan["args"]["fitted_sha256"]:
+        raise RuntimeError("fitted checkpoint differs from the fit receipt's frozen selection")
     A, B = sidecar.load(torch, sel["path"], sel["sha256"], "cuda")
     return {"name": "fitted", "sha256": sel["sha256"], "A": A, "B": B}
+
+
+def depth_summary(rows):
+    return {f"{r['label']}:{r['page_id']}": {k: (r.get("depth") or {}).get(k) for k in
+            ("n_selected", "capped", "rollbacks", "branch_equal_all", "raw_winner_equal_all", "committed_state_sha256",
+             "bookkeeping_s", "deciding_unavailable")} | {"status": r.get("status"), "token_ids_sha256": r.get("token_ids_sha256")}
+            for r in rows}
 
 
 # --- phases -----------------------------------------------------------------------------------------------
@@ -486,6 +584,23 @@ def smoke(w):
     return {"G3_like": g["G3_tf_replay_exact_observed_eos"], "G4_like": g["G4_theta0_logits_identical"]}
 
 
+def smoke_depth(w):
+    """Measurement-first depth smoke (diagnostic only, gates nothing): warm-up stock, then one duplicate
+    decode at theta0 with the primary selector. Reports controller facts within minutes so an
+    implementation failure is seen before the 10-pass qualification."""
+    w.load()
+    w.call(fixture_page(WARM_PAGE), "stock", THETA0, warm=False, label="warmup")
+    row = w.call(fixture_page(SMOKE_PAGE), "duplicate", THETA0, selector="field-v1", label="Dsmoke")
+    d = row.get("depth") or {}
+    w.write("smoke-depth.json", {"diagnostic_only": True, "status": row["status"], "error": row.get("error"),
+                                 "token_ids_sha256": row.get("token_ids_sha256"), "n_tokens": row.get("n_tokens"),
+                                 "wall_s": row["wall_s"], "depth": depth_summary([row]),
+                                 "one_entry_per_position": d.get("one_entry_per_position"),
+                                 "alias_restored_all": d.get("alias_restored_all"), "calls_identity": d.get("calls_identity"),
+                                 "note": "compare token_ids_sha256 with qualify-stock-01 S1 T1-p0 for an informal whole-output check"})
+    return {"status": row["status"], "n_selected": d.get("n_selected"), "branch_equal_all": d.get("branch_equal_all")}
+
+
 def qualify_stock(w):
     w.load()
     torch = w.torch
@@ -503,159 +618,124 @@ def qualify_stock(w):
     return gates
 
 
-def _depth_run(w, ckpt, with_fixed):
-    pages = [fixture_page(i) for i in QUAL_PAGES]
-    w.call(fixture_page(WARM_PAGE), "stock", THETA0, warm=False, label="warmup")
-    pure = [w.call(p, "stock", ckpt, label="P") for p in pages]
-    obs = [w.call(p, "observe", ckpt, selector="field-v1", label="O") for p in pages]
-    dup = [w.call(p, "duplicate", ckpt, selector="field-v1", label="D") for p in pages]
-    rep = [w.call(p, "repeat", ckpt, selector="field-v1", label="R") for p in pages]
-    extra = [w.call(pages[0], "duplicate", ckpt, selector="fixed-1-2", label="Dfixed")] if with_fixed else []
-    gates = depth_gates(pure, obs, dup, rep, extra)
-    return gates, {"repeat_changed_output": [r.get("token_ids") != p.get("token_ids") for r, p in zip(rep, pure)],
-                   "repeat_rollbacks": [(r.get("depth") or {}).get("rollbacks") for r in rep],
-                   "n_selected": {f"{r['label']}:{r['page_id']}": (r.get("depth") or {}).get("n_selected") for r in dup + rep + extra}}
+def _depth_run(w, ckpt, with_fixed, name, extra):
+    """P/O/D/R on both qualification pages (plus Dfixed); the gates file is written even on an exception."""
+    rows = {"P": [], "O": [], "D": [], "R": [], "Dfixed": []}
+    gates, err = None, None
+    try:
+        pages = [fixture_page(i) for i in QUAL_PAGES]
+        w.call(fixture_page(WARM_PAGE), "stock", THETA0, warm=False, label="warmup")
+        for p in pages:
+            rows["P"].append(w.call(p, "stock", ckpt, label="P"))
+        for p in pages:
+            rows["O"].append(w.call(p, "observe", ckpt, selector="field-v1", label="O"))
+        for p in pages:
+            rows["D"].append(w.call(p, "duplicate", ckpt, selector="field-v1", label="D"))
+        for p in pages:
+            rows["R"].append(w.call(p, "repeat", ckpt, selector="field-v1", label="R"))
+        if with_fixed:
+            rows["Dfixed"].append(w.call(pages[0], "duplicate", ckpt, selector="fixed-1-2", label="Dfixed"))
+    except Exception as exc:
+        err = repr(exc)[:500]
+        raise
+    finally:
+        gates = depth_gates(rows["P"], rows["O"], rows["D"], rows["R"], rows["Dfixed"])
+        if err is not None:
+            gates = {k: False for k in gates}
+        w.write(name, {"gates": gates, "error": err, **extra,
+                       "repeat_changed_output": [r.get("token_ids") != p.get("token_ids") for r, p in zip(rows["R"], rows["P"])],
+                       "depth": depth_summary([r for k in ("O", "D", "R", "Dfixed") for r in rows[k]])})
+    return gates
 
 
 def qualify_depth(w):
     w.load()
-    gates, info = _depth_run(w, THETA0, True)
-    w.write("qualify-depth.json", {"gates": gates, "checkpoint": "theta0-stock", **info})
-    return gates
+    return _depth_run(w, THETA0, True, "qualify-depth.json", {"checkpoint": "theta0-stock", "checkpoint_sha256": None})
 
 
 def qualify_fitted_depth(w):
-    """Independent development check at the fitted checkpoint before any fitted repeat may enter held-out."""
-    recheck_receipts(w.plan)
+    """Independent development check at the frozen fitted checkpoint before any fitted repeat may enter held-out."""
+    receipts.recheck(w.plan["receipts"])
     w.load()
     ck = fitted_ckpt(w)
-    gates, info = _depth_run(w, ck, False)
-    w.write("qualify-fitted-depth.json", {"gates": gates, "checkpoint": "fitted", "checkpoint_sha256": ck["sha256"], **info})
-    return gates
+    return _depth_run(w, ck, False, "qualify-fitted-depth.json", {"checkpoint": "fitted", "checkpoint_sha256": ck["sha256"]})
 
 
 def fit(w):
-    recheck_receipts(w.plan)
-    w.load()
-    torch = w.torch
-    manifest = read_json(FIXTURES / "manifest.json")
-    if sha256_file(FIXTURES / "manifest.json") != w.plan["inputs"]["manifest_sha256"]:
-        raise RuntimeError("fixture manifest commitment")
-    docs, val_docs, tf = [], [], []
-    for row in manifest["pages"]:
-        tgt = fixture_target(row["page_id"], manifest)
-        truth = read_json(FIXTURES / "truth" / (row["page_id"] + ".json"))
-        if w.tok.encode(truth["transcript"], add_special_tokens=False) + [w.eos] != tgt["ids"]:
-            raise RuntimeError("native tokenizer disagrees with target ids " + row["page_id"])
-        page = fixture_page(row["page_id"])
-        feats, steps, info = w.tf_pass(page, tgt["ids"])
-        if feats.shape[0] != len(tgt["ids"]):
-            raise RuntimeError("teacher-forced length")
-        y = torch.tensor(tgt["ids"], device=feats.device)
-        wt = torch.tensor(tgt["weights"], dtype=torch.float32, device=feats.device)
-        d = {"family": row["family"], "page": row["page_id"], "h": feats, "y": y, "w": wt}
-        (docs if row["split"] == "train" else val_docs).append(d)
-        kinds = tgt["kinds"]
-        tf.append({"page": row["page_id"], "split": row["split"], "n": len(steps), **info,
-                   **{f"guarded_match_{k}": sum(s[1] == t for s, t, kk in zip(steps, tgt["ids"], kinds) if kk == k)
-                      for k in ("field", "box", "other", "eos")},
-                   **{f"raw_match_{k}": sum(s[0] == t for s, t, kk in zip(steps, tgt["ids"], kinds) if kk == k)
-                      for k in ("field", "box", "other", "eos")},
-                   **{f"n_{k}": kinds.count(k) for k in ("field", "box", "other", "eos")}})
-    if len(docs) > 16 or len(val_docs) > 6:
-        raise RuntimeError("split ceilings")
-    Head = sidecar.build(torch)
-    base = w.model.lm_head
-    lm_before = sidecar.tensor_sha(torch, base.weight)
-    ckpts = {}
+    """The conventional fit ran once (runs/fit-01) on candidate c016e92c and is frozen: selected k=8,
+    sidecar-0008.safetensors e66457db.... The executed code is c016e92c:docs/research/WP-0049/native.py
+    def fit (lines 537-630; the coordinator archived that file as native.py sha256 32b66864...). It is not
+    carried here because this successor changes the author scorer the fit used for its validation selection;
+    cli.plan refuses this phase so no rerun or reselection can occur from this tree."""
+    raise RuntimeError("fit completed at c016e92c (runs/fit-01); no rerun or reselection is released")
 
-    def on_ckpt(k, A, B):
-        path = w.out / f"sidecar-{k:04d}.safetensors"
-        sha = sidecar.save(torch, path, A, B, {"recipe": sidecar.RECIPE["schema"], "k": k, "lm_head_sha256": w.lm_sha})
-        ckpts[k] = {"name": f"fitted-k{k}", "path": str(path), "sha256": sha, "A_sha256": sidecar.tensor_sha(torch, A),
-                    "B_sha256": sidecar.tensor_sha(torch, B)}
 
-    t0 = time.perf_counter()
-    torch.cuda.reset_peak_memory_stats()
-    with torch.enable_grad():
-        receipts = sidecar.fit(torch, base, docs, "cuda", on_ckpt)
-    torch.cuda.synchronize()
-    train_s, train_peak = time.perf_counter() - t0, torch.cuda.max_memory_allocated()
-    lm_after = sidecar.tensor_sha(torch, base.weight)
-    checks = {"lm_head_unchanged": lm_before == lm_after == w.lm_sha,
-              "base_params_no_grad": not any(p.requires_grad or p.grad is not None for p in w.model.parameters())}
-    A0, B0 = sidecar.init_params(torch, base.weight.shape[1], base.weight.shape[0], "cuda")
-    vloss = {}
-    with torch.no_grad():
-        h = val_docs[0]["h"]
-        checks["theta0_logits_identical"] = bool(torch.equal(base(h).float(), Head(base, A0, B0)(h)))
-        vloss["theta0"] = sum(float(sidecar.doc_loss(torch, Head(base, A0, B0), d["h"], d["y"], d["w"])) for d in val_docs) / len(val_docs)
-        for k, c in ckpts.items():
-            A, B = sidecar.load(torch, c["path"], c["sha256"], "cuda")
-            c["reload_equal"] = sidecar.tensor_sha(torch, A) == c["A_sha256"] and sidecar.tensor_sha(torch, B) == c["B_sha256"]
-            c["val_logit_delta_absmax"] = float((Head(base, A, B)(h) - base(h).float()).abs().max())
-            c["val_argmax_changed"] = int((Head(base, A, B)(h).argmax(-1) != base(h).float().argmax(-1)).sum())
-            vloss[f"k{k}"] = sum(float(sidecar.doc_loss(torch, Head(base, A, B), d["h"], d["y"], d["w"])) for d in val_docs) / len(val_docs)
-            c["A"], c["B"] = A, B
-    checks["positive_gradient_update1"] = receipts["updates"][0]["grad_norm_B"] > 0
-    checks["retained_change"] = all(c["val_logit_delta_absmax"] > 0 for c in ckpts.values())
-    checks["reload_checksums"] = all(c["reload_equal"] for c in ckpts.values())
-    w.call(fixture_page(FIT_WARM_PAGE), "stock", THETA0, warm=False, label="warmup")
-    val_pages = [fixture_page(d["page"]) for d in val_docs]
-    arms = [THETA0] + [ckpts[k] for k in sorted(ckpts)]
-    rows = {a["name"]: [w.call(p, "stock", a, label="V") for p in val_pages] for a in arms}
-    truth = {d["page"]: read_json(FIXTURES / "truth" / (d["page"] + ".json")) for d in val_docs}
-    fam = {p: t["family"] for p, t in truth.items()}
-    outcomes = {name: {(r["page_id"], f): o for r in rs for f, o in scorer.field_outcomes(r, {x: truth[r["page_id"]]["fields"][x]["value"] for x in FIELDS}).items()}
-                for name, rs in rows.items()}
-
-    def eq_family_rate(o):
-        per = {}
-        for (p, f), v in o.items():
-            per.setdefault(fam[p], []).append(v["code"] == "C")
-        return sum(sum(v) / len(v) for v in per.values()) / len(per)
-
-    rates = {name: eq_family_rate(o) for name, o in outcomes.items()}
-    best = min(sorted(ckpts), key=lambda k: (-rates[f"fitted-k{k}"], k))
-    sel = ckpts[best]
-    result = {"tf": tf, "training": receipts, "train_s": train_s, "train_peak_allocated": train_peak, "checks": checks,
-              "val_tf_loss": vloss, "val_rates": rates,
-              "val_paired_vs_theta0": {n: scorer.paired(outcomes["theta0-stock"], o, fam) for n, o in outcomes.items() if n != "theta0-stock"},
-              "checkpoints": {str(k): {x: c[x] for x in c if x not in ("A", "B")} for k, c in ckpts.items()},
-              "selected": {"k": best, "path": sel["path"], "sha256": sel["sha256"], "rule": sidecar.RECIPE["selector"]},
-              "recipe": sidecar.RECIPE,
-              "note": "selection requires no improvement over theta0; checks are implementation checks only"}
-    w.write("fit.json", result)
-    return checks
+def _blind(w, pages, sched, label):
+    """Run a schedule; one row-level failure never stops later rows. Returns the rows."""
+    ck = {"theta0": THETA0}
+    if any(c == "fitted" for _, c, _ in sched):
+        ck["fitted"] = fitted_ckpt(w)
+    by_id = {p["id"]: p for p in pages}
+    w.call(fixture_page(WARM_PAGE), "stock", THETA0, warm=False, label="warmup")
+    rows = []
+    for i, (pid, c, arm) in enumerate(sched):
+        rows.append(w.call(by_id[pid], arm, ck[c], selector=None if arm == "stock" else w.plan["args"]["selector"],
+                           label=label, position=i))
+    return rows
 
 
 def predict(w):
-    """One predeclared blind opening: the plan's matrix on the plan's committed pages; no interim scoring."""
-    recheck_receipts(w.plan)
+    """One predeclared blind opening: the plan's matrix on all committed pages; no interim scoring."""
+    receipts.recheck(w.plan["receipts"])
     w.load()
-    args = w.plan["args"]
-    pages = load_pages(args["input"])
-    if [{"id": p["id"], "sha256": p["sha256"]} for p in pages] != w.plan["inputs"]["pages"]:
+    pages = load_pages(w.plan["args"]["input"])
+    if [{"id": p["id"], "sha256": p["sha256"]} for p in pages] != w.plan["inputs"]["pages"] or len(pages) != BLIND_PAGES:
         raise RuntimeError("blind input commitment")
-    schedule = MATRICES[args["matrix"]]
-    ck = {"theta0": THETA0}
-    if any(c == "fitted" for c, _ in schedule):
-        ck["fitted"] = fitted_ckpt(w)
-    w.call(fixture_page(WARM_PAGE), "stock", THETA0, warm=False, label="warmup")
-    rows = []
-    for p in pages:
-        for c, arm in schedule:
-            rows.append(w.call(p, arm, ck[c], selector=None if arm == "stock" else args["selector"], label="H"))
-    w.write("predict.json", {"matrix": args["matrix"], "rows": len(rows), "parity": parity_summary(rows)})
-    return {"rows": len(rows)}
+    sched = [tuple(x) for x in w.plan["schedule"]]
+    rows, err = [], None
+    try:
+        rows = _blind(w, pages, sched, "H")
+    except Exception as exc:
+        err = repr(exc)[:500]
+        raise
+    finally:
+        w.write("predict.json", {"matrix": w.plan["args"]["matrix"], "scheduled": len(sched), "rows": len(rows),
+                                 "statuses": [r.get("status") for r in rows], "error": err,
+                                 "parity": parity_summary(rows), "scoring": "none in this process (blind)"})
+    return {"rows": len(rows), "scheduled": len(sched)}
 
 
-PHASE_FN = {"smoke": smoke, "qualify-stock": qualify_stock, "qualify-depth": qualify_depth, "fit": fit,
-            "qualify-fitted-depth": qualify_fitted_depth, "predict": predict}
+def recheck(w):
+    """Independent hardware recheck of one committed page under a separate lease, after the primary
+    predictions were frozen. Separate label 'RC'; never part of the primary estimate."""
+    receipts.recheck(w.plan["receipts"])
+    for key in ("prior_plan", "prior_freeze"):
+        if sha256_file(w.plan["prior"][key]["path"]) != w.plan["prior"][key]["sha256"]:
+            raise RuntimeError("prior commitment changed since plan: " + key)
+    w.load()
+    page_id = w.plan["args"]["page"]
+    pages = load_pages(w.plan["args"]["input"], [page_id])
+    if [{"id": p["id"], "sha256": p["sha256"]} for p in pages] != w.plan["inputs"]["pages"]:
+        raise RuntimeError("recheck page commitment")
+    sched = [tuple(x) for x in w.plan["schedule"]]
+    rows, err = [], None
+    try:
+        rows = _blind(w, pages, sched, "RC")
+    except Exception as exc:
+        err = repr(exc)[:500]
+        raise
+    finally:
+        w.write("recheck.json", {"page": page_id, "scope": w.plan["args"]["scope"], "scheduled": len(sched),
+                                 "rows": len(rows), "statuses": [r.get("status") for r in rows], "error": err,
+                                 "parity": parity_summary(rows), "counts_in_primary_estimate": False})
+    return {"rows": len(rows), "scheduled": len(sched)}
+
+
+PHASE_FN = {"smoke": smoke, "smoke-depth": smoke_depth, "qualify-stock": qualify_stock, "qualify-depth": qualify_depth,
+            "fit": fit, "qualify-fitted-depth": qualify_fitted_depth, "predict": predict, "recheck": recheck}
 
 
 def main(phase, plan_obj, out):
-    import psutil
     msg = json.loads(sys.stdin.readline())
     ident = self_identity()
     write_new(Path(out) / "worker-identity.json", ident)       # read by the supervisor's ownership check
@@ -671,8 +751,10 @@ def main(phase, plan_obj, out):
     w.receipts["identity"] = ident
     status, result = "error", None
     try:
-        w.preflight(weights=phase != "smoke")
+        w.preflight(weights=phase not in ("smoke", "smoke-depth"))
         result = PHASE_FN[phase](w)
+        if phase == "smoke-depth":
+            w.verify_weights_after()
         w.postflight()
         status = "finished"
     except Exception as exc:
