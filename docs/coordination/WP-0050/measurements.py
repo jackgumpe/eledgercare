@@ -11,10 +11,11 @@ def read(path):
 
 def summarize(directory):
     units = read(directory / "admission-freeze.json")["study_family_units"]
+    segments = {s["unit"]: s.get("native_unit", s["unit"]) for s in read(directory / "primary-freeze.json")["order"]}
     rows, loads, costs, matched = [], [], {}, {}
     for unit in units:
         label = unit["unit"]
-        receipt = read(directory / "returns" / (label + ".json"))
+        receipt = read(directory / "returns" / (segments[label] + ".json"))
         native = receipt.get("native_receipt", {})
         loads.append({"unit": label, "cold_load_s": native.get("cold_load_s"),
                       "warmup_s": native.get("warmup_wall_s"), "outer_s": receipt["outer_wall_s"],

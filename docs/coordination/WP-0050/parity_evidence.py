@@ -50,7 +50,8 @@ if __name__ == "__main__":
     parser.add_argument("new_output", type=Path)
     args = parser.parse_args()
     units = read(args.packet / "admission-freeze.json")["study_family_units"]
-    table = {u["unit"]: duplicated_unit(read(args.packet / "returns" / (u["unit"] + ".json"))) for u in units}
+    segments = {s["unit"]: s.get("native_unit", s["unit"]) for s in read(args.packet / "primary-freeze.json")["order"]}
+    table = {u["unit"]: duplicated_unit(read(args.packet / "returns" / (segments[u["unit"]] + ".json"))) for u in units}
     with args.new_output.open("x", encoding="utf8", newline="\n") as f:
         json.dump(table, f, indent=2)
         f.write("\n")
