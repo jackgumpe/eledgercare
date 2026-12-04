@@ -308,6 +308,110 @@ F=--fitted %R%\fit-01\sidecar-0008.safetensors --fitted-sha256 e66457db98cb21087
 
 Replace `plan` with `launch` using identical arguments once the coordinator's release binds that plan digest. `python -B -s docs\research\WP-0049\cli.py check` runs the CPU contracts.
 
+## 9. Amendment 3 · continuing the externally interrupted primary run (infrastructure only)
+
+**Question.** The primary blind run `predict-01` (r4 = `001e1aa3`, tree `223e448a`, matrix `full`, 36 scheduled cells) was stopped from outside: the outer Windows job ended with `RuntimeError: other compute client encountered` after 409.078 s. It left no supervisor or worker receipt. The coordinator's interruption receipt (sha256 `69259582…99ee`) records 7 complete rows: the excluded warm-up and the stock cells of the first three pages (θ0 and fitted). Two questions follow:
+
+* Can the run's resource charge be proven below the r4 fallback?
+* Can the 30 remaining cells run unchanged, so the primary estimate is the planned one?
+
+Nothing experimental changes:
+
+* the model, frozen adapter (k=8, `e66457db…`), controller, selector and scorer;
+* the D0–D7 and stock receipts;
+* the matrix, the held-out page order and the cell assignment.
+
+Completed cells are not decoded again, and no cell is dropped or chosen.
+
+**The r4 fallback.** `gate.packet_usage` charges a run without receipts its full plan ceiling, 37 passes / 3600 s. With 73 finished passes, that gives 110 passes. A 31-pass continuation (30 cells plus a warm-up) would then be refused, because $110+31>120$. This charge stays in every ledger record as `fallback_charge`.
+
+**Claim C (proven charge).** Let $r$ be the number of complete rows in the partial stream. If the premises below hold, the interrupted run started at most $r+1$ native passes.
+
+*Premises.* Each is checked statically from the loaded r4 source by `continuation.source_premises()`, and its falsifier is tested.
+
+* (P1) `Worker.call` increments the pass counter (`bump`) exactly once, before `model.infer`, and writes and flushes its row before returning. An exception inside `infer` becomes a row.
+* (P2) `_blind` runs one warm-up and then one sequential `for` loop over `w.call`.
+* (P3) `predict` consumes passes only through `_blind`.
+* (P4) The native module contains no thread, process or async construct.
+* (E) The outer job ended every process of the run, according to the external stop receipt.
+
+*Argument.*
+
+* By P1–P4, call $k+1$ cannot bump before call $k$ has returned, so its row was already flushed. At every instant, therefore, $\text{passes} \le \text{rows flushed}+1$.
+* Flushed bytes are in the OS and survive process termination. Power was not lost.
+* By (E), no pass started after the stop.
+* The stream must be newline-framed, must hold `call_index` $1..r$ in exact schedule order, and must have the bound sha256 and byte count. Under those conditions, $r$ is exactly the number of completed calls, and at most one more was in flight.
+
+*Worked example.* $r=7$ (warm-up plus 6 cells), so the charge is 8 passes. The charged wall time is 409.078 s, the outer job's measured elapsed time, which contains the supervisor's lifetime.
+
+*Boundary and counterexample.*
+
+* If any premise fails, the plan refuses and the fallback stands. Tests mutate each premise: a removed flush, a removed bump, a second loop, or an imported `threading`.
+* A torn final line, a gap in `call_index`, cells out of schedule order, a warm-up on a held-out page, inner receipts that are present, or a digest mismatch also make the plan refuse.
+
+*Unknowns.*
+
+* Whether call 8 actually started. It is charged as started and recorded as an event.
+* The original process's postflight and post-run weight check.
+
+**Durable starts for any later interruption.** A continuation installs a wrapper around the unchanged `Worker.call`. Before the native call it appends a start event (`wp49-call-start/1`: `call_index`, cell, label, monotonic and UTC time) and runs flush plus `fsync`. After the call it fsyncs the row file. An interrupted continuation is therefore charged exactly its logged starts, with the wall ceiling, because no end time exists. Its in-flight call is recorded as an event. Up to 3 attempts can continue the same remaining suffix. Each later attempt pays one more warm-up.
+
+**Budget (passes / seconds).**
+
+| run | reserved (plan) | measured | charged maximum | r4 fallback |
+|---|---|---|---|---|
+| finished development runs | – | 73 (coordinator ledger) | 73 | 73 |
+| predict-01 (interrupted) | 37 / 3600 | 7 rows flushed; outer 409.078 s | 8 / 409.078 | 37 / 3600 |
+| predict-resume-01 (31 = warm-up + 30) | 31 / 3390 | at run | ≤ 31 / ≤ 3390 | 31 / 3390 |
+| recheck-01 (first page, `all`) | 7 / 600 | at run | ≤ 7 / 600 | 7 / 600 |
+| **total** | | | **119 ≤ 120** | 148 |
+
+The wall time stays within 14 400 s even if the three development runs after c016 are charged their full ceilings: $1664.2+600+1500+1500+409.1+3390+600 = 9663.3$ s.
+
+If `predict-resume-01` is interrupted after $j$ cells with one call in flight, it is charged $j+2$ passes. Its successor then plans $31-j$. The total before any recheck is 114 for every $j$, so the full one-page recheck ($114+7=121$) is refused. That is the exact limit. A `--scope stock` recheck (3 passes, total 117) still fits. Every interrupted attempt is charged its 3390 s wall ceiling, so the ledger may refuse a third attempt on wall time. No waiver is applied; the ledger decides at launch.
+
+**Process boundary and its effect.**
+
+* The restored stream holds segment 0 (the original process: cold load, warm-up, and the 6 stock cells of pages 1–3) and then segment 1 (a fresh process).
+* Segment 1 hashes the full weights before a cold load, runs a new excluded warm-up, then runs the 30 remaining cells. They are the stock cells of pages 4–6 and every depth cell.
+* For pages 1–3, the stock arm and the duplicate/repeat arms therefore come from different processes. `assemble` lists these six page|checkpoint pairs.
+* The held-out whole-output duplicate parity of those pairs is a cross-process comparison. The cold smoke run showed one condition-dependent disagreement (3/242) whose cause is open.
+* Reports must therefore stratify parity and contrasts by this split. No gate or decision rule is changed.
+* The first-page recheck under a separate lease decides it. A fresh-process stock decode of page 1 that equals segment 0 supports process-independence. A difference isolates the process effect from the controller.
+
+**Restored stream (`assemble`, CPU only, exclusive create).** For each segment, in order, the stream contains:
+
+1. a `wp49-segment/1` header: run, plan digest, raw digest and bytes, rows, cell range, reserved / measured / maximum / charge / fallback, and process boundary;
+2. the run's `raw.jsonl` bytes, unchanged;
+3. a `wp49-event/1` line for a charged call that left no row.
+
+The assembly refuses unless every scheduled cell appears exactly once, in schedule order. Header and event lines carry no `label`, so the unchanged r4 `cli.py score --plan predict-01/plan.json --label H` scores each cell exactly once. This is tested on constructed rows. Nothing is scored before the coordinator freezes the whole restored stream.
+
+**Source compatibility (checked at every plan).**
+
+* The working bytes of `native.py`, `depth.py`, `sidecar.py`, `scorer.py`, `receipts.py`, `common.py`, `fixtures.py`, `cli.py`, `protocol.json`, `commitments/fixtures.json` and `tests/test_cpu.py` equal their r4 git objects.
+* `gate.py` equals r4 plus exactly the optional `ledger=None` argument of `supervise`.
+* The tracked file set is r4's plus the additive `continuation.py` and `tests/test_continuation.py`.
+* Receipts are re-admitted with `receipts.inspect(..., current_tree = r4 tree)` and must equal those frozen in the primary plan.
+* `predict-resume` is registered additively in `native.PHASE_FN` and uses the unchanged `native.main`: identity, admission, handshake, environment, full weight hash before load, postflight and `worker.json`.
+
+**Commands (coordinator; native worktree at this exact candidate).**
+
+```text
+PY=C:\Users\jackg\eLedgerCare-Q0\WP-0005\venv\Scripts\python.exe
+R=C:\Users\jackg\eLedgerCare-Speed\WP-0049\author\runs
+K=--prior-run %R%\predict-01 --interruption C:\Users\jackg\eLedgerCare-Speed\WP-0049\author\inputs\primary-interruption-metadata.json --interruption-sha256 6925958216ce4cc00bd707b672882e4b4b3bc43797acbd3bbe6e772c6c8599ee
+%PY% -B -s docs\research\WP-0049\continuation.py plan predict-resume --attempt 1 %K%          # 31 passes, 3390 s; prints proof + ledger
+   (only if attempt 1 is interrupted)  plan predict-resume --attempt 2 %K% --resume-run %R%\predict-resume-01
+%PY% -B -s docs\research\WP-0049\continuation.py assemble %K% --resume-run %R%\predict-resume-01 --out <private\restored-predict.jsonl>
+   coordinator freezes the restored stream (freeze_predictions.py) -> <freeze receipt>
+%PY% -B -s docs\research\WP-0049\continuation.py plan recheck --attempt 1 %K% --resume-run %R%\predict-resume-01 --restored <private\restored-predict.jsonl> --prior-freeze <freeze receipt> --page <first committed page id> [--scope stock]
+```
+
+Replace `plan` with `launch` after the coordinator's release binds the printed `plan_sha256` (phase `predict-resume` or `recheck`). The release at `lease_commit` must hold exactly one `predict` release for the primary plan digest, and the freeze commit's `predict-freeze.json` must exist. The plan checks both by object id; it reads no freeze content. Resource watching remains the coordinator's, and every r4 guard against unapproved device processes is unchanged.
+
+**Custody of this amendment.** The author read only `inputs/primary-interruption-metadata.json`. The author opened no prediction, raw transcript, blind PNG, truth, private score or outcome metadata, and ran no device work. The 9 new CPU contracts use synthetic ids, rows and receipts in private scratch. The plan and assemble validators read only structural keys of the frozen stream: schema, phase, label, page, checkpoint, arm, `call_index`, position and warm.
+
 ## Appendix · custody and incidents
 
 **Areas.** Owned areas are `docs/research/WP-0049` and `C:/Users/jackg/eLedgerCare-Speed/WP-0049/author`. Private material lives at `fixtures-v2/`, which holds PNGs, truth, targets and the manifest (`42da5227…`). The public commitment is `commitments/fixtures.json`, which contains only hashes and family designs.

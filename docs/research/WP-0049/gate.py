@@ -247,12 +247,12 @@ def tree_bytes(path):
     return sum(p.stat().st_size for p in Path(path).rglob("*") if p.is_file())
 
 
-def supervise(phase, plan_obj, worker_argv, out):
+def supervise(phase, plan_obj, worker_argv, out, ledger=None):
     """Parent: admit, check packet budget, create the exclusive run dir, launch the worker and enforce
     wall/disk/device/RSS on the verified owned process set."""
     import psutil
     rel = admit(phase, plan_obj)
-    ok, used = within_packet(plan_obj)
+    ok, used = (ledger or within_packet)(plan_obj)
     if not ok:
         raise RuntimeError(f"packet ceiling: used {used['passes']} passes / {used['wall_s']:.0f} s")
     if out.exists() or shutil.disk_usage(RUNS.parent).free < LIMITS["disk_free_initial"]:
