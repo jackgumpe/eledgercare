@@ -55,7 +55,7 @@ def env_for(directory,gpu):
                TMP=str(temp),TEMP=str(temp),PYTHONDONTWRITEBYTECODE="1",PYTHONNOUSERSITE="1",PYTHONHASHSEED="0",PYTHONUNBUFFERED="1",
                PYTHONUTF8="1",PYTHONIOENCODING="utf-8",HF_HOME=str(cache/"hf"),HF_MODULES_CACHE=str(cache/"modules"),
                HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",HF_HUB_DISABLE_TELEMETRY="1",HF_HUB_DISABLE_XET="1",
-               CUDA_DEVICE_ORDER="PCI_BUS_ID",CUDA_VISIBLE_DEVICES=UUID if gpu else "",CUDA_CACHE_PATH=str(cache/"cuda"),
+               CUDA_DEVICE_ORDER="PCI_BUS_ID",CUDA_VISIBLE_DEVICES=UUID if gpu else "-1",CUDA_CACHE_PATH=str(cache/"cuda"),
                CUBLAS_WORKSPACE_CONFIG=":4096:8",TORCH_HOME=str(cache/"torch"),TORCHINDUCTOR_CACHE_DIR=str(cache/"inductor"),
                TRITON_CACHE_DIR=str(cache/"triton"),XDG_CACHE_HOME=str(cache/"xdg"),PIP_NO_INDEX="1",OMP_NUM_THREADS="1",
                MKL_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",TOKENIZERS_PARALLELISM="false")
@@ -114,8 +114,8 @@ def run(path):
             start=sample();report["initial_device"]=start
             if start["free_MiB"]<lease["start_free_MiB"] or shutil.disk_usage(directory).free<3*GIB:
                 raise RuntimeError("initial headroom")
-            allowed={v.casefold() for v in lease["resident_executables"]}
-            if any(n.casefold() not in allowed for n in start["contexts"].values()):
+            allowed={str(v["pid"]):v["exe"].casefold() for v in lease["observed_contexts"]}
+            if any(allowed.get(pid)!=n.casefold() for pid,n in start["contexts"].items()):
                 raise RuntimeError("unclassified resident device client")
             with (directory/"stdout").open("xb") as o,(directory/"stderr").open("xb") as e,(directory/"telemetry.jsonl").open("x",encoding="utf8") as telemetry:
                 p=sp.Popen(cmd,cwd=cwd,env=env,stdin=sp.DEVNULL,stdout=o,stderr=e,creationflags=sp.CREATE_NO_WINDOW|4)
@@ -123,7 +123,7 @@ def run(path):
                 try:
                     with job(p,lease["host_commit_GiB"]*GIB) as handle:
                         while p.poll() is None:
-                            reading=sample();extra={pid:n for pid,n in reading["contexts"].items() if n.casefold() not in allowed}
+                            reading=sample();extra={pid:n for pid,n in reading["contexts"].items() if allowed.get(pid)!=n.casefold()}
                             for pid,n in extra.items():
                                 if not job_member(int(pid),handle):raise RuntimeError("other compute client encountered")
                             telemetry.write(json.dumps(reading)+"\n");telemetry.flush()
