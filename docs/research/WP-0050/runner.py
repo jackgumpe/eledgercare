@@ -320,6 +320,10 @@ def run(plan_path):
         receipt["error"] = repr(exc)[:1000]
         raise
     finally:
+        journal.close()
+        w.close()
+        rows = [r for r in (json.loads(x) for x in (unit_dir / "raw.jsonl").read_text(encoding="utf8").splitlines()
+                            if x.strip()) if r.get("label") != "warmup"]
         receipt.update(end_utc=now(), passes=w.passes, worker=w.receipts, rows=len(rows),
                        positions=[r.get("schedule_position") for r in rows],
                        statuses=[r.get("status") for r in rows],
@@ -328,8 +332,6 @@ def run(plan_path):
         if plan["expect"].get("theta0_stock_token_ids_sha256"):
             st = next((r for r in rows if r.get("checkpoint") == "theta0-stock" and r.get("arm") == "stock"), None)
             receipt["expect_theta0_stock_tokens"] = bool(st) and st.get("token_ids_sha256") == plan["expect"]["theta0_stock_token_ids_sha256"]
-        journal.close()
-        w.close()
         w50.write_new(unit_dir / "unit.json", receipt)
     return receipt
 
