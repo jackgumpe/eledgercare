@@ -6,7 +6,7 @@ Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex sess
 
 Jack released the native stock-depth supervised fit and the separately qualified final-block repeat comparison. Claude owns implementation and Gemini owns independent custody and verification. Device use requires a current, candidate-specific sole lease. [Assignment](docs/coordination/WP-0049/assignment.md)
 
-The native fit completed 16 updates. Independent verification reproduced all 36 validation field decisions and the selection of the step-8 adapter. The fresh six-family evaluation is sealed pending depth qualification. [Fit evidence](docs/coordination/WP-0049/supervised-fit.json) | [Independent validation audit](https://github.com/jackgumpe/eledgercare/blob/1a17760bccba072e5ca0921af9e4306f30b793a8/docs/reviews/WP-0049/fit-validation-audit.md)
+The native fit completed 16 updates. Independent verification reproduced all 36 validation field decisions and the selection of the step-8 adapter. Both checkpoints passed the eight development depth gates. The first blind process stopped after six of 36 scheduled outputs. Those bytes are frozen and truth remains sealed while the exact missing schedule receives recovery review. [Interruption record](docs/coordination/WP-0049/prediction-interruption.json). [Fit evidence](docs/coordination/WP-0049/supervised-fit.json) | [Independent validation audit](https://github.com/jackgumpe/eledgercare/blob/1a17760bccba072e5ca0921af9e4306f30b793a8/docs/reviews/WP-0049/fit-validation-audit.md)
 
 ## WP-0048 theory papers closed
 
