@@ -66,9 +66,24 @@ def verify(head):
     if git("show", head + ":AGENTS.md") != git("show", BASE + ":AGENTS.md"):
         raise ValueError("The packet must preserve the prior authority bytes.")
     reports = [p for p in changed if p.startswith(report_dirs)]
-    if len(reports) != len(REPORT_SLOTS):
+    disposition = json.loads(git("show", head + ":docs/coordination/WP-0049/disposition.json"))
+    required_slots = dict(REPORT_SLOTS)
+    author_status = disposition["canonical_author_report"]["status"]
+    if author_status == "withheld":
+        if disposition["canonical_author_report"]["reason"] != "Authenticated author subscription unavailable at filing":
+            raise ValueError("An absent author report requires a specific recorded disposition")
+        filing = json.loads(git("show", head + ":docs/coordination/WP-0049/author-filing-attempts.json"))
+        source = filing["implementation"]
+        if source != heads[BRANCHES[1]] or len(filing["attempts"]) < 2 or any(t["exit"] == 0 for t in filing["attempts"]):
+            raise ValueError("Unverified author branch or filing exception")
+        git("cat-file", "-e", source + ":docs/research/WP-0049/native.py")
+        git("cat-file", "-e", source + ":docs/research/WP-0049/continuation.py")
+        del required_slots["001"]
+    elif author_status != "published":
+        raise ValueError("Unrecognized author report disposition")
+    if len(reports) != len(required_slots):
         raise ValueError(f"Unexpected canonical report inventory: {reports}")
-    for number, role in REPORT_SLOTS.items():
+    for number, role in required_slots.items():
         prefix = f"docs/agent-reports/{role}/WP-0049/{number}_"
         if sum(p.startswith(prefix) for p in reports) != 1:
             raise ValueError(f"Missing or duplicate canonical report for {number} and {role}")
@@ -103,6 +118,7 @@ def verify(head):
         "verified_integration": head,
         "live_branches": heads,
         "immutable_report_publications": publications,
+        "canonical_author_report": disposition["canonical_author_report"],
         "downloaded_files": files,
     }
 
