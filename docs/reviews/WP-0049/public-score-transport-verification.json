@@ -1,0 +1,250 @@
+{
+  "schema": "wp49-public-score-transport-verification/1",
+  "utc": "2026-12-04T18:11:24.961614+00:00",
+  "reviewer": "eld-rd-reviewer",
+  "model_disclosure": "Gemini 4 Neon (gemini-4-neon-xhigh, extra-high effort requested)",
+  "accompanying_report": {
+    "report": "WP-0049 / 004",
+    "path": "docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md",
+    "commit": "aae05403f6b4d31e5702b926e90e4119dd15dd1d",
+    "canonical_reports_001_002_004_untouched": true
+  },
+  "public_safe_only_attestation": {
+    "model_or_device_used": false,
+    "truth_or_protected_inputs_accessed": false,
+    "score_method_edited": false,
+    "historical_receipt_untouched": true
+  },
+  "pinned_sources_verified_via_git_show": {
+    "coordinator_amendment_commit": "411a0b7abcf45a56602882ce2b6a658d39abf3d2",
+    "coordinator_amendment_changed_paths": [
+      "docs/coordination/WP-0049/binding-transport-check.json",
+      "docs/coordination/WP-0049/compare_binding_rules.py"
+    ],
+    "compare_binding_rules_py_bytes": 4815,
+    "compare_binding_rules_py_sha256": "917d28a7731cb8717f52aa164db9ea6aeb210627223ca9b7c3504a84d665040b",
+    "historical_binding_reconciliation_json_bytes": 10404,
+    "historical_binding_reconciliation_json_sha256": "a7331ea25cc8a5072f21b3eb11f0987d5bc49dd1e3ecce052bd7b4d6002b95bb",
+    "binding_transport_check_json_bytes": 1437,
+    "binding_transport_check_json_sha256": "54f871663fb18ec842673d45b8e4da23bc9ab4285cfbdc353f3055100469f838",
+    "public_score_commit": "45fcb94eb4e37b33c0d401763885eb4e3a4bb607",
+    "public_score_path": "docs/reviews/WP-0049/primary-blind-score-safe.json",
+    "public_score_git_blob_sha1": "7b1843ee91b61be10bbfbdee7f3372a231c3e179",
+    "all_4_exported_inputs_match_git_show_byte_for_byte": true
+  },
+  "lf_crlf_input_digest_recomputation": {
+    "working_tree_windows_crlf": {
+      "bytes": 197687,
+      "sha256": "9919b6842d7e704844e8a6b7347361aaa29c94fada92b8b6cb7f15e93b4b994d",
+      "crlf_pairs": 6168,
+      "lf_bytes": 6168
+    },
+    "published_git_lf": {
+      "bytes": 191519,
+      "sha256": "c90caed338136cbb6fb6e25cd366eff25be94a5d0e0d6410d0c49b6ade7a15f0",
+      "crlf_pairs": 0,
+      "lf_bytes": 6168
+    },
+    "byte_delta_equals_crlf_count": true,
+    "crlf_to_lf_exact_match": true,
+    "lf_to_crlf_exact_match": true
+  },
+  "normal_cli_reproduction": {
+    "command_pattern": "python -B -s <compare_binding_rules.py> <safe_scores.json> <fresh_private_receipt.json>",
+    "windows_crlf_run": {
+      "returncode": 0,
+      "output_bytes": 10404,
+      "output_sha256": "a7331ea25cc8a5072f21b3eb11f0987d5bc49dd1e3ecce052bd7b4d6002b95bb",
+      "matches_historical_receipt_byte_for_byte": true,
+      "matches_binding_transport_check_receipt_sha256": true,
+      "json_diff_paths_vs_historical": [],
+      "emitted_safe_input_sha256": "9919b6842d7e704844e8a6b7347361aaa29c94fada92b8b6cb7f15e93b4b994d"
+    },
+    "published_git_lf_run": {
+      "returncode": 0,
+      "output_bytes": 10404,
+      "output_sha256": "e64059c8326efe7e9dd5c5dcb24993c92ddcfcf8bc6ecc1dbb41bea139f363c7",
+      "matches_binding_transport_check_receipt_sha256": true,
+      "sole_json_diff_path_vs_historical": [
+        "safe_input_sha256"
+      ],
+      "sole_output_change_is_safe_input_sha256": true,
+      "changed_line_count_vs_historical": 1,
+      "emitted_safe_input_sha256": "c90caed338136cbb6fb6e25cd366eff25be94a5d0e0d6410d0c49b6ade7a15f0"
+    },
+    "all_8_paired_transitions_and_decision_gates_identical_to_historical": true,
+    "interpretation_string_identical_to_historical": true,
+    "paired_decision_gates_summary": {
+      "Delta_train_stock": {
+        "preregistered": {
+          "net_fields": -4,
+          "recovered": 0,
+          "regressed": 4,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        },
+        "author": {
+          "net_fields": -3,
+          "recovered": 0,
+          "regressed": 3,
+          "newly_wrong": 1,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      },
+      "Delta_parity_frozen": {
+        "preregistered": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        },
+        "author": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      },
+      "Delta_parity_fitted": {
+        "preregistered": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        },
+        "author": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      },
+      "Delta_rep_frozen": {
+        "preregistered": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        },
+        "author": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      },
+      "Delta_rep_fitted": {
+        "preregistered": {
+          "net_fields": 2,
+          "recovered": 2,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": true
+        },
+        "author": {
+          "net_fields": 1,
+          "recovered": 1,
+          "regressed": 0,
+          "newly_wrong": 1,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      },
+      "Delta_stock_to_rep_frozen": {
+        "preregistered": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        },
+        "author": {
+          "net_fields": 0,
+          "recovered": 0,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      },
+      "Delta_stock_to_rep_fitted": {
+        "preregistered": {
+          "net_fields": 2,
+          "recovered": 2,
+          "regressed": 0,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": true
+        },
+        "author": {
+          "net_fields": 1,
+          "recovered": 1,
+          "regressed": 0,
+          "newly_wrong": 1,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      },
+      "frozen_stock_to_fitted_repeat": {
+        "preregistered": {
+          "net_fields": -2,
+          "recovered": 0,
+          "regressed": 2,
+          "newly_wrong": 0,
+          "observed_positive_net_and_zero_newly_wrong": false
+        },
+        "author": {
+          "net_fields": -2,
+          "recovered": 0,
+          "regressed": 2,
+          "newly_wrong": 1,
+          "observed_positive_net_and_zero_newly_wrong": false
+        }
+      }
+    }
+  },
+  "negative_controls_altered_inputs_rejected": {
+    "all_rejected_fail_closed": true,
+    "cases": {
+      "unrelated_json": {
+        "input_bytes": 20,
+        "input_sha256": "68c241961b592211d869de83e0cdff08c3e865baff267380ff89d332b3ed7526",
+        "returncode": 1,
+        "error_line": "ValueError: Expected the published independent scoring edition",
+        "output_file_created": false,
+        "rejected_as_expected": true
+      },
+      "lf_plus_trailing_newline": {
+        "input_bytes": 191520,
+        "input_sha256": "da5696b5ee91ecd0225aa9cdaae2a22b4fa59d5a8432406f09e3d4d59943332c",
+        "returncode": 1,
+        "error_line": "ValueError: Expected the published independent scoring edition",
+        "output_file_created": false,
+        "rejected_as_expected": true
+      },
+      "lf_with_single_mixed_crlf": {
+        "input_bytes": 191520,
+        "input_sha256": "4ba43bc96ba5d15d733bc94108a5ed89cd9b5604bdaea3c1b56a3fd7031fa2fb",
+        "returncode": 1,
+        "error_line": "ValueError: Expected the published independent scoring edition",
+        "output_file_created": false,
+        "rejected_as_expected": true
+      },
+      "lf_single_byte_field_edit": {
+        "input_bytes": 191519,
+        "input_sha256": "df1792d49a5a4e5eaf2b14c739003bc54e1eaa6f41d7279738220a2f8ff11e90",
+        "returncode": 1,
+        "error_line": "ValueError: Expected the published independent scoring edition",
+        "output_file_created": false,
+        "rejected_as_expected": true
+      }
+    }
+  },
+  "caveats": [
+    "Documentation naming note: binding-transport-check.json labels the JSON-input and reconciliation-receipt digest block \"actual_scorer_sha256s\", though those hashes identify the redacted score JSON inputs and binding-reconciliation receipts rather than scorer .py source files; no ambiguity in underlying digests or behavior.",
+    "Scope boundary preserved from /002 and /004: compare_binding_rules.py operates strictly on redacted field codes (reconstructing paired counts, transitions, and LOFO ranges); it does not compute family-clustered exact sign-flip p-values (which govern under m=6) nor inspect X->X wrong-literal identity directly (already audited offline with 0 held-out literal mutations at 19ab68a0)."
+  ],
+  "all_checks_pass": true
+}
