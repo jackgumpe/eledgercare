@@ -1735,3 +1735,5 @@ Parent f5087544066ebc8f7aeb327772b357ade29b065e. [Assignment and resource bounds
 | eld-owner-probe | research/wp-0049-fit-depth / w049-author | docs/research/WP-0049 | fresh Claude Opus 5.5, high requested | docs/agent-reports/eld-owner-probe/WP-0049/001_2026-12-04_research_eld-owner-probe.md |
 | eld-rd-reviewer | review/wp-0049-fit-depth / w049-review | docs/reviews/WP-0049 | fresh Gemini 4 Neon, xhigh requested | docs/agent-reports/eld-rd-reviewer/WP-0049/002_2026-12-04_review_eld-rd-reviewer.md |
 | eld-coordinator | coordination/bootstrap / eledgercare | docs/coordination/WP-0049 | existing bound coordinator | docs/agent-reports/eld-coordinator/WP-0049/003_2026-12-04_verification_eld-coordinator.md |
+
+WP-0049 coordinator execution checkout `w049-native` is detached at each independently reviewed author revision for serial owned device jobs. It has no writer or report slot; each lease binds its exact head and command. Claude retains its own research branch.
