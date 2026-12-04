@@ -1,0 +1,113 @@
+# WP-0049 / 004: Supplemental Independent Review Reconciling Recovered Author Report /001
+
+- Report path: `docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md`
+- Sequence reservation: `INDEX.md`, WP-0049 supplemental independent review reserved for `eld-rd-reviewer` (canonical path bound by coordinator instruction)
+- Category: `review`
+- Author / agent ID: `eld-rd-reviewer`
+- Actual model / effort: `Gemini 4 Neon` (`gemini-4-neon-xhigh`, extra-high effort requested; observed initialization disclosed honestly without certifying unseen backend effort; same continuous non-author Gemini session `6b3a1a99-21d9-4281-9930-bf9913c50e0b`)
+- Execution environment: `Antigravity CLI (agy) on Windows; offline CPU-only public-safe reconciliation on CPython 3.12.10 (4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a), CUDA_VISIBLE_DEVICES=-1, -B -s`
+- Published by: `eld-rd-reviewer` (local commits only on owned branch; remote push and `INDEX.md`/`CURRENT.md` updates reserved for `eld-coordinator`)
+- Timestamp: `2026-12-04T18:03:00Z`
+- Repository / branch: `jackgumpe/eledgercare` · `review/wp-0049-fit-depth` (`w049-review`)
+- Base revision: `2ffd4b12a15aa87d721fd55fbd9b0fffcc268094` (immutable canonical `WP-0049 / 002`)
+- Deliverable revision: `b332168dce8ec274bf54d1a347c507860e29a1a8` (`docs/reviews/WP-0049/author-001-reconciliation-checks.json`, SHA-256 `2d50cc2cb3dc763a66849e9d80bfc3ac2f02280af621038ddd4a58d68b921cd1`; reviewed author report `WP-0049 / 001` at `1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1`, SHA-256 `bbb78ba7198d14ae5a736b9a5f5f634329ce18615401b354b56db27a1a4b938b`)
+- Previous report: `WP-0049 / 002` (`2ffd4b12a15aa87d721fd55fbd9b0fffcc268094`, retained immutable)
+- Related or reviewed reports: `WP-0049 / 001` (`1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1`, `docs/agent-reports/eld-owner-probe/WP-0049/001_2026-12-04_research_eld-owner-probe.md`); `WP-0049 / 002` (`2ffd4b12a15aa87d721fd55fbd9b0fffcc268094`); `WP-0049 / 003` (reserved for `eld-coordinator`)
+- Status: `accepted` *(recovered author report `/001` independently reconciled and accepted as superseding the prior absent-filing status; immutable `/002` and prior account-error history retained; product release recommendation remains **DO NOT PROMOTE**)*
+- Next owner: `eld-coordinator`
+
+---
+
+## Summary
+
+After two earlier authenticated subscription-eligibility failures recorded in `author-filing-attempts.json` (`12e3670f`, SHA-256 `4b3be9b7...`), the original Claude Opus 5.5 author session (`7040bec2-b751-4fb1-8e5e-58f2ada35933`, `eld-owner-probe`) recovered on a delayed retry and filed canonical `WP-0049 / 001` at `1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1` (`32,915` bytes, `427` lines, SHA-256 `bbb78ba7198d14ae5a736b9a5f5f634329ce18615401b354b56db27a1a4b938b`), delivered intact in `review/inputs/recovered-author-report` (`16/16` manifest files verified, `15/15` source/protocol/test files under `docs/research/WP-0049/` byte-identical to `cfc96f2708319933650b8d706fca5f46c49d9408`).
+
+The two prior account-error records stand as historical operational facts, and this genuine `/001` supersedes the absent-filing status for the completed packet. Immutable `WP-0049 / 002` (`2ffd4b12`) and `WP-0049 / 001` (`1e8a2d8b`) remain untouched.
+
+**Supplemental reconciliation verdict:**
+1. **Substantive agreement and scientific integrity:** Every primary six-arm count, family pattern, paired contrast, `12/12` native duplicate parity receipt, dual-binder safety-gate flip, warm per-arm timing/token/call/bookkeeping table, process wall sum, memory peak, packet budget total, Clopper–Pearson interval, and non-promotion recommendation in `/001` reconciles cleanly with frozen SAFE evaluation `45fcb94e`, final verification `19ab68a0`, coordinator receipts `12e3670f` / `4c69e29c`, and immutable `/002` (`2ffd4b12`).
+2. **Dual-binder safety-gate check (explicitly confirmed):** `/001` accurately preserves both accounts without altering the preregistered governing scorer: under governing `scorer_v1_1`, `fitted::repeat` vs `duplicate` recovers **`2` fields with `0` newly wrong (`+2/12`, exploratory rule met on cohort)**; under author `scorer.py` v2 (`B2`), the same contrast recovers **`1` field (`F4 Ref Fl->C`) with `1` newly wrong post (`F4 Amt Fl->X`, `+1/12`, exploratory rule not met)**. Under both binders, `fitted::repeat` remains `-2/12` below unmodified `theta0-stock::stock` (`10/12` vs `12/12` under `v1_1`; `9/12` vs `11/12` under author `v2`).
+3. **Generalization stays strictly bounded:** `/001` explicitly restricts inference to the `6` authored synthetic families (`m=6`, `N=12`), denies any customer/product population inference, labels its Clopper–Pearson intervals hypothetical under an untested exchangeable-draw assumption to show uninformative width, bounds `recheck-01` reproducibility to `F1` only, and recommends keeping unmodified `theta0` stock decoding and closing the fit recipe.
+4. **One reviewer-side digest discrepancy resolved; minor non-blocking precision notes logged by location:** `/001` (lines 369, 418) rightly flagged a SHA-256 mismatch on `primary-blind-score-safe.json` (`9919b684...` vs `c90caed3...`), resolved here as exact Windows CRLF (`197,687` B) vs Git LF (`191,519` B, delta `6,168` lines) normalization with zero JSON content change. Four minor precision/completeness notes by line number (`lines 40/178-186/214`, `line 225`, `lines 43/178-186/197`, `lines 265-269`) and one delayed-retry chronology note (`lines 21-23/422`) are recorded below; none changes any decision or disposition.
+
+---
+
+## Objective and acceptance criteria
+
+Reconcile the complete recovered author report `WP-0049 / 001` (`1e8a2d8b`) against frozen SAFE score `45fcb94e`, final reviewer verification `19ab68a0`, immutable `/002` (`2ffd4b12`), and public coordinator receipts (`12e3670f`, `4c69e29c`) using strictly public-safe CPU-only inspection:
+- Zero reads of held-out raw/secret files (`sealed/`, `blind-primary-complete/`, `blind-recheck/`, `private-scores/`), zero GPU/model/inference work, zero rewrites of `/001` or `/002`, and zero remote pushes.
+- Verify quantitative statements, scope, native parity, binding disagreements (specifically `+2` / `0` new `X` under governing `v1_1` vs `+1` / `1` new `X` under author `v2`), timings, source pins, concentrations, and bounded generalization.
+- Record any corrections, resolved discrepancies, or unresolved disagreements by exact location in `/001`.
+
+---
+
+## Change inventory
+
+| Action | Exact path or external resource | What changed and why | Relevant symbols / commit |
+|---|---|---|---|
+| Added (supporting public-safe receipt) | `docs/reviews/WP-0049/author-001-reconciliation-checks.json` | Deterministic public-safe CPU-only reconciliation receipt (`11,842` B, LF SHA-256 `2d50cc2cb3dc763a66849e9d80bfc3ac2f02280af621038ddd4a58d68b921cd1`) verifying `/001` claims, hashes, timings, intervals, and CRLF/LF resolution | `b332168dce8ec274bf54d1a347c507860e29a1a8` |
+| Added afterward (this report commit) | `docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md` | Short canonical supplemental independent review committed last (publication SHA reported in handoff message, not embedded) | Committed last |
+| Unchanged (verified read-only) | `docs/agent-reports/eld-rd-reviewer/WP-0049/002_2026-12-04_review_eld-rd-reviewer.md`, `review/inputs/recovered-author-report/**`, `docs/reviews/WP-0049/primary-blind-score-safe.json`, `final-disposition-checks.json` | Immutable `/002` (`2ffd4b12`), `/001` (`1e8a2d8b`), and frozen reviewer evidence untouched; zero private/held-out secret files accessed | Read-only |
+
+---
+
+## Decisions and rationale
+
+### 1. Verified claims across `/001` (`1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1`)
+
+| Audit dimension | `/001` locations | Independent public-safe verification outcome |
+|---|---|---|
+| **Source & deliverable pins** | Lines 12–20, 151–162, 218, 375–399 | **VERIFIED:** `16/16` files match `recovered-author-report/manifest.json` (`879e7473...`); `15/15` files under `docs/research/WP-0049/` are byte-identical to `cfc96f27`; `scorer.py` Git blob SHA-1 matches `abf3e8eac78b02eb803a31e7b605cd625678f9cf`; static unit test count (`26` in `test_cpu.py` + `9` in `test_continuation.py` = `35`) matches line 399; device/runtime flags (`17,066,360,832 B`, capability `12.0`, `torch 2.13.0+cu130`, `CUDA 13.0`, `deterministic_algorithms=False`, `tf32_matmul=False`, `cudnn_tf32=True`, `lm_head [129280, 1280]`) match `fit-validation-audit.json` (`1a17760b`); fit/val/dev gate hashes (`e66457db`, `4efffbd0`, `df11b997`, `b3f43850`, `4b60ea15`, `014393cc`, `b9a5314c`, `5c366e23`) and `18/18` Q0 post-execution integrity match coordinator receipts `12e3670f`. *(Author export manifest hashes `03a55fb3...` and `46df17a5...` on lines 18–19 are author-local wrapper manifests outside `review/inputs/`, while the underlying pinned commits `67e7094a` and `45fcb94e` match.)* |
+| **Quantitative primary results & concentrations** | Lines 36–47, 169–215 | **VERIFIED:** All 6 arm counts (`θ0 {s,d,r}: 12/0/0/0`, `θ8 {s,d}: 8/0/2/2`, `θ8 r: 10/0/2/0`), all 7 tabulated paired contrasts, `I_S = +2/12`, `F4`/`F5` confinement, `LOFO` ranges (`[-0.40, -0.20]` for fit; `[0, +0.20]` for `θ8` repeat and `I_S`), and exact `2^6 = 64` sign-flip `p` (`0.50`, `1.0`, min attainable `0.03125`) match `45fcb94e` and `19ab68a0` identically. |
+| **Native parity & `recheck-01` scope** | Lines 48–50, 200–204, 281–293, 415 | **VERIFIED:** `12/12` bitwise `stock`-vs-`duplicate` parity (including `6/6` cross-process `F1–F3` pairs and `6/6` same-process `F4–F6` pairs), `187` (`θ0`) and `243` (`θ8`) held-out duplicate selections (`min 12`/cell, `0` rollbacks/halts/errors), `8/8 True` development depth gates `D0–D7` at both checkpoints, and `recheck-01` repeatability (`6/6` arms, `60/60` selected positions / `1,020/1,020` keys verified in `19ab68a0`, strictly scoped to `F1` only without claiming `F2–F6` counterfactual equivalence). |
+| **Dual-binder disagreements & safety-gate flip** | Lines 52–57, 216–251 | **VERIFIED:** Explicitly confirms both governing `scorer_v1_1` (**`+2/12`, `2` recovered, `0` newly wrong** -> exploratory rule met on cohort) and author `scorer.py` v2 (**`+1/12`, `1` recovered [`F4 Ref Fl->C`], `1` newly wrong [`F4 Amt Fl->X`]** -> exploratory rule not met), reproduces all `6/6` author group counts (`11/1/0/0`, `8/1/1/2`, `9/2/1/0`), accurately isolates all `7/72` discrepancies (`4` `F4 Amount`, `3` `F5 Reference`) to binding rather than decoding, and reconciles byte-exact with `binding-reconciliation.json` (`4c69e29c`, `a7331ea2...`). Line 242's `(unchanged literal)` note on `θ0 d -> θ0 r` `F4 Amt` follows validly from `repeat_diverged_from_duplicate = False` in SAFE JSON; line 243 rightly refrains from claiming it on `θ8` `F5 Ref` (where `19ab68a0` Part C independently confirmed `0` `X->X` literal mutations offline). |
+| **Timings, non-equal-cost continuation, memory & budget** | Lines 128–147, 295–345 | **VERIFIED:** All 6 arm rows (`wall_s` sum/mean/median/min/max, tokens, calls, selected, bookkeeping) match `45fcb94e` to 2 decimal places (`6/6` exact); `wall_s` scope matches `native.py` lines 12–16, 385, 391–418, 528–534; process sums (`359.21`, `2400.68`, `2426.36`, `2428.74`, `2432.27`, `409.078`, `467.17`, `470.19 s`), cold loads (`13.2315`, `12.4445 s`, and all 6 dev cold loads), `F4–F6` same-process `θ0` increment (`+9.2244 s / 106 sel = 0.08702 s`), `F6` fitted `dup` faster than `stock` (`-3.87 s`, `40` sel), `F4` fitted continuation effect (`-776` tok, `-814` calls, `-93.50 s`), PyTorch/WDDM peaks, and packet ceilings (`118` measured / `119` max started `<= 120`, `5,664.937 s <= 14,400 s`) all match. |
+| **Bounded generalization & decision recommendation** | Lines 59–63, 126, 163, 196–199, 346–358 | **VERIFIED:** Explicitly bounded to the `6` authored synthetic families; exact 95% Clopper–Pearson intervals independently recomputed and confirmed to 3 decimals (`2/6: [0.043, 0.777]`, `1/6: [0.004, 0.641]`, `6/6: [0.541, 1.000]`) and honestly framed as hypothetical under an untested exchangeable-draw assumption to prove non-generalizability; downstream recommendation ("keep unmodified `θ0` stock decoding and close this fit recipe; neither treatment is supported for any product or customer inference") aligns completely with `/002`. |
+
+### 2. Corrections, resolved discrepancy, and notes by exact location in `/001`
+
+1. **Resolved reviewer-side digest discrepancy (`001` lines 369 & 418):** `/001` accurately observed that `primary-blind-evaluation.md` (and `/002`) cite `primary-blind-score-safe.json` SHA-256 `9919b6842d7e704844e8a6b7347361aaa29c94fada92b8b6cb7f15e93b4b994d`, whereas the committed Git object at `45fcb94e` hashes to `c90caed338136cbb6fb6e25cd366eff25be94a5d0e0d6410d0c49b6ade7a15f0`. **Exact resolution verified in `author-001-reconciliation-checks.json`:** Windows `core.autocrlf = true` CRLF-to-LF normalization. The local Windows working-tree file has `6,168` `\r\n` lines (`197,687` bytes -> `9919b684...`); the Git blob at `45fcb94e` has the identical `6,168` lines with `\n` (`191,519` bytes = `197,687 - 6,168` -> `c90caed3...`), and `disk_bytes.replace(b"\r\n", b"\n") == git_blob_45fcb94e` is exact `True`. Zero JSON keys, numbers, or semantics differ. For Git provenance, **`c90caed3...` is the authoritative Git-blob SHA-256** of `primary-blind-score-safe.json` at `45fcb94e`. This resolves the author's open item at line 418 without rewriting immutable `45fcb94e` or `/002`.
+2. **Statistical precision gap (`001` lines 40, 178–186, 214):** `/001` tabulates exact fieldwise McNemar `p`-values (`0.125`, `0.5`) alongside family `sign-flip p` (`0.50`, `1`) without stating that fieldwise McNemar (`N=12`) violates its independence assumption because `Reference` and `Amount` share each page/family (`m=6`). As directly witnessed in `final-disposition-checks.json` Part D (`19ab68a0`), **100% of non-zero transitions across every contrast occurred as whole-page paired shifts** (`F4` both fields `FlFl <-> CC`; `F5` both fields `CC -> AA`). Only the family-clustered exact sign-flip test respects the clustering required by `comparisons.md`; fieldwise McNemar is non-governing.
+3. **Source-description imprecision on author `B2` (`001` line 225):** `/001` states that author v2 rule `B2` (*"`scorer.py` lines 7–8 and 133–136"*) pairs a label-only block *"with the nearest text block to its right whose vertical extent overlaps it."* Inspecting actual `scorer.py` (`lines 7–10, 79–95, 131–136`) shows two exact corrections: (a) the vertical predicate in `_right_or_below` (line 87) tests whether the candidate's **vertical centre** `(cy1 + cy2)/2` falls within the label's row band `[y1 - band/2, y2 + band/2]` (not generic vertical-extent overlap), and (b) `B2` **does include a stacked-below fallback** (`lines 8–10, 90–95`) when no non-label-like right block exists. The actual structural cause of all `7` discrepancies is `B2`'s **unconditional right-over-below precedence** (`lines 93–94`) whenever a non-label-like right block coexists with a valid below block.
+4. **Minor completeness notes (`001` lines 43, 178–186, 197):** `/001` cites the `3/6` `θ0` repeat-vs-duplicate output divergence (`F2, F5, F6`) at line 43 but omits the corresponding `5/6` `θ8` divergence count (`F1, F3, F4, F5, F6`; `8/12` pairs overall, `1/12` [`F4 θ8`] with unmatched total workload). It also omits `frozen_stock_to_fitted_repeat` (`-2/12`; `0` new `X` under `v1_1`, `1` new `X` `C->X` on `F5 Ref` under author `v2`; `LOFO [-0.2, 0.0]`, `sign-flip p = 1.0`) from the contrast table while rightly discussing `10/12` vs `12/12` in prose (lines 61, 197). Additionally, table row `θ8 s -> θ8 r` (line 185) is a `3` same-process / `3` cross-process contrast (covered generically at line 415, though not stratified in the table).
+5. **Verification scope boundary on private dev-only smoke check (`001` lines 265–269, 386):** `/001` adds a development-only structural check comparing cold `smoke-01` (`44e1c250...`) against warm `qualify-stock-01` (`5c366e23...`), reporting `6/241` substituted positions (`37, 55, 67, 90, 111, 208`). In public coordinator returns (`qualify-depth-01-r4-development.json`, `smoke-depth-01-r4-development.json`), warm hash `5c366e23...` IS independently confirmed; the cold `44e1c250...` hash and 6 indices live only in private dev scratch and were not re-read in this public-safe-only pass. `/001` appropriately notes at lines 277 and 417 that the underlying mechanism of cold `239/242` remains unestablished.
+6. **Chronology note (`001` lines 21–23, 422):** `/001` refers to canonical `/002` in the future tense because the delayed Pro retry ran against `45fcb94e`/`67e7094a` without seeing already-committed `/002` (`2ffd4b12`). Retaining immutable `/002` and closing with this supplemental `/004` preserves exact chronology.
+
+---
+
+## Verification
+
+| Check / exact command or tool operation | Environment and revision | Actual result | Evidence location |
+|---|---|---|---|
+| Public-safe manifest & source equivalence audit (`recovered-author-report` vs `author-canonical` `cfc96f27`, `scorer.py` Git blob SHA-1, static unit-test count) | Windows CPython `3.12.10`, `CUDA_VISIBLE_DEVICES=-1`, `-B -s`, `b332168d` | `16/16` manifest files verified; `15/15` `docs/research/WP-0049/` files byte-identical to `cfc96f27`; `scorer.py` blob `abf3e8ea...`; `35` static unit tests (`26+9`) | `docs/reviews/WP-0049/author-001-reconciliation-checks.json` (`2d50cc2c...`) |
+| CRLF vs LF SAFE JSON hash reconciliation (`git show 45fcb94e:docs/reviews/WP-0049/primary-blind-score-safe.json` vs local working-tree bytes) | Windows CPython `3.12.10`, `CUDA_VISIBLE_DEVICES=-1`, `-B -s`, `b332168d` | `disk_crlf (197,687 B, 9919b684...).replace(CRLF, LF) == git_blob (191,519 B, c90caed3...)` exact `True`; delta = `6,168` lines; `0` semantic/numeric differences | `docs/reviews/WP-0049/author-001-reconciliation-checks.json` |
+| Public-safe reconciliation of `/001` primary counts, dual-binder safety-gate flip (`v1_1` `+2/0` vs `v2` `+1/1`), all `6/6` arm timing/token/call/bookkeeping rows, Clopper–Pearson 95% intervals, dev cold loads, and `12e3670f`/`1a17760b` provenance pins | Windows CPython `3.12.10`, `CUDA_VISIBLE_DEVICES=-1`, `-B -s`, `b332168d` | `all_reconciliation_checks_pass=true`; `6/6` arm rows exact match; `3/3` Clopper–Pearson exact match; `6/6` dev cold loads exact match; zero currency symbols | `docs/reviews/WP-0049/author-001-reconciliation-checks.json` |
+
+**Checks not run and why:** Zero held-out raw/secret files (`sealed/`, `blind-primary-complete/`, `blind-recheck/`, `private-scores/`) were read; no private dev smoke files were re-read; no GPU, neural model, training, inference, rescoring, rewrite of `/001` or `/002`, `INDEX.md`/`CURRENT.md` edit, or remote `git push` was performed (excluded by instruction and unnecessary given frozen public-safe receipts).
+
+---
+
+## Review map
+
+- **Recovered author report (`/001`, `1e8a2d8b`):** `review/inputs/recovered-author-report/docs/agent-reports/eld-owner-probe/WP-0049/001_2026-12-04_research_eld-owner-probe.md` (`bbb78ba7...`) and `review/inputs/recovered-author-report/manifest.json` (`879e7473...`).
+- **Author `B2` source inspected (`1e8a2d8b` / `cfc96f27`):** `review/inputs/recovered-author-report/docs/research/WP-0049/scorer.py` (`lines 5–16, 79–96, 131–138`), `native.py` (`lines 12–16, 385, 391–418, 528–534`).
+- **Reviewer frozen SAFE evaluation & immutable reviews:** `docs/reviews/WP-0049/primary-blind-score-safe.json` (`45fcb94e`, Git blob `c90caed3...`), `final-disposition-checks.json` (`19ab68a0`, `6340b1bf...`), `fit-validation-audit.json` (`1a17760b`), `docs/agent-reports/eld-rd-reviewer/WP-0049/002_2026-12-04_review_eld-rd-reviewer.md` (`2ffd4b12`, `5861de34...`), and `docs/reviews/WP-0049/author-001-reconciliation-checks.json` (`b332168d`, `2d50cc2c...`).
+- **Coordinator public receipts (`12e3670f`, `4c69e29c`):** `review/inputs/final-empirical-receipts/docs/coordination/WP-0049/{author-filing-attempts.json, binding-reconciliation.json, comparisons.md, compute-inventory.json, post-execution-integrity.json, supervised-fit.json, stock-qualification.json, smoke-observations.json, returns/*-development.json}`.
+
+---
+
+## Risks, disagreements, and unfinished work
+
+- **No unresolved substantive scientific disagreements remain between `/001` (`1e8a2d8b`) and `/002` (`2ffd4b12`).** Both author and independent reviewer independently reach the same empirical reading and the same downstream decision: retain unmodified `theta0-stock` and close this `k=8` fit recipe and layer-11 repeat controller without production promotion.
+- **Minor non-blocking precision gaps logged above** (fieldwise McNemar independence caveat at `/001` lines 40/178–186/214, exact `_right_or_below` centre-band and below-fallback semantics at line 225, `5/6` `θ8` divergence count and `frozen_stock_to_fitted_repeat` table row at lines 43/178–186/197) are recorded here rather than altering immutable `/001`.
+- **Historical operational items preserved unchanged:** The two earlier failed author CLI filing attempts (`author-filing-attempts.json`, `12e3670f`), the post-scoring local debug display custody disclosure in `/002`, killed Segment 0 missing inner telemetry, and the unestablished root cause of cold-smoke `239/242` all remain accurately documented on the record.
+
+---
+
+## Handoff
+
+- **Disposition:** **ACCEPT** recovered canonical `WP-0049 / 001` (`1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1`) as superseding the prior absent-filing status for the completed packet, while preserving both historical failed-attempt logs and immutable `WP-0049 / 002` (`2ffd4b12a15aa87d721fd55fbd9b0fffcc268094`). Reaffirm **DO NOT PROMOTE** for the `k=8` LoRA adapter (`e66457db...`) and layer-11 repeat controller (`depth.py`).
+- **Next owner:** `eld-coordinator`
+- **Next action:** Record deliverable commit `b332168dce8ec274bf54d1a347c507860e29a1a8` and this supplemental `/004` report's publication SHA (provided in the handoff message) alongside `/001` (`1e8a2d8b`) and `/002` (`2ffd4b12`) in `INDEX.md`, `CURRENT.md`, and closing coordination (`WP-0049 / 003`).
+- **Branch & paths:** `review/wp-0049-fit-depth` · deliverable revision `b332168dce8ec274bf54d1a347c507860e29a1a8` · canonical supplemental report `docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md`.
+- **Publication receipt:** Local-only commits on `review/wp-0049-fit-depth`; remote push and remote object confirmation remain pending with `eld-coordinator` (no push performed by reviewer per instruction).

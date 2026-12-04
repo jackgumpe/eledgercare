@@ -1,0 +1,377 @@
+{
+  "schema": "wp49-author-001-reconciliation-checks/1",
+  "utc": "2026-12-04T18:01:39.047058+00:00",
+  "reviewer": "eld-rd-reviewer",
+  "model_disclosure": "Gemini 4 Neon (gemini-4-neon-xhigh, extra-high effort requested)",
+  "public_safe_only_attestation": {
+    "heldout_raw_or_secret_files_read": false,
+    "gpu_or_model_or_inference_run": false,
+    "immutable_002_untouched": true,
+    "immutable_001_untouched": true
+  },
+  "sources": {
+    "author_001_commit": "1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1",
+    "author_001_path": "docs/agent-reports/eld-owner-probe/WP-0049/001_2026-12-04_research_eld-owner-probe.md",
+    "author_001_bytes": 32915,
+    "author_001_lines": 427,
+    "author_001_sha256": "bbb78ba7198d14ae5a736b9a5f5f634329ce18615401b354b56db27a1a4b938b",
+    "recovered_manifest_sha256": "879e7473d631f31329377185ca4fb642d085b99a58d897bcd248a2432efc1acb",
+    "all_16_manifest_files_verified": true,
+    "all_15_research_files_byte_identical_to_cfc96f27": true,
+    "author_scorer_py_git_blob_sha1": "abf3e8eac78b02eb803a31e7b605cd625678f9cf",
+    "static_unit_test_count_cpu_plus_continuation": {
+      "test_cpu": 26,
+      "test_continuation": 9,
+      "total": 35
+    },
+    "reviewer_002_commit": "2ffd4b12a15aa87d721fd55fbd9b0fffcc268094",
+    "reviewer_002_sha256": "5861de34820ba3273d5aa804f07b5fca7e4f2865fef53a00b1e88acdbec05a51",
+    "reviewer_final_checks_commit": "19ab68a073a60297c73107db089ac3a9059a959d",
+    "reviewer_final_checks_sha256": "6340b1bf83ef50a224c429f899d98b0934abd5c546934462682270b9a54f6626",
+    "reviewer_safe_score_commit": "45fcb94eb4e37b33c0d401763885eb4e3a4bb607",
+    "coordinator_final_receipts_commit": "12e3670f05fdab03f3a3d0d420d5789cb8bfdbf8",
+    "coordinator_binding_commit": "4c69e29c9d0c1181a8573e4570aa33540848e59a",
+    "prior_author_filing_attempts_count": 2,
+    "prior_author_filing_attempts_sha256": "4b3be9b7fd31bb2ccfb681e793513b5ea85952cdf343d6187a62d550d4f799fc"
+  },
+  "resolved_safe_json_digest_discrepancy": {
+    "author_001_locations": [
+      "line 369",
+      "line 418"
+    ],
+    "cause": "Windows CRLF working-tree line endings vs Git LF blob normalization (core.autocrlf=true)",
+    "windows_disk_crlf_bytes": 197687,
+    "windows_disk_crlf_sha256": "9919b6842d7e704844e8a6b7347361aaa29c94fada92b8b6cb7f15e93b4b994d",
+    "git_45fcb94e_lf_bytes": 191519,
+    "git_45fcb94e_lf_sha256": "c90caed338136cbb6fb6e25cd366eff25be94a5d0e0d6410d0c49b6ade7a15f0",
+    "crlf_line_count": 6168,
+    "lf_line_count": 6168,
+    "byte_delta": 6168,
+    "lf_normalized_bytes_identical_to_git_blob": true,
+    "semantic_or_numeric_difference": false,
+    "authoritative_git_blob_sha256": "c90caed338136cbb6fb6e25cd366eff25be94a5d0e0d6410d0c49b6ade7a15f0"
+  },
+  "primary_and_dual_binder_reconciliation": {
+    "governing_v1_1_fitted_repeat_vs_dup": {
+      "recovered": 2,
+      "regressed": 0,
+      "net_fields": 2,
+      "newly_wrong": 0,
+      "exploratory_rule_met": true,
+      "exact_match_expected_2_rec_0_new_wrong": true
+    },
+    "author_v2_fitted_repeat_vs_dup": {
+      "recovered": 1,
+      "regressed": 0,
+      "net_fields": 1,
+      "newly_wrong": 1,
+      "exploratory_rule_met": false,
+      "exact_match_expected_1_rec_1_new_wrong": true
+    },
+    "train_stock_governing_vs_author": {
+      "v1_1_net_fields": -4,
+      "v1_1_newly_wrong": 0,
+      "author_v2_net_fields": -3,
+      "author_v2_newly_wrong": 1
+    },
+    "both_rules_fitted_repeat_below_theta0_stock_by_minus_2": true,
+    "author_001_reports_both_rules_accurately": true,
+    "author_001_reproduces_all_6_author_v2_arm_counts": true,
+    "discrepancies_total": 7,
+    "agreements_total": 65,
+    "total_cell_fields": 72
+  },
+  "native_parity_and_recheck_reconciliation": {
+    "primary_stock_dup_parity_pairs": "12/12",
+    "cross_process_stock_dup_pairs": "6/6 (F1-F3)",
+    "same_process_stock_dup_pairs": "6/6 (F4-F6)",
+    "theta0_dup_selected_sum": 187,
+    "fitted_dup_selected_sum": 243,
+    "min_selected_per_depth_cell": 12,
+    "rollbacks_sum": 0,
+    "recheck_01_scope_bounded_to_F1": true,
+    "recheck_01_verified_in_19ab68a0": "1020/1020 selected-position key matches across 60 positions and 6/6 arms bitwise identical"
+  },
+  "timings_workload_memory_budget_reconciliation": {
+    "all_6_arm_rows_exact_match": true,
+    "arm_checks": {
+      "theta0-stock::stock": {
+        "computed": [
+          373.01,
+          62.17,
+          59.28,
+          50.14,
+          77.02,
+          3351,
+          3357,
+          0,
+          0.0
+        ],
+        "author_001": [
+          373.01,
+          62.17,
+          59.28,
+          50.14,
+          77.02,
+          3351,
+          3357,
+          0,
+          0.0
+        ],
+        "exact_match": true
+      },
+      "theta0-stock::duplicate": {
+        "computed": [
+          398.49,
+          66.41,
+          62.91,
+          54.52,
+          79.78,
+          3351,
+          3544,
+          187,
+          1.68
+        ],
+        "author_001": [
+          398.49,
+          66.41,
+          62.91,
+          54.52,
+          79.78,
+          3351,
+          3544,
+          187,
+          1.68
+        ],
+        "exact_match": true
+      },
+      "theta0-stock::repeat": {
+        "computed": [
+          393.2,
+          65.53,
+          62.8,
+          53.5,
+          78.45,
+          3351,
+          3544,
+          187,
+          1.66
+        ],
+        "author_001": [
+          393.2,
+          65.53,
+          62.8,
+          53.5,
+          78.45,
+          3351,
+          3544,
+          187,
+          1.66
+        ],
+        "exact_match": true
+      },
+      "fitted::stock": {
+        "computed": [
+          526.36,
+          87.73,
+          76.84,
+          46.56,
+          180.03,
+          4647,
+          4653,
+          0,
+          0.0
+        ],
+        "author_001": [
+          526.36,
+          87.73,
+          76.84,
+          46.56,
+          180.03,
+          4647,
+          4653,
+          0,
+          0.0
+        ],
+        "exact_match": true
+      },
+      "fitted::duplicate": {
+        "computed": [
+          537.74,
+          89.62,
+          78.01,
+          50.65,
+          182.1,
+          4647,
+          4896,
+          243,
+          2.22
+        ],
+        "author_001": [
+          537.74,
+          89.62,
+          78.01,
+          50.65,
+          182.1,
+          4647,
+          4896,
+          243,
+          2.22
+        ],
+        "exact_match": true
+      },
+      "fitted::repeat": {
+        "computed": [
+          453.66,
+          75.61,
+          78.83,
+          51.13,
+          97.04,
+          3871,
+          4082,
+          205,
+          1.89
+        ],
+        "author_001": [
+          453.66,
+          75.61,
+          78.83,
+          51.13,
+          97.04,
+          3871,
+          4082,
+          205,
+          1.89
+        ],
+        "exact_match": true
+      }
+    },
+    "repeat_diverged_from_duplicate": {
+      "theta0_pages": [
+        "F2",
+        "F5",
+        "F6"
+      ],
+      "theta0_count": 3,
+      "fitted_pages": [
+        "F1",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "fitted_count": 5,
+      "total_diverged_pairs": 8,
+      "unmatched_total_workload_pairs": 1
+    },
+    "same_process_F4_F6_theta0_dup_increment_s": 9.2244,
+    "same_process_F4_F6_theta0_dup_selected": 106,
+    "same_process_F4_F6_theta0_s_per_selected": 0.08702,
+    "F6_fitted_dup_minus_stock_s": -3.87,
+    "F4_fitted_repeat_minus_dup_s": -93.5035,
+    "dev_cold_loads_all_6_match": true,
+    "packet_passes_measured_and_max_started": {
+      "measured": 118,
+      "max_started": 119,
+      "cap": 120
+    },
+    "packet_outer_wall_s": {
+      "cumulative": 5664.937,
+      "cap": 14400
+    },
+    "post_execution_integrity_exact_match": true,
+    "device_and_runtime_flags_verified_in_1a17760b": {
+      "total_memory_bytes": 17066360832,
+      "capability": [
+        12,
+        0
+      ],
+      "torch": "2.13.0+cu130",
+      "cuda": "13.0",
+      "deterministic_algorithms": false,
+      "tf32_matmul": false,
+      "cudnn_tf32": true,
+      "lm_head_shape": [
+        129280,
+        1280
+      ]
+    },
+    "dev_depth_warm_token_hash_5c366e23_in_public_returns": true,
+    "dev_depth_receipts_8_of_8_true": true
+  },
+  "concentration_and_generalization_reconciliation": {
+    "all_nonzero_effects_confined_to_F4_and_F5": true,
+    "intra_family_dependence_witnessed_100pct_paired": true,
+    "clopper_pearson_95_intervals_all_3_match": true,
+    "clopper_pearson_95_intervals": {
+      "2_of_6": {
+        "computed": [
+          0.043,
+          0.777
+        ],
+        "author_001": [
+          0.043,
+          0.777
+        ],
+        "exact_match": true
+      },
+      "1_of_6": {
+        "computed": [
+          0.004,
+          0.641
+        ],
+        "author_001": [
+          0.004,
+          0.641
+        ],
+        "exact_match": true
+      },
+      "6_of_6": {
+        "computed": [
+          0.541,
+          1.0
+        ],
+        "author_001": [
+          0.541,
+          1.0
+        ],
+        "exact_match": true
+      }
+    },
+    "generalization_stays_bounded": true,
+    "author_001_explicitly_flags_mcnemar_independence_violation": false
+  },
+  "corrections_and_notes_by_001_location": [
+    {
+      "severity": "resolved_reviewer_discrepancy",
+      "location": "001 lines 369, 418",
+      "summary": "SAFE JSON SHA-256 9919b684... (Windows CRLF disk, 197,687 B) vs c90caed3... (Git 45fcb94e LF blob, 191,519 B) differs strictly by 6,168 CRLF->LF line endings; zero JSON content difference. Authoritative Git blob hash is c90caed3...."
+    },
+    {
+      "severity": "statistical_precision_gap",
+      "location": "001 lines 40, 178-186, 214",
+      "summary": "Fieldwise McNemar p-values (0.125, 0.5) are tabulated without stating that fieldwise McNemar (N=12) violates independence because Reference and Amount share each page/family (m=6), directly witnessed by 100% paired whole-page transitions; family-clustered exact sign-flip p (0.50, 1.0) governs."
+    },
+    {
+      "severity": "source_description_imprecision",
+      "location": "001 line 225",
+      "summary": "Author B2 description omits both the exact centre-in-row-band rule ((cy1+cy2)/2 in [y1-band/2, y2+band/2]) and B2 own stacked-below fallback in scorer.py lines 7-10 and 79-95 (_right_or_below). All 7 discrepancies arise from B2 unconditional right-over-below precedence whenever a non-label-like right block coexists with a valid below block."
+    },
+    {
+      "severity": "minor_completeness_note",
+      "location": "001 lines 43, 178-186, 197",
+      "summary": "Reports 3/6 theta0 repeat-vs-duplicate output divergence (F2, F5, F6) but omits the 5/6 fitted divergence count (F1, F3, F4, F5, F6; 8/12 overall) and omits frozen_stock_to_fitted_repeat (-2/12; 0 new X under v1.1, 1 new X under v2) from the paired contrast table (while correctly citing 10/12 vs 12/12 in prose)."
+    },
+    {
+      "severity": "verification_scope_boundary",
+      "location": "001 lines 265-269, 386",
+      "summary": "Author private development-only 6-position cold-vs-warm comparison (44e1c250... vs 5c366e23... at indices 37, 55, 67, 90, 111, 208) was not re-read from private dev files in this public-safe-only pass; warm 5c366e23... IS confirmed in public qualify-depth and smoke-depth returns, and 001 rightly notes at lines 277 and 417 that the root cause of cold 239/242 remains unestablished."
+    },
+    {
+      "severity": "chronology_note",
+      "location": "001 lines 21-23, 422",
+      "summary": "001 refers to canonical /002 in the future tense because it was drafted upon delayed Pro subscription recovery against 45fcb94e/67e7094a; immutable /002 (2ffd4b12) stands on record and this supplemental /004 closes the reconciliation."
+    }
+  ],
+  "all_reconciliation_checks_pass": true
+}
