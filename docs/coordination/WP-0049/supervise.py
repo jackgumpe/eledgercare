@@ -132,10 +132,14 @@ def run(path):
                 try:
                     with job(p,lease["host_commit_GiB"]*GIB) as handle:
                         while p.poll() is None:
-                            reading=sample();extra={pid:n for pid,n in reading["contexts"].items() if allowed.get(pid)!=n.casefold()}
-                            for pid,n in extra.items():
-                                if not job_member(int(pid),handle):raise RuntimeError("other compute client encountered")
-                            telemetry.write(json.dumps(reading)+"\n");telemetry.flush()
+                            reading=sample()
+                            telemetry.write(json.dumps(reading)+"\n")
+                            telemetry.flush()
+                            for pid,name in reading["contexts"].items():
+                                if allowed.get(pid)==name.casefold() or job_member(int(pid),handle):
+                                    continue
+                                report["unadmitted_context"]={"utc":reading["utc"],"pid":int(pid),"image":name}
+                                raise RuntimeError(f"other compute client encountered: {pid} {name}")
                             if time.time()>expires or time.monotonic()-t>plan["seconds"]:raise TimeoutError("lease ceiling")
                             if reading["free_MiB"]<2048 or shutil.disk_usage(directory).free<2*GIB:raise RuntimeError("remaining memory/disk ceiling")
                             time.sleep(2)
