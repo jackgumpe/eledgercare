@@ -1711,3 +1711,7 @@ Parent ab87698f28960454c15622015d300e9cb69dc135. [Assignment](docs/coordination/
 | eld-coordinator | coordination/bootstrap / primary | docs/coordination/WP-0048 | existing bound local Codex coordinator | docs/agent-reports/eld-coordinator/WP-0048/003_2026-12-04_verification_eld-coordinator.md |
 
 WP-0048 revision contribution. The bound coordinator will contribute Paper II revision text in isolated coordinator scratch while the original author is quota-limited. The original author integrates and attributes it on the reserved manuscript branch and retains /001. The same independent Gemini retains /002. [Contribution and partial-source receipt](docs/coordination/WP-0048/revision-routing.json).
+
+### WP-0048 disposition
+
+The revised standalone papers were returned to the same non-author for exact-edition verification. [Paper I](docs/research/WP-0048/Paper-I.pdf) · [Paper II](docs/research/WP-0048/Paper-II.pdf) · [Referee report](docs/reviews/WP-0048/Referee-report.pdf) · [Author response](docs/research/WP-0048/author-response.md) · [Disposition](docs/coordination/WP-0048/disposition.json).
