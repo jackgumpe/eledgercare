@@ -63,7 +63,15 @@ def env_for(directory,gpu):
 
 def runtime(env,root):
     cmd=[str(PYTHON),"-B",str(HERE/"runtime_snapshot.py")]
-    data=json.loads(sp.check_output(cmd,env=env,cwd=root,text=True,timeout=40,creationflags=sp.CREATE_NO_WINDOW))
+    with sp.Popen(cmd,env=env,cwd=root,stdout=sp.PIPE,stderr=sp.PIPE,text=True,creationflags=sp.CREATE_NO_WINDOW) as proc:
+        stdout,stderr=proc.communicate(timeout=40)
+        if proc.returncode:raise RuntimeError("runtime metadata exit "+str(proc.returncode)+": "+stderr[-240:])
+        data=json.loads(stdout)
+        data["supervisor_pid"]=os.getpid()
+        data["returned_process_pid"]=proc.pid
+        data["observed_route"]=("direct" if data["pid"]==proc.pid and data["ppid"]==os.getpid() else
+                                "venv-launcher-to-interpreter" if data["ppid"]==proc.pid else "unresolved")
+        if data["observed_route"]=="unresolved":raise ValueError("unable to join metadata process to owned launch")
     assert data["version"]==[3,12,10] and Path(data["prefix"])==Q0 and Path(data["executable"])==PYTHON
     assert data["path_ext"]==env["PATHEXT"] and data["path"]==env["PATH"] and data["bytecode_disabled"]
     assert all(p and Path(p).is_relative_to(Q0/"Lib/site-packages") for p in data["module_origins"].values())
