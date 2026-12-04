@@ -6,7 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 
-SCORE_SHA256 = "9919b6842d7e704844e8a6b7347361aaa29c94fada92b8b6cb7f15e93b4b994d"
+REVIEW_WINDOWS_SHA256 = "9919b6842d7e704844e8a6b7347361aaa29c94fada92b8b6cb7f15e93b4b994d"
+PUBLIC_GIT_SHA256 = "c90caed338136cbb6fb6e25cd366eff25be94a5d0e0d6410d0c49b6ade7a15f0"
 
 
 def contrast(before, after):
@@ -40,7 +41,8 @@ def contrast(before, after):
 
 
 def evaluate(score_bytes):
-    if hashlib.sha256(score_bytes).hexdigest() != SCORE_SHA256:
+    actual_sha256 = hashlib.sha256(score_bytes).hexdigest()
+    if actual_sha256 not in (PUBLIC_GIT_SHA256, REVIEW_WINDOWS_SHA256):
         raise ValueError("Expected the published independent scoring edition")
     data = json.loads(score_bytes)
     independent = {}
@@ -68,7 +70,7 @@ def evaluate(score_bytes):
         if name in data["paired_comparisons"]:
             matrix = data["paired_comparisons"][name]["transition_matrix_4x4"]
             assert {k + " to " + l: n for k, line in matrix.items() for l, n in line.items() if n} == results[name]["preregistered"]["observed_transitions"]
-    return {"safe_input_sha256": SCORE_SHA256, "paired": results,
+    return {"safe_input_sha256": actual_sha256, "paired": results,
             "interpretation": "Counts use the same committed generations under each frozen field-binding rule. The independent rule governs. A new wrong requires a previously non-wrong field to become uniquely bound and wrong. An already-wrong field can change its wrong literal without changing its code. The two fields on each deliberately authored page are dependent."}
 
 
