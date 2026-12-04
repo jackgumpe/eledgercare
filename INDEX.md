@@ -1715,3 +1715,13 @@ WP-0048 revision contribution. The bound coordinator will contribute Paper II re
 ### WP-0048 disposition
 
 The revised standalone papers were returned to the same non-author for exact-edition verification. [Paper I](docs/research/WP-0048/Paper-I.pdf) · [Paper II](docs/research/WP-0048/Paper-II.pdf) · [Referee report](docs/reviews/WP-0048/Referee-report.pdf) · [Author response](docs/research/WP-0048/author-response.md) · [Disposition](docs/coordination/WP-0048/disposition.json).
+
+### WP-0048 publication
+
+| Record | Immutable publication |
+| --- | --- |
+| [eld-owner-probe](https://github.com/jackgumpe/eledgercare/blob/639c602d5b1110f43d0824647a731224be287fe0/docs/agent-reports/eld-owner-probe/WP-0048/001_2026-12-04_research_eld-owner-probe.md) | 639c602d5b1110f43d0824647a731224be287fe0 |
+| [eld-rd-reviewer](https://github.com/jackgumpe/eledgercare/blob/7c137d53bed195a93c92b14cb07fd6a6e8992c82/docs/agent-reports/eld-rd-reviewer/WP-0048/002_2026-12-04_review_eld-rd-reviewer.md) | 7c137d53bed195a93c92b14cb07fd6a6e8992c82 |
+| [eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/233da0f0dfa4b209d0b47eb07a0457cc2c2f8ca0/docs/agent-reports/eld-coordinator/WP-0048/003_2026-12-04_verification_eld-coordinator.md) | 233da0f0dfa4b209d0b47eb07a0457cc2c2f8ca0 |
+
+Both papers, the referee report and all 44 changed files at report revision 233da0f0dfa4b209d0b47eb07a0457cc2c2f8ca0 were downloaded from their immutable public URLs and compared to Git. [Byte receipt](docs/coordination/WP-0048/publication-receipt.json).
