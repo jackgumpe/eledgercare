@@ -1737,3 +1737,5 @@ Parent f5087544066ebc8f7aeb327772b357ade29b065e. [Assignment and resource bounds
 | eld-coordinator | coordination/bootstrap / eledgercare | docs/coordination/WP-0049 | existing bound coordinator | docs/agent-reports/eld-coordinator/WP-0049/003_2026-12-04_verification_eld-coordinator.md |
 
 WP-0049 coordinator execution checkout `w049-native` is detached at each independently reviewed author revision for serial owned device jobs. It has no writer or report slot; each lease binds its exact head and command. Claude retains its own research branch.
+
+The coordinator owns limited measurement and runtime corrections on coordination/wp-0049-native-runtime in w049-native during the Claude quota interruption. Permitted author-source edits on that branch are BF16 byte fingerprinting, effective environment propagation and the normal launcher-to-interpreter provenance check. Claude retains design, fitting, depth and inference implementation ownership. Gemini must review the exact operational revision before any device lease. The report slots above remain in effect.
