@@ -144,8 +144,15 @@ def run(path):
                             telemetry.write(json.dumps(reading)+"\n")
                             telemetry.flush()
                             for pid,name in reading["contexts"].items():
-                                if same_resident(allowed.get(pid),reading["identities"][pid]) or job_member(int(pid),handle):
+                                if same_resident(allowed.get(pid),reading["identities"][pid]):
                                     continue
+                                try:
+                                    if job_member(int(pid),handle):
+                                        continue
+                                except OSError as exc:
+                                    report["offending_sample"]=reading
+                                    report["unadmitted_context"]=observe(pid,name,details=True)
+                                    raise RuntimeError(f"device client membership unavailable: {pid} {name}") from exc
                                 report["offending_sample"]=reading
                                 report["unadmitted_context"]=observe(pid,name,details=True)
                                 raise RuntimeError(f"other compute client encountered: {pid} {name}")
