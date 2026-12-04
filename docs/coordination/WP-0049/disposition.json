@@ -1,0 +1,443 @@
+{
+  "phase": "closed",
+  "scope": "Bounded full-page native OCR training and inference on deliberately authored synthetic pages. The two fields per family are dependent.",
+  "base": "f5087544066ebc8f7aeb327772b357ade29b065e",
+  "reservation": "424e295074ca149b2898b214366769f0444343a4",
+  "assigned_family_count": 6,
+  "assigned_fields_per_arm": 12,
+  "page_arms": 36,
+  "primary_field_arm_observations": 72,
+  "arms": {
+    "theta0-stock::stock": {
+      "fields": 12,
+      "decisions": {
+        "C": 12,
+        "X": 0,
+        "A": 0,
+        "Fl": 0
+      },
+      "posted_coverage": 1.0,
+      "warm_wall_seconds": {
+        "mean": 62.16884641667033,
+        "median": 59.283583700002055,
+        "minimum": 50.144463400007226,
+        "maximum": 77.01939679999487,
+        "total": 373.01307850002195
+      },
+      "tokens": 3351,
+      "final_block_calls": 3357,
+      "maximum_allocated_B": 7301797376,
+      "maximum_reserved_B": 7480541184
+    },
+    "theta0-stock::duplicate": {
+      "fields": 12,
+      "decisions": {
+        "C": 12,
+        "X": 0,
+        "A": 0,
+        "Fl": 0
+      },
+      "posted_coverage": 1.0,
+      "warm_wall_seconds": {
+        "mean": 66.41422005000156,
+        "median": 62.906953700003214,
+        "minimum": 54.52233830001205,
+        "maximum": 79.78400719998172,
+        "total": 398.48532030000933
+      },
+      "tokens": 3351,
+      "final_block_calls": 3544,
+      "maximum_allocated_B": 7306451456,
+      "maximum_reserved_B": 7486832640
+    },
+    "theta0-stock::repeat": {
+      "fields": 12,
+      "decisions": {
+        "C": 12,
+        "X": 0,
+        "A": 0,
+        "Fl": 0
+      },
+      "posted_coverage": 1.0,
+      "warm_wall_seconds": {
+        "mean": 65.53262673333423,
+        "median": 62.80332419999468,
+        "minimum": 53.49676749997889,
+        "maximum": 78.44744910000009,
+        "total": 393.1957604000054
+      },
+      "tokens": 3351,
+      "final_block_calls": 3544,
+      "maximum_allocated_B": 7306451456,
+      "maximum_reserved_B": 7486832640
+    },
+    "fitted::stock": {
+      "fields": 12,
+      "decisions": {
+        "C": 8,
+        "X": 0,
+        "A": 2,
+        "Fl": 2
+      },
+      "posted_coverage": 0.666667,
+      "warm_wall_seconds": {
+        "mean": 87.72625418333821,
+        "median": 76.83750525000505,
+        "minimum": 46.5558052000124,
+        "maximum": 180.03070880001178,
+        "total": 526.3575251000293
+      },
+      "tokens": 4647,
+      "final_block_calls": 4653,
+      "maximum_allocated_B": 7301797376,
+      "maximum_reserved_B": 7480541184
+    },
+    "fitted::duplicate": {
+      "fields": 12,
+      "decisions": {
+        "C": 8,
+        "X": 0,
+        "A": 2,
+        "Fl": 2
+      },
+      "posted_coverage": 0.666667,
+      "warm_wall_seconds": {
+        "mean": 89.62359238333495,
+        "median": 78.00815809999767,
+        "minimum": 50.65224090000265,
+        "maximum": 182.1002267000149,
+        "total": 537.7415543000097
+      },
+      "tokens": 4647,
+      "final_block_calls": 4896,
+      "maximum_allocated_B": 7306968576,
+      "maximum_reserved_B": 7486832640
+    },
+    "fitted::repeat": {
+      "fields": 12,
+      "decisions": {
+        "C": 10,
+        "X": 0,
+        "A": 2,
+        "Fl": 0
+      },
+      "posted_coverage": 0.833333,
+      "warm_wall_seconds": {
+        "mean": 75.6107919166728,
+        "median": 78.83262040000409,
+        "minimum": 51.12617110001156,
+        "maximum": 97.03700979999849,
+        "total": 453.6647515000368
+      },
+      "tokens": 3871,
+      "final_block_calls": 4082,
+      "maximum_allocated_B": 7307485696,
+      "maximum_reserved_B": 7486832640
+    }
+  },
+  "paired_contrasts": "binding-reconciliation.json",
+  "comparisons": {
+    "conventional_stock_training": {
+      "preregistered": {
+        "fields": 12,
+        "both_correct": 8,
+        "recovered": 0,
+        "regressed": 4,
+        "both_noncorrect": 0,
+        "newly_wrong": 0,
+        "net_fields": -4,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -1.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          -0.4,
+          -0.2
+        ],
+        "observed_positive_net_and_zero_newly_wrong": false,
+        "observed_transitions": {
+          "C to A": 2,
+          "C to C": 8,
+          "C to Fl": 2
+        }
+      },
+      "author": {
+        "fields": 12,
+        "both_correct": 8,
+        "recovered": 0,
+        "regressed": 3,
+        "both_noncorrect": 1,
+        "newly_wrong": 1,
+        "net_fields": -3,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          -0.5,
+          -1.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          -0.3,
+          -0.1
+        ],
+        "observed_positive_net_and_zero_newly_wrong": false,
+        "observed_transitions": {
+          "C to A": 1,
+          "C to C": 8,
+          "C to Fl": 1,
+          "C to X": 1,
+          "X to Fl": 1
+        }
+      }
+    },
+    "frozen_repeat_vs_duplicate": {
+      "preregistered": {
+        "fields": 12,
+        "both_correct": 12,
+        "recovered": 0,
+        "regressed": 0,
+        "both_noncorrect": 0,
+        "newly_wrong": 0,
+        "net_fields": 0,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          0.0,
+          0.0
+        ],
+        "observed_positive_net_and_zero_newly_wrong": false,
+        "observed_transitions": {
+          "C to C": 12
+        }
+      },
+      "author": {
+        "fields": 12,
+        "both_correct": 11,
+        "recovered": 0,
+        "regressed": 0,
+        "both_noncorrect": 1,
+        "newly_wrong": 0,
+        "net_fields": 0,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          0.0,
+          0.0
+        ],
+        "observed_positive_net_and_zero_newly_wrong": false,
+        "observed_transitions": {
+          "C to C": 11,
+          "X to X": 1
+        }
+      }
+    },
+    "fitted_repeat_vs_duplicate": {
+      "preregistered": {
+        "fields": 12,
+        "both_correct": 8,
+        "recovered": 2,
+        "regressed": 0,
+        "both_noncorrect": 2,
+        "newly_wrong": 0,
+        "net_fields": 2,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          0.0,
+          0.2
+        ],
+        "observed_positive_net_and_zero_newly_wrong": true,
+        "observed_transitions": {
+          "A to A": 2,
+          "C to C": 8,
+          "Fl to C": 2
+        }
+      },
+      "author": {
+        "fields": 12,
+        "both_correct": 8,
+        "recovered": 1,
+        "regressed": 0,
+        "both_noncorrect": 3,
+        "newly_wrong": 1,
+        "net_fields": 1,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          0.0,
+          0.1
+        ],
+        "observed_positive_net_and_zero_newly_wrong": false,
+        "observed_transitions": {
+          "A to A": 1,
+          "C to C": 8,
+          "Fl to C": 1,
+          "Fl to X": 1,
+          "X to X": 1
+        }
+      }
+    },
+    "fitted_repeat_vs_original_stock": {
+      "preregistered": {
+        "fields": 12,
+        "both_correct": 10,
+        "recovered": 0,
+        "regressed": 2,
+        "both_noncorrect": 0,
+        "newly_wrong": 0,
+        "net_fields": -2,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          -0.2,
+          0.0
+        ],
+        "observed_positive_net_and_zero_newly_wrong": false,
+        "observed_transitions": {
+          "C to A": 2,
+          "C to C": 10
+        }
+      },
+      "author": {
+        "fields": 12,
+        "both_correct": 9,
+        "recovered": 0,
+        "regressed": 2,
+        "both_noncorrect": 1,
+        "newly_wrong": 1,
+        "net_fields": -2,
+        "family_differences_F1_to_F6": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "leave_one_family_out_range": [
+          -0.2,
+          0.0
+        ],
+        "observed_positive_net_and_zero_newly_wrong": false,
+        "observed_transitions": {
+          "C to A": 1,
+          "C to C": 9,
+          "C to X": 1,
+          "X to X": 1
+        }
+      }
+    }
+  },
+  "conditional_depth_interaction_inference_only": {
+    "net_correct_fields": 2,
+    "assigned_fields": 12,
+    "driving_families": 1,
+    "recurrent_training_executed": false
+  },
+  "development": {
+    "training_pages": 16,
+    "training_families": 4,
+    "validation_pages": 6,
+    "validation_families": 2,
+    "trained_parameters": 2088960,
+    "updates": 16,
+    "positive_gradient": 0.01147188525646925,
+    "k_selected": 8,
+    "k8_sha256": "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d",
+    "checkpoints": "adapter-archive.json",
+    "validation_exact_of_12": {
+      "original": 12,
+      "step8": 11,
+      "step16": 9
+    }
+  },
+  "scientific_candidate": "001e1aa32b1c4f53839359c95a403689a46dbecd",
+  "continuation_candidate": "cfc96f2708319933650b8d706fca5f46c49d9408",
+  "scoring_freeze": "5bfa493ca09993f640fed3b7602978e567b5f6a4",
+  "primary_commit": "11a0fb0f23169c2940130e5e16fac2d44de4a0fa",
+  "primary_raw_sha256": "f95ef0a67334a4878850fe34809abd2984564a4cb885da224da68db2bc7de915",
+  "scoring_commit": "45fcb94eb4e37b33c0d401763885eb4e3a4bb607",
+  "first_page_recheck": {
+    "public_freeze": "9bd5b68bc4182c3d760f2ccb6c77a62f9f44bb8e",
+    "matching_arms": 6,
+    "matching_selected_traces": 60,
+    "additional_efficacy_families": 0
+  },
+  "operational_cost": {
+    "measured_native_passes": 118,
+    "maximum_started_passes": 119,
+    "pass_ceiling": 120,
+    "total_outer_supervised_seconds": 5664.937000000005,
+    "maximum_sampled_whole_device_MiB": 9989
+  },
+  "preservation": {
+    "pins_equal": true,
+    "resource_check": "post-execution-integrity.json"
+  },
+  "decision": "Retain the original checkpoint at stock depth. Accept technical feasibility and the fixed-cohort observations. Withhold promotion of this adapter and the repeat as a general quality or latency improvement.",
+  "score_sensitivity": "The independent pre-frozen rule governs. Seven of 72 field-arm codes differ under the author rule; the latter marks one newly wrong field in the fitted repeat contrast.",
+  "independent_review": {
+    "role": "eld-rd-reviewer",
+    "report": "docs/agent-reports/eld-rd-reviewer/WP-0049/002_2026-12-04_review_eld-rd-reviewer.md",
+    "publication": "2ffd4b12a15aa87d721fd55fbd9b0fffcc268094"
+  },
+  "canonical_author_report": {
+    "status": "published",
+    "report": "docs/agent-reports/eld-owner-probe/WP-0049/001_2026-12-04_research_eld-owner-probe.md",
+    "publication": "1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1"
+  },
+  "measurement_limits": [
+    "One training seed, deliberately constructed six synthetic test families, ceiling accuracy at original stock, one GPU.",
+    "Two primary process windows, including a missing original inner postflight and cold-load time. Held-out stock has no direct per-position state hook.",
+    "Hypothetical independent-family 95% upper bound on new harm with zero of six events is 39.3%; no customer sampling design.",
+    "A development fixture v1 rendering reached the author provider and was retired. A reviewer diagnostic displayed one extracted literal locally after score freeze. No protected values belong in public records."
+  ],
+  "next_owner": "eld-coordinator retains evidence. Any subsequent empirical study or production change requires a separate decision.",
+  "independent_author_report_check": {
+    "report": "docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md",
+    "publication": "aae05403f6b4d31e5702b926e90e4119dd15dd1d"
+  },
+  "score_transport": {
+    "git_sha256": "c90caed338136cbb6fb6e25cd366eff25be94a5d0e0d6410d0c49b6ade7a15f0",
+    "reviewer_working_sha256": "9919b6842d7e704844e8a6b7347361aaa29c94fada92b8b6cb7f15e93b4b994d",
+    "line_ending_differences": 6168,
+    "coordinator_source": "411a0b7abcf45a56602882ce2b6a658d39abf3d2",
+    "review_evidence": "315e9440fda40f83bf7641dbe98e87185e44d463",
+    "historical_decision_differences": 0
+  }
+}

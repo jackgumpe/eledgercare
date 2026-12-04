@@ -2,11 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0049 empirical pilot active
+## WP-0049 empirical pilot closed
 
-Jack released the native stock-depth supervised fit and the separately qualified final-block repeat comparison. Claude owns implementation and Gemini owns independent custody and verification. Device use requires a current, candidate-specific sole lease. [Assignment](docs/coordination/WP-0049/assignment.md)
-
-The complete 36-run blind schedule and six-arm first-page recheck have been scored. Original stock read 12/12 fields, fitted stock 8/12 and fitted repeat 10/12 on the independent rule. The author rule marks one of the repeat recoveries newly wrong. The original GPU interruption is retained. The implementation author reached its provider quota while filing the report. Its same-session Pro continuation is scheduled for 17:40 UTC. [Scores](https://github.com/jackgumpe/eledgercare/blob/45fcb94eb4e37b33c0d401763885eb4e3a4bb607/docs/reviews/WP-0049/primary-blind-evaluation.md) · [Paired verification](docs/coordination/WP-0049/binding-reconciliation.json) · [Provider checkpoint](docs/coordination/WP-0049/author-quota-checkpoint.json)
+Retain the original Baidu checkpoint at stock depth. On six new synthetic full-page families it read all 12 assigned fields correctly. Conventional supervised fitting reduced that to 8/12. A targeted extra final-block call recovered two fields on one truncated fitted page, giving 10/12. The preregistered binding rule counted zero newly wrong fields. The author's alternative binding instead counted one recovery and one newly wrong field on that fitted comparison. Both rules favor the original checkpoint. The sole coordinator holds the evidence. Any successor needs its own decision. [Disposition](docs/coordination/WP-0049/disposition.json) · [Independent scores](docs/reviews/WP-0049/primary-blind-evaluation.md) · [Binding-rule comparison](docs/coordination/WP-0049/binding-reconciliation.json)
 
 ## WP-0048 theory papers closed
 
