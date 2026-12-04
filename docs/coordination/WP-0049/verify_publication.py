@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 
 REPO = "jackgumpe/eledgercare"
 BASE = "f5087544066ebc8f7aeb327772b357ade29b065e"
-BRANCHES = ("coordination/bootstrap", "research/wp-0049-fit-depth", "review/wp-0049-fit-depth")
+BRANCHES = ("coordination/bootstrap", "research/wp-0049-fit-depth", "review/wp-0049-fit-depth", "coordination/wp-0049-native-runtime")
 ROLES = ("eld-owner-probe", "eld-rd-reviewer", "eld-coordinator")
 REPORT_SLOTS = {"001": ROLES[0], "002": ROLES[1], "003": ROLES[2]}
 
