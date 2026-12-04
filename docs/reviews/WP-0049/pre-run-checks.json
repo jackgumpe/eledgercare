@@ -1,0 +1,91 @@
+{
+  "author_candidate_revision": "3d4b119cb6386dc528f9001ebdcc7f4460c07e6f",
+  "author_fixtures_and_scorers": {
+    "all_22_page_digests_match_public_commitment": true,
+    "author_scorer_44_of_44_on_dev_targets": true,
+    "author_scorer_matches_on_dev_targets": 44,
+    "duplicate_identical_label_author_status": "posted",
+    "duplicate_identical_label_reviewer_status": "abstain",
+    "pages_json_sha256_matches_commitment": true,
+    "reviewer_scorer_44_of_44_on_dev_targets": false,
+    "reviewer_scorer_matches_on_dev_targets": 31,
+    "tokenizer_sha256_matches_commitment": true,
+    "total_box_tokens": 5172,
+    "total_field_tokens": 154,
+    "total_target_tokens": 8048,
+    "train_pages": 16,
+    "train_val_families_disjoint": true,
+    "train_val_fonts_disjoint": true,
+    "val_pages": 6,
+    "within_declared_training_design_space": true
+  },
+  "exports": {
+    "first_candidate": {
+      "files_expected": 12,
+      "files_verified": 12,
+      "mismatches": [],
+      "passed": true,
+      "revision": "3d4b119cb6386dc528f9001ebdcc7f4460c07e6f",
+      "role": "author"
+    },
+    "supervision": {
+      "files_expected": 11,
+      "files_verified": 11,
+      "mismatches": [],
+      "passed": true,
+      "revision": "93a48710b52be3ea2b0869d1893335f32167f32c",
+      "role": "coord"
+    }
+  },
+  "reviewer_pre_exposure_freeze": "aa61ce8ab40c617306d8bf9fedb9813118218362",
+  "schema": "wp49-prerun-cpu-checks/1",
+  "static_findings": {
+    "cli_predict_hard_requires_fitted": true,
+    "cli_warmup_label_stale_fixtures_v1": true,
+    "gate_child_env_preserves_pathext": true,
+    "gate_child_env_strips_cublas_and_thread_pins": true,
+    "native_predict_hardcodes_6_arms": true,
+    "native_qualify_depth_theta0_only": true,
+    "supervise_allows_resident_by_exe_name_only": true,
+    "supervise_non_gpu_sets_empty_cuda_visible_devices": true
+  },
+  "supervision_revision": "93a48710b52be3ea2b0869d1893335f32167f32c",
+  "torch_cpu_contracts": {
+    "cuda_initialized_after": false,
+    "cuda_initialized_before": false,
+    "depth_mock_nonvacuous_parity_ok": true,
+    "depth_truncated_last_step_attaches_stale_deciding": true,
+    "depth_vacuous_branch_equal_all_true_when_zero_selected": true,
+    "depth_vacuous_n_selected_zero": true,
+    "sidecar_base_weight_unchanged": true,
+    "sidecar_f1_theta0_exact": true,
+    "sidecar_loss_decreased": true,
+    "sidecar_reload_retained_change": true,
+    "sidecar_tensor_sha_bfloat16_crashes": true,
+    "sidecar_tensor_sha_bfloat16_error": "TypeError: Got unsupported ScalarType BFloat16",
+    "sidecar_update1_gradA_zero_gradB_pos": true,
+    "sidecar_update2_gradA_pos_gradB_pos": true,
+    "uint8_view_fix_bfloat16_ok": true
+  },
+  "windows_venv_redirector": {
+    "direct_parent_exe_is_venv_stub": true,
+    "effective_python_pid": 26340,
+    "effective_python_ppid": 7040,
+    "effective_rss_bytes": 17768448,
+    "gate_owned_tuple_contains_real_pid": false,
+    "job_member_effective_pid": true,
+    "job_member_stub_pid": true,
+    "nested_worker_in_outer_job": true,
+    "nested_worker_in_outer_recursive_children": true,
+    "popen_returned_pid_is_venv_stub": 7040,
+    "recursive_children_contains_real_pid": true,
+    "stub_rss_bytes": 4362240,
+    "supervisor_in_parents_set": true,
+    "supervisor_is_direct_ppid": false,
+    "supervisor_is_grandparent_via_stub": true,
+    "supervisor_pid": 22224,
+    "sys_executable_resolve_matches_venv": true,
+    "tree_rss_bytes": 30097408,
+    "two_hop_venv_redirector_observed": true
+  }
+}

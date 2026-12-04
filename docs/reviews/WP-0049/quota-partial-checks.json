@@ -1,0 +1,150 @@
+{
+  "live_venv_ownership_pipeline": {
+    "base_interpreter_path_exists": true,
+    "base_interpreter_sha256_matches_wp0041": true,
+    "child_env_has_cublas_workspace_config": false,
+    "child_env_has_omp_num_threads": false,
+    "child_env_preserves_pathext": true,
+    "neg_foreign_exe_rejected": true,
+    "neg_recycled_create_time_rejected": true,
+    "neg_unowned_ppid_rejected": true,
+    "owned_pids": [
+      12536,
+      23272
+    ],
+    "popen_stub_pid": 12536,
+    "rejected_count": 1,
+    "rejected_exes": [
+      "C:\\Windows\\System32\\conhost.exe"
+    ],
+    "verify_worker_identity_passed": true,
+    "verify_worker_identity_why": "ok",
+    "worker_pid": 23272,
+    "worker_pid_in_owned": true,
+    "worker_ppid": 12536,
+    "worker_venv_relation": "launcher-parent"
+  },
+  "manifest_and_delta": {
+    "changed_vs_first_candidate": [
+      "docs/research/WP-0049/gate.py",
+      "docs/research/WP-0049/native.py"
+    ],
+    "files_expected": 12,
+    "files_verified": 12,
+    "mismatches": [],
+    "passed": true,
+    "revision": "233dec5d2c9f1b4b57c87c5bc239ddef8a1f91d9",
+    "unchanged_vs_first_candidate": [
+      "docs/research/WP-0049/README.md",
+      "docs/research/WP-0049/cli.py",
+      "docs/research/WP-0049/commitments/fixtures.json",
+      "docs/research/WP-0049/common.py",
+      "docs/research/WP-0049/depth.py",
+      "docs/research/WP-0049/fixtures.py",
+      "docs/research/WP-0049/protocol.json",
+      "docs/research/WP-0049/scorer.py",
+      "docs/research/WP-0049/sidecar.py",
+      "docs/research/WP-0049/tests/test_cpu.py"
+    ]
+  },
+  "plans_suite_and_hazards": {
+    "author_cpu_suite": {
+      "errors": [],
+      "failures": [
+        {
+          "tail": "+  'smoke': 2}",
+          "test": "test_plan_digest_and_refusal_without_release (test_cpu.PlanAndGate.test_plan_digest_and_refusal_without_release)"
+        }
+      ],
+      "passed": 12,
+      "tests_run": 13
+    },
+    "bfloat16_blocker": {
+      "error": "TypeError: Got unsupported ScalarType BFloat16",
+      "native_fit_lines568_583_call_tensor_sha": true,
+      "native_load_line263_calls_tensor_sha": true,
+      "sidecar_tensor_sha_bfloat16_crashes": true
+    },
+    "cuda_initialized_after": false,
+    "packet_budget": {
+      "cap_passes": 120,
+      "cap_wall_s": 14400,
+      "passes_within_cap": true,
+      "phases_count": 6,
+      "sum_passes": 108,
+      "sum_wall_s": 13800,
+      "wall_within_cap": true
+    },
+    "parity_summary_vacuous_zero_selected_interpretable": true,
+    "plans": {
+      "fit": {
+        "args": {},
+        "has_receipts_key": false,
+        "phase_limits": {
+          "output_bytes": 1073741824,
+          "passes": 41,
+          "wall_s": 4800
+        },
+        "plan_constructs": true,
+        "plan_sha256_len": 64
+      },
+      "predict": {
+        "has_matrix_in_args": false,
+        "has_receipts_key": false,
+        "plan_constructs_with_fitted": true,
+        "plan_without_fitted_raises_system_exit": true,
+        "worker_fitted_ckpt_error": "KeyError: 'receipts'",
+        "worker_matrix_lookup_error": "KeyError: 'matrix'"
+      },
+      "qualify-depth": {
+        "args": {},
+        "has_receipts_key": false,
+        "phase_limits": {
+          "output_bytes": 268435456,
+          "passes": 10,
+          "wall_s": 1500
+        },
+        "plan_constructs": true,
+        "plan_sha256_len": 64
+      },
+      "qualify-fitted-depth": {
+        "args": {},
+        "has_receipts_key": false,
+        "phase_limits": {
+          "output_bytes": 268435456,
+          "passes": 9,
+          "wall_s": 1500
+        },
+        "plan_constructs": true,
+        "plan_sha256_len": 64,
+        "worker_fitted_ckpt_error": "KeyError: 'receipts'"
+      },
+      "qualify-stock": {
+        "args": {},
+        "has_receipts_key": false,
+        "phase_limits": {
+          "output_bytes": 268435456,
+          "passes": 9,
+          "wall_s": 1800
+        },
+        "plan_constructs": true,
+        "plan_sha256_len": 64
+      },
+      "smoke": {
+        "args": {},
+        "has_receipts_key": false,
+        "phase_limits": {
+          "output_bytes": 67108864,
+          "passes": 2,
+          "wall_s": 600
+        },
+        "plan_constructs": true,
+        "plan_sha256_len": 64
+      }
+    }
+  },
+  "prior_candidate_revision": "3d4b119cb6386dc528f9001ebdcc7f4460c07e6f",
+  "reviewed_candidate_revision": "233dec5d2c9f1b4b57c87c5bc239ddef8a1f91d9",
+  "schema": "wp49-quota-partial-cpu-checks/1",
+  "supervision_revision": "93a48710b52be3ea2b0869d1893335f32167f32c"
+}

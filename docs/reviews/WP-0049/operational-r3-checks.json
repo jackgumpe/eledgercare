@@ -1,0 +1,157 @@
+{
+  "delta_and_syntax": {
+    "all_python_syntax_ok": true,
+    "changed_vs_quota_partial": [
+      "docs/research/WP-0049/gate.py",
+      "docs/research/WP-0049/native.py",
+      "docs/research/WP-0049/sidecar.py"
+    ],
+    "diff_line_counts": {
+      "docs/research/WP-0049/gate.py": {
+        "added": 3,
+        "removed": 1
+      },
+      "docs/research/WP-0049/native.py": {
+        "added": 4,
+        "removed": 2
+      },
+      "docs/research/WP-0049/sidecar.py": {
+        "added": 1,
+        "removed": 1
+      }
+    },
+    "syntax_errors": [],
+    "total_added_lines": 8,
+    "total_removed_lines": 4
+  },
+  "exports": {
+    "operational_r3": {
+      "files_expected": 12,
+      "files_verified": 12,
+      "mismatches": [],
+      "passed": true,
+      "revision": "c016e92c01eecfb17d5fbe5808b7c34591bdae66",
+      "role": "author"
+    },
+    "operational_supervision": {
+      "files_expected": 15,
+      "files_verified": 15,
+      "mismatches": [],
+      "passed": true,
+      "revision": "9b0fff96009c91e470bdaaf3fbb45f7391658732",
+      "role": "coord"
+    }
+  },
+  "operational_controls": {
+    "base_interpreter_hash_matches_wp0041": true,
+    "bf16_2d_and_0d_hash_ok": true,
+    "bf16_distinguishes_neg_zero_from_pos_zero": true,
+    "bf16_hash_matches_receipt_controls": true,
+    "bf16_raw_bytes_match_expected": true,
+    "child_env_determinism_all_match": true,
+    "child_env_path_has_venv_and_base": true,
+    "child_env_path_resolves_cmd_and_smi": true,
+    "child_env_preserves_pathext": true,
+    "cuda_initialized_after": false,
+    "fp32_hash_matches_receipt_controls": true,
+    "rejected_exes": [
+      "C:\\Windows\\System32\\conhost.exe"
+    ],
+    "strict_join_matches_constructing_supervisor": true,
+    "strict_join_rejects_outer_ancestor": true,
+    "supervise_py_checks": {
+      "exact_pid_and_exe_observed_contexts": true,
+      "job_member_enforced_for_non_resident": true,
+      "non_gpu_cuda_visible_devices_minus_one": true,
+      "outer_device_lock_used": true
+    },
+    "verify_worker_identity_passed": true,
+    "worker_venv_relation": "launcher-parent"
+  },
+  "plans_and_suite": {
+    "author_cpu_suite": {
+      "errors": [],
+      "failures": [
+        {
+          "tail": "+  'smoke': 2}",
+          "test": "test_plan_digest_and_refusal_without_release (test_cpu.PlanAndGate.test_plan_digest_and_refusal_without_release)"
+        }
+      ],
+      "passed": 12,
+      "tests_run": 13
+    },
+    "plan_sha_verification": {
+      "candidate_tree": "76ac5eaf5ab034eaad7660f1f9b25ac408dc05c1",
+      "manifest_sha256": "42da52277653dde069838d55ed7791cf69ffc34e2ce15acf3f0f9da696f37ae5",
+      "phases": {
+        "fit": {
+          "argv": [
+            "C:\\Users\\jackg\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+            "-B",
+            "-s",
+            "C:\\Users\\jackg\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+            "launch",
+            "fit",
+            "--attempt",
+            "1"
+          ],
+          "computed_plan_sha256": "aade9d701e36031d8d0c3499e6b3971a24004e1bfb5fec690ba708bba032238a",
+          "expected_plan_sha256": "aade9d701e36031d8d0c3499e6b3971a24004e1bfb5fec690ba708bba032238a",
+          "matches_frozen_plan_sha": true,
+          "output": "C:\\Users\\jackg\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01",
+          "phase_limits": {
+            "output_bytes": 1073741824,
+            "passes": 41,
+            "wall_s": 4800
+          }
+        },
+        "qualify-stock": {
+          "argv": [
+            "C:\\Users\\jackg\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+            "-B",
+            "-s",
+            "C:\\Users\\jackg\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+            "launch",
+            "qualify-stock",
+            "--attempt",
+            "1"
+          ],
+          "computed_plan_sha256": "fd06473747539a13915b2b9b1fe8e0673e8a02efc825225b02d3c08d6cc27f0b",
+          "expected_plan_sha256": "fd06473747539a13915b2b9b1fe8e0673e8a02efc825225b02d3c08d6cc27f0b",
+          "matches_frozen_plan_sha": true,
+          "output": "C:\\Users\\jackg\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01",
+          "phase_limits": {
+            "output_bytes": 268435456,
+            "passes": 9,
+            "wall_s": 1800
+          }
+        },
+        "smoke": {
+          "argv": [
+            "C:\\Users\\jackg\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+            "-B",
+            "-s",
+            "C:\\Users\\jackg\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+            "launch",
+            "smoke",
+            "--attempt",
+            "1"
+          ],
+          "computed_plan_sha256": "8759ced4e14477976a00da1f852b089a61f7945fef35b7de66737d097010903f",
+          "expected_plan_sha256": "8759ced4e14477976a00da1f852b089a61f7945fef35b7de66737d097010903f",
+          "matches_frozen_plan_sha": true,
+          "output": "C:\\Users\\jackg\\eLedgerCare-Speed\\WP-0049\\author\\runs\\smoke-01",
+          "phase_limits": {
+            "output_bytes": 67108864,
+            "passes": 2,
+            "wall_s": 600
+          }
+        }
+      }
+    }
+  },
+  "prior_candidate_revision": "233dec5d2c9f1b4b57c87c5bc239ddef8a1f91d9",
+  "reviewed_candidate_revision": "c016e92c01eecfb17d5fbe5808b7c34591bdae66",
+  "schema": "wp49-operational-r3-cpu-checks/1",
+  "supervision_revision": "9b0fff96009c91e470bdaaf3fbb45f7391658732"
+}

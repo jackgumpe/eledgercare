@@ -1,0 +1,65 @@
+{
+  "observed_smoke": {
+    "G3_like": false,
+    "G4_like": true,
+    "candidate": "c016e92c01eecfb17d5fbe5808b7c34591bdae66",
+    "cold_load_s": 13.292909099982353,
+    "emitted_tokens": 241,
+    "eos_observed": 1,
+    "guarded_match": 239,
+    "mismatched_steps_count": 3,
+    "passes": 2,
+    "peak_allocated_bytes": 7293321728,
+    "peak_allocated_gib": 6.792,
+    "raw_equals_guarded_match": true,
+    "raw_match": 239,
+    "replay_steps": 242,
+    "review": "890449e93f6486ad3ce6f1b7f045e985dde1c3a0",
+    "runtime_flags": {
+      "cudnn_tf32": true,
+      "deterministic_algorithms": false,
+      "tf32_matmul": false
+    },
+    "status": "finished",
+    "terminal_eos_matched": true,
+    "terminal_guarded_win": 1,
+    "theta0_logits_identical": true,
+    "wall_s": 45.06763949999004,
+    "weights_sha256_after_verified": true
+  },
+  "schema": "wp49-smoke-diagnosis-checks/1",
+  "scorer_v1_1_transport_audit": {
+    "fit_val_transport_ok": true,
+    "predict_heldout_transport_ok": true,
+    "qualify_depth_D_Dfixed_same_key_raises_duplicate": true,
+    "qualify_depth_duplicate_error": "Prediction schema/uniqueness violation: 0 schema errors, 1 duplicates; first=[\"('theta0-stock', 'duplicate'):T1-p0\"]",
+    "qualify_stock_S1_S2_same_key_raises_duplicate": true,
+    "qualify_stock_duplicate_error": "Prediction schema/uniqueness violation: 0 schema errors, 1 duplicates; first=[\"('theta0-stock', 'stock'):T1-p0\"]",
+    "smoke_adapter_errors": [],
+    "smoke_warm_false_maps_to_phase": "warmup"
+  },
+  "source_and_nondeterminism": {
+    "cuda_nondeterminism_sites": {
+      "config_n_routed_experts": 64,
+      "config_num_experts_per_tok": 6,
+      "config_topk_method": "greedy",
+      "decoder_prefill_dense_sdpa_fallback_present": true,
+      "moe_infer_unstable_argsort_present": true,
+      "moe_topk_sorted_false_present": true,
+      "triton_absent_so_dense_sdpa_active": true,
+      "vision_bicubic_antialias_interpolate_present": true,
+      "vision_conv2d_count_in_deepencoder": 6,
+      "vision_sdpa_count_in_deepencoder": 4
+    },
+    "tf_vs_generate_anchors": {
+      "both_apply_ngram_then_page_guard_in_same_order": true,
+      "both_disable_ring_and_sliding_window": true,
+      "both_enable_dash_inference_topm": true,
+      "both_use_fresh_dynamic_cache": true,
+      "both_use_same_decode_pos_formula": true,
+      "both_use_same_prefill_pos_and_slice": true,
+      "native_load_never_enables_deterministic_algorithms": true,
+      "smoke_pass1_is_cold_no_warmup": true
+    }
+  }
+}
