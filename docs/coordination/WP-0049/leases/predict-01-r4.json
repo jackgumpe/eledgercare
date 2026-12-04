@@ -1,0 +1,696 @@
+{
+  "owner": "eld-coordinator",
+  "session": "01a20a53-eec1-72c1-864c-9f8be8f4aff5",
+  "utc": "2026-12-04T13:29:10.544654+00:00",
+  "unit": "predict-01-r4",
+  "plan_sha256": "b40b7bdef18dc6cdb89c5d915128d93c2f8dccb0662962a3280325fe28428185",
+  "review_commit": "ed4a4998e2cbc893ad8c29c5127399488bbc4f4a",
+  "review_path": "docs/reviews/WP-0049/r4-pre-execution-review.md",
+  "review_sha256": "f340d4ec9b8d348be33c586f9469e608ead7a757ab8cee14c472336c15bb9b68",
+  "reservation": "424e295074ca149b2898b214366769f0444343a4",
+  "supervisor_tree": "18bea6764cb75cbe0fcbdbe26e9f3225e37acdb8",
+  "worktree_commit": "001e1aa32b1c4f53839359c95a403689a46dbecd",
+  "uuid": "GPU-9d2642d1-db40-49ad-1a0e-0fb10f9c857d",
+  "driver": "621.01",
+  "start_free_MiB": 11264,
+  "observed_free_MiB": 14381,
+  "host_commit_GiB": 18,
+  "expires_utc": "2026-12-04T14:30:40.543615+00:00",
+  "prior_active_seconds": 2353.405999999988,
+  "resident_executables": [
+    "CrossDeviceResume.exe",
+    "DevHub.exe",
+    "Docker Desktop.exe",
+    "ProtonDrive.exe",
+    "SearchHost.exe",
+    "ShellExperienceHost.exe",
+    "ShellHost.exe",
+    "StartMenuExperienceHost.exe",
+    "TextInputHost.exe",
+    "chrome.exe",
+    "copilotapp.exe",
+    "copilotapphost.exe",
+    "devenv.exe",
+    "dwm.exe",
+    "explorer.exe",
+    "msedge.exe",
+    "msedgewebview2.exe",
+    "steam.exe",
+    "steamwebhelper.exe"
+  ],
+  "observed_contexts": [
+    {
+      "pid": 1636,
+      "exe": "dwm.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 8628,
+      "exe": "explorer.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 8908,
+      "exe": "CrossDeviceResume.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 5812,
+      "exe": "SearchHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 5904,
+      "exe": "StartMenuExperienceHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 11060,
+      "exe": "msedgewebview2.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 12760,
+      "exe": "TextInputHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 12036,
+      "exe": "steamwebhelper.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 14984,
+      "exe": "ProtonDrive.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 16164,
+      "exe": "chrome.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 7224,
+      "exe": "steam.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 20060,
+      "exe": "chrome.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 6400,
+      "exe": "ShellExperienceHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 20568,
+      "exe": "msedge.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 15292,
+      "exe": "copilotapp.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 14952,
+      "exe": "copilotapphost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 3712,
+      "exe": "msedge.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 8940,
+      "exe": "ShellHost.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 21840,
+      "exe": "explorer.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 15456,
+      "exe": "devenv.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 9272,
+      "exe": "DevHub.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 24796,
+      "exe": "Docker Desktop.exe",
+      "type": "C+G"
+    },
+    {
+      "pid": 4544,
+      "exe": "msedgewebview2.exe",
+      "type": "C+G"
+    }
+  ],
+  "resource_scope": "Cooperative sole ML workload while desktop WDDM clients remain. The job additionally acquires the same product device lock and checks device, disk, time and new clients.",
+  "plan": {
+    "kind": "gpu",
+    "operator": "author",
+    "purpose": "predict",
+    "seconds": 3600,
+    "cwd": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native",
+    "argv": [
+      "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+      "-B",
+      "-s",
+      "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+      "launch",
+      "predict",
+      "--attempt",
+      "1",
+      "--input",
+      "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\sealed\\input",
+      "--matrix",
+      "full",
+      "--fitted",
+      "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\sidecar-0008.safetensors",
+      "--fitted-sha256",
+      "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d",
+      "--fit-receipt",
+      "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\fit.json",
+      "--stock-qual",
+      "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01\\qualify-stock.json",
+      "--depth-qual",
+      "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-depth-01\\qualify-depth.json",
+      "--fitted-depth-qual",
+      "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-fitted-depth-01\\qualify-fitted-depth.json"
+    ],
+    "worktree_commit": "001e1aa32b1c4f53839359c95a403689a46dbecd",
+    "author_phase": "predict",
+    "author_plan_sha256": "d32cd7fbe9d19114da11cbacabed2da5e46c2d1bbc39a3ecb8331ff9e54d691b",
+    "author_plan": {
+      "args": {
+        "depth_qual": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-depth-01\\qualify-depth.json",
+        "fit_receipt": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\fit.json",
+        "fitted": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\sidecar-0008.safetensors",
+        "fitted_depth_qual": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-fitted-depth-01\\qualify-fitted-depth.json",
+        "fitted_sha256": "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d",
+        "input": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\sealed\\input",
+        "matrix": "full",
+        "selector": "field-v1",
+        "stock_qual": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01\\qualify-stock.json"
+      },
+      "argv": [
+        "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+        "-B",
+        "-s",
+        "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "launch",
+        "predict",
+        "--attempt",
+        "1",
+        "--input",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\sealed\\input",
+        "--matrix",
+        "full",
+        "--fitted",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\sidecar-0008.safetensors",
+        "--fitted-sha256",
+        "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d",
+        "--fit-receipt",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\fit.json",
+        "--stock-qual",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01\\qualify-stock.json",
+        "--depth-qual",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-depth-01\\qualify-depth.json",
+        "--fitted-depth-qual",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-fitted-depth-01\\qualify-fitted-depth.json"
+      ],
+      "attempt": 1,
+      "candidate_tree": "223e448a88ee32a8d4c634e64bd11313e35179d3",
+      "cwd": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native",
+      "inputs": {
+        "pages": [
+          {
+            "id": "hp_33b72c98812c",
+            "sha256": "40c44dccd5eb1c752513da93f8fac80c2f3414d7ca24077d917b747f1254e714"
+          },
+          {
+            "id": "hp_4a960e5b7a45",
+            "sha256": "8f071e195f82dd354415a68942d8eac60cd7a20991a4397dbe423f01ff2f3ccf"
+          },
+          {
+            "id": "hp_6f1914d59449",
+            "sha256": "d7451c81410463c4c412e658abe7e751635691a529c5e40581b509b426de5adb"
+          },
+          {
+            "id": "hp_752e3ad81e68",
+            "sha256": "709af798e3a2ebce6f766825b4bb091eb077cbc8723805da4bd41c2cea188369"
+          },
+          {
+            "id": "hp_d411b32e79d9",
+            "sha256": "117242b96bbbd674c432ccd4064764f76b20d3ffcf0ec691815393ec861158e2"
+          },
+          {
+            "id": "hp_f3d196a16e28",
+            "sha256": "2fb6c049fb16f54487a4d712ba3c46db5f4eb5a175c8292e6a8c4c92a84f67e2"
+          }
+        ],
+        "pages_json_sha256": "5ca343ef279305e83273af5a92536fd62f9987ed852a76380f940b200e83bd82",
+        "warmup": "fixtures-v2 train T2-p0 (excluded)"
+      },
+      "kwargs": {
+        "base_size": 1024,
+        "crop_mode": false,
+        "dash_topm": 16,
+        "eval_mode": false,
+        "image_size": 640,
+        "max_crops": 16,
+        "max_length": 131072,
+        "max_new_tokens": 1536,
+        "max_page_tokens": 20000,
+        "ngram_whitelist_token_ids": null,
+        "ngram_window": 128,
+        "no_repeat_ngram_size": 35,
+        "output_path": "",
+        "page_count_guard": true,
+        "save_results": false,
+        "temperature": 0.0,
+        "test_compress": false,
+        "tps_interval": 0
+      },
+      "limits": {
+        "allocator_bytes": 10737418240,
+        "call_s": 300,
+        "device_free_during": 2147483648,
+        "device_free_initial": 12884901888,
+        "disk_free_during": 2147483648,
+        "disk_free_initial": 4294967296,
+        "host_rss_bytes": 16106127360,
+        "identity_wait_s": 120,
+        "load_s": 900,
+        "max_attempts": 3,
+        "poll_s": 2,
+        "smi_every_s": 10
+      },
+      "max_selected": 96,
+      "model": "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\models\\Unlimited_OCR_2_04809669",
+      "model_revision": "0480966938291445591f69f08a13b041c073a96a",
+      "output": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\predict-01",
+      "packet": "WP-0049",
+      "packet_caps": {
+        "passes": 120,
+        "wall_s": 14400
+      },
+      "phase": "predict",
+      "phase_limits": {
+        "output_bytes": 268435456,
+        "passes": 37,
+        "wall_s": 3600
+      },
+      "primary_selector": "field-v1",
+      "prompt": "Multi page parsing.",
+      "receipts": {
+        "depth_qual": {
+          "candidate_tree": "223e448a88ee32a8d4c634e64bd11313e35179d3",
+          "gates": {
+            "D0_observer_neutral_nonvacuous": true,
+            "D1_duplicate_whole_output": true,
+            "D2_committed_state_position_matched": true,
+            "D3_branch_equal_nonvacuous": true,
+            "D4_entry_alias_calls_increment": true,
+            "D5_selector_fired_all_arms": true,
+            "D6_deciding_win_is_chosen": true,
+            "D7_repeat_completed": true
+          },
+          "kind": "depth_qual",
+          "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-depth-01\\qualify-depth.json",
+          "run": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-depth-01",
+          "run_plan_sha256": "99127488e77067d00ba8e6b1e2a6041e846002ff253bb9c89888c3a725e92aa7",
+          "sha256": "4b60ea15b60c4a4789cd470eaaf4065307001f87001727295e46175c959bda13",
+          "source_commit": "current candidate"
+        },
+        "fit_receipt": {
+          "candidate_tree": "76ac5eaf5ab034eaad7660f1f9b25ac408dc05c1",
+          "checks": {
+            "base_params_no_grad": true,
+            "lm_head_unchanged": true,
+            "positive_gradient_update1": true,
+            "reload_checksums": true,
+            "retained_change": true,
+            "theta0_logits_identical": true
+          },
+          "kind": "fit_receipt",
+          "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\fit.json",
+          "run": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01",
+          "run_plan_sha256": "aade9d701e36031d8d0c3499e6b3971a24004e1bfb5fec690ba708bba032238a",
+          "selected": {
+            "k": 8,
+            "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\sidecar-0008.safetensors",
+            "rule": "max validation equal-family exact-field rate, stock arm, free running; ties -> earliest; loss reported beside",
+            "sha256": "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d"
+          },
+          "sha256": "ed207dcdb0ca6d3889db3b49af92c857b3a20822bf4975d27b23563aa3843e27",
+          "source_commit": "c016e92c01eecfb17d5fbe5808b7c34591bdae66"
+        },
+        "fitted_depth_qual": {
+          "candidate_tree": "223e448a88ee32a8d4c634e64bd11313e35179d3",
+          "gates": {
+            "D0_observer_neutral_nonvacuous": true,
+            "D1_duplicate_whole_output": true,
+            "D2_committed_state_position_matched": true,
+            "D3_branch_equal_nonvacuous": true,
+            "D4_entry_alias_calls_increment": true,
+            "D5_selector_fired_all_arms": true,
+            "D6_deciding_win_is_chosen": true,
+            "D7_repeat_completed": true
+          },
+          "kind": "fitted_depth_qual",
+          "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-fitted-depth-01\\qualify-fitted-depth.json",
+          "run": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-fitted-depth-01",
+          "run_plan_sha256": "294cf9cbe8f9080fb6ae096666897ef7d9b48f66964b7005ec0d06c50bd98b14",
+          "sha256": "014393cc6ad917fcb638942625166c5c9f2602ae12d50e9c18adfdcc8af18f73",
+          "source_commit": "current candidate"
+        },
+        "stock_qual": {
+          "candidate_tree": "76ac5eaf5ab034eaad7660f1f9b25ac408dc05c1",
+          "gates": {
+            "G1_stock_repeatable": true,
+            "G2_theta0_sidecar_output_equal": true,
+            "G3_tf_replay_exact_observed_eos": true,
+            "G4_theta0_logits_identical": true
+          },
+          "kind": "stock_qual",
+          "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01\\qualify-stock.json",
+          "run": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01",
+          "run_plan_sha256": "fd06473747539a13915b2b9b1fe8e0673e8a02efc825225b02d3c08d6cc27f0b",
+          "sha256": "b3f4385058ab2a32862f486e59d927e005d2d3a1085bf24a1f007e4876c12a7d",
+          "source_commit": "c016e92c01eecfb17d5fbe5808b7c34591bdae66"
+        }
+      },
+      "recipe": {
+        "A_init": "normal(0, 1/d) from torch.Generator(cpu).manual_seed(49)",
+        "B_init": "zeros",
+        "alpha": 16.0,
+        "batch": "full batch: all training documents every update (deterministic, no sampling)",
+        "checkpoint_grid": [
+          8,
+          16
+        ],
+        "clip_norm": 1.0,
+        "init_seed": 49,
+        "lr": 0.005,
+        "lr_min_ratio": 0.1,
+        "objective": "L = sum_f (1/F) mean_{D in f} [sum_t lam_t CE_t / sum_t lam_t]; lam=4 field value, 0 box coordinate, 1 other incl. EOS",
+        "optimizer": "AdamW betas (0.9, 0.999) eps 1e-8 weight_decay 0.0 foreach False",
+        "parameterisation": "lm_head low-rank FP32 sidecar on detached native post-norm features",
+        "rank": 16,
+        "schedule": "eta_k = lr*k/warmup for k<=warmup; else lr_min + (lr-lr_min)*(1+cos(pi*(k-warmup)/(updates-warmup)))/2",
+        "schema": "wp49-recipe/1",
+        "selector": "max validation equal-family exact-field rate, stock arm, free running; ties -> earliest; loss reported beside",
+        "token_chunk": 256,
+        "updates": 16,
+        "warmup_updates": 2
+      },
+      "schedule": [
+        [
+          "hp_33b72c98812c",
+          "theta0",
+          "stock"
+        ],
+        [
+          "hp_33b72c98812c",
+          "fitted",
+          "stock"
+        ],
+        [
+          "hp_4a960e5b7a45",
+          "theta0",
+          "stock"
+        ],
+        [
+          "hp_4a960e5b7a45",
+          "fitted",
+          "stock"
+        ],
+        [
+          "hp_6f1914d59449",
+          "theta0",
+          "stock"
+        ],
+        [
+          "hp_6f1914d59449",
+          "fitted",
+          "stock"
+        ],
+        [
+          "hp_752e3ad81e68",
+          "theta0",
+          "stock"
+        ],
+        [
+          "hp_752e3ad81e68",
+          "fitted",
+          "stock"
+        ],
+        [
+          "hp_d411b32e79d9",
+          "theta0",
+          "stock"
+        ],
+        [
+          "hp_d411b32e79d9",
+          "fitted",
+          "stock"
+        ],
+        [
+          "hp_f3d196a16e28",
+          "theta0",
+          "stock"
+        ],
+        [
+          "hp_f3d196a16e28",
+          "fitted",
+          "stock"
+        ],
+        [
+          "hp_33b72c98812c",
+          "theta0",
+          "duplicate"
+        ],
+        [
+          "hp_33b72c98812c",
+          "theta0",
+          "repeat"
+        ],
+        [
+          "hp_33b72c98812c",
+          "fitted",
+          "duplicate"
+        ],
+        [
+          "hp_33b72c98812c",
+          "fitted",
+          "repeat"
+        ],
+        [
+          "hp_4a960e5b7a45",
+          "theta0",
+          "duplicate"
+        ],
+        [
+          "hp_4a960e5b7a45",
+          "theta0",
+          "repeat"
+        ],
+        [
+          "hp_4a960e5b7a45",
+          "fitted",
+          "duplicate"
+        ],
+        [
+          "hp_4a960e5b7a45",
+          "fitted",
+          "repeat"
+        ],
+        [
+          "hp_6f1914d59449",
+          "theta0",
+          "duplicate"
+        ],
+        [
+          "hp_6f1914d59449",
+          "theta0",
+          "repeat"
+        ],
+        [
+          "hp_6f1914d59449",
+          "fitted",
+          "duplicate"
+        ],
+        [
+          "hp_6f1914d59449",
+          "fitted",
+          "repeat"
+        ],
+        [
+          "hp_752e3ad81e68",
+          "theta0",
+          "duplicate"
+        ],
+        [
+          "hp_752e3ad81e68",
+          "theta0",
+          "repeat"
+        ],
+        [
+          "hp_752e3ad81e68",
+          "fitted",
+          "duplicate"
+        ],
+        [
+          "hp_752e3ad81e68",
+          "fitted",
+          "repeat"
+        ],
+        [
+          "hp_d411b32e79d9",
+          "theta0",
+          "duplicate"
+        ],
+        [
+          "hp_d411b32e79d9",
+          "theta0",
+          "repeat"
+        ],
+        [
+          "hp_d411b32e79d9",
+          "fitted",
+          "duplicate"
+        ],
+        [
+          "hp_d411b32e79d9",
+          "fitted",
+          "repeat"
+        ],
+        [
+          "hp_f3d196a16e28",
+          "theta0",
+          "duplicate"
+        ],
+        [
+          "hp_f3d196a16e28",
+          "theta0",
+          "repeat"
+        ],
+        [
+          "hp_f3d196a16e28",
+          "fitted",
+          "duplicate"
+        ],
+        [
+          "hp_f3d196a16e28",
+          "fitted",
+          "repeat"
+        ]
+      ],
+      "schema": "wp49-plan/2",
+      "selectors": {
+        "field-v1": "decode call k is selected iff the decoded text of the last 32 committed generated tokens contains a case-insensitive whole-word 'Reference' or 'Amount', and the text s after the last such occurrence satisfies count('\\n') + count('</td>') <= 1 and len(s) <= 64",
+        "fixed-1-2": "decode calls with index k in {1, 2} (k = 0 consumes the first generated token)"
+      },
+      "uuid": "GPU-9d2642d1-db40-49ad-1a0e-0fb10f9c857d",
+      "worker_argv": [
+        "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+        "-B",
+        "-s",
+        "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "_worker",
+        "predict",
+        "--attempt",
+        "1",
+        "--input",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\sealed\\input",
+        "--matrix",
+        "full",
+        "--fitted",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\sidecar-0008.safetensors",
+        "--fitted-sha256",
+        "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d",
+        "--fit-receipt",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\fit.json",
+        "--stock-qual",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01\\qualify-stock.json",
+        "--depth-qual",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-depth-01\\qualify-depth.json",
+        "--fitted-depth-qual",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-fitted-depth-01\\qualify-fitted-depth.json"
+      ]
+    },
+    "pins": [
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "sha256": "d5c02a924d5b6e77ccc402aef89d1663e4cf313ac543c7be568f37142b84ea5c"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\common.py",
+        "sha256": "e02474d2140733d6e0f61eb4d1b37b5170ae1bff17ad115a6dd88720d93b2cf6"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\depth.py",
+        "sha256": "d8604c0fbd4633bf2966b8abca61f607772b570aa0736daa1f11bd46aea9b87c"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\fixtures.py",
+        "sha256": "19b3b08cecf5369884cc57469b7e3a2b0d3eaffd5eb9d4d0d6902ff216a62d33"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\gate.py",
+        "sha256": "32c17710f6c7c8542fe254d7ce9869c3964a81c41515d4c0a50b6bdf0b4f9513"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\native.py",
+        "sha256": "a1f952142aef4d071b5ab68d8f7f7b836efecf1b0b69a17a3e7e6baa18eb88a8"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\receipts.py",
+        "sha256": "784612a49ba681af1ed8a3b727759b0061e10f13ed2264b0219fde734d597714"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\scorer.py",
+        "sha256": "a68b3f074412ccffb9825f09d06e6a676e98ad5c68b9ae382d37729499c512c8"
+      },
+      {
+        "path": "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\sidecar.py",
+        "sha256": "a06c63d80e944ec87a10a4402fd69d1911085a56311ae943f700a7774a5d5aec"
+      },
+      {
+        "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\sidecar-0008.safetensors",
+        "sha256": "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d"
+      },
+      {
+        "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\sealed\\input\\pages.json",
+        "sha256": "5ca343ef279305e83273af5a92536fd62f9987ed852a76380f940b200e83bd82"
+      },
+      {
+        "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-depth-01\\qualify-depth.json",
+        "sha256": "4b60ea15b60c4a4789cd470eaaf4065307001f87001727295e46175c959bda13"
+      },
+      {
+        "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\fit.json",
+        "sha256": "ed207dcdb0ca6d3889db3b49af92c857b3a20822bf4975d27b23563aa3843e27"
+      },
+      {
+        "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-fitted-depth-01\\qualify-fitted-depth.json",
+        "sha256": "014393cc6ad917fcb638942625166c5c9f2602ae12d50e9c18adfdcc8af18f73"
+      },
+      {
+        "path": "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\qualify-stock-01\\qualify-stock.json",
+        "sha256": "b3f4385058ab2a32862f486e59d927e005d2d3a1085bf24a1f007e4876c12a7d"
+      }
+    ]
+  }
+}
