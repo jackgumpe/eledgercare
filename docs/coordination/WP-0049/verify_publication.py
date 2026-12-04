@@ -81,6 +81,19 @@ def verify(head):
         del required_slots["001"]
     elif author_status != "published":
         raise ValueError("Unrecognized author report disposition")
+    late_review = disposition.get("independent_author_report_check")
+    if late_review:
+        if author_status != "published":
+            raise ValueError("A review of a late author filing requires the published original")
+        slot = late_review["report"]
+        if slot not in git("show", head + ":INDEX.md").decode():
+            raise ValueError("Missing ledger reservation for the supplemental independent review")
+        if not slot.startswith("docs/agent-reports/eld-rd-reviewer/WP-0049/004_"):
+            raise ValueError("Unexpected supplemental review slot")
+        publication = git("log", "-1", "--format=%H", head, "--", slot).decode().strip()
+        if publication != late_review["publication"]:
+            raise ValueError("Supplemental review publication differs from the disposition")
+        required_slots["004"] = ROLES[1]
     if len(reports) != len(required_slots):
         raise ValueError(f"Unexpected canonical report inventory: {reports}")
     for number, role in required_slots.items():
