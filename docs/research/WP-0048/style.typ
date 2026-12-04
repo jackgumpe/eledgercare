@@ -46,7 +46,7 @@
   text(fill: c, size: 9pt, smallcaps(kind))
 }
 
-#let paper(title: none, short: none, subtitle: none, date: none, abstract: none, keywords: (), body) = {
+#let paper(title: none, short: none, subtitle: none, date: none, edition: [Revised manuscript], abstract: none, keywords: (), body) = {
   set document(
     title: title,
     author: "eLedgerCare research role eld-owner-probe (Claude Opus 5.5, an AI system)",
@@ -63,7 +63,7 @@
         set text(size: 8.5pt, fill: luma(80))
         smallcaps(short)
         h(1fr)
-        [Draft for independent review]
+        edition
         v(-0.3em)
         line(length: 100%, stroke: 0.3pt + luma(150))
       }

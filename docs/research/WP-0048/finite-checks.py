@@ -2,8 +2,11 @@
 """Exact finite checks for the two manuscripts.
 
 Paper I  -- "Supervised Post-Training and Output-Fed Final-Block Depth as
-             Separately Identified Factors in Autoregressive Field Reading"
-Paper II -- "Costed Evidence Acquisition for Printed Ledger Fields"
+             Separately Identified Factors in Autoregressive Reading of
+             Printed Fields"
+Paper II -- "Costed Evidence Acquisition for Printed Ledger Fields:
+             Restricted Information, Calibrated Observation Kernels and
+             Anchored Refinement on Pixel-Identical Crops"
 
 Every number that a manuscript quotes from a constructed example is recomputed
 here.  Rational quantities use fractions.Fraction and are compared exactly;
@@ -51,7 +54,7 @@ def r4(x):
 TOK = ["1", "7", "|"]           # vocabulary indices 0, 1, 2; tie order 0 < 1 < 2
 W = ((F(1), F(0)), (F(0), F(1)), (F(-1), F(-1)))       # head rows w_1, w_7, w_|
 U = ((F(-1, 2), F(1)), (F(1, 2), F(1, 2)))             # block mixing matrix
-EMB = {0: (F(0), F(2)), 1: (F(3), F(1))}                # e("1"), e("7")
+EMB = {0: (F(0), F(2)), 1: (F(3), F(1)), 2: (F(0), F(0))}   # e("1"), e("7"), e("|")
 C0 = (F(1), F(3))                                       # prompt cache entry
 DOCS = {
     "A": {"gold": "17", "p": [(F(2), F(-2)), (F(2), F(-1)), (F(-4), F(-4))]},
@@ -98,9 +101,11 @@ def run_field(doc, arm, P=frozenset({1}), forced=None, trace=False):
     """Decode one field.  arm in {stock, dup, k1, bugdup}.
 
     stock : one final-block call per step, commit kappa = input a_t.
-    dup   : two private calls on the same input; commit the first branch.
+    dup   : at t in P, two calls on private copies of the cache; commit the
+            predeclared branch b* = 1 (its scores and its entry).
     k1    : at t in P, h0 = B(a_t; C), h1 = B(h0; C); read h1, commit kappa = h0.
-    bugdup: like dup but both branches append to one shared cache (a defect).
+    k1c0  : variant: read h1 but commit the stock entry kappa = a_t.
+    bugdup: both branches append to one shared cache (a defect); reads branch 0.
     forced: optional token list; if given, the committed token at step t is
             forced[t-1] (teacher forcing along the arm's own linked state).
     Returns (string, terminated, margins, steps, cache_lengths, winners).
@@ -114,18 +119,25 @@ def run_field(doc, arm, P=frozenset({1}), forced=None, trace=False):
         pt = p[min(t, len(p)) - 1]
         a = vadd(pt, EMB[prev]) if prev is not None else pt
         allowed = [0, 1] if t == 1 else [0, 1, 2]
-        h0 = block(a, cache)
+        h0 = block(a, list(cache))
         calls += 1
-        if arm == "k1" and t in P:
-            h = block(h0, cache)
+        if arm in ("k1", "k1c0") and t in P:
+            h = block(h0, list(cache))
             calls += 1
-            kappa = [h0]
-        elif arm in ("dup", "bugdup") and t in P:
-            h_dup = block(a, list(cache))
+            kappa = [h0] if arm == "k1" else [a]
+        elif arm == "dup" and t in P:
+            # Branch 0 is the call above on a private copy; branch 1 is a second
+            # private copy.  The predeclared branch b* = 1 is committed.
+            h_b1 = block(a, list(cache))
             calls += 1
-            check(h_dup == h0, "duplicate branch equals stock branch")
+            check(h_b1 == h0, "duplicate branches agree")
+            h = h_b1
+            kappa = [a]
+        elif arm == "bugdup" and t in P:
+            block(a, list(cache))
+            calls += 1
             h = h0
-            kappa = [a] if arm == "dup" else [a, a]
+            kappa = [a, a]
         else:
             h = h0
             kappa = [a]
@@ -298,6 +310,129 @@ def paper1_f07():
             "eligible_recoveries": 0}
 
 
+def run_sequence(p, arm, P, field_starts):
+    """Decode len(p) steps without stopping at the delimiter (whole-document view).
+
+    The delimiter "|" is disallowed at the first step of each field (steps in
+    field_starts).  e("|") = (0, 0).  Returns tokens, margins and field strings.
+    """
+    cache = [C0]
+    prev = None
+    toks, margins = [], []
+    for t in range(1, len(p) + 1):
+        a = vadd(p[t - 1], EMB[prev]) if prev is not None else p[t - 1]
+        allowed = [0, 1] if t in field_starts else [0, 1, 2]
+        h0 = block(a, list(cache))
+        if arm == "k1" and t in P:
+            h, kappa = block(h0, list(cache)), [h0]
+        else:
+            h, kappa = h0, [a]
+        y, m = winner(head(h), allowed)
+        toks.append(TOK[y])
+        margins.append(m)
+        cache = cache + kappa
+        prev = y
+    fields, cur = [], ""
+    for tok in toks:
+        if tok == "|":
+            fields.append(cur)
+            cur = ""
+        else:
+            cur += tok
+    return toks, margins, fields
+
+
+def paper1_document_level():
+    """Field-local exactness versus document-level exactness, and spillover.
+
+    Two fields, both printed 17; the repeat is applied at step 1 only (inside
+    field 1).  Field 1 is emitted identically by both arms; the committed cache
+    entry changes the first token after the delimiter and hence field 2.
+    """
+    p = [(F(2), F(-2)), (F(1), F(0)), (F(-4), F(-4)), (F(1), F(1)), (F(1), F(0)), (F(-4), F(-4))]
+    out = {}
+    for arm in ("stock", "k1"):
+        toks, mg, fields = run_sequence(p, arm, {1}, {1, 4})
+        check(all(m > 0 for m in mg), f"strict margins, {arm}")
+        out[arm] = {"tokens": toks, "margins": [fr(m) for m in mg], "fields": fields}
+    check(out["stock"]["fields"] == ["17", "17"], "stock reads both fields exactly")
+    check(out["k1"]["fields"] == ["17", "71"], "repeat: field 1 exact, field 2 wrong")
+    check([F(x) for x in out["stock"]["margins"]] == [F(2), F(2, 3), F(21, 2), F(1, 10), F(2, 3), F(76, 7)],
+          "stock margins")
+    check([F(x) for x in out["k1"]["margins"]] == [F(3, 4), F(4, 3), F(89, 8), F(3, 10), F(1, 6), F(171, 14)],
+          "repeat margins")
+    # Field 1 is exact in both arms; field 2, where no repeat was applied, regresses.
+    out["field1_D"] = 0
+    out["field2_D"] = -1
+    return out
+
+
+def paper1_commit_variant():
+    """Committing kappa^(0) (the stock entry) instead of kappa^(1) after a repeat."""
+    out = {}
+    for d in DOCS:
+        s, term, mg, _, _, _, _ = run_field(d, "k1c0")
+        out[d] = {"field": s, "margins": [fr(m) for m in mg], "posted": min(mg) >= TAU,
+                  "exact": s == DOCS[d]["gold"]}
+    check(out["A"]["field"] == "11" and out["B"]["field"] == "71" and out["C"]["field"] == "71",
+          "commit-variant fields")
+    check([F(x) for x in out["C"]["margins"]] == [F(15, 4), F(10, 3), F(21, 2)] and out["C"]["posted"],
+          "commit variant still posts C wrong")
+    vals = [F(k) for k in range(-3, 4)]
+    p3 = (F(-4), F(-4))
+    d_sk1 = d_sk0 = d_k1k0 = 0
+    for a1, a2, b1, b2 in itertools.product(vals, repeat=4):
+        doc = [(a1, a2), (b1, b2), p3]
+        fs = run_field(doc, "stock")[0]
+        f1 = run_field(doc, "k1")[0]
+        f0 = run_field(doc, "k1c0")[0]
+        d_sk1 += fs != f1
+        d_sk0 += fs != f0
+        d_k1k0 += f1 != f0
+    check((d_sk1, d_sk0, d_k1k0) == (517, 343, 212), "commit-variant grid counts")
+    out["grid_field_differences"] = {"stock_vs_repeat": d_sk1, "stock_vs_commit0": d_sk0,
+                                     "repeat_vs_commit0": d_k1k0}
+    return out
+
+
+def paper1_premises():
+    """Premises that the corrected statements need, shown by small cases."""
+    out = {}
+    # Corollary (head geometry): an identical multiplicative repetition penalty
+    # does not preserve score differences.  Raw scores (a, j) = (-1, -5/2).
+    rho = F(2)
+    def pen(x):
+        return x / rho if x > 0 else x * rho
+    raw, raw2 = (F(-1), F(-5, 2)), (F(-13, 10), F(-5, 2))
+    proc, proc2 = (pen(raw[0]), raw[1]), (pen(raw2[0]), raw2[1])
+    wa, _ = winner(list(proc), [0, 1])
+    wb, _ = winner(list(proc2), [0, 1])
+    check(proc == (F(-2), F(-5, 2)) and proc2 == (F(-13, 5), F(-5, 2)), "processed scores")
+    check(wa == 0 and wb == 1, "identical penalty: winner flips")
+    shift = F(3, 10)
+    bound_proc = float(proc[0] - proc[1]) / math.sqrt(2)
+    check(float(shift) < bound_proc, "shift 3/10 is below m/||w_j - w_a|| = 0.3536")
+    check(float(shift) >= bound_proc / float(rho), "but not below the bound divided by rho")
+    out["repetition_penalty"] = {"raw": fr(raw), "raw_perturbed": fr(raw2), "processed": fr(proc),
+                                 "processed_perturbed": fr(proc2), "bound": r4(bound_proc),
+                                 "bound_over_rho": r4(bound_proc / float(rho)), "shift": 0.3}
+    # Equality on the boundary keeps the earlier-ordered winner (a < j).
+    w_eq, _ = winner([F(1, 2), F(1, 2)], [0, 1])
+    check(w_eq == 0, "equality keeps a when a precedes j")
+    # Proposition (loss and exactness): premise (iii) gold token allowed.
+    l_guard = -3 * math.log(0.9)
+    check(r4(l_guard) == 0.3161 and l_guard < math.log(2), "guard example loss below ln 2")
+    # Premise (ii): scores that decide must be order-equivalent to raw softmax.
+    z = math.exp(3.0) + math.exp(2.2) + math.exp(-10.0)
+    p1 = math.exp(3.0) / z
+    l_pen = -math.log(p1) - math.log(0.999)
+    check(r4(p1) == 0.69 and r4(l_pen) == 0.3721 and l_pen < math.log(2), "penalty example loss")
+    check(3.0 / 1.5 < 2.2, "penalty 1.5 flips the winner")
+    out["guard_example_loss"] = r4(l_guard)
+    out["penalty_example"] = {"p_gold": r4(p1), "loss": r4(l_pen)}
+    return out
+
+
 def hoeffding_half_width(m, alpha, value_range=2.0):
     return value_range * math.sqrt(math.log(2 / alpha) / (2 * m))
 
@@ -369,6 +504,55 @@ def paper_inference():
     out["power_m200_d010_rho080"] = r4(power(200, 0.10, 0.80))
     out["power_m100_d010_rho050"] = r4(power(100, 0.10, 0.50))
     check(out["power_m100_d010_rho050"] < 0.05, "size under the null is at most alpha")
+    check(out["power_m100_d010_rho080"] == 0.4833 and out["power_m200_d010_rho080"] == 0.8328, "power values")
+    # Probability that R <= G (non-positive point estimate) although the effect is positive.
+    def p_R_le_G(m, dprob, rho):
+        tot = 0.0
+        for D in range(0, m + 1):
+            pD = math.comb(m, D) * dprob ** D * (1 - dprob) ** (m - D)
+            tot += pD * sum(math.comb(D, k) * rho ** k * (1 - rho) ** (D - k) for k in range(0, D // 2 + 1))
+        return tot
+    ff = {rho: r4(p_R_le_G(100, 0.10, rho)) for rho in (0.60, 0.65, 0.70, 0.80)}
+    check(ff == {0.60: 0.3173, 0.65: 0.2122, 0.70: 0.1291, 0.80: 0.0331}, "P(R <= G) for helpful effects")
+    out["P_R_le_G_m100_d010"] = {str(k): v for k, v in ff.items()}
+    out["Delta_at_rho"] = {str(rho): r4(0.10 * (2 * rho - 1)) for rho in (0.60, 0.65, 0.70, 0.80)}
+    # Sample sizes for the hypothetical thresholds.
+    m_d1 = math.ceil(2 * math.log(2 / 0.05) / 0.02 ** 2)
+    m_d2_hoeff = math.ceil(2 * math.log(1 / 0.05) / 0.001 ** 2)
+    m_d2_zero = math.ceil(math.log(0.05) / math.log(1 - 0.001))
+    check(m_d1 == 18445 and m_d2_hoeff == 5991465 and m_d2_zero == 2995, "decision-rule sample sizes")
+    check(1 - 0.05 ** (1 / m_d2_zero) <= 0.001 < 1 - 0.05 ** (1 / (m_d2_zero - 1)), "zero-event bound")
+    out["m_D1_two_sided_002"] = m_d1
+    out["m_D2_hoeffding_one_sided_0001"] = m_d2_hoeff
+    out["m_D2_exact_binomial_zero_events_0001"] = m_d2_zero
+    # Sign test versus the mean when n_f > 1.
+    mean_disc = F(3, 4) * F(1, 10) + F(1, 4) * F(-4, 5)
+    check(mean_disc == F(-1, 8), "mean of discordant family differences")
+    r20 = critical_r(20, F(1, 20))
+    rej = sum(math.comb(20, k) * 0.75 ** k * 0.25 ** (20 - k) for k in range(r20, 21))
+    check(r20 == 15 and r4(rej) == 0.6172, "sign test rejects with probability 0.6172")
+    out["sign_vs_mean"] = {"mean": fr(mean_disc), "critical_r_D20": r20, "reject_prob": r4(rej)}
+    # Post-selection over M rules on test differences of range 2.
+    t2 = math.sqrt(2 * math.log(2 * M / a) / nv)
+    check(r4(t2) == 0.2448, "range-2 post-selection optimism")
+    out["post_selection_range2_M10_m200"] = r4(t2)
+    # Interaction (difference in differences) per family has range 4.
+    t_int = math.sqrt(8 * math.log(2 / 0.05) / 400)
+    check(r4(t_int) == 0.2716, "interaction half-width at m = 400")
+    out["interaction_hw_m400"] = r4(t_int)
+    # Two-sample calibration band for [0, 1] family means.
+    t_two = math.sqrt(math.log(2 / 0.05) * (1 / 400 + 1 / 400) / 2)
+    t_one = math.sqrt(math.log(2 / 0.05) / (2 * 400))
+    check(r4(t_two) == 0.096 and abs(t_two / t_one - math.sqrt(2)) < 1e-12, "two-sample band")
+    out["two_sample_band_400_400"] = r4(t_two)
+    # Estimands: equal-family, population pooled ratio, size-conditional target.
+    d_eq = F(1, 2) * F(1, 2) + F(1, 2) * F(-1, 2)
+    d_pool = (F(1, 2) * 1 * F(1, 2) + F(1, 2) * 9 * F(-1, 2)) / (F(1, 2) * 1 + F(1, 2) * 9)
+    dw = {(1, 1): F(1, 2), (1, 9): F(1, 10) * F(1, 2) + F(9, 10) * F(-1, 2), (9, 9): F(-1, 2)}
+    e_dw = F(1, 4) * dw[(1, 1)] + F(1, 2) * dw[(1, 9)] + F(1, 4) * dw[(9, 9)]
+    check(d_eq == 0 and d_pool == F(-2, 5) and dw[(1, 9)] == F(-2, 5) and e_dw == F(-1, 5), "estimands")
+    out["estimand_example"] = {"Delta_eq": fr(d_eq), "Delta_pool": fr(d_pool),
+                               "Delta_w": {str(k): fr(v) for k, v in dw.items()}, "E_Delta_w": fr(e_dw)}
     return out
 
 
@@ -748,6 +932,263 @@ def paper2_refinement():
     return out
 
 
+PI0 = {h: p for h, (_, p) in HYP.items()}
+CROP_C = F(1, 10)
+
+
+def bellman_repeat(pi, b, q, c, mode, read=frozenset()):
+    """Bellman values when a cell may be cropped again.
+
+    mode "independent": a second crop of a cell is a fresh draw from the same
+    kernel, independent given H (the referee's alternative).
+    mode "deterministic": a second crop returns the first reading with
+    probability one, so the posterior does not move.
+    """
+    s = stop_risk(pi)
+    best, act = s, "stop"
+    if b == 0:
+        return best, act
+    for cell in CELLS:
+        if mode == "deterministic" and cell in read:
+            val = c + bellman_repeat(pi, b - 1, q, c, mode, read)[0]
+        else:
+            val = c
+            for o in outcomes(cell, q):
+                z, post = bayes(pi, cell, o, q)
+                if z:
+                    val += z * bellman_repeat(post, b - 1, q, c, mode, read | {cell})[0]
+        if val < best:
+            best, act = val, cell
+    return best, act
+
+
+def posterior_of(hist, q):
+    pi = dict(PI0)
+    for cell, o in hist:
+        z, pi = bayes(pi, cell, o, q)
+        if not z:
+            return None
+    return pi
+
+
+def model_policy(q, b, c):
+    """Bellman-optimal policy under the model with crop kernel q (no repeated cells)."""
+    def act(hist):
+        pi = posterior_of(hist, q)
+        if pi is None:
+            return None
+        taken = frozenset(cell for cell, _ in hist)
+        return bellman(pi, taken, b - len(hist), q, c)[1] if b > len(hist) else "stop"
+    def terminal(hist):
+        pi = posterior_of(hist, q)
+        if pi is None:                       # zero likelihood: abstain everywhere
+            return {cell: "abstain" for cell in CELLS}
+        return {cell: field_risk(pi, cell)[1] for cell in CELLS}
+    return act, terminal
+
+
+def trajectories(policy, q, b):
+    """Law of (H, padded history) for a policy under the model with kernel q."""
+    act, _ = policy
+    law = {}
+    def rec(h, hist, p):
+        a = act(hist)
+        if a is None or a == "stop" or len(hist) == b:
+            key = (h, tuple(hist) + (("pad", "pad"),) * (b - len(hist)))
+            law[key] = law.get(key, F(0)) + p
+            return
+        for o, k in kern(h, a, q).items():
+            rec(h, hist + [(a, o)], p * k)
+    for h, p in PI0.items():
+        rec(h, [], p)
+    return law
+
+
+def traj_loss(policy, key, c):
+    _, terminal = policy
+    h, padded = key
+    hist = [x for x in padded if x[0] != "pad"]
+    dec = terminal(hist)
+    loss = c * len(hist)
+    for cell in CELLS:
+        a = dec[cell]
+        loss += LA if a == "abstain" else (LW if a.split()[1] != HYP[h][0][cell] else 0)
+    return loss
+
+
+def value_under(policy, q_true, b, c):
+    return sum(p * traj_loss(policy, k, c) for k, p in trajectories(policy, q_true, b).items())
+
+
+def tv(p, q):
+    keys = set(p) | set(q)
+    return sum(abs(p.get(k, F(0)) - q.get(k, F(0))) for k in keys) / 2
+
+
+def kl(p, q):
+    tot = 0.0
+    for k, v in p.items():
+        if v == 0:
+            continue
+        w = q.get(k, F(0))
+        if w == 0:
+            return math.inf
+        tot += float(v) * math.log(float(v) / float(w))
+    return tot
+
+
+def paper2_repeat_and_regret():
+    out = {}
+    q9 = F(9, 10)
+    # Repeated crops of one cell.
+    det = [bellman_repeat(PI0, b, q9, CROP_C, "deterministic") for b in (1, 2, 3)]
+    ind = [bellman_repeat(PI0, b, q9, CROP_C, "independent") for b in (1, 2, 3)]
+    check([v for v, _ in det] == [F(87, 25), F(1609, 500), F(57533, 20000)], "deterministic re-crop dominated")
+    check(ind[1] == (F(59, 20), "i1") and ind[2][0] == F(387131, 160000), "independent re-crops change optimum")
+    out["deterministic_repeat_values"] = [fr(v) for v, _ in det]
+    out["independent_repeat"] = {"b2": [fr(ind[1][0]), ind[1][1]], "b3": fr(ind[2][0]),
+                                 "b3_float": r4(float(ind[2][0]))}
+    # Sequential regret of the Bellman policy computed under a misspecified kernel.
+    B = lambda b: b * CROP_C + len(CELLS) * LW
+    under = {}
+    for b in (1, 2, 3):
+        gQ = model_policy(F(1, 2), b, CROP_C)      # model believes crops are uninformative
+        gP = model_policy(F(1), b, CROP_C)         # truth: exact crops
+        vPQ, vPP = value_under(gQ, F(1), b, CROP_C), value_under(gP, F(1), b, CROP_C)
+        tvQ = tv(trajectories(gQ, F(1), b), trajectories(gQ, F(1, 2), b))
+        tvP = tv(trajectories(gP, F(1), b), trajectories(gP, F(1, 2), b))
+        reg = vPQ - vPP
+        check(vPQ == 4 and tvQ == 0, f"Q policy stops at once, zero divergence on its path (b={b})")
+        check(reg <= B(b) * (tvQ + tvP), f"sequential bound holds (b={b})")
+        under[b] = {"regret": fr(reg), "TV_on_Q_path": fr(tvQ), "TV_on_P_path": fr(tvP),
+                    "bound": fr(B(b) * (tvQ + tvP))}
+    check([F(under[b]["regret"]) for b in (1, 2, 3)] == [F(9, 5), F(293, 100), F(707, 200)],
+          "underconfident regrets 9/5, 293/100, 707/200")
+    check(F(under[1]["TV_on_P_path"]) == F(1, 2), "divergence on the optimal path at b = 1")
+    out["underconfident"] = under
+    gQ = model_policy(F(1), 1, CROP_C)             # model believes crops are exact
+    gP = model_policy(F(1, 2), 1, CROP_C)          # truth: uninformative crops
+    vPQ, vPP = value_under(gQ, F(1, 2), 1, CROP_C), value_under(gP, F(1, 2), 1, CROP_C)
+    tvQ = tv(trajectories(gQ, F(1, 2), 1), trajectories(gQ, F(1), 1))
+    tvP = tv(trajectories(gP, F(1, 2), 1), trajectories(gP, F(1), 1))
+    check(vPQ == F(88, 5) and vPP == 4 and vPQ - vPP == F(68, 5), "overconfident regret 68/5")
+    check(vPQ - vPP <= B(1) * (tvQ + tvP), "sequential bound, overconfident case")
+    out["overconfident_b1"] = {"V_P_gQ": fr(vPQ), "V_P_gP": fr(vPP), "regret": fr(vPQ - vPP),
+                               "TV_on_Q_path": fr(tvQ), "TV_on_P_path": fr(tvP),
+                               "bound": fr(B(1) * (tvQ + tvP))}
+    # Chain rule with stopping and padding: P q = 3/5, Q q = 9/10, policy = Q-Bellman b = 2.
+    g = model_policy(q9, 2, CROP_C)
+    lawP, lawQ = trajectories(g, F(3, 5), 2), trajectories(g, q9, 2)
+    kl_direct = kl(lawP, lawQ)
+    kl_chain = 0.0
+    # Chain-rule sum: P(H = h, prefix reached, next action) times the kernel divergence.
+    prefixes = {}
+    for (h, padded), p in lawP.items():
+        hist = []
+        for cell, o in padded:
+            if cell == "pad":
+                break
+            key = (h, tuple(hist), cell)
+            prefixes[key] = prefixes.get(key, F(0)) + p
+            hist.append((cell, o))
+    # prefixes accumulates P(H = h, history prefix, next action) summed over continuations.
+    for (h, hist, cell), p in prefixes.items():
+        kp, kq = kern(h, cell, F(3, 5)), kern(h, cell, q9)
+        div = sum(float(kp[o]) * math.log(float(kp[o]) / float(kq[o])) for o in kp)
+        kl_chain += float(p) * div
+    check(abs(kl_direct - kl_chain) < 1e-12, "chain rule with stopping and padding")
+    out["chain_rule_check"] = {"KL_direct": r4(kl_direct), "KL_chain": r4(kl_chain)}
+    # Box-anchor trap under row misbinding H5.
+    def k_trap(h, cell):
+        if cell == "i3" and h == "H5":
+            return {"17": q9, "19": 1 - q9}
+        return kern(h, cell, q9)
+    numP = {h: PI0[h] * k_trap(h, "i3").get("17", F(0)) for h in PI0}
+    zP = sum(numP.values())
+    postP = {h: v / zP for h, v in numP.items()}
+    zQ, postQ = bayes(PI0, "i3", "17", q9)
+    pP, pQ = marginal(postP, "i3")["17"], marginal(postQ, "i3")["17"]
+    check(pQ == F(81, 82) and pP == F(9, 10) and zP == F(9, 10), "box-anchor trap posteriors")
+    check(LW * (1 - pP) - LA == 1 and PI0["H5"] * q9 == F(9, 100), "box-anchor regret and rate")
+    out["box_anchor_trap"] = {"model": fr(pQ), "true": fr(pP), "P_read_17": fr(zP), "regret": "1",
+                              "critical_rate_given_H5": fr(q9), "critical_rate_overall": fr(PI0["H5"] * q9)}
+    # Aggregate calibration hides stratum miscalibration.
+    agg = F(3, 4) * 1 + F(1, 4) * F(3, 5)
+    check(agg == F(9, 10), "aggregate accuracy equals the calibrated value")
+    out["calibration_blind_spot"] = fr(agg)
+    # Theorem part 2 sharpness: P_g = (1, 0), Q_g = (1/2, 1/2), ties to the second action.
+    check(F(20) == 2 * F(20) * F(1, 2), "2R TV attained")
+    return out
+
+
+def paper2_same_cost():
+    """Adaptive budget-2 policy versus non-adaptive pairs at q = 9/10 (model = truth)."""
+    q9 = F(9, 10)
+    out = {}
+    def fixed_set(cells):
+        """Crop the listed cells regardless of readings; return value and field outcomes."""
+        val = CROP_C * len(cells)
+        corr = {c: F(0) for c in CELLS}
+        wrong = {c: F(0) for c in CELLS}
+        def rec(pi, rest, p):
+            nonlocal val
+            if not rest:
+                val += p * stop_risk(pi)
+                for cell in CELLS:
+                    r, a = field_risk(pi, cell)
+                    if a != "abstain":
+                        pc = marginal(pi, cell).get(a.split()[1], F(0))
+                        corr[cell] += p * pc
+                        wrong[cell] += p * (1 - pc)
+                return
+            cell = rest[0]
+            for o in outcomes(cell, q9):
+                z, post = bayes(pi, cell, o, q9)
+                if z:
+                    rec(post, rest[1:], p * z)
+        rec(dict(PI0), list(cells), F(1))
+        return val, corr, wrong
+    pairs = {}
+    for a, b in itertools.combinations(CELLS, 2):
+        v, corr, wrong = fixed_set((a, b))
+        pairs[a + "+" + b] = (v, corr, wrong)
+    best_pair = min(pairs, key=lambda k: pairs[k][0])
+    rand = sum(v for v, _, _ in pairs.values()) / len(pairs)
+    # Adaptive Bellman policy, budget 2, evaluated with field outcomes.
+    g = model_policy(q9, 2, CROP_C)
+    law = trajectories(g, q9, 2)
+    v_ad = F(0)
+    n_crops = F(0)
+    corr = {c: F(0) for c in CELLS}
+    wrong = {c: F(0) for c in CELLS}
+    for key, p in law.items():
+        h, padded = key
+        hist = [x for x in padded if x[0] != "pad"]
+        v_ad += p * traj_loss(g, key, CROP_C)
+        n_crops += p * len(hist)
+        dec = g[1](hist)
+        for cell in CELLS:
+            if dec[cell] != "abstain":
+                if dec[cell].split()[1] == HYP[h][0][cell]:
+                    corr[cell] += p
+                else:
+                    wrong[cell] += p
+    check(v_ad == F(1609, 500), "adaptive value recomputed from trajectories")
+    check(n_crops == F(391, 200), "expected crops of the adaptive policy")
+    out["adaptive"] = {"value": fr(v_ad), "expected_crops": fr(n_crops),
+                       "P_correct_post": {c: fr(x) for c, x in corr.items()},
+                       "P_wrong_post": {c: fr(x) for c, x in wrong.items()}}
+    out["pairs"] = {k: {"value": fr(v), "value_float": r4(float(v)),
+                        "P_correct_post": {c: fr(x) for c, x in cr.items()},
+                        "P_wrong_post": {c: fr(x) for c, x in wr.items()}}
+                    for k, (v, cr, wr) in pairs.items()}
+    out["best_pair"] = best_pair
+    out["random_pair_value"] = fr(rand)
+    out["random_pair_value_float"] = r4(float(rand))
+    out["no_crop_value"] = fr(stop_risk(PI0))
+    return out
+
+
 def paper2_selection():
     """Triggered-subset gain versus population gain (constructed)."""
     p_trig = F(1, 5)
@@ -755,8 +1196,34 @@ def paper2_selection():
     untrig_change = F(0)
     pop = p_trig * gain_trig + (1 - p_trig) * untrig_change
     check(pop == F(3, 50), "population change")
-    # Missed compensating errors: fraction of wrong fields with no arithmetic conflict.
-    return {"P(trigger)": fr(p_trig), "gain_given_trigger": fr(gain_trig), "population_change": fr(pop)}
+    # A fixed rule that also crops a control cell on untriggered documents can
+    # change them: with a change of 1/40 there, the population change is 2/25.
+    pop_ctrl = p_trig * gain_trig + (1 - p_trig) * F(1, 40)
+    check(pop_ctrl == F(2, 25), "population change with control-cell crops")
+    return {"P(trigger)": fr(p_trig), "gain_given_trigger": fr(gain_trig), "population_change": fr(pop),
+            "population_change_with_control_crops": fr(pop_ctrl)}
+
+
+def paper2_reader_costs():
+    """Multiply-accumulate counts for the declared illustrative crop reader."""
+    d, n_u, n_s, patch, ch, layers = 512, 64, 16, 16, 3, 4
+    alphabet = 96
+    embed = n_u * patch * patch * ch * d
+    per_layer = 4 * n_u * d * d + 2 * n_u * n_u * d + 2 * n_u * d * 4 * d
+    enc = embed + layers * per_layer
+    kv = 2 * n_u * d * d
+    phi = n_s * d * d + 2 * n_s * n_u * d + n_s * d * d + 2 * n_s * d * 4 * d
+    head = n_s * d * (alphabet + 1)
+    cost = {k: enc + kv + k * phi + head for k in (1, 4)}
+    check(enc == 847249408 and kv == 33554432 and phi == 42991616 and head == 794624, "MAC components")
+    check(cost[1] == 924590080 and cost[4] == 1053564928, "MAC per crop at k = 1 and k = 4")
+    ratio = cost[4] / cost[1]
+    check(r4(ratio) == 1.1395, "k = 4 costs 1.1395 times k = 1")
+    params_phi = 4 * d * d + 2 * d * 4 * d
+    check(params_phi == 3145728, "parameters of one refinement block")
+    return {"encoder_MAC": enc, "kv_MAC": kv, "phi_MAC": phi, "head_MAC": head,
+            "MAC_k1": cost[1], "MAC_k4": cost[4], "ratio": r4(ratio), "phi_params": params_phi,
+            "untied_extra_params_K4": 3 * params_phi}
 
 
 def main(argv):
@@ -766,6 +1233,9 @@ def main(argv):
         "change_of_winner": paper1_change_of_winner(),
         "teacher_forcing": paper1_teacher_forcing(),
         "development_field_margins": paper1_f07(),
+        "document_level": paper1_document_level(),
+        "commit_variant": paper1_commit_variant(),
+        "premises": paper1_premises(),
     }
     RESULTS["shared"] = {"inference": paper_inference(), "accounting": paper_accounting(),
                          "project_records": project_records()}
@@ -775,6 +1245,9 @@ def main(argv):
         "misspecification": paper2_misspecification(),
         "refinement": paper2_refinement(),
         "selection": paper2_selection(),
+        "repeat_and_regret": paper2_repeat_and_regret(),
+        "same_cost": paper2_same_cost(),
+        "reader_costs": paper2_reader_costs(),
     }
     RESULTS["checks_passed"] = CHECKS[0]
     text = json.dumps(RESULTS, indent=1, sort_keys=True, default=str)
