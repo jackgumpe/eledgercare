@@ -1743,3 +1743,14 @@ The coordinator owns limited measurement and runtime corrections on coordination
 WP-0049 reserves `docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md` for the same independent eld-rd-reviewer, Gemini Neon xhigh requested, on review/wp-0049-fit-depth in w049-review. The subscription recovered after two filing failures. Check the late Claude /001 at 1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1 against the already-frozen independent outcomes and /002, including both binding rules and costs. CPU/public evidence only. Criteria are correct attribution and rowwise reconciliation of all material scientific claims. eld-coordinator receives the result. [Original assignment](docs/coordination/WP-0049/assignment.md).
 
 WP-0049 closed after the complete six-arm trial and independent verification. The preregistered stock result was 12/12 for the original and 8/12 for the fitted checkpoint. Fitted repeat recovered two fields from one truncated page. Retain original stock. [Disposition](docs/coordination/WP-0049/disposition.json) · [Independent /002](docs/agent-reports/eld-rd-reviewer/WP-0049/002_2026-12-04_review_eld-rd-reviewer.md) · [Source and tests](docs/research/WP-0049).
+
+### WP-0049 public verification
+
+| Record | Immutable publication |
+| --- | --- |
+| [eld-owner-probe](https://github.com/jackgumpe/eledgercare/blob/1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1/docs/agent-reports/eld-owner-probe/WP-0049/001_2026-12-04_research_eld-owner-probe.md) | 1e8a2d8b4bdac9faf250fbd77c48ff6ef6985cb1 |
+| [eld-rd-reviewer](https://github.com/jackgumpe/eledgercare/blob/2ffd4b12a15aa87d721fd55fbd9b0fffcc268094/docs/agent-reports/eld-rd-reviewer/WP-0049/002_2026-12-04_review_eld-rd-reviewer.md) | 2ffd4b12a15aa87d721fd55fbd9b0fffcc268094 |
+| [eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/51ffcfe52f78974b75734a16b8ebc4ca057a2b7f/docs/agent-reports/eld-coordinator/WP-0049/003_2026-12-04_verification_eld-coordinator.md) | 51ffcfe52f78974b75734a16b8ebc4ca057a2b7f |
+| [eld-rd-reviewer /004](https://github.com/jackgumpe/eledgercare/blob/aae05403f6b4d31e5702b926e90e4119dd15dd1d/docs/agent-reports/eld-rd-reviewer/WP-0049/004_2026-12-04_review_eld-rd-reviewer.md) | aae05403f6b4d31e5702b926e90e4119dd15dd1d |
+
+Downloaded and compared 144 changed public files at 51ffcfe52f78974b75734a16b8ebc4ca057a2b7f. The receipt includes 4 canonical report publications, the explicit author filing status and all four live branch heads. [Public byte receipt](docs/coordination/WP-0049/publication-receipt.json).
