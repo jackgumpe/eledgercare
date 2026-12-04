@@ -1,0 +1,72 @@
+{
+  "source": "001e1aa32b1c4f53839359c95a403689a46dbecd",
+  "previous_supervised_source": "c016e92c01eecfb17d5fbe5808b7c34591bdae66",
+  "supervised_selection": "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d",
+  "cohort_opened_for_predictions": false,
+  "development_plans": {
+    "smoke-depth-01-r4": {
+      "author_plan_sha256": "bb6040a93e053f7e67fa68ae760c03e7948b75ffd56426952bf2de80d19b9f36",
+      "supervisor_plan_sha256": "9e5416d9054699f3c3a6ed8f921395b23085439beaf4186fdfc7013428874ddd",
+      "limits": {
+        "output_bytes": 67108864,
+        "passes": 2,
+        "wall_s": 600
+      },
+      "argv": [
+        "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+        "-B",
+        "-s",
+        "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "launch",
+        "smoke-depth",
+        "--attempt",
+        "1"
+      ]
+    },
+    "qualify-depth-01-r4": {
+      "author_plan_sha256": "99127488e77067d00ba8e6b1e2a6041e846002ff253bb9c89888c3a725e92aa7",
+      "supervisor_plan_sha256": "95490a491cf2ee95fe14807b75e934abc4fc93914c8bcbc225d0c2935de87ad8",
+      "limits": {
+        "output_bytes": 268435456,
+        "passes": 10,
+        "wall_s": 1500
+      },
+      "argv": [
+        "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+        "-B",
+        "-s",
+        "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "launch",
+        "qualify-depth",
+        "--attempt",
+        "1"
+      ]
+    },
+    "qualify-fitted-depth-01-r4": {
+      "author_plan_sha256": "294cf9cbe8f9080fb6ae096666897ef7d9b48f66964b7005ec0d06c50bd98b14",
+      "supervisor_plan_sha256": "c15d924d659cf07af9b62e350ced26e436533ee0f9a31b50c8259808603e0e8d",
+      "limits": {
+        "output_bytes": 268435456,
+        "passes": 9,
+        "wall_s": 1500
+      },
+      "argv": [
+        "%USERPROFILE%\\eLedgerCare-Q0\\WP-0005\\venv\\Scripts\\python.exe",
+        "-B",
+        "-s",
+        "%USERPROFILE%\\Asp.net Projects\\eledgercare-worktrees\\w049-native\\docs\\research\\WP-0049\\cli.py",
+        "launch",
+        "qualify-fitted-depth",
+        "--attempt",
+        "1",
+        "--fitted",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\sidecar-0008.safetensors",
+        "--fitted-sha256",
+        "e66457db98cb210874c7f313c29e31054ed2635969c042e76cea666b51fe006d",
+        "--fit-receipt",
+        "%USERPROFILE%\\eLedgerCare-Speed\\WP-0049\\author\\runs\\fit-01\\fit.json"
+      ]
+    }
+  },
+  "schedule": "First the short frozen-weight duplicate smoke. Then formal pure-stock, observe, duplicate and output-fed development arms at each eligible checkpoint. One extra fixed-index duplicate on the original checkpoint. Freeze the widest independently qualified primary matrix before blind decoding. The primary field-v1 selector is bounded at 96 selected positions per page in this source; later matches take the stock transition and are counted. The fixed-1-2 selector is a development control only. Target 117/120 page passes including all six arms, warm-ups, fits and the separate first-page recheck when all phases qualify on first attempt. Actual spend and unavailable rows are reported separately."
+}
