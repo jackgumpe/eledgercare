@@ -96,6 +96,15 @@ def run(path):
         env=env_for(directory,gpu)
         report["supervisor_pathext"]=os.environ.get("PATHEXT");report["registry_pathext"]=env["PATHEXT"]
         report["runtime"]=runtime(env,directory)
+        if plan["kind"]=="receipt-controls":
+            candidate=BASE.parent/"eledgercare-worktrees/w049-native"
+            actual=sp.check_output([str(Path(os.environ["ProgramFiles"])/"Git/cmd/git.exe"),"rev-parse","HEAD"],cwd=candidate,text=True).strip()
+            assert actual==plan["candidate"]
+            cmd=[str(PYTHON),"-B","-s",str(HERE/"runtime_controls.py"),str(candidate)]
+            ret=sp.run(cmd,cwd=candidate,env=env,text=True,capture_output=True,timeout=65,creationflags=sp.CREATE_NO_WINDOW)
+            (directory/"cpu-stderr.txt").write_text(ret.stderr,encoding="utf8")
+            if ret.returncode:raise RuntimeError("CPU receipt controls exited "+str(ret.returncode))
+            report["cpu_checks"]=json.loads(ret.stdout)
         if not gpu:
             report.update(exit=0,status="runtime provenance verified")
             return 0
