@@ -201,7 +201,9 @@ def child_env(out):
     priv = {n: out / n for n in ("tmp", "home", "hf", "modules", "cuda", "torch", "inductor", "xdg", "triton")}
     for p in priv.values():
         p.mkdir(parents=True, exist_ok=False)
-    env.update(PATH=str(VENV_PYTHON.parent) + ";C:\\Windows\\System32;C:\\Windows",
+    env.update(PATH=os.pathsep.join((str(VENV_PYTHON.parent), sys.base_prefix, "C:/Windows/System32", "C:/Windows")),
+               CUBLAS_WORKSPACE_CONFIG=":4096:8", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
+               OPENBLAS_NUM_THREADS="1", TOKENIZERS_PARALLELISM="false",
                TEMP=str(priv["tmp"]), TMP=str(priv["tmp"]), HOME=str(priv["home"]), USERPROFILE=str(priv["home"]),
                HF_HOME=str(priv["hf"]), HF_MODULES_CACHE=str(priv["modules"]), HF_HUB_OFFLINE="1",
                TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_XET="1",

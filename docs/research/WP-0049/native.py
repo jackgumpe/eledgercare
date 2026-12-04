@@ -154,7 +154,8 @@ def self_identity():
             "grandparent_pid": None if gp is None else gp.pid, "venv_relation": rel,
             "env": {k: os.environ.get(k) for k in ("PATHEXT", "PATH", "CUDA_VISIBLE_DEVICES", "CUDA_DEVICE_ORDER",
                                                    "HF_HOME", "HF_MODULES_CACHE", "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE",
-                                                   "PYTHONHASHSEED", "TEMP")},
+                                                   "PYTHONHASHSEED", "TEMP", "CUBLAS_WORKSPACE_CONFIG", "OMP_NUM_THREADS",
+                                                   "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "TOKENIZERS_PARALLELISM")},
             "interpreter": interp}
 
 
@@ -659,7 +660,8 @@ def main(phase, plan_obj, out):
     ident = self_identity()
     write_new(Path(out) / "worker-identity.json", ident)       # read by the supervisor's ownership check
     rel = gate.admit(phase, plan_obj)
-    if msg.get("lease") != rel["lease_id"] or msg.get("parent") not in {p.pid for p in psutil.Process().parents()}:
+    expected_supervisor = ident["grandparent_pid"] if ident["venv_relation"] == "launcher-parent" else ident["ppid"]
+    if msg.get("lease") != rel["lease_id"] or msg.get("parent") != expected_supervisor:
         raise RuntimeError("supervised child handshake")
     if ident["venv_relation"] == "unrecognised":
         raise RuntimeError("worker interpreter is neither the venv launcher's child nor the venv interpreter")

@@ -75,7 +75,7 @@ def init_params(torch, d, vocab, device, r=RECIPE):
 
 def tensor_sha(torch, t):
     import hashlib
-    return hashlib.sha256(t.detach().to("cpu").contiguous().numpy().tobytes()).hexdigest()
+    return hashlib.sha256(t.detach().to("cpu").contiguous().reshape(-1).view(torch.uint8).numpy().tobytes()).hexdigest()
 
 
 def save(torch, path, A, B, meta):
