@@ -1,0 +1,25 @@
+{
+  "before": "smoke-01-r3",
+  "initial_admission": "Stopped before issuing a lease. Three C+G resident processes appeared under different application names from the initial short list.",
+  "classification": [
+    {
+      "pid": 15292,
+      "image": "copilotapp.exe",
+      "authenticode": "Valid Microsoft Corporation",
+      "WDDM": "C+G"
+    },
+    {
+      "pid": 14952,
+      "image": "copilotapphost.exe",
+      "authenticode": "Valid Microsoft Corporation",
+      "WDDM": "C+G"
+    },
+    {
+      "pid": 9272,
+      "image": "DevHub.exe",
+      "authenticode": "Valid Microsoft Corporation",
+      "WDDM": "C+G"
+    }
+  ],
+  "action": "Observed named Microsoft Copilot and Visual Studio desktop components; admitted only at the exact observed PID/executable binding for the subsequent lease. No other workload was stopped."
+}
