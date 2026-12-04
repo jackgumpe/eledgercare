@@ -1,0 +1,33 @@
+{
+  "observed": "smoke-01-r3b exited from the inner supervisor before worker creation; no model loaded, zero page passes. nvidia-smi returned 255 while querying free device memory.",
+  "isolated_passive_query": "nvidia-smi --id=<bound GPU UUID> --query-gpu=uuid --format=csv,noheader,nounits",
+  "observations": [
+    {
+      "environment": "original inherited host",
+      "exit": 0
+    },
+    {
+      "environment": "frozen outer sanitized environment",
+      "exit": 255,
+      "output": "Failed to initialize NVML: Unknown Error"
+    },
+    {
+      "environment": "sanitized + ProgramFiles only",
+      "exit": 0
+    },
+    {
+      "environment": "sanitized + ProgramW6432 only",
+      "exit": 0
+    },
+    {
+      "environment": "sanitized + ProgramData, PATH, or ALLUSERSPROFILE added individually",
+      "exits": [
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "change": "Propagate the existing ProgramFiles path to the supervisory process that calls nvidia-smi; native candidate, checkpoint, arguments and GPU selection unchanged.",
+  "scope": "Passive driver metadata only; no tensor or model executed by these controls."
+}

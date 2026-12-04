@@ -46,7 +46,7 @@ def machine_pathext():
         return winreg.QueryValueEx(key,"PATHEXT")[0]
 
 def env_for(directory,gpu):
-    names=("SystemRoot","windir","OS","ComSpec","NUMBER_OF_PROCESSORS","PROCESSOR_ARCHITECTURE","USERPROFILE","LOCALAPPDATA","APPDATA","SYSTEMDRIVE")
+    names=("SystemRoot","windir","OS","ComSpec","NUMBER_OF_PROCESSORS","PROCESSOR_ARCHITECTURE","USERPROFILE","LOCALAPPDATA","APPDATA","SYSTEMDRIVE","ProgramFiles")
     env={n:os.environ[n] for n in names if n in os.environ}
     windows=Path(os.environ["SystemRoot"])
     cache=PRIVATE/"runs"/"cache";cache.mkdir(exist_ok=True)
