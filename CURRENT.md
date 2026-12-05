@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0051 saved ordinary-stock field audit
+## WP-0051 saved ordinary-stock field audit closed
 
-The coordinator is reviewing saved maintenance fields against ordinary stock and their downstream extractions. Extra-pass and daughter-model studies are parked. Review ends by 04:54:46 UTC on 2026-12-05. [Reservation](INDEX.md#wp-0051--saved-ordinary-stock-field-audit).
+Stock at ordinary depth remains the reference. Two correctly emitted invoice values disappeared at the continuation-table mapper, and three selected identifiers were already wrong in raw OCR. Four field controls were correct. Prioritize a saved-output field-matching test if separately released. Extra passes and daughter-model studies are parked. [Nine field joins](docs/coordination/WP-0051/field-audit.md) and [disposition](docs/agent-reports/eld-coordinator/WP-0051/002_2026-12-05_verification_eld-coordinator.md).
 
 ## WP-0050 located-field study closed
 

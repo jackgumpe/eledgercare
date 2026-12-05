@@ -1801,3 +1801,7 @@ Jack released a maximum 45-minute review, 2026-12-05 04:09:46 to 04:54:46 UTC, a
 | eld-rd-reviewer, independent Claude Code Opus 5.5/high requested, session `b6abc1d8-b3b7-4f1b-820d-e8727970ea8f` | review/wp-0051-stock-archive, sibling eledgercare-worktrees/w051-review | docs/reviews/WP-0051, `docs/agent-reports/eld-rd-reviewer/WP-0051/001_2026-12-05_review_eld-rd-reviewer.md` |
 
 The reviewer checks native source and saved printed/raw/extracted joins independently on the pinned archive, then checks the frozen decisive rows. The coordinator makes the disposition and may publish unchanged signed reviewer text. Model initialization and actual return require separate evidence.
+
+### WP-0051 disposition
+
+Closed within the review timebox. Stock at ordinary depth remains the critical path. Three selected target values were already wrong in saved raw OCR, two correctly emitted values had no mapped continuation row, and four controls were correct at both stages. [Full field joins](docs/coordination/WP-0051/field-audit.md), [verification receipt](docs/coordination/WP-0051/verification.json), [independent /001](docs/agent-reports/eld-rd-reviewer/WP-0051/001_2026-12-05_review_eld-rd-reviewer.md), [coordinator /002](docs/agent-reports/eld-coordinator/WP-0051/002_2026-12-05_verification_eld-coordinator.md). The candidate is `9ea5e15f3d7d590967f2501475ccc642340f79d1` and the independent review is `217948348a683fb2231386577022f21efcb62724`. Saved-output continuation-table matching is the first proposed investment. Further experiments remain parked.
