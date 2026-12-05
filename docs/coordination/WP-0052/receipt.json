@@ -1,0 +1,134 @@
+{
+  "packet": "WP-0052",
+  "scope": "Independent review of AVBD Research Draft 0.1, original commentary only",
+  "edition": {
+    "sha256": "8549a9beafa809db01e2a2c95ceca6f862d665caefb27dc43fdd08c96bf42bd7",
+    "pages": 51,
+    "private": true,
+    "delivery": "Each reviewer received access to the identical PDF, sequential page text, equation-page images and the same public native-source revision."
+  },
+  "base": "192f8ab600e8fbb5821c5cad295fb14259d1e6d6",
+  "reservation": "03df77c09c9cb15650e03cb0f9c482eaf96996e4",
+  "coordinator_analysis_freeze": "1165446bbe620c56476af3cb38f07181458b7c1c",
+  "coordinator": {
+    "role": "eld-coordinator",
+    "session": "01a20a53-eec1-72c1-864c-9f8be8f4aff5",
+    "launch": "gpt-6.2-astra / xhigh per existing binding"
+  },
+  "upstream_model_source_revision": "0480966938291445591f69f08a13b041c073a96a",
+  "read_only_source_sha256": {
+    "_sparse_base_impl.py": "86da9c5638704bb9338575040568a97b3e10820bbeb426f51c07e866f3423ccd",
+    "config.json": "607d130a70d5af5a35329aa237acd68651f45504c62cc7ced981066f4e781126",
+    "configuration_deepseek_v2.py": "b8470dd616ba8745fce6e27b093aef73a098863cc891b2477dcf9326a36000f7",
+    "conversation.py": "ec7b6ce89bcda643de1f43269ffa66a7b2e65dc3ed30e427958f776546b4ba03",
+    "dash_attention.py": "960b460acd816df8e561e73dccd5683acb95445eddc723c4f0d6ed1f462b2f77",
+    "deepencoder.py": "419b63388c1645b9b72c716070cdca36cd0be6047049424dc75941d3a00aaf1f",
+    "modeling_deepseekv2.py": "24a15dfd47578ab24a7a4d4e977dc5d7a23dfef0a2a4c4bf73fcf3e2ce7acaf2",
+    "modeling_unlimitedocr.py": "f6df813cef23cc28b1daca40fd8cb20740d05a238e7b9dfa2334531fdcf39f1f",
+    "packing_patch.py": "e60d842c210c9f1d6cd2ae328cf9127a75f7941a0cea2a8e9abc14662f770c6c",
+    "sparse_gather_e2e_triton.py": "58f1bc46093d47b00744970677e66bfbd7485a2d13810f46d13d867ceda13dd4",
+    "sparse_gather_triton.py": "c3de717ffaca40240c665b8d645f15a9d1999feeabaa94beb35caad877c2f0f4"
+  },
+  "reviewers": {
+    "eld-math-reviewer": {
+      "route": "local agy",
+      "requested": "Gemini 4 Neon / xhigh",
+      "branch": "review/wp-0052-avbd-math",
+      "phases": [
+        {
+          "phase": "initial",
+          "started_utc": "2026-12-05T20:15:23.329151+00:00",
+          "returned_utc": "2026-12-05T20:59:22.979410+00:00",
+          "exit": 0,
+          "head_at_start": "03df77c09c9cb15650e03cb0f9c482eaf96996e4",
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "session": "9332267c-0e28-494d-9f19-1d4c96684bc3",
+          "prompt_sha256": "05e79711d43161e45ccacb9be061e4f7333d6ffaaa62b1741900990b7f5d9786"
+        },
+        {
+          "phase": "exchange",
+          "started_utc": "2026-12-05T20:59:43.249213+00:00",
+          "returned_utc": "2026-12-05T21:06:38.657715+00:00",
+          "exit": 0,
+          "head_at_start": "ad52c467388d8b646641593d0fe37397de96e235",
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "session": "9332267c-0e28-494d-9f19-1d4c96684bc3",
+          "prompt_sha256": "7ac0432f0e690d916d0392de73eaec73c70b8d3e09888ebd8f752100c7075492"
+        }
+      ],
+      "initial_publication": {
+        "commit": "ad52c467388d8b646641593d0fe37397de96e235",
+        "path": "docs/reviews/WP-0052/math/first-position.md",
+        "sha256": "10e4eb9c888f8be4d60c29256dce1c7dc20fd05bbb5c10452622863b0da8b81f",
+        "original_file_sha256": "10e4eb9c888f8be4d60c29256dce1c7dc20fd05bbb5c10452622863b0da8b81f",
+        "utc": "2026-12-05T20:59:36.824245+00:00"
+      },
+      "canonical_publication": {
+        "commit": "d031c9c1aa49323fe412b694619a653e6393a1a7",
+        "path": "docs/agent-reports/eld-math-reviewer/WP-0052/001_2026-12-05_review_eld-math-reviewer.md",
+        "sha256": "1259794d8c2a235f38d8a10a4c16740e7068a1a18258bbc0c723243dce4ae65d",
+        "original_file_sha256": "1259794d8c2a235f38d8a10a4c16740e7068a1a18258bbc0c723243dce4ae65d",
+        "utc": "2026-12-05T21:06:57.850659+00:00"
+      },
+      "other_first_sha256_received": "9c262c767446fd20fa35976bc395755831340f80a65089fc7d9680ab72aa6497",
+      "coordinator_first_sha256_received": "5574c6b31b08532146eb5bc94927bdc3a446bd1065eff6f91a84a2edf29e2259"
+    },
+    "eld-rd-reviewer": {
+      "route": "local Claude Code",
+      "requested": "Claude Code Opus 5.5 / high",
+      "branch": "review/wp-0052-avbd-native",
+      "phases": [
+        {
+          "phase": "initial",
+          "started_utc": "2026-12-05T20:15:23.329151+00:00",
+          "returned_utc": "2026-12-05T20:31:10.364829+00:00",
+          "exit": 0,
+          "head_at_start": "03df77c09c9cb15650e03cb0f9c482eaf96996e4",
+          "provider_reported_model": "claude-opus-5-5",
+          "session": "14415f78-b0ca-41fd-9bb9-a1058309ed30",
+          "prompt_sha256": "32ddba7b95b47555640712bb16dba62c3379e3c5494defaf3ff1fad53360bde4"
+        },
+        {
+          "phase": "exchange",
+          "started_utc": "2026-12-05T20:59:43.177771+00:00",
+          "returned_utc": "2026-12-05T21:05:45.014702+00:00",
+          "exit": 0,
+          "head_at_start": "c174491cba35ed2bdf64ff3c26d7e7095c428f4d",
+          "provider_reported_model": "claude-opus-5-5",
+          "session": "14415f78-b0ca-41fd-9bb9-a1058309ed30",
+          "prompt_sha256": "8601f81a5009a72ecbec8e62af8fd0d1cbb5ba88313abde2bf6fae74598d3262"
+        }
+      ],
+      "initial_publication": {
+        "commit": "c174491cba35ed2bdf64ff3c26d7e7095c428f4d",
+        "path": "docs/reviews/WP-0052/native/first-position.md",
+        "sha256": "9c262c767446fd20fa35976bc395755831340f80a65089fc7d9680ab72aa6497",
+        "original_file_sha256": "9c262c767446fd20fa35976bc395755831340f80a65089fc7d9680ab72aa6497",
+        "utc": "2026-12-05T20:59:36.781417+00:00"
+      },
+      "canonical_publication": {
+        "commit": "b3ea4a4fcb0f49aa0a96d959274e87166736a2b9",
+        "path": "docs/agent-reports/eld-rd-reviewer/WP-0052/002_2026-12-05_review_eld-rd-reviewer.md",
+        "sha256": "fbd7859b2426ff22479a07ff45936e39788fc8e6b51bb711806fce29d1570e69",
+        "original_file_sha256": "fbd7859b2426ff22479a07ff45936e39788fc8e6b51bb711806fce29d1570e69",
+        "utc": "2026-12-05T21:06:27.742683+00:00"
+      },
+      "other_first_sha256_received": "10e4eb9c888f8be4d60c29256dce1c7dc20fd05bbb5c10452622863b0da8b81f",
+      "coordinator_first_sha256_received": "5574c6b31b08532146eb5bc94927bdc3a446bd1065eff6f91a84a2edf29e2259"
+    }
+  },
+  "checks": [
+    "SHA-256 of the source PDF and eleven text source/config files",
+    "Rendered typeset equations 67, 94, 98, 102, 115 and surrounding text",
+    "Source inspection of the native loop, guards, DASH and expert dispatch",
+    "Read earlier public evidence, checked timing scope and hand calculations",
+    "Separate initial returns, then one same-session written exchange before reconciliation"
+  ],
+  "architecture_executions": 0,
+  "hardware_probes_or_allocations": 0,
+  "new_benchmarks": 0,
+  "evidence_boundary": "Existing archives describe their own paths. Counterexamples are symbolic. No AVBD parity, latency, hardware ceiling, or accepted-prefix rate was measured.",
+  "published_by": "eld-coordinator; each reviewer authored both of its texts. Only public review writing and scoped metadata are included.",
+  "effort_scope": "Requested flags and provider-reported model identifiers. Internal reasoning budgets were not independently exposed.",
+  "assembled_utc": "2026-12-05T21:07:34.424198+00:00"
+}
