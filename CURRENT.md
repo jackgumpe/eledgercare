@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0051 saved ordinary-stock field audit
+
+The coordinator is reviewing saved maintenance fields against ordinary stock and their downstream extractions. Extra-pass and daughter-model studies are parked. Review ends by 04:54:46 UTC on 2026-12-05. [Reservation](INDEX.md#wp-0051--saved-ordinary-stock-field-audit).
+
 ## WP-0050 located-field study closed
 
 Retain original stock. All 48 primary decodes stopped. Repeat corrected zero emitted target literals and introduced zero confirmed wrong-owner assignments. There were zero initially wrong readings at uniquely comparable marked value locations. On 12 assigned fields the governing extractor returned 12 exact for original stock and 11 for the archived fitted checkpoint, unchanged by repeat. The three changed fitted sequences differed only in native box coordinates. The independent recheck adds zero families. [Disposition](docs/coordination/WP-0050/disposition.json) · [Independent scoring](docs/reviews/WP-0050/primary-scoring-summary.md) · [Paired audit](docs/coordination/WP-0050/paired-field-audit.json)
