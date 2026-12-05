@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0052 manuscript peer review
+
+Two independent referees and the coordinator are reviewing the supplied AVBD manuscript on paper and against archived sources. Review and publication only. [Reservation](INDEX.md#wp-0052--peer-review-of-the-avbd-manuscript).
+
 ## WP-0051 saved ordinary-stock field audit closed
 
 Stock at ordinary depth remains the reference. Two correctly emitted invoice values disappeared at the continuation-table mapper, and three selected identifiers were already wrong in raw OCR. Four field controls were correct. Prioritize a saved-output field-matching test if separately released. Extra passes and daughter-model studies are parked. [Nine field joins](docs/coordination/WP-0051/field-audit.md) and [disposition](docs/agent-reports/eld-coordinator/WP-0051/002_2026-12-05_verification_eld-coordinator.md).

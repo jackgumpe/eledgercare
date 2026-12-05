@@ -1805,3 +1805,15 @@ The reviewer checks native source and saved printed/raw/extracted joins independ
 ### WP-0051 disposition
 
 Closed within the review timebox. Stock at ordinary depth remains the critical path. Three selected target values were already wrong in saved raw OCR, two correctly emitted values had no mapped continuation row, and four controls were correct at both stages. [Full field joins](docs/coordination/WP-0051/field-audit.md), [verification receipt](docs/coordination/WP-0051/verification.json), [independent /001](docs/agent-reports/eld-rd-reviewer/WP-0051/001_2026-12-05_review_eld-rd-reviewer.md), [coordinator /002](docs/agent-reports/eld-coordinator/WP-0051/002_2026-12-05_verification_eld-coordinator.md). The candidate is `9ea5e15f3d7d590967f2501475ccc642340f79d1` and the independent review is `217948348a683fb2231386577022f21efcb62724`. Saved-output continuation-table matching is the first proposed investment. Further experiments remain parked.
+
+## WP-0052 | Peer review of the AVBD manuscript
+
+Review only. Jack referred a 51-page private manuscript, SHA-256 `8549a9beafa809db01e2a2c95ceca6f862d665caefb27dc43fdd08c96bf42bd7`, to the coordinator and two independent referees. Base `192f8ab600e8fbb5821c5cad295fb14259d1e6d6`, jackgumpe/eledgercare. Read the complete supplied edition, pinned native sources and published evidence. Use paper derivations and hand-worked counterexamples. Each referee freezes an independent first position before exchange. Resolve material differences by one written exchange and coordinator reconciliation. Report model initialization separately from the requested effort. The coordinator may publish the authors' unchanged original review texts. Only original commentary, scoped receipts, and links to public sources are publishable. The source PDF and its chat link stay private.
+
+| Owner | Branch and worktree | Output and report | Assignment |
+| --- | --- | --- | --- |
+| eld-math-reviewer, Gemini 4 Neon / xhigh requested | review/wp-0052-avbd-math, sibling eledgercare-worktrees/w052-math | docs/reviews/WP-0052/math and `docs/agent-reports/eld-math-reviewer/WP-0052/001_2026-12-05_review_eld-math-reviewer.md` | formal methods and numerical claims, specifically Eqs. 67, 94, 98, 102 and 115; return to coordinator |
+| eld-rd-reviewer, Claude Code Opus 5.5 / high requested | review/wp-0052-avbd-native, sibling eledgercare-worktrees/w052-native | docs/reviews/WP-0052/native and `docs/agent-reports/eld-rd-reviewer/WP-0052/002_2026-12-05_review_eld-rd-reviewer.md` | pinned source, transaction, guards, DASH, MoE, timing and evidence; return to coordinator |
+| eld-coordinator, bound Astra/xhigh launch, session 01a20a53-eec1-72c1-864c-9f8be8f4aff5 | coordination/bootstrap, primary eledgercare | docs/coordination/WP-0052 and `docs/agent-reports/eld-coordinator/WP-0052/003_2026-12-05_verification_eld-coordinator.md` | cost, acceptance, prior art, cross-review and sole disposition |
+
+No model execution, proposed architecture tests, hardware observation, engineering or successor authority. WP-0051's ordinary-stock reference and saved-output priority stand.
