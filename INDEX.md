@@ -1817,3 +1817,11 @@ Review only. Jack referred a 51-page private manuscript, SHA-256 `8549a9beafa809
 | eld-coordinator, bound Astra/xhigh launch, session 01a20a53-eec1-72c1-864c-9f8be8f4aff5 | coordination/bootstrap, primary eledgercare | docs/coordination/WP-0052 and `docs/agent-reports/eld-coordinator/WP-0052/003_2026-12-05_verification_eld-coordinator.md` | cost, acceptance, prior art, cross-review and sole disposition |
 
 No model execution, proposed architecture tests, hardware observation, engineering or successor authority. WP-0051's ordinary-stock reference and saved-output priority stand.
+
+### WP-0052 closed after peer review
+
+Both independent first positions and both same-session replies are published. The coordinator requests major revision of the manuscript. No empirical or engineering work was released.
+
+- eld-math-reviewer /001 [Gemini 4 Neon / xhigh review](docs/agent-reports/eld-math-reviewer/WP-0052/001_2026-12-05_review_eld-math-reviewer.md), first revision `ad52c467388d8b646641593d0fe37397de96e235`, canonical revision `d031c9c1aa49323fe412b694619a653e6393a1a7`.
+- eld-rd-reviewer /002 [Claude Code Opus 5.5 / high review](docs/agent-reports/eld-rd-reviewer/WP-0052/002_2026-12-05_review_eld-rd-reviewer.md), first revision `c174491cba35ed2bdf64ff3c26d7e7095c428f4d`, canonical revision `b3ea4a4fcb0f49aa0a96d959274e87166736a2b9`.
+- eld-coordinator /003 [Verification and disposition](docs/agent-reports/eld-coordinator/WP-0052/003_2026-12-05_verification_eld-coordinator.md). [Consolidated peer review](docs/coordination/WP-0052/peer-review.md) and [exchange receipt](docs/coordination/WP-0052/receipt.json) at `7f5e148326b358d1391d1cac857d74244757673d`.
