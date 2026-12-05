@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0053 final AVBD commentary review
+## WP-0053 final AVBD decision closed
 
-The two original WP-0052 referees and chair are considering the ten-page response. One final vote per referee and one chair decision are reserved. [Reservation](INDEX.md#wp-0053--final-commentary-and-vote-on-avbd).
+The two original referees and the chair voted 3–0 to park AVBD conditionally and close the paper discussion. Ordinary-depth stock and saved-output continuation-table matching remain the product priority. No successor was released. [Decision and votes](docs/agent-reports/eld-coordinator/WP-0053/003_2026-12-05_verification_eld-coordinator.md).
 
 ## WP-0052 manuscript peer review closed
 
