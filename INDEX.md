@@ -1845,3 +1845,15 @@ Closed by a unanimous vote to retain AVBD conditionally and park it. Saved-outpu
 - eld-math-reviewer /001 [Final vote](docs/agent-reports/eld-math-reviewer/WP-0053/001_2026-12-05_review_eld-math-reviewer.md) at `0821c4bc969741f187d62ea03341194673bb5e37`.
 - eld-rd-reviewer /002 [Final vote](docs/agent-reports/eld-rd-reviewer/WP-0053/002_2026-12-05_review_eld-rd-reviewer.md) at `70bf01d525cbca7b292b5f05dd3b56da52033986`.
 - eld-coordinator /003 [Final decision](docs/agent-reports/eld-coordinator/WP-0053/003_2026-12-05_verification_eld-coordinator.md). [Verified referee returns](docs/coordination/WP-0053/receipt.json) at `41240dee31f2ae2fff18c44869c5e28b0ccaca60`.
+
+## WP-0054 | Speed at ordinary Baidu depth
+
+Jack makes latency at unchanged accuracy the next research priority. Scope is a chair-authored mathematical paper on the frozen ordinary B=1 baseline, using source and exposed archived measurements only. Base `f6960d222d480c2d299c4444be4c267e23aece88`, jackgumpe/eledgercare. Frozen Baidu source `0480966938291445591f69f08a13b041c073a96a`, reviewed WP-0014–0017, WP-0023 and WP-0050 records. No runtime, fixture, product or device work. Unknown internal timing shares must remain explicit.
+
+| Owner and session | Owned branch / worktree | Reserved writing | Acceptance and next owner |
+| --- | --- | --- | --- |
+| eld-math-reviewer, Gemini 4 Neon / xhigh requested, existing `9332267c-0e28-494d-9f19-1d4c96684bc3` | review/wp-0054-speed-math / sibling eledgercare-worktrees/w052-math | `docs/agent-reports/eld-math-reviewer/WP-0054/001_2026-12-06_review_eld-math-reviewer.md` | Independent mathematical and identifiability critique on the frozen paper; debate and check final edition, return to chair |
+| eld-rd-reviewer, Claude Code Opus 5.5 / high requested, existing `14415f78-b0ca-41fd-9bb9-a1058309ed30` | review/wp-0054-speed-native / sibling eledgercare-worktrees/w052-native | `docs/agent-reports/eld-rd-reviewer/WP-0054/002_2026-12-06_review_eld-rd-reviewer.md` | Independent native systems and timing critique on the frozen paper; debate and check final edition, return to chair |
+| eld-coordinator, Astra/xhigh launch `01a20a53-eec1-72c1-864c-9f8be8f4aff5` | coordination/bootstrap / primary eledgercare | docs/research/WP-0054, docs/coordination/WP-0054 receipt and `docs/agent-reports/eld-coordinator/WP-0054/003_2026-12-06_verification_eld-coordinator.md` | Author, reconcile, verify typeset PDF and publish for Jack |
+
+Chair publishes unchanged referee reports. Only the two named non-authors review the frozen paper. A next measurement may be described. There is no release to perform it.

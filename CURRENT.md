@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0054 ordinary-depth speed model
+
+Speed with preserved accuracy is the next research priority. One source-and-archive paper and two non-author reviews are reserved. [Reservation](INDEX.md#wp-0054--speed-at-ordinary-baidu-depth).
+
 ## WP-0053 final AVBD decision closed
 
 The two original referees and the chair voted 3–0 to park AVBD conditionally and close the paper discussion. Ordinary-depth stock and saved-output continuation-table matching remain the product priority. No successor was released. [Decision and votes](docs/agent-reports/eld-coordinator/WP-0053/003_2026-12-05_verification_eld-coordinator.md).
