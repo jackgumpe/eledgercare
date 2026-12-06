@@ -149,6 +149,40 @@ def preflight(args, out: Path) -> dict:
 
 
 # ---------------------------------------------------------------- qualify (tiny, no model)
+def qualify_window(out):
+    """Exercise real B-arm activation/cleanup on inert tensor functions, without constructing OCR."""
+    import torch
+    from wp55_observe import WindowObserver, FIRST_DECODE, N_DECODE, code_of
+    def leaf(x):
+        return x + 1
+    def forward(x, step):
+        return leaf(x) if FIRST_DECODE <= step < FIRST_DECODE+N_DECODE else x
+    def generate(x):
+        for step in range(FIRST_DECODE+N_DECODE+2):
+            x=forward(x, step)
+        return x
+    rows=[]
+    for unit in range(2):
+        obs=WindowObserver.__new__(WindowObserver)
+        obs.torch,obs.backend,obs.use_kineto,obs.use_tag_events=torch,"kineto-cuda",True,False
+        obs.gen_code,obs.fwd_code,obs.tags,obs.state=code_of(generate),code_of(forward),{code_of(leaf):"inert_leaf"},"idle"
+        x=torch.ones(1,device="cuda")
+        obs.arm()
+        try:
+            result=generate(x)
+        finally:
+            record=obs.disarm_and_collect(out/f"inert-{unit}")
+        record["value"]=result.item()
+        record["clean"]=sys.monitoring.get_tool(3) is None and not torch._C._autograd._profiler_enabled()
+        record["ok"]=(record["reached"] and record["clean"] and record["value"]==3
+                      and record["tag_counts"].get("inert_leaf")==N_DECODE
+                      and not record["errors"] and not record["anomalies"]
+                      and record["trace"]["kernel_events"]>=2)
+        rows.append(record)
+    publish(out/"actual-window-qualification.json",dict(rows=rows, all_ok=all(r["ok"] for r in rows)))
+    return all(r["ok"] for r in rows)
+
+
 def qualify(out: Path) -> int:
     rec = dict(utc=utc(), argv=sys.argv[1:], tests={})
     try:
@@ -194,7 +228,7 @@ def qualify(out: Path) -> int:
                                       and t["kineto-cuda"].get("user_annotations", 0) > 0
                                       else "kineto-cpu" if t.get("kineto-cpu", {}).get("ok") and t.get("events", {}).get("ok")
                                       else "events" if t.get("events", {}).get("ok") else None)
-        status = 0
+        status = 0 if qualify_window(out) else 3
     except Exception as exc:                                # noqa: BLE001
         rec.update(error=repr(exc), traceback=traceback.format_exc())
         status = 2
@@ -269,7 +303,6 @@ def clocks(call: dict, folder: Path) -> dict:
     win = read_json(folder / "window-001.json") if (folder / "window-001.json").exists() else {}
     tim = read_json(folder / "timing.json") if (folder / "timing.json").exists() else {}
     m = win.get("clock_marks_ns") or {}
-    fs = win.get("wp55_forward_start_ns") or []
     return dict(
         outer_sync_s=(call["sync_end_ns"] - call["sync_begin_ns"]) / 1e9,
         page_elapsed_s=tim.get("elapsed_s"),
@@ -277,7 +310,7 @@ def clocks(call: dict, folder: Path) -> dict:
         native_infer_s=win["native_infer_ms"] / 1e3 if "native_infer_ms" in win else None,
         post_first_s=(m["generate_end"] - m["first_token"]) / 1e9 if {"generate_end", "first_token"} <= set(m) else None,
         first_token_after_generate_start_s=(m["first_token"] - m["generate_start"]) / 1e9 if {"first_token", "generate_start"} <= set(m) else None,
-        decode_forward_mean_ms=((fs[-1] - fs[1]) / (len(fs) - 2) / 1e6) if len(fs) > 2 else None,
+        inner_page_sync_s=(call["page_end_ns"]-call["page_begin_ns"])/1e9,
         vram=win.get("vram"))
 
 
@@ -290,7 +323,12 @@ def run_row(name, arm, observed, args, eng, renderer, rows: Path, obs, ref_path)
                 tool3_before=sys.monitoring.get_tool(3), tool4_before=sys.monitoring.get_tool(4))
     status, error = "completed", None
     obs_summary = None
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    call["sync_begin_ns"] = clock()
     if observed:
+        from wp55_observe import WindowObserver
+        obs = WindowObserver(eng.model, args.backend)
         try:
             obs.arm()
         except Exception as exc:                            # noqa: BLE001 - no page call is issued
@@ -300,19 +338,23 @@ def run_row(name, arm, observed, args, eng, renderer, rows: Path, obs, ref_path)
             publish(rows / (name + ".call.json"), call)
             return call
     torch.cuda.synchronize()
-    call["sync_begin_ns"] = clock()
+    call["page_begin_ns"] = clock()
+    call["reserved_before_native_bytes"] = torch.cuda.max_memory_reserved()
     try:
         call["timing"] = astra.document(req, eng, folder, renderer)
     except Exception as exc:                                # noqa: BLE001
         status, error = "failed", dict(error=repr(exc), traceback=traceback.format_exc())
     finally:
         torch.cuda.synchronize()
-        call["sync_end_ns"] = clock()
+        call["page_end_ns"] = clock()
         if observed:
             try:
                 obs_summary = obs.disarm_and_collect(rows / (name + ".observer"))
             except Exception as exc:                        # noqa: BLE001
                 obs_summary = dict(collect_error=repr(exc), traceback=traceback.format_exc())
+        torch.cuda.synchronize()
+        call["sync_end_ns"] = clock()
+        call["reserved_after_native_bytes"] = torch.cuda.max_memory_reserved()
     if error:
         publish((folder / "failure.json") if folder.exists() else rows / (name + ".failure.json"),
                 dict(status="failed", request=call["request"], **error))
@@ -324,6 +366,8 @@ def run_row(name, arm, observed, args, eng, renderer, rows: Path, obs, ref_path)
                 tool3_after=sys.monitoring.get_tool(3), tool4_after=sys.monitoring.get_tool(4))
     c = call["clocks"]
     reserved = (c.get("vram") or {}).get("cuda_max_reserved_bytes")
+    if reserved is not None:
+        reserved = max(reserved, call["reserved_before_native_bytes"], call["reserved_after_native_bytes"])
     call["gates"] = dict(vram_reserved_bytes=reserved, vram_ok=reserved is not None and reserved <= VRAM_GATE_BYTES,
                          outer_s=c["outer_sync_s"], time_ok=c["outer_sync_s"] <= CALL_LIMIT_S)
     publish(rows / (name + ".call.json"), call)
@@ -422,6 +466,8 @@ def suite(args, out: Path) -> int:
         halted = "observer resolution failed before warm-up"
         obs = None
     try:
+        import torch
+        initial_state = verify_teardown(eng.model, obs.dsv2) if obs is not None else None
         for name, arm, observed in SCHEDULE:
             if halted:
                 results[name] = dict(status="missing", reason=halted)
@@ -434,8 +480,14 @@ def suite(args, out: Path) -> int:
                 halted = f"halted after {name}: {call['status']}"
             elif not (call["gates"]["vram_ok"] and call["gates"]["time_ok"]):
                 halted = f"halted after {name}: resource gate"
+            if observed and not halted and (sys.monitoring.get_tool(3) is not None or
+                    torch._C._autograd._profiler_enabled()):
+                halted = "live observer state after observed call"
             if name == "03-B2" and not halted:
                 teardown = verify_teardown(eng.model, obs.dsv2)
+                teardown["same_parameter_storage"] = teardown["fingerprint"] == initial_state["fingerprint"]
+                teardown["same_router_stage"] = teardown["router_stage0"] == initial_state["router_stage0"]
+                teardown["ok"] &= teardown["same_parameter_storage"] and teardown["same_router_stage"]
                 publish(out / "teardown-before-A2.json", teardown)
                 if not teardown["ok"]:
                     halted = "teardown verification failed before A2"

@@ -79,18 +79,17 @@ The engine is `ObservedNative`, the archived `Native.read` body with one change.
 
 | Clock (in `rows/NN.call.json` → `clocks`) | Boundary |
 | --- | --- |
-| `outer_sync_s` (**gated**) | `torch.cuda.synchronize()`, then `perf_counter_ns` immediately before `astra.document`, to `torch.cuda.synchronize()`, then `perf_counter_ns` immediately after it returns. This includes read, hash, render, pin verify, monitor install, infer, result checks and fsync'd publication. B observer arm, disarm, collection and trace export lie outside it. B's in-window profiler start/stop and callbacks lie inside it. |
+| `outer_sync_s` (**gated**) | Synchronized start before B observer creation/arm (or the corresponding A boundary), through document publication, disarm, trace export and synchronized return. The inner synchronized stock document interval is also retained. |
 | `page_elapsed_s` | Archived astra `accepted_ns` → `document_committed_ns`, nested in the outer clock. |
 | `engine_s` | `engine_begin_ns` → `engine_end_ns` around `engine.read`. |
 | `native_infer_s` | `RealTorchRuntime.run_infer_multi`: synchronize → `infer_multi` → synchronize. |
 | `post_first_s` | First `TextStreamer.put` start → `_uocr_generate` return, using StageMonitor's `first_token`/`generate_end` marks. This is the same definition as WP-0054 §6, where the archive gives 36.051 and 39.837 s. |
-| `decode_forward_mean_ms` | Mean spacing between model-forward starts, from the second forward to the last. |
 
 ## 4. The B arm: observation only
 
 The B arm uses `WindowObserver`, a separate `sys.monitoring` tool (id 3). The worker observer is tool 4.
 
-**Armed for the whole call (outside the clock):** PY_START and PY_RETURN on `_uocr_generate` and on `UnlimitedOCRModel.forward` only. The forward counter resets when generation starts; decode forward *d* is call *d*+1.
+**Armed around the inner page call (inside the outer clock):** PY_START and PY_RETURN on `_uocr_generate` and on `UnlimitedOCRModel.forward` only. The forward counter resets when generation starts; decode forward *d* is call *d*+1.
 
 **The window:**
 
@@ -181,3 +180,7 @@ The gates are: each of those three spreads at most 5%, 4/4 complete, parity exac
   - within-order variance, since each arm is run once per order;
   - routing and position witnesses beyond output parity and guard counts.
 - **Publication caution:** tracebacks and stdout may contain host paths; the coordinator should review them before publication. Request PDF paths are written relative to the working directory.
+
+### Pre-run corrections and authorship
+
+The coordinator amended Claude's initial source before measurement. Each B call owns a fresh observer. Common bookkeeping uses the archival StageMonitor plus guard/stream call counts. Only B records fine-grained ranges. The outer clock includes observer arm, disarm, collection and export. The 8 GiB check takes the maximum of the pre-native, native and post-native peak-reserved readings. Before A2 the stock router stage and parameter-storage fingerprint must agree with the state before warm-up, both monitoring slots must be free, inference mode off and the profiler disabled. A separate two-window inert qualification exercises the deployed observation callbacks and teardown before the suite. These inert kernels are excluded from the OCR schedule.

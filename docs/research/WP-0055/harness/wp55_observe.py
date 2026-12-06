@@ -61,27 +61,20 @@ class CommonMonitor(StageMonitor):
                             code_of(module._uocr_page_count_guard): "page_guard"}
         for code, name in self.guard_codes.items():
             self.targets[code] = observer.TargetSpec("", name, "guard")
-        self.fwd_code = code_of(type(model.model).forward)
         self.calls = {"ngram_guard": 0, "page_guard": 0, "stream_put": 0}
-        self.forward_start_ns = []
-        self.forward_return_ns = []
 
     def _on_start(self, code, offset):
         name = self.guard_codes.get(code)
         if name is not None:
             self.calls[name] += 1
             return
-        if code is self.fwd_code:
-            self.forward_start_ns.append(clock())
-        elif self.extra.get(code) == "stream":
+        if self.extra.get(code) == "stream":
             self.calls["stream_put"] += 1
         super()._on_start(code, offset)
 
     def _on_return(self, code, offset, result):
         if code in self.guard_codes:
             return
-        if code is self.fwd_code:
-            self.forward_return_ns.append(clock())
         super()._on_return(code, offset, result)
 
 
@@ -112,8 +105,7 @@ class ObservedNative(Native):
                        triton_none_returns=monitor.triton_none_returns, dense_starts=monitor.dense_starts,
                        eos_id=self.tokenizer.eos_token_id, eos_is_excluded_from_returned_ids=True,
                        window_token_ids=ids, raw_output=text,
-                       wp55_common_calls=monitor.calls, wp55_forward_start_ns=monitor.forward_start_ns,
-                       wp55_forward_return_ns=monitor.forward_return_ns)
+                       wp55_common_calls=monitor.calls)
         output = []
         if ok:
             for i, (page, start) in enumerate(zip(pages, indices)):
@@ -168,7 +160,7 @@ def resolve_tags(model):
 
 
 class WindowObserver:
-    """B-arm observer. arm() and disarm_and_collect() run outside the synchronized page clock;
+    """B-arm observer. arm() and disarm_and_collect() run inside the inclusive synchronized outer clock;
     the window itself (profiler start/stop, tag ranges, events) runs inside it."""
 
     def __init__(self, model, backend):
