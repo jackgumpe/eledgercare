@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0054 ordinary-depth speed model
+## WP-0054 ordinary-depth speed model closed
 
-Speed with preserved accuracy is the next research priority. One source-and-archive paper and two non-author reviews are reserved. [Reservation](INDEX.md#wp-0054--speed-at-ordinary-baidu-depth).
+Speed at unchanged stock accuracy is the research priority. The paper identifies a measurable distinction between device work and host issue inside singleton DASH decode. The proposed four-call stock observation needs a separate decision. [Paper](docs/research/WP-0054/Singleton-speed.pdf) · [Reviewed disposition](docs/agent-reports/eld-coordinator/WP-0054/003_2026-12-06_verification_eld-coordinator.md).
 
 ## WP-0053 final AVBD decision closed
 
