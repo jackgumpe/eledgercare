@@ -1,0 +1,112 @@
+{
+  "control": {
+    "candidate": "7c383f066b3d00ea46f878e6847c12c5ec2ad485",
+    "instance": "eLedgerCare-WP0057-31228",
+    "began": "2026-12-06T20:42:33.749413+00:00",
+    "start": 0,
+    "fixture": 0,
+    "stop": 0,
+    "ended": "2026-12-06T20:44:25.392682+00:00"
+  },
+  "tid": 31212,
+  "pid": 26416,
+  "medium_integrity": true,
+  "qpc_frequency": 10000000,
+  "sample_interval_ms": 1.0,
+  "etl_sha256": "7fc74f8567a909505f3e54ea578f162ce02c001e9047b624c367125f96c369cf",
+  "decoder_sha256": "d0e799b1e67190f2a1d6d906eb46d05c255e0101d741e207498c15b52aeccd86",
+  "events_lost": 0,
+  "all_target_event_counts": {
+    "ready": 262,
+    "switch": 1848,
+    "sample": 1214
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "kind": "cpu",
+      "begin_ns": 361818837351500,
+      "end_ns": 361819387465400,
+      "scheduler_ns": {
+        "running": 546277800,
+        "waiting": 746300,
+        "ready": 2819500,
+        "unknown": 270300
+      },
+      "counts": {
+        "switch": 394,
+        "ready": 3,
+        "sample": 550,
+        "frames": 14398,
+        "named_frames": 0
+      },
+      "leaf_modules": {
+        "ntdll": 532,
+        "ntoskrnl": 13,
+        "libffi-8": 1,
+        "python312": 3,
+        "_ctypes.pyd": 1
+      },
+      "iterations": 1783
+    },
+    {
+      "phase": 2,
+      "kind": "wait",
+      "begin_ns": 361819387471300,
+      "end_ns": 361819788370900,
+      "scheduler_ns": {
+        "running": 126600,
+        "waiting": 400755800,
+        "ready": 17200
+      },
+      "counts": {
+        "switch": 4,
+        "ready": 2
+      },
+      "leaf_modules": {},
+      "iterations": 0
+    },
+    {
+      "phase": 3,
+      "kind": "cpu",
+      "begin_ns": 361819788377700,
+      "end_ns": 361820338477900,
+      "scheduler_ns": {
+        "running": 542127000,
+        "unknown": 156000,
+        "ready": 7817200
+      },
+      "counts": {
+        "sample": 538,
+        "frames": 13962,
+        "named_frames": 0,
+        "switch": 236
+      },
+      "leaf_modules": {
+        "ntdll": 529,
+        "ntoskrnl": 2,
+        "python312": 6,
+        "ucrtbase": 1
+      },
+      "iterations": 1813
+    },
+    {
+      "phase": 4,
+      "kind": "wait",
+      "begin_ns": 361820338483200,
+      "end_ns": 361820738879100,
+      "scheduler_ns": {
+        "running": 51000,
+        "waiting": 400336500,
+        "ready": 8400
+      },
+      "counts": {
+        "switch": 2,
+        "ready": 1
+      },
+      "leaf_modules": {},
+      "iterations": 0
+    }
+  ],
+  "scope": "Only the owned ordinary CPU/wait thread, within four QPC-defined phases. Scheduler bins clipped to phase boundaries. Missing initial state stays unknown. CPU sample weights = count times nominal interval, distinct from scheduler sums. Zero OCR trials."
+}
