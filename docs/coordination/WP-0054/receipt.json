@@ -1,0 +1,465 @@
+{
+  "packet": "WP-0054",
+  "base": "f6960d222d480c2d299c4444be4c267e23aece88",
+  "reservation": "5a18daee970a0553723432013de951ba71985c6b",
+  "frozen_draft": {
+    "commit": "fc4f611bcd86a7e320d7d6e72da03c87524de939",
+    "sha256": {
+      "docs/research/WP-0054/Singleton-speed.typ": "6aa75e2f604ab72a5b3d31aa97014613ca05da11bfe68f3dd989950d7b260e4c",
+      "docs/research/WP-0054/Singleton-speed.pdf": "6b50a26a00fa750a0582b6c8ee5a2f7e06dfcae505857081f6584c103e57abc8"
+    }
+  },
+  "reviewed_edition": {
+    "commit": "be2a0d20fdf7b2d697e9ea763c0dcdafa8276102",
+    "sha256": {
+      "docs/research/WP-0054/Singleton-speed.typ": "ca881153bfa332a94d93a4653069e55eb16d861be13f2adcb516633f231da402",
+      "docs/research/WP-0054/Singleton-speed.pdf": "76dec60d3c5126ffd9f3dca6685826c78f3f013eda31697414f161afa6218c2a"
+    }
+  },
+  "author": {
+    "role": "eld-coordinator",
+    "session": "01a20a53-eec1-72c1-864c-9f8be8f4aff5",
+    "recorded_launch": "gpt-6.2-astra / xhigh"
+  },
+  "subject": "Ordinary B=1 speed under a stock trace-preservation contract. Source and exposed archives only.",
+  "reviewers": {
+    "gemini": {
+      "role": "eld-math-reviewer",
+      "requested": "Gemini 4 Neon / xhigh",
+      "backend_effort_independently_exposed": false,
+      "non_author": true,
+      "phases": [
+        {
+          "phase": "first",
+          "started_utc": "2026-12-06T00:30:41.848363+00:00",
+          "returned_utc": "2026-12-06T00:50:17.582214+00:00",
+          "session": "9332267c-0e28-494d-9f19-1d4c96684bc3",
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "prompt_sha256": "1a46a54097399d13fa662198682f4ae993fdbb2166e7f6f78928c6d0e3868021",
+          "reviewed_commit": "fc4f611bcd86a7e320d7d6e72da03c87524de939",
+          "exit": 0
+        },
+        {
+          "phase": "final",
+          "started_utc": "2026-12-06T00:52:47.266466+00:00",
+          "returned_utc": "2026-12-06T01:05:00.300524+00:00",
+          "session": "9332267c-0e28-494d-9f19-1d4c96684bc3",
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "prompt_sha256": "83611fecb70ad55642ca685898485f069f107f277e57828bed473d9c48913b3f",
+          "reviewed_commit": "7d9717b7876baf1c1d664c06f7cd02943f9a5b03",
+          "exit": 0
+        },
+        {
+          "phase": "confirmation",
+          "started_utc": "2026-12-06T01:08:19.589607+00:00",
+          "returned_utc": "2026-12-06T01:12:22.158688+00:00",
+          "session": "9332267c-0e28-494d-9f19-1d4c96684bc3",
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "prompt_sha256": "c8246cd56562a9b5b68a83fc80b3c959336477d0abaa055663cb6b54c2d32fc5",
+          "reviewed_commit": "be2a0d20fdf7b2d697e9ea763c0dcdafa8276102",
+          "exit": 0
+        }
+      ],
+      "own_first_return_sha256": "44794ac1538020a5701405f1e28d25e71ed020168947c763e290c6295f6841ba",
+      "peer_original_received_sha256": "8536966977ba9ba7823ad6f369d285abe13ca27791c0a7cdd51911611b39daab",
+      "final_report": {
+        "path": "docs/agent-reports/eld-math-reviewer/WP-0054/001_2026-12-06_review_eld-math-reviewer.md",
+        "commit": "e8b0265cd84bde4f67d890d5d0c48afa3cc0af81",
+        "git_sha256": "06ea071acc26bbef8307e2b5482eec473b4a19380e65137e785ba6608a35af47",
+        "original_file_sha256": "06ea071acc26bbef8307e2b5482eec473b4a19380e65137e785ba6608a35af47",
+        "verified_ref": "refs/heads/review/wp-0054-speed-math",
+        "utc": "2026-12-06T01:12:30.569034+00:00"
+      },
+      "published_unchanged_by": "eld-coordinator",
+      "public_vote_bytes_verified_utc": "2026-12-06T01:12:40.524007+00:00",
+      "pre_confirmation_report_sha256": "35b180ca0727c96c5c474e9fe95baafe791831fc67170b404459e9b7f58399e8"
+    },
+    "claude": {
+      "role": "eld-rd-reviewer",
+      "requested": "Claude Code Opus 5.5 / high",
+      "backend_effort_independently_exposed": false,
+      "non_author": true,
+      "phases": [
+        {
+          "phase": "first",
+          "started_utc": "2026-12-06T00:30:41.840405+00:00",
+          "returned_utc": "2026-12-06T00:46:54.290653+00:00",
+          "session": "14415f78-b0ca-41fd-9bb9-a1058309ed30",
+          "provider_reported_model": "claude-opus-5-5",
+          "prompt_sha256": "5db4d66f66c435dca2e7104905f3687e8a7b372e5cc02652adb4ed3a9c490f65",
+          "reviewed_commit": "fc4f611bcd86a7e320d7d6e72da03c87524de939",
+          "exit": 0
+        },
+        {
+          "phase": "final",
+          "started_utc": "2026-12-06T00:52:47.283265+00:00",
+          "returned_utc": "2026-12-06T00:54:53.812524+00:00",
+          "session": "14415f78-b0ca-41fd-9bb9-a1058309ed30",
+          "provider_reported_model": "claude-opus-5-5",
+          "prompt_sha256": "e26ccc65a2fbf068f3ffc287f4253b272ec7db455569e88ede721c44f95253b3",
+          "reviewed_commit": "7d9717b7876baf1c1d664c06f7cd02943f9a5b03",
+          "exit": 0
+        },
+        {
+          "phase": "confirmation",
+          "started_utc": "2026-12-06T01:08:19.599760+00:00",
+          "returned_utc": "2026-12-06T01:08:53.219971+00:00",
+          "session": "14415f78-b0ca-41fd-9bb9-a1058309ed30",
+          "provider_reported_model": "claude-opus-5-5",
+          "prompt_sha256": "664e1bf873b51058d975eaa36259f47992ad81b0c5ca385969e68f71a7bafdbb",
+          "reviewed_commit": "be2a0d20fdf7b2d697e9ea763c0dcdafa8276102",
+          "exit": 0
+        }
+      ],
+      "own_first_return_sha256": "8536966977ba9ba7823ad6f369d285abe13ca27791c0a7cdd51911611b39daab",
+      "peer_original_received_sha256": "44794ac1538020a5701405f1e28d25e71ed020168947c763e290c6295f6841ba",
+      "final_report": {
+        "path": "docs/agent-reports/eld-rd-reviewer/WP-0054/002_2026-12-06_review_eld-rd-reviewer.md",
+        "commit": "7723e6daafbbe2dbbf74571cb350977c3de1055d",
+        "git_sha256": "6f5126723ee7ece7d0fa232a8b43d1e2d774adc88bca9eb462355aab80ad23be",
+        "original_file_sha256": "6f5126723ee7ece7d0fa232a8b43d1e2d774adc88bca9eb462355aab80ad23be",
+        "verified_ref": "refs/heads/review/wp-0054-speed-native",
+        "utc": "2026-12-06T01:11:20.813718+00:00"
+      },
+      "published_unchanged_by": "eld-coordinator",
+      "public_vote_bytes_verified_utc": "2026-12-06T01:12:40.883936+00:00",
+      "pre_confirmation_report_sha256": "8299c5f4090fb625f47c88984d1ac5c37db926e405e4e6aa55e5fb05b05c208f"
+    }
+  },
+  "new_OCR_calls": 0,
+  "new_hardware_measurements": 0,
+  "source_model_revision": "0480966938291445591f69f08a13b041c073a96a",
+  "archived_switch_ID_equality_against_genuine": {
+    "add_S0": {
+      "019": true,
+      "037": true
+    },
+    "add_S1a": {
+      "019": true,
+      "037": true
+    },
+    "add_S1b": {
+      "019": false,
+      "037": false
+    },
+    "add_S1c": {
+      "019": false,
+      "037": false
+    },
+    "add_S2": {
+      "019": false,
+      "037": false
+    },
+    "add_S3": {
+      "019": true,
+      "037": true
+    }
+  },
+  "exchange_edition": {
+    "commit": "7d9717b7876baf1c1d664c06f7cd02943f9a5b03",
+    "sha256": {
+      "docs/research/WP-0054/Singleton-speed.typ": "117c2f842573dde3d5da4d287595ea341e2dc2596ab52a615e80b3e601ab61bf",
+      "docs/research/WP-0054/Singleton-speed.pdf": "52ec43709e0ea9a8f233075e1bc87d3ad4b1706ac227f467a21ae8fee65f52be"
+    }
+  },
+  "archived_A": {
+    "binding": "Each of the 20 a-recovery-ab native window records matched its evidence_sha256 in the base revision of docs/coordination/WP-0015/scale-measurements.json. Durations in seconds; input, vision and callback spans have different boundaries.",
+    "windows": [
+      {
+        "first_page": 1,
+        "bound_sha256": "6048032d4ea95d5e057b04a4fa5e51f011195fee0de757d38ecc3234887350f3",
+        "forward_count": 401,
+        "tokens": 400,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2668837,
+        "vision_s": 0.1376805,
+        "first_to_last_stream_s": 48.0512675
+      },
+      {
+        "first_page": 4,
+        "bound_sha256": "886bb7dbefa98af2a978a68c30621b8096b2a738a814114d0e7024fddc90354c",
+        "forward_count": 474,
+        "tokens": 473,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2766937,
+        "vision_s": 0.1234335,
+        "first_to_last_stream_s": 55.9660921
+      },
+      {
+        "first_page": 7,
+        "bound_sha256": "c58c31b2bce558fdad425a433e885b567bf2224ae5a43c00ef445dc05a480f40",
+        "forward_count": 395,
+        "tokens": 394,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2918583,
+        "vision_s": 0.1239169,
+        "first_to_last_stream_s": 45.5602358
+      },
+      {
+        "first_page": 10,
+        "bound_sha256": "84560ee1873b377382411083039bc8f0f17daa8b4854d919d7100fd0bfa0f073",
+        "forward_count": 506,
+        "tokens": 505,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2180635,
+        "vision_s": 0.1041515,
+        "first_to_last_stream_s": 56.8963813
+      },
+      {
+        "first_page": 13,
+        "bound_sha256": "cbc01ee4a8fe7f442a18563b1c7441319dde77c84ecde817870d748bf7801e4c",
+        "forward_count": 506,
+        "tokens": 505,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2159405,
+        "vision_s": 0.1081323,
+        "first_to_last_stream_s": 56.37827
+      },
+      {
+        "first_page": 16,
+        "bound_sha256": "9dfec4d7221dfc6f77da0f0bcc5a9a8f005891e387caabb9095575d625b7876a",
+        "forward_count": 387,
+        "tokens": 386,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2237784,
+        "vision_s": 0.1121588,
+        "first_to_last_stream_s": 42.8193826
+      },
+      {
+        "first_page": 19,
+        "bound_sha256": "0c4e3f050df3b654d8b1f7c6cee9434e13de900be1720752e770fda4e6a0df02",
+        "forward_count": 502,
+        "tokens": 501,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2226558,
+        "vision_s": 0.1072278,
+        "first_to_last_stream_s": 55.81012
+      },
+      {
+        "first_page": 22,
+        "bound_sha256": "492475dbe87f27dd995611e1b611859313e382a656c90979224bf58ad2ac3337",
+        "forward_count": 372,
+        "tokens": 371,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2432671,
+        "vision_s": 0.1194397,
+        "first_to_last_stream_s": 43.6792245
+      },
+      {
+        "first_page": 25,
+        "bound_sha256": "a87c7c14ab8caa5d313ef7d119ecda8197f3ca8303b6349b2058660385e109a5",
+        "forward_count": 502,
+        "tokens": 501,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.232105,
+        "vision_s": 0.1184074,
+        "first_to_last_stream_s": 59.1341673
+      },
+      {
+        "first_page": 28,
+        "bound_sha256": "f942949092c55a41cf8b1c1d08c89e8affebf678447d92ee1067f43e9cdc5e92",
+        "forward_count": 501,
+        "tokens": 500,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.233665,
+        "vision_s": 0.1199431,
+        "first_to_last_stream_s": 59.5668622
+      },
+      {
+        "first_page": 31,
+        "bound_sha256": "a66ca5796d68d621a280b491613240798615f35544f811d5477962c7d968285a",
+        "forward_count": 377,
+        "tokens": 376,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.246583,
+        "vision_s": 0.1188372,
+        "first_to_last_stream_s": 44.5099072
+      },
+      {
+        "first_page": 34,
+        "bound_sha256": "c9ce9bcf6487bd92728dec117bdfaef04cb5b7ec6bc3e28ca472c091114d96bb",
+        "forward_count": 509,
+        "tokens": 508,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.249672,
+        "vision_s": 0.1234856,
+        "first_to_last_stream_s": 60.1770833
+      },
+      {
+        "first_page": 37,
+        "bound_sha256": "277eebbed83a4a7b8c613c53cfed7ee023b5c2a05731c213a378517231e4d7c9",
+        "forward_count": 397,
+        "tokens": 396,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2315665,
+        "vision_s": 0.1166243,
+        "first_to_last_stream_s": 45.8370975
+      },
+      {
+        "first_page": 40,
+        "bound_sha256": "9c745fde0b49b05f2d4c88dc1620b615f9b0df5f4b650a1ce425fb8e3e19a0f9",
+        "forward_count": 555,
+        "tokens": 554,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2438627,
+        "vision_s": 0.1153576,
+        "first_to_last_stream_s": 65.0836042
+      },
+      {
+        "first_page": 43,
+        "bound_sha256": "c9bb75bb27b2dded4685ebd282083a49fe103209120c645ecd4bd2e3dde52c64",
+        "forward_count": 476,
+        "tokens": 475,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2230381,
+        "vision_s": 0.1108589,
+        "first_to_last_stream_s": 54.6035972
+      },
+      {
+        "first_page": 46,
+        "bound_sha256": "1ecd5626fb9c7356e16ea9f0093250f7339fc7e14cb289d3f8e7420566a0625f",
+        "forward_count": 393,
+        "tokens": 392,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2358449,
+        "vision_s": 0.1307025,
+        "first_to_last_stream_s": 43.0522705
+      },
+      {
+        "first_page": 49,
+        "bound_sha256": "56905026626ee7c283f01396e7ce88b6cecaa50165bb8f6d4aedfb60e9e2b93b",
+        "forward_count": 518,
+        "tokens": 517,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2581044,
+        "vision_s": 0.1341308,
+        "first_to_last_stream_s": 52.311524
+      },
+      {
+        "first_page": 52,
+        "bound_sha256": "bd710642528a5f0931ccc8e8687a99f9e4a87e68f1be9ab485bd8796185b3c5b",
+        "forward_count": 400,
+        "tokens": 399,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.2036352,
+        "vision_s": 0.104885,
+        "first_to_last_stream_s": 39.5549482
+      },
+      {
+        "first_page": 55,
+        "bound_sha256": "94ac8e4aa3fbf41f47dc47c94941d05d67aacccaf00219fffa16c0acda2f398c",
+        "forward_count": 557,
+        "tokens": 556,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.206313,
+        "vision_s": 0.1105719,
+        "first_to_last_stream_s": 55.9579443
+      },
+      {
+        "first_page": 58,
+        "bound_sha256": "541c3928181411ee468239675abbf29b19a51d48813901cbdbe9d34c0577b953",
+        "forward_count": 533,
+        "tokens": 532,
+        "prompt": 827,
+        "branch": "triton_import_failed_dense_fallback",
+        "input_s": 0.1993262,
+        "vision_s": 0.1017905,
+        "first_to_last_stream_s": 53.7028891
+      }
+    ]
+  },
+  "source_read_sha256": {
+    "cache_utils.py": "948b63ada8229fa46cc0d6eb28bf9a4f2e0a4721c1eb1b1d19b967019d96e4ac",
+    "config.json": "607d130a70d5af5a35329aa237acd68651f45504c62cc7ced981066f4e781126",
+    "configuration_deepseek_v2.py": "b8470dd616ba8745fce6e27b093aef73a098863cc891b2477dcf9326a36000f7",
+    "conversation.py": "ec7b6ce89bcda643de1f43269ffa66a7b2e65dc3ed30e427958f776546b4ba03",
+    "dash_attention.py": "960b460acd816df8e561e73dccd5683acb95445eddc723c4f0d6ed1f462b2f77",
+    "deepencoder.py": "419b63388c1645b9b72c716070cdca36cd0be6047049424dc75941d3a00aaf1f",
+    "modeling_deepseekv2.py": "24a15dfd47578ab24a7a4d4e977dc5d7a23dfef0a2a4c4bf73fcf3e2ce7acaf2",
+    "modeling_unlimitedocr.py": "f6df813cef23cc28b1daca40fd8cb20740d05a238e7b9dfa2334531fdcf39f1f",
+    "packing_patch.py": "e60d842c210c9f1d6cd2ae328cf9127a75f7941a0cea2a8e9abc14662f770c6c",
+    "sparse_gather_e2e_triton.py": "58f1bc46093d47b00744970677e66bfbd7485a2d13810f46d13d867ceda13dd4",
+    "sparse_gather_triton.py": "c3de717ffaca40240c665b8d645f15a9d1999feeabaa94beb35caad877c2f0f4",
+    "_sparse_base_impl.py": "86da9c5638704bb9338575040568a97b3e10820bbeb426f51c07e866f3423ccd"
+  },
+  "archived_profile_path": "docs/research/WP-0015/carbon-evidence/carbon-moe-01/evaluation-summary.json",
+  "archived_profile_sha256": "7ad11232c9f1c2b3c4b888b93cb7640653ed41ea84a6c2a418cf8907b13f1dbb",
+  "typesetting": {
+    "pdf_sha256": "76dec60d3c5126ffd9f3dca6685826c78f3f013eda31697414f161afa6218c2a",
+    "pdf_bytes": 153683,
+    "typst_version": "0.14.9",
+    "renderer": "PyMuPDF 1.26.7",
+    "identical_rebuild_without_system_fonts": true,
+    "all_fonts_embedded": [
+      "IXOLFH+LibertinusSerif-Regular-Identity-H",
+      "NQANTW+LibertinusSerif-Italic-Identity-H",
+      "QJAEUO+NewCMMath-Book-Identity-H",
+      "SMZLUS+LibertinusSerif-Bold-Identity-H",
+      "UYGSYU+DejaVuSansMono"
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "words": 435,
+        "links": 4
+      },
+      {
+        "page": 2,
+        "words": 503,
+        "links": 8
+      },
+      {
+        "page": 3,
+        "words": 531,
+        "links": 6
+      },
+      {
+        "page": 4,
+        "words": 631,
+        "links": 4
+      },
+      {
+        "page": 5,
+        "words": 586,
+        "links": 1
+      },
+      {
+        "page": 6,
+        "words": 535,
+        "links": 10
+      },
+      {
+        "page": 7,
+        "words": 581,
+        "links": 1
+      }
+    ],
+    "display_equations_on_pages": [
+      4,
+      5
+    ],
+    "unique_URIs": 31,
+    "archive_link_targets_verified_in_git": 16,
+    "all_seven_pages_visually_inspected": true
+  },
+  "assembled_utc": "2026-12-06T01:12:40.980475+00:00"
+}
