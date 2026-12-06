@@ -1890,3 +1890,12 @@ All four measured reads matched the 363-ID archive, stop, raw text and single so
 - /004 [Coordinator decision](docs/agent-reports/eld-coordinator/WP-0055/004_2026-12-06_verification_eld-coordinator.md) · [Provider and replay receipt](docs/coordination/WP-0055/peer-receipt.json) · [Return](docs/coordination/WP-0055/returns/suite-01.json).
 
 The /004 disposition was published at `282a215c57cca24c54b85a110385c870f065ece5`. The [publication receipt](docs/coordination/WP-0055/publication.json) records raw public bytes for all 62 changed paths at that revision and the individual report commits.
+
+## WP-0056 | Six ordinary warm stock reads
+
+Released by Jack for 15:15:16 to 15:45:16 UTC on 2026-12-06. Repository jackgumpe/eledgercare, full base `75ad7ee4a874a1bf9dbd6de0537fae7170ac6d1e`. Fixed WP-0055 stock A path, archived 363-ID dense input, same single load and excluded 57-ID warm-up. Six ordered ordinary rows A1–A6. All six require exact archive parity and (max outer − min outer)/min ≤ 0.05, using integer ns. 8 GiB reserved, 120 s per call. External device/process/TID sampling only. Freeze before the sole current-user lease, stop hardware by 15:37:00 UTC to leave time for review. No retry or successor.
+
+| Sole owner | Branch / worktree | Permitted paths, report and handoff |
+| --- | --- | --- |
+| eld-coordinator, existing Astra/xhigh 01a20a53-eec1-72c1-864c-9f8be8f4aff5 | coordination/bootstrap, primary; sole run in sibling w056-run detached at freeze | docs/coordination/WP-0056 and docs/research/WP-0056, rehearsal-free schedule/telemetry for the frozen stock path, exact release and docs/agent-reports/eld-coordinator/WP-0056/002_2026-12-06_verification_eld-coordinator.md. Independent check by Gemini. |
+| eld-math-reviewer, Gemini 4 Neon/xhigh requested, existing 9332267c-0e28-494d-9f19-1d4c96684bc3 | review/wp-0056-stock, sibling w056-review | CPU-only source and independent saved-row check, docs/research/WP-0056/review and docs/agent-reports/eld-math-reviewer/WP-0056/001_2026-12-06_review_eld-math-reviewer.md; return to chair. No GPU or model import. |

@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0056 six ordinary warm reads
+
+Bounded repeatability check on one exposed dense page. Hard end 15:45:16 UTC. [WP-0056 reservation](INDEX.md#wp-0056--six-ordinary-warm-stock-reads).
+
 ## WP-0055 four warm stock reads closed
 
 Four of four reads reproduced the archived 363 IDs, native stop, text and source-linked page. Ordinary-stock spread was 17.7624%. The two paired timing differences were 12.1221% and 7.7923%, above the 5% limits. Timing attribution remains unresolved. All three resource claims were returned. The recommended next measurement is uninstrumented warm-stock repeatability, pending a separate decision. [Coordinator report](docs/agent-reports/eld-coordinator/WP-0055/004_2026-12-06_verification_eld-coordinator.md) · [Independent saved-output replay](docs/agent-reports/eld-math-reviewer/WP-0055/003_2026-12-06_review_eld-math-reviewer.md).
