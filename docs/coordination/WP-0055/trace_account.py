@@ -39,12 +39,14 @@ def union(intervals):
         end = max(end,right)
     return total
 
-def analyze(rows):
+def analyze(rows, bounds=None):
     ts,dur,cat,name,pid,tid,ext,corr,stream,shape = range(len(COLUMNS))
     tags = [r for r in rows if r[cat]=="user_annotation" and r[name].startswith("wp55/")]
     if not tags:
         return {"coverage":"no named ranges", "record_counts":dict(Counter(r[cat] for r in rows))}
     t0=min(t[ts] for t in tags);t1=max(t[ts]+t[dur] for t in tags)
+    if bounds is not None:
+        t0,t1=bounds
     launches = defaultdict(list)
     ops = {r[ext]:r for r in rows if r[cat]=="cpu_op" and r[ext] is not None}
     # A tag may contain other tags; keep the innermost enclosing host scope.
@@ -52,7 +54,7 @@ def analyze(rows):
     for r in tags:
         lanes[(r[pid],r[tid])].append(r)
     for lane in lanes.values():
-        lane.sort(key=lambda r:r[ts])
+        lane.sort(key=lambda r:(r[ts],-r[dur]))
     starts={k:[r[ts] for r in lane] for k,lane in lanes.items()}
     def scope(r):
         k=(r[pid],r[tid]);last=bisect.bisect_right(starts.get(k,[]),r[ts])
@@ -91,9 +93,18 @@ def analyze(rows):
                 coverage=dict(coverage), span_ms=span/1000, device_interval_union_ms=busy/1000,
                 kernel_union_ms=union(kernels)/1000, without_traced_device_activity_ms=(span-busy)/1000,
                 traced_device_fraction=busy/span if span else None, events_by_category=dict(Counter(r[cat] for r in rows)),
-                host_tag_counts=dict(Counter(t[name][5:] for t in tags)), launch_to_device_start_us_median=statistics.median(gaps) if gaps else None,
+                host_tag_counts=dict(Counter(t[name][5:] for t in tags if t0<=t[ts]<t1)), launch_to_device_start_us_median=statistics.median(gaps) if gaps else None,
                 groups={k:dict(events=counts[k],clipped_device_union_ms=union(v)/1000) for k,v in sorted(groups.items())},
                 limitations="Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured.")
+
+def per_forward(rows):
+    marks=sorted(r[0] for r in rows if r[2]=="user_annotation" and r[3]=="wp55/model_forward")
+    tags=[r for r in rows if r[2]=="user_annotation" and r[3].startswith("wp55/")]
+    if len(marks)!=2 or not tags:
+        return {"coverage":"two sampled forward boundaries unavailable"}
+    last=max(r[0]+r[1] for r in tags)
+    return {str(d):analyze(rows,(left,right)) for d,left,right in
+            [(201,marks[0],marks[1]),(202,marks[1],last)]}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("trace",type=Path);p.add_argument("--project",type=Path)
