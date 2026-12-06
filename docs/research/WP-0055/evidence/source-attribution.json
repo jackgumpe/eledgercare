@@ -1,0 +1,1284 @@
+{
+  "initial_evidence_commit": "48f36fa763681f029bc1c3c2f08bb1ede9b558de",
+  "method": "Retain original interval files. Supersedes their direct-DASH-cat and attention-conversion category labels. Use the bound CPU op shape and nearest host range; source and scalar axes/types independently checked against original Kineto attributes. Device unions and clocks are unaffected.",
+  "rows": {
+    "02-B1": {
+      "all": {
+        "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+        "coverage": {
+          "unique correlation": 6972
+        },
+        "span_ms": 456.1194990234375,
+        "device_interval_union_ms": 16.8533984375,
+        "kernel_union_ms": 16.6284150390625,
+        "without_traced_device_activity_ms": 439.2661005859375,
+        "traced_device_fraction": 0.036949524134757494,
+        "events_by_category": {
+          "user_annotation": 520,
+          "cpu_op": 22454,
+          "kernel": 6686,
+          "cuda_runtime": 7739,
+          "gpu_memcpy": 288
+        },
+        "host_tag_counts": {
+          "model_forward": 2,
+          "decode_allow": 2,
+          "decoder_layer": 24,
+          "dash_decode": 24,
+          "rope_coords": 24,
+          "rotary2d": 48,
+          "cache_update": 24,
+          "indexer_rope": 24,
+          "router_qk": 24,
+          "block_scores": 24,
+          "route_select": 24,
+          "entmax": 24,
+          "decode_attend": 24,
+          "mlp": 156,
+          "moe": 22,
+          "moe_gate": 22,
+          "moe_infer": 22,
+          "ngram_guard": 2,
+          "page_guard": 2,
+          "stream_put": 2
+        },
+        "launch_to_device_start_us_median": 18.0126953125,
+        "groups": {
+          "block_scores": {
+            "events": 912,
+            "clipped_device_union_ms": 1.210595703125
+          },
+          "cache_update": {
+            "events": 48,
+            "clipped_device_union_ms": 0.200701171875
+          },
+          "dash_decode": {
+            "events": 312,
+            "clipped_device_union_ms": 1.2795693359375
+          },
+          "decode_allow": {
+            "events": 44,
+            "clipped_device_union_ms": 0.0632587890625
+          },
+          "decode_attend": {
+            "events": 552,
+            "clipped_device_union_ms": 0.95089453125
+          },
+          "decoder_layer": {
+            "events": 432,
+            "clipped_device_union_ms": 0.5233349609375
+          },
+          "entmax": {
+            "events": 792,
+            "clipped_device_union_ms": 1.16473828125
+          },
+          "full main K/V history widening": {
+            "events": 48,
+            "clipped_device_union_ms": 0.1633330078125
+          },
+          "index-key history concat": {
+            "events": 24,
+            "clipped_device_union_ms": 0.0424306640625
+          },
+          "mlp": {
+            "events": 780,
+            "clipped_device_union_ms": 5.0154833984375
+          },
+          "model_forward": {
+            "events": 18,
+            "clipped_device_union_ms": 0.0248994140625
+          },
+          "moe": {
+            "events": 22,
+            "clipped_device_union_ms": 0.0185634765625
+          },
+          "moe_gate": {
+            "events": 132,
+            "clipped_device_union_ms": 0.2983994140625
+          },
+          "moe_infer": {
+            "events": 374,
+            "clipped_device_union_ms": 0.7430556640625
+          },
+          "other attention conversion/copy": {
+            "events": 72,
+            "clipped_device_union_ms": 0.0781337890625
+          },
+          "outside tags": {
+            "events": 10,
+            "clipped_device_union_ms": 1.6081865234375
+          },
+          "rope_coords": {
+            "events": 192,
+            "clipped_device_union_ms": 0.2356787109375
+          },
+          "rotary half-vector concat": {
+            "events": 48,
+            "clipped_device_union_ms": 0.081634765625
+          },
+          "rotary2d": {
+            "events": 528,
+            "clipped_device_union_ms": 0.7806416015625
+          },
+          "route_select": {
+            "events": 600,
+            "clipped_device_union_ms": 1.11557421875
+          },
+          "router_qk": {
+            "events": 1032,
+            "clipped_device_union_ms": 1.254291015625
+          }
+        },
+        "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+      },
+      "by_decode": {
+        "201": {
+          "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+          "coverage": {
+            "unique correlation": 3463
+          },
+          "span_ms": 233.6835,
+          "device_interval_union_ms": 8.4608681640625,
+          "kernel_union_ms": 8.3575224609375,
+          "without_traced_device_activity_ms": 225.2226318359375,
+          "traced_device_fraction": 0.03620652790660231,
+          "events_by_category": {
+            "user_annotation": 520,
+            "cpu_op": 22454,
+            "kernel": 6686,
+            "cuda_runtime": 7739,
+            "gpu_memcpy": 288
+          },
+          "host_tag_counts": {
+            "model_forward": 1,
+            "decode_allow": 1,
+            "decoder_layer": 12,
+            "dash_decode": 12,
+            "rope_coords": 12,
+            "rotary2d": 24,
+            "cache_update": 12,
+            "indexer_rope": 12,
+            "router_qk": 12,
+            "block_scores": 12,
+            "route_select": 12,
+            "entmax": 12,
+            "decode_attend": 12,
+            "mlp": 78,
+            "moe": 11,
+            "moe_gate": 11,
+            "moe_infer": 11,
+            "ngram_guard": 1,
+            "page_guard": 1,
+            "stream_put": 1
+          },
+          "launch_to_device_start_us_median": 18.1982421875,
+          "groups": {
+            "block_scores": {
+              "events": 432,
+              "clipped_device_union_ms": 0.5924892578125
+            },
+            "cache_update": {
+              "events": 24,
+              "clipped_device_union_ms": 0.1008623046875
+            },
+            "dash_decode": {
+              "events": 156,
+              "clipped_device_union_ms": 0.64265234375
+            },
+            "decode_allow": {
+              "events": 22,
+              "clipped_device_union_ms": 0.0365087890625
+            },
+            "decode_attend": {
+              "events": 276,
+              "clipped_device_union_ms": 0.472240234375
+            },
+            "decoder_layer": {
+              "events": 216,
+              "clipped_device_union_ms": 0.2623828125
+            },
+            "entmax": {
+              "events": 396,
+              "clipped_device_union_ms": 0.58564453125
+            },
+            "full main K/V history widening": {
+              "events": 24,
+              "clipped_device_union_ms": 0.0817607421875
+            },
+            "index-key history concat": {
+              "events": 12,
+              "clipped_device_union_ms": 0.021439453125
+            },
+            "mlp": {
+              "events": 390,
+              "clipped_device_union_ms": 2.5184248046875
+            },
+            "model_forward": {
+              "events": 9,
+              "clipped_device_union_ms": 0.012130859375
+            },
+            "moe": {
+              "events": 11,
+              "clipped_device_union_ms": 0.0091845703125
+            },
+            "moe_gate": {
+              "events": 66,
+              "clipped_device_union_ms": 0.1500498046875
+            },
+            "moe_infer": {
+              "events": 187,
+              "clipped_device_union_ms": 0.3809033203125
+            },
+            "other attention conversion/copy": {
+              "events": 36,
+              "clipped_device_union_ms": 0.0390029296875
+            },
+            "outside tags": {
+              "events": 6,
+              "clipped_device_union_ms": 0.804125
+            },
+            "rope_coords": {
+              "events": 96,
+              "clipped_device_union_ms": 0.118943359375
+            },
+            "rotary half-vector concat": {
+              "events": 24,
+              "clipped_device_union_ms": 0.04076953125
+            },
+            "rotary2d": {
+              "events": 264,
+              "clipped_device_union_ms": 0.393255859375
+            },
+            "route_select": {
+              "events": 300,
+              "clipped_device_union_ms": 0.56596484375
+            },
+            "router_qk": {
+              "events": 516,
+              "clipped_device_union_ms": 0.6321328125
+            }
+          },
+          "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+        },
+        "202": {
+          "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+          "coverage": {
+            "unique correlation": 3509
+          },
+          "span_ms": 222.4359990234375,
+          "device_interval_union_ms": 8.3925302734375,
+          "kernel_union_ms": 8.270892578125,
+          "without_traced_device_activity_ms": 214.04346875,
+          "traced_device_fraction": 0.03773009004964705,
+          "events_by_category": {
+            "user_annotation": 520,
+            "cpu_op": 22454,
+            "kernel": 6686,
+            "cuda_runtime": 7739,
+            "gpu_memcpy": 288
+          },
+          "host_tag_counts": {
+            "model_forward": 1,
+            "decode_allow": 1,
+            "decoder_layer": 12,
+            "dash_decode": 12,
+            "rope_coords": 12,
+            "rotary2d": 24,
+            "cache_update": 12,
+            "indexer_rope": 12,
+            "router_qk": 12,
+            "block_scores": 12,
+            "route_select": 12,
+            "entmax": 12,
+            "decode_attend": 12,
+            "mlp": 78,
+            "moe": 11,
+            "moe_gate": 11,
+            "moe_infer": 11,
+            "ngram_guard": 1,
+            "page_guard": 1,
+            "stream_put": 1
+          },
+          "launch_to_device_start_us_median": 17.7275390625,
+          "groups": {
+            "block_scores": {
+              "events": 480,
+              "clipped_device_union_ms": 0.6181064453125
+            },
+            "cache_update": {
+              "events": 24,
+              "clipped_device_union_ms": 0.0998388671875
+            },
+            "dash_decode": {
+              "events": 156,
+              "clipped_device_union_ms": 0.6369169921875
+            },
+            "decode_allow": {
+              "events": 22,
+              "clipped_device_union_ms": 0.02675
+            },
+            "decode_attend": {
+              "events": 276,
+              "clipped_device_union_ms": 0.478654296875
+            },
+            "decoder_layer": {
+              "events": 216,
+              "clipped_device_union_ms": 0.2609521484375
+            },
+            "entmax": {
+              "events": 396,
+              "clipped_device_union_ms": 0.57909375
+            },
+            "full main K/V history widening": {
+              "events": 24,
+              "clipped_device_union_ms": 0.081572265625
+            },
+            "index-key history concat": {
+              "events": 12,
+              "clipped_device_union_ms": 0.0209912109375
+            },
+            "mlp": {
+              "events": 390,
+              "clipped_device_union_ms": 2.49705859375
+            },
+            "model_forward": {
+              "events": 9,
+              "clipped_device_union_ms": 0.0127685546875
+            },
+            "moe": {
+              "events": 11,
+              "clipped_device_union_ms": 0.00937890625
+            },
+            "moe_gate": {
+              "events": 66,
+              "clipped_device_union_ms": 0.148349609375
+            },
+            "moe_infer": {
+              "events": 187,
+              "clipped_device_union_ms": 0.36215234375
+            },
+            "other attention conversion/copy": {
+              "events": 36,
+              "clipped_device_union_ms": 0.039130859375
+            },
+            "outside tags": {
+              "events": 4,
+              "clipped_device_union_ms": 0.8040615234375
+            },
+            "rope_coords": {
+              "events": 96,
+              "clipped_device_union_ms": 0.1167353515625
+            },
+            "rotary half-vector concat": {
+              "events": 24,
+              "clipped_device_union_ms": 0.040865234375
+            },
+            "rotary2d": {
+              "events": 264,
+              "clipped_device_union_ms": 0.3873857421875
+            },
+            "route_select": {
+              "events": 300,
+              "clipped_device_union_ms": 0.549609375
+            },
+            "router_qk": {
+              "events": 516,
+              "clipped_device_union_ms": 0.622158203125
+            }
+          },
+          "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+        }
+      },
+      "checked_signatures": [
+        {
+          "op": "aten::cat",
+          "dims": [
+            [
+              [
+                1,
+                10,
+                1,
+                64
+              ],
+              [
+                1,
+                10,
+                1,
+                64
+              ]
+            ],
+            []
+          ],
+          "input_types": [
+            "TensorList",
+            "Scalar"
+          ],
+          "axis": "-1",
+          "external_ids": [
+            196,
+            205,
+            931,
+            940,
+            1889,
+            1898,
+            2847,
+            2856,
+            3805,
+            3814,
+            4763,
+            4772,
+            5721,
+            5730,
+            6679,
+            6688,
+            7637,
+            7646,
+            8595,
+            8604,
+            9553,
+            9562,
+            10511,
+            10520,
+            11593,
+            11602,
+            12343,
+            12352,
+            13316,
+            13325,
+            14289,
+            14298,
+            15262,
+            15271,
+            16235,
+            16244,
+            17208,
+            17217,
+            18181,
+            18190,
+            19154,
+            19163,
+            20127,
+            20136,
+            21100,
+            21109,
+            22073,
+            22082
+          ]
+        },
+        {
+          "op": "aten::cat",
+          "dims": [
+            [
+              [
+                1,
+                479,
+                128
+              ],
+              [
+                1,
+                1,
+                128
+              ]
+            ],
+            []
+          ],
+          "input_types": [
+            "TensorList",
+            "Scalar"
+          ],
+          "axis": "1",
+          "external_ids": [
+            387,
+            1122,
+            2080,
+            3038,
+            3996,
+            4954,
+            5912,
+            6870,
+            7828,
+            8786,
+            9744,
+            10702
+          ]
+        },
+        {
+          "op": "aten::copy_",
+          "dims": [
+            [
+              1,
+              10,
+              480,
+              128
+            ],
+            [
+              1,
+              10,
+              480,
+              128
+            ],
+            []
+          ],
+          "input_types": [
+            "float",
+            "struct c10::BFloat16",
+            "Scalar"
+          ],
+          "axis": null,
+          "external_ids": [
+            691,
+            695,
+            1426,
+            1430,
+            2384,
+            2388,
+            3342,
+            3346,
+            4300,
+            4304,
+            5258,
+            5262,
+            6216,
+            6220,
+            7174,
+            7178,
+            8132,
+            8136,
+            9090,
+            9094,
+            10048,
+            10052,
+            11006,
+            11010
+          ]
+        },
+        {
+          "op": "aten::cat",
+          "dims": [
+            [
+              [
+                1,
+                480,
+                128
+              ],
+              [
+                1,
+                1,
+                128
+              ]
+            ],
+            []
+          ],
+          "input_types": [
+            "TensorList",
+            "Scalar"
+          ],
+          "axis": "1",
+          "external_ids": [
+            11784,
+            12534,
+            13507,
+            14480,
+            15453,
+            16426,
+            17399,
+            18372,
+            19345,
+            20318,
+            21291,
+            22264
+          ]
+        },
+        {
+          "op": "aten::copy_",
+          "dims": [
+            [
+              1,
+              10,
+              481,
+              128
+            ],
+            [
+              1,
+              10,
+              481,
+              128
+            ],
+            []
+          ],
+          "input_types": [
+            "float",
+            "struct c10::BFloat16",
+            "Scalar"
+          ],
+          "axis": null,
+          "external_ids": [
+            12103,
+            12107,
+            12853,
+            12857,
+            13826,
+            13830,
+            14799,
+            14803,
+            15772,
+            15776,
+            16745,
+            16749,
+            17718,
+            17722,
+            18691,
+            18695,
+            19664,
+            19668,
+            20637,
+            20641,
+            21610,
+            21614,
+            22583,
+            22587
+          ]
+        }
+      ]
+    },
+    "03-B2": {
+      "all": {
+        "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+        "coverage": {
+          "unique correlation": 6972
+        },
+        "span_ms": 496.87169921875,
+        "device_interval_union_ms": 26.93404296875,
+        "kernel_union_ms": 26.7113369140625,
+        "without_traced_device_activity_ms": 469.93765625,
+        "traced_device_fraction": 0.05420723903393855,
+        "events_by_category": {
+          "user_annotation": 520,
+          "cpu_op": 22454,
+          "kernel": 6686,
+          "cuda_runtime": 7739,
+          "gpu_memcpy": 288
+        },
+        "host_tag_counts": {
+          "model_forward": 2,
+          "decode_allow": 2,
+          "decoder_layer": 24,
+          "dash_decode": 24,
+          "rope_coords": 24,
+          "rotary2d": 48,
+          "cache_update": 24,
+          "indexer_rope": 24,
+          "router_qk": 24,
+          "block_scores": 24,
+          "route_select": 24,
+          "entmax": 24,
+          "decode_attend": 24,
+          "mlp": 156,
+          "moe": 22,
+          "moe_gate": 22,
+          "moe_infer": 22,
+          "ngram_guard": 2,
+          "page_guard": 2,
+          "stream_put": 2
+        },
+        "launch_to_device_start_us_median": 19.0224609375,
+        "groups": {
+          "block_scores": {
+            "events": 912,
+            "clipped_device_union_ms": 1.2081181640625
+          },
+          "cache_update": {
+            "events": 48,
+            "clipped_device_union_ms": 0.251068359375
+          },
+          "dash_decode": {
+            "events": 312,
+            "clipped_device_union_ms": 1.9892099609375
+          },
+          "decode_allow": {
+            "events": 44,
+            "clipped_device_union_ms": 0.05359765625
+          },
+          "decode_attend": {
+            "events": 552,
+            "clipped_device_union_ms": 0.9443154296875
+          },
+          "decoder_layer": {
+            "events": 432,
+            "clipped_device_union_ms": 0.531080078125
+          },
+          "entmax": {
+            "events": 792,
+            "clipped_device_union_ms": 1.1653310546875
+          },
+          "full main K/V history widening": {
+            "events": 48,
+            "clipped_device_union_ms": 0.163265625
+          },
+          "index-key history concat": {
+            "events": 24,
+            "clipped_device_union_ms": 0.0485751953125
+          },
+          "mlp": {
+            "events": 780,
+            "clipped_device_union_ms": 8.040947265625
+          },
+          "model_forward": {
+            "events": 18,
+            "clipped_device_union_ms": 0.0266875
+          },
+          "moe": {
+            "events": 22,
+            "clipped_device_union_ms": 0.018529296875
+          },
+          "moe_gate": {
+            "events": 132,
+            "clipped_device_union_ms": 0.3107177734375
+          },
+          "moe_infer": {
+            "events": 374,
+            "clipped_device_union_ms": 0.7369248046875
+          },
+          "other attention conversion/copy": {
+            "events": 72,
+            "clipped_device_union_ms": 0.0780078125
+          },
+          "outside tags": {
+            "events": 10,
+            "clipped_device_union_ms": 7.88416015625
+          },
+          "rope_coords": {
+            "events": 192,
+            "clipped_device_union_ms": 0.235447265625
+          },
+          "rotary half-vector concat": {
+            "events": 48,
+            "clipped_device_union_ms": 0.0813505859375
+          },
+          "rotary2d": {
+            "events": 528,
+            "clipped_device_union_ms": 0.779630859375
+          },
+          "route_select": {
+            "events": 600,
+            "clipped_device_union_ms": 1.1139326171875
+          },
+          "router_qk": {
+            "events": 1032,
+            "clipped_device_union_ms": 1.2731455078125
+          }
+        },
+        "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+      },
+      "by_decode": {
+        "201": {
+          "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+          "coverage": {
+            "unique correlation": 3463
+          },
+          "span_ms": 268.992099609375,
+          "device_interval_union_ms": 8.7149560546875,
+          "kernel_union_ms": 8.612666015625,
+          "without_traced_device_activity_ms": 260.2771435546875,
+          "traced_device_fraction": 0.032398557680107284,
+          "events_by_category": {
+            "user_annotation": 520,
+            "cpu_op": 22454,
+            "kernel": 6686,
+            "cuda_runtime": 7739,
+            "gpu_memcpy": 288
+          },
+          "host_tag_counts": {
+            "model_forward": 1,
+            "decode_allow": 1,
+            "decoder_layer": 12,
+            "dash_decode": 12,
+            "rope_coords": 12,
+            "rotary2d": 24,
+            "cache_update": 12,
+            "indexer_rope": 12,
+            "router_qk": 12,
+            "block_scores": 12,
+            "route_select": 12,
+            "entmax": 12,
+            "decode_attend": 12,
+            "mlp": 78,
+            "moe": 11,
+            "moe_gate": 11,
+            "moe_infer": 11,
+            "ngram_guard": 1,
+            "page_guard": 1,
+            "stream_put": 1
+          },
+          "launch_to_device_start_us_median": 19.447265625,
+          "groups": {
+            "block_scores": {
+              "events": 432,
+              "clipped_device_union_ms": 0.5792490234375
+            },
+            "cache_update": {
+              "events": 24,
+              "clipped_device_union_ms": 0.1003828125
+            },
+            "dash_decode": {
+              "events": 156,
+              "clipped_device_union_ms": 1.0274072265625
+            },
+            "decode_allow": {
+              "events": 22,
+              "clipped_device_union_ms": 0.027103515625
+            },
+            "decode_attend": {
+              "events": 276,
+              "clipped_device_union_ms": 0.4628984375
+            },
+            "decoder_layer": {
+              "events": 216,
+              "clipped_device_union_ms": 0.261515625
+            },
+            "entmax": {
+              "events": 396,
+              "clipped_device_union_ms": 0.5813828125
+            },
+            "full main K/V history widening": {
+              "events": 24,
+              "clipped_device_union_ms": 0.081794921875
+            },
+            "index-key history concat": {
+              "events": 12,
+              "clipped_device_union_ms": 0.0216005859375
+            },
+            "mlp": {
+              "events": 390,
+              "clipped_device_union_ms": 2.4737548828125
+            },
+            "model_forward": {
+              "events": 9,
+              "clipped_device_union_ms": 0.0123515625
+            },
+            "moe": {
+              "events": 11,
+              "clipped_device_union_ms": 0.0093134765625
+            },
+            "moe_gate": {
+              "events": 66,
+              "clipped_device_union_ms": 0.1474892578125
+            },
+            "moe_infer": {
+              "events": 187,
+              "clipped_device_union_ms": 0.36147265625
+            },
+            "other attention conversion/copy": {
+              "events": 36,
+              "clipped_device_union_ms": 0.0391015625
+            },
+            "outside tags": {
+              "events": 6,
+              "clipped_device_union_ms": 0.8082197265625
+            },
+            "rope_coords": {
+              "events": 96,
+              "clipped_device_union_ms": 0.1168291015625
+            },
+            "rotary half-vector concat": {
+              "events": 24,
+              "clipped_device_union_ms": 0.04073828125
+            },
+            "rotary2d": {
+              "events": 264,
+              "clipped_device_union_ms": 0.38636328125
+            },
+            "route_select": {
+              "events": 300,
+              "clipped_device_union_ms": 0.55292578125
+            },
+            "router_qk": {
+              "events": 516,
+              "clipped_device_union_ms": 0.6230615234375
+            }
+          },
+          "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+        },
+        "202": {
+          "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+          "coverage": {
+            "unique correlation": 3509
+          },
+          "span_ms": 227.879599609375,
+          "device_interval_union_ms": 18.2190869140625,
+          "kernel_union_ms": 18.0986708984375,
+          "without_traced_device_activity_ms": 209.6605126953125,
+          "traced_device_fraction": 0.07995049554805767,
+          "events_by_category": {
+            "user_annotation": 520,
+            "cpu_op": 22454,
+            "kernel": 6686,
+            "cuda_runtime": 7739,
+            "gpu_memcpy": 288
+          },
+          "host_tag_counts": {
+            "model_forward": 1,
+            "decode_allow": 1,
+            "decoder_layer": 12,
+            "dash_decode": 12,
+            "rope_coords": 12,
+            "rotary2d": 24,
+            "cache_update": 12,
+            "indexer_rope": 12,
+            "router_qk": 12,
+            "block_scores": 12,
+            "route_select": 12,
+            "entmax": 12,
+            "decode_attend": 12,
+            "mlp": 78,
+            "moe": 11,
+            "moe_gate": 11,
+            "moe_infer": 11,
+            "ngram_guard": 1,
+            "page_guard": 1,
+            "stream_put": 1
+          },
+          "launch_to_device_start_us_median": 18.6181640625,
+          "groups": {
+            "block_scores": {
+              "events": 480,
+              "clipped_device_union_ms": 0.628869140625
+            },
+            "cache_update": {
+              "events": 24,
+              "clipped_device_union_ms": 0.150685546875
+            },
+            "dash_decode": {
+              "events": 156,
+              "clipped_device_union_ms": 0.961802734375
+            },
+            "decode_allow": {
+              "events": 22,
+              "clipped_device_union_ms": 0.026494140625
+            },
+            "decode_attend": {
+              "events": 276,
+              "clipped_device_union_ms": 0.4814169921875
+            },
+            "decoder_layer": {
+              "events": 216,
+              "clipped_device_union_ms": 0.269564453125
+            },
+            "entmax": {
+              "events": 396,
+              "clipped_device_union_ms": 0.5839482421875
+            },
+            "full main K/V history widening": {
+              "events": 24,
+              "clipped_device_union_ms": 0.081470703125
+            },
+            "index-key history concat": {
+              "events": 12,
+              "clipped_device_union_ms": 0.026974609375
+            },
+            "mlp": {
+              "events": 390,
+              "clipped_device_union_ms": 5.5671923828125
+            },
+            "model_forward": {
+              "events": 9,
+              "clipped_device_union_ms": 0.0143359375
+            },
+            "moe": {
+              "events": 11,
+              "clipped_device_union_ms": 0.0092158203125
+            },
+            "moe_gate": {
+              "events": 66,
+              "clipped_device_union_ms": 0.163228515625
+            },
+            "moe_infer": {
+              "events": 187,
+              "clipped_device_union_ms": 0.3754521484375
+            },
+            "other attention conversion/copy": {
+              "events": 36,
+              "clipped_device_union_ms": 0.03890625
+            },
+            "outside tags": {
+              "events": 4,
+              "clipped_device_union_ms": 7.0759404296875
+            },
+            "rope_coords": {
+              "events": 96,
+              "clipped_device_union_ms": 0.1186181640625
+            },
+            "rotary half-vector concat": {
+              "events": 24,
+              "clipped_device_union_ms": 0.0406123046875
+            },
+            "rotary2d": {
+              "events": 264,
+              "clipped_device_union_ms": 0.393267578125
+            },
+            "route_select": {
+              "events": 300,
+              "clipped_device_union_ms": 0.5610068359375
+            },
+            "router_qk": {
+              "events": 516,
+              "clipped_device_union_ms": 0.650083984375
+            }
+          },
+          "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+        }
+      },
+      "checked_signatures": [
+        {
+          "op": "aten::cat",
+          "dims": [
+            [
+              [
+                1,
+                10,
+                1,
+                64
+              ],
+              [
+                1,
+                10,
+                1,
+                64
+              ]
+            ],
+            []
+          ],
+          "input_types": [
+            "TensorList",
+            "Scalar"
+          ],
+          "axis": "-1",
+          "external_ids": [
+            23236,
+            23245,
+            23971,
+            23980,
+            24929,
+            24938,
+            25887,
+            25896,
+            26845,
+            26854,
+            27803,
+            27812,
+            28761,
+            28770,
+            29719,
+            29728,
+            30677,
+            30686,
+            31635,
+            31644,
+            32593,
+            32602,
+            33551,
+            33560,
+            34633,
+            34642,
+            35383,
+            35392,
+            36356,
+            36365,
+            37329,
+            37338,
+            38302,
+            38311,
+            39275,
+            39284,
+            40248,
+            40257,
+            41221,
+            41230,
+            42194,
+            42203,
+            43167,
+            43176,
+            44140,
+            44149,
+            45113,
+            45122
+          ]
+        },
+        {
+          "op": "aten::cat",
+          "dims": [
+            [
+              [
+                1,
+                479,
+                128
+              ],
+              [
+                1,
+                1,
+                128
+              ]
+            ],
+            []
+          ],
+          "input_types": [
+            "TensorList",
+            "Scalar"
+          ],
+          "axis": "1",
+          "external_ids": [
+            23427,
+            24162,
+            25120,
+            26078,
+            27036,
+            27994,
+            28952,
+            29910,
+            30868,
+            31826,
+            32784,
+            33742
+          ]
+        },
+        {
+          "op": "aten::copy_",
+          "dims": [
+            [
+              1,
+              10,
+              480,
+              128
+            ],
+            [
+              1,
+              10,
+              480,
+              128
+            ],
+            []
+          ],
+          "input_types": [
+            "float",
+            "struct c10::BFloat16",
+            "Scalar"
+          ],
+          "axis": null,
+          "external_ids": [
+            23731,
+            23735,
+            24466,
+            24470,
+            25424,
+            25428,
+            26382,
+            26386,
+            27340,
+            27344,
+            28298,
+            28302,
+            29256,
+            29260,
+            30214,
+            30218,
+            31172,
+            31176,
+            32130,
+            32134,
+            33088,
+            33092,
+            34046,
+            34050
+          ]
+        },
+        {
+          "op": "aten::cat",
+          "dims": [
+            [
+              [
+                1,
+                480,
+                128
+              ],
+              [
+                1,
+                1,
+                128
+              ]
+            ],
+            []
+          ],
+          "input_types": [
+            "TensorList",
+            "Scalar"
+          ],
+          "axis": "1",
+          "external_ids": [
+            34824,
+            35574,
+            36547,
+            37520,
+            38493,
+            39466,
+            40439,
+            41412,
+            42385,
+            43358,
+            44331,
+            45304
+          ]
+        },
+        {
+          "op": "aten::copy_",
+          "dims": [
+            [
+              1,
+              10,
+              481,
+              128
+            ],
+            [
+              1,
+              10,
+              481,
+              128
+            ],
+            []
+          ],
+          "input_types": [
+            "float",
+            "struct c10::BFloat16",
+            "Scalar"
+          ],
+          "axis": null,
+          "external_ids": [
+            35143,
+            35147,
+            35893,
+            35897,
+            36866,
+            36870,
+            37839,
+            37843,
+            38812,
+            38816,
+            39785,
+            39789,
+            40758,
+            40762,
+            41731,
+            41735,
+            42704,
+            42708,
+            43677,
+            43681,
+            44650,
+            44654,
+            45623,
+            45627
+          ]
+        }
+      ]
+    }
+  }
+}

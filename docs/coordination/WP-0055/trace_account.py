@@ -82,9 +82,21 @@ def analyze(rows, bounds=None):
         else:
             host=assoc[0]; tag=scope(host);op=ops.get(host[ext]);operator=op[name] if op else ""
             label=tag
-            if tag=="dash_decode" and operator=="aten::cat":label="index concat (source-local direct cat)"
+            if tag=="dash_decode" and operator=="aten::cat":
+                dims=op[shape] or []
+                parts=dims[0] if dims else []
+                if len(parts)==2 and parts[0] in ([1,479,128],[1,480,128]) and parts[1]==[1,1,128]:
+                    label="index-key history concat"
+                elif parts==[[1,10,1,64],[1,10,1,64]]:
+                    label="rotary half-vector concat"
+                else:
+                    label="other direct DASH concat"
             if tag=="decode_attend" and op and operator in {"aten::_to_copy","aten::copy_","aten::to"}:
-                label="attention conversion/copy (shape recorded in projection)"
+                dims=op[shape] or []
+                if operator=="aten::copy_" and dims[:1] in ([[1,10,480,128]], [[1,10,481,128]]):
+                    label="full main K/V history widening"
+                else:
+                    label="other attention conversion/copy"
             coverage["unique correlation"]+=1
             gaps.append(r[ts]-host[ts])
         groups[label].append((l,u));counts[label]+=1
