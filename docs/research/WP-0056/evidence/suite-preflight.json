@@ -1,0 +1,139 @@
+{
+  "utc": "2026-12-06T15:25:54Z",
+  "pid": 23024,
+  "creation_filetime": 134410443535351335,
+  "checks": {
+    "interpreter": {
+      "ok": true,
+      "detail": {
+        "version": "3.12.10",
+        "isolated": 1,
+        "dont_write_bytecode": 1
+      }
+    },
+    "no_torch_or_hf_imported": {
+      "ok": true,
+      "detail": null
+    },
+    "environment_audit": {
+      "ok": true,
+      "detail": {
+        "DASH_STAGE0": null,
+        "cwd_is_out": false
+      }
+    },
+    "model_dir_present": {
+      "ok": true,
+      "detail": null
+    },
+    "source_pdf": {
+      "ok": true,
+      "detail": {
+        "sha256": "a2fd2c3d5d3c4800fd8e47d2326ebcc4a98c95e395b6b2212358131a2e159d64"
+      }
+    },
+    "warmup_pdf": {
+      "ok": true,
+      "detail": {
+        "sha256": "25c14530845cad96329b528f860032c27a1259ed46de3ccb56f0e57730aa0858"
+      }
+    },
+    "reference_window": {
+      "ok": true,
+      "detail": {
+        "ids": 363,
+        "prompt_len": 279,
+        "forward_count": 364
+      }
+    },
+    "reference_kwargs": {
+      "ok": true,
+      "detail": null
+    },
+    "reference_peers": {
+      "ok": true,
+      "detail": null
+    },
+    "dependency_lock": {
+      "ok": true,
+      "detail": {
+        "verified_distribution_count": 32,
+        "forbidden_absent": [
+          "flash_attn",
+          "xformers",
+          "triton"
+        ],
+        "provenance_exceptions": [
+          "torchvision-local-sha256-TOFU"
+        ]
+      }
+    },
+    "renderer": {
+      "ok": true,
+      "detail": "pypdfium2==5.15.2;pdfium=159.0.8149.0;dpi=300;rgb"
+    },
+    "source_raster": {
+      "ok": true,
+      "detail": {
+        "rgb_sha256": "01ea630bb7ae73deb5d6a305327d741692cf5508b3dd657f9bb56494fb2ce98c",
+        "width": 2550,
+        "height": 3301
+      }
+    },
+    "warmup_raster": {
+      "ok": true,
+      "detail": {
+        "rgb_sha256": "a189916661ad64469762ea65a693b49c0d59ca2508df2742cc5d92b60f7dd18d",
+        "width": 2550,
+        "height": 3301
+      }
+    },
+    "no_torch_after_cpu_checks": {
+      "ok": true,
+      "detail": null
+    }
+  },
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "transformers": "4.52.1",
+    "tokenizers": "0.21.4",
+    "safetensors": "0.6.2",
+    "accelerate": null,
+    "numpy": "2.2.6",
+    "pillow": "13.0.0",
+    "pypdfium2": "5.15.2"
+  },
+  "lock_sha256": "582071bf20eaca1836c3d1cef21d31cbdaa1e1407184033a918a40612c128111",
+  "manifest_sha256": "0df07bc60abf6937c917040bced32afabd7e4d11bafc0bd99902abca610a81be",
+  "worker_source_sha256": "c1c324c36e27f57c3c4ac4a1462984fbe586ad43ab82af3a2883bb7eac4c0d54",
+  "harness_sha256": {
+    "wp55.py": "7b139dbabf2b21ccb7ceb5631fdf39fdb0065589305a2edea52f1167cd0aa004",
+    "wp55_observe.py": "82cd977c922d8f48073146ac397f6ebd9fa48763f4c81af8373e0cb072b150a7",
+    "PROTOCOL.md": "1de2a5af323aa24dadfa7a58eae8958af293d449cf9c2c6a95ab6160de011422"
+  },
+  "reused_sha256": {
+    "docs/research/WP-0015/astra/native.py": "8f4a240792dfab50405499a3c99a0662a16f5f6a53dd70a64f7f287f6367190f",
+    "docs/research/WP-0015/astra/trial.py": "5509a81f57fcb9d77f184c353bf5aa7d5de756cfda1a22cea57dd6e78c9f47e3",
+    "docs/research/WP-0015/astra/formats.py": "b832a7ee452f807a01a4acaa4d63fed927241f73b75fc1a47c7ae830ce28c0a6",
+    "docs/research/WP-0014/eld-latency-author/generation.py": "b709ea2e8bb9b3c82a592eb05a3818ab23e9c4740c61aa00761c1f2b7c1ffa8e",
+    "docs/research/WP-0014/eld-latency-author/probe.py": "4e811c45ab7a1ad92e2f6863fd85d8a276519e5d97e289b30956d75ee79053ee"
+  },
+  "inputs": {
+    "source": {
+      "file": "source.pdf",
+      "sha256": "a2fd2c3d5d3c4800fd8e47d2326ebcc4a98c95e395b6b2212358131a2e159d64",
+      "rgb_sha256": "01ea630bb7ae73deb5d6a305327d741692cf5508b3dd657f9bb56494fb2ce98c"
+    },
+    "warmup": {
+      "file": "docs/research/WP-0014/eld-latency-author/A.pdf",
+      "sha256": "25c14530845cad96329b528f860032c27a1259ed46de3ccb56f0e57730aa0858",
+      "rgb_sha256": "a189916661ad64469762ea65a693b49c0d59ca2508df2742cc5d92b60f7dd18d"
+    },
+    "reference": {
+      "file": "docs/research/WP-0015/carbon-evidence/carbon-dense-ab/segment-01-native/02-dense-native/window-001.json",
+      "sha256": "9533bc39c203f661e734e82859487b43b73b47f64d4210dc369672ef9499ae12",
+      "page_sha256": "cd78c12aa803c51800d5dbe9a379a8cb8bbc0542ead0e174d70a9e3fab0a989b",
+      "raw_sha256": "c6bab60fd5d2c76e196beace2d26e58101bda2388aed241a2f0b7aaa1b1da900"
+    }
+  }
+}
