@@ -1,0 +1,221 @@
+{
+  "source_candidate": "d6e80a9bb6b10d7e3c28ae65c96117d491c3357d",
+  "qualified_at": "2026-12-06T03:01:24.166169+00:00",
+  "cpu_mode": "Final exact ordinary-user preflight",
+  "preflight_sha256": "65118a58ce94fc66791c23ddda03c173bf4f3b96efb0d2bc51c810f9c059055d",
+  "checks": {
+    "interpreter": {
+      "ok": true,
+      "detail": {
+        "version": "3.12.10",
+        "isolated": 1,
+        "dont_write_bytecode": 1
+      }
+    },
+    "no_torch_or_hf_imported": {
+      "ok": true,
+      "detail": null
+    },
+    "environment_audit": {
+      "ok": true,
+      "detail": {
+        "DASH_STAGE0": null,
+        "cwd_is_out": false
+      }
+    },
+    "model_dir_present": {
+      "ok": true,
+      "detail": null
+    },
+    "source_pdf": {
+      "ok": true,
+      "detail": {
+        "sha256": "a2fd2c3d5d3c4800fd8e47d2326ebcc4a98c95e395b6b2212358131a2e159d64"
+      }
+    },
+    "warmup_pdf": {
+      "ok": true,
+      "detail": {
+        "sha256": "25c14530845cad96329b528f860032c27a1259ed46de3ccb56f0e57730aa0858"
+      }
+    },
+    "reference_window": {
+      "ok": true,
+      "detail": {
+        "ids": 363,
+        "prompt_len": 279,
+        "forward_count": 364
+      }
+    },
+    "reference_kwargs": {
+      "ok": true,
+      "detail": null
+    },
+    "reference_peers": {
+      "ok": true,
+      "detail": null
+    },
+    "dependency_lock": {
+      "ok": true,
+      "detail": {
+        "verified_distribution_count": 32,
+        "forbidden_absent": [
+          "flash_attn",
+          "xformers",
+          "triton"
+        ],
+        "provenance_exceptions": [
+          "torchvision-local-sha256-TOFU"
+        ]
+      }
+    },
+    "renderer": {
+      "ok": true,
+      "detail": "pypdfium2==5.15.2;pdfium=159.0.8149.0;dpi=300;rgb"
+    },
+    "source_raster": {
+      "ok": true,
+      "detail": {
+        "rgb_sha256": "01ea630bb7ae73deb5d6a305327d741692cf5508b3dd657f9bb56494fb2ce98c",
+        "width": 2550,
+        "height": 3301
+      }
+    },
+    "warmup_raster": {
+      "ok": true,
+      "detail": {
+        "rgb_sha256": "a189916661ad64469762ea65a693b49c0d59ca2508df2742cc5d92b60f7dd18d",
+        "width": 2550,
+        "height": 3301
+      }
+    },
+    "no_torch_after_cpu_checks": {
+      "ok": true,
+      "detail": null
+    }
+  },
+  "backend": "PyTorch Kineto CPU + CUDA with native CUPTI correlations",
+  "tiny_qualification": "returns/backend-01.json",
+  "actual_observer_path_control": "returns/windowqual-01.json",
+  "inert_two_window_result": {
+    "rows": [
+      {
+        "backend": "kineto-cuda",
+        "reached": true,
+        "window": {
+          "generate_start_ns": 298064614146400,
+          "start_ns": 298064614269400,
+          "start_decode": 201,
+          "profiler_start_cost_ns": 1314400,
+          "closed_event": true,
+          "end_ns": 298066605084900,
+          "close_reason": "next_forward",
+          "end_decode": 203,
+          "profiler_stop_cost_ns": 1065500,
+          "generate_return_ns": 298066606158100
+        },
+        "armed_ns": 298064614144500,
+        "disarmed_ns": 298066606188300,
+        "device_window_ms": 1990.7042236328125,
+        "tag_counts": {
+          "inert_leaf": 2,
+          "model_forward": 2
+        },
+        "missing_tags": [],
+        "records": 4,
+        "events_used": 0,
+        "events_exhausted": 0,
+        "errors": [],
+        "anomalies": [],
+        "trace": {
+          "file": "window-trace.json",
+          "bytes": 10009,
+          "sha256": "8fbc11169ca2ad054f91aef5684f32cd68985583472151fd0aee94b7e8ed54ee",
+          "category_counts": {
+            "": 9,
+            "user_annotation": 4,
+            "cpu_op": 2,
+            "overhead": 2,
+            "kernel": 2,
+            "ac2g": 7,
+            "cuda_runtime": 5,
+            "gpu_user_annotation": 2,
+            "Trace": 1
+          },
+          "kernel_events": 2,
+          "device_busy_identifiable": true,
+          "export_ns": 9265900
+        },
+        "unknowns": [
+          "observer cost inside the window (callbacks, record_function, profiler start/stop) is included in B clocks"
+        ],
+        "value": 3.0,
+        "clean": true,
+        "ok": true
+      },
+      {
+        "backend": "kineto-cuda",
+        "reached": true,
+        "window": {
+          "generate_start_ns": 298066621033800,
+          "start_ns": 298066621119400,
+          "start_decode": 201,
+          "profiler_start_cost_ns": 906400,
+          "closed_event": true,
+          "end_ns": 298066623859300,
+          "close_reason": "next_forward",
+          "end_decode": 203,
+          "profiler_stop_cost_ns": 859100,
+          "generate_return_ns": 298066624724800
+        },
+        "armed_ns": 298066621031700,
+        "disarmed_ns": 298066624757100,
+        "device_window_ms": 2.606112003326416,
+        "tag_counts": {
+          "inert_leaf": 2,
+          "model_forward": 2
+        },
+        "missing_tags": [],
+        "records": 4,
+        "events_used": 0,
+        "events_exhausted": 0,
+        "errors": [],
+        "anomalies": [],
+        "trace": {
+          "file": "window-trace.json",
+          "bytes": 9821,
+          "sha256": "8f5239e0b09ef69a17b4d5bbe8beea54a4e55da66f5008dfc28e013e7e07b3a1",
+          "category_counts": {
+            "": 9,
+            "user_annotation": 4,
+            "cpu_op": 2,
+            "overhead": 1,
+            "kernel": 2,
+            "ac2g": 7,
+            "cuda_runtime": 5,
+            "gpu_user_annotation": 2,
+            "Trace": 1
+          },
+          "kernel_events": 2,
+          "device_busy_identifiable": true,
+          "export_ns": 8510300
+        },
+        "unknowns": [
+          "observer cost inside the window (callbacks, record_function, profiler start/stop) is included in B clocks"
+        ],
+        "value": 3.0,
+        "clean": true,
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "planned_ordinals": [
+    "short A.pdf warm-up",
+    "A1 dense stock",
+    "B1 dense observed",
+    "B2 dense observed",
+    "A2 dense stock"
+  ],
+  "native_reads_before_release": 0
+}
