@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0057 WPR feasibility and rotary source audit
+## WP-0057 closed — known-thread WPR and source-only rotary review
 
-WP-0057 runs from 2026-12-06T20:40:03Z to 21:10:03 UTC, December 6. Full base `ef489d431dbc2983b34bd34a363cbcc9013292a5`. Known-thread WPR feasibility first, then at most four archived-page off/on/on/off reads only upon decoded sample and scheduler qualification, current sole lease and sufficient time. CPU-only pinned singleton rotary source audit in parallel. Hardware decision by 20:51 UTC, device cutoff 21:00 UTC, peer cutoff 21:05 UTC. Close even if qualification fails.
+WPR resolved native CRC frames after hardware admission closed. Scheduler waits were observable. Zero OCR calls and zero GPU leases. Rotary remains conditionally suitable for a per-call graph, with parity and benefit unmeasured. [Disposition](docs/agent-reports/eld-coordinator/WP-0057/003_2026-12-06_verification_eld-coordinator.md).
 
 ## WP-0056 closed
 
