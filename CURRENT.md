@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0056 six ordinary warm reads
+## WP-0056 closed
 
-Bounded repeatability check on one exposed dense page. Hard end 15:45:16 UTC. [WP-0056 reservation](INDEX.md#wp-0056--six-ordinary-warm-stock-reads).
+All six outputs matched. Repeatability failed at 18.497854%. Administration closed after the original cutoff. [Disposition](docs/agent-reports/eld-coordinator/WP-0056/002_2026-12-06_verification_eld-coordinator.md).
 
 ## WP-0055 four warm stock reads closed
 
