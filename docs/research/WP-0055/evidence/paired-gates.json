@@ -1,0 +1,97 @@
+{
+  "denominator": {
+    "AB": "A1",
+    "BA": "A2",
+    "AA": "smaller A",
+    "BB": "smaller B (report only)"
+  },
+  "comparisons": [
+    {
+      "clock": "outer_sync_s",
+      "AB": {
+        "delta_seconds": 5.1709514,
+        "fraction": 0.12122096592267753
+      },
+      "BA": {
+        "delta_seconds": 3.9143872,
+        "fraction": 0.077922786396091
+      },
+      "AA": {
+        "delta_seconds": 7.576942599999995,
+        "fraction": 0.17762385094408026
+      },
+      "BB": {
+        "delta_seconds": 6.320378399999996,
+        "fraction": 0.13214756173555034
+      }
+    },
+    {
+      "clock": "post_first_s",
+      "AB": {
+        "delta_seconds": 4.514037599999995,
+        "fraction": 0.10736403138923271
+      },
+      "BA": {
+        "delta_seconds": 3.2002370000000013,
+        "fraction": 0.06466191573236228
+      },
+      "AA": {
+        "delta_seconds": 7.447611099999996,
+        "fraction": 0.1771375479715097
+      },
+      "BB": {
+        "delta_seconds": 6.133810500000003,
+        "fraction": 0.13174482950433752
+      }
+    },
+    {
+      "clock": "inner_page_sync_s",
+      "AB": {
+        "delta_seconds": 4.4974828,
+        "fraction": 0.10543309617723286
+      },
+      "BA": {
+        "delta_seconds": 3.1625437999999946,
+        "fraction": 0.06295604177609906
+      },
+      "AA": {
+        "delta_seconds": 7.576938600000005,
+        "fraction": 0.1776238246298104
+      },
+      "BB": {
+        "delta_seconds": 6.2419996,
+        "fraction": 0.13237279004811037
+      }
+    }
+  ],
+  "explicit_index_pad_tag_present": false,
+  "shape_resolved_cpu_padding": {
+    "02-B1": {
+      "201": {
+        "actual_cpu_index_pad_ops": 0,
+        "actual_cpu_mask_pad_ops": 0
+      },
+      "202": {
+        "actual_cpu_index_pad_ops": 12,
+        "actual_cpu_mask_pad_ops": 12
+      }
+    },
+    "03-B2": {
+      "201": {
+        "actual_cpu_index_pad_ops": 0,
+        "actual_cpu_mask_pad_ops": 0
+      },
+      "202": {
+        "actual_cpu_index_pad_ops": 12,
+        "actual_cpu_mask_pad_ops": 12
+      }
+    }
+  },
+  "outcome": "unresolved",
+  "reasons": [
+    "A/A exceeds 5%",
+    "B1 versus A1 exceeds 5%",
+    "B2 versus A2 exceeds 5%"
+  ],
+  "interpretation": "Native record_function tag index_pad is absent. CPU aten::pad and dimensions are visible under block_scores. Source-constrained counts do not establish a removable uninstrumented critical-path fraction."
+}
