@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0055 four warm stock reads
+## WP-0055 four warm stock reads closed
 
-Reserved the one-page WP-0054 diagnostic. Claude owns the observer, Gemini independently reviews the source and saved outputs, and eld-coordinator controls the sole device release. [Reservation](INDEX.md#wp-0055--four-warm-ordinary-stock-reads-on-the-exposed-dense-page).
+Four of four reads reproduced the archived 363 IDs, native stop, text and source-linked page. Ordinary-stock spread was 17.7624%. The two paired timing differences were 12.1221% and 7.7923%, above the 5% limits. Timing attribution remains unresolved. All three resource claims were returned. The recommended next measurement is uninstrumented warm-stock repeatability, pending a separate decision. [Coordinator report](docs/agent-reports/eld-coordinator/WP-0055/004_2026-12-06_verification_eld-coordinator.md) · [Independent saved-output replay](docs/agent-reports/eld-math-reviewer/WP-0055/003_2026-12-06_review_eld-math-reviewer.md).
 
 ## WP-0054 ordinary-depth speed model closed
 
