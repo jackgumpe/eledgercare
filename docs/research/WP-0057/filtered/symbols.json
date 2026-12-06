@@ -1,0 +1,103 @@
+{
+  "recorded": "2026-12-06T20:55:00.126000+00:00",
+  "evidence_kind": "Post-admission reanalysis of the same synthetic ETL only",
+  "pdb_guid": "44294cbd-55e8-cd67-b3d5-6b689f03152d",
+  "age": 1,
+  "identified_module": "ntdll",
+  "decoder": "TraceEvent SymbolReader with GUID/age-matched Microsoft PDB in private packet cache",
+  "interval_ms": 1.0,
+  "phases": [
+    {
+      "phase": 1,
+      "counts": {
+        "CRC": 532,
+        "unresolved function": 18
+      },
+      "weighted_seconds": {
+        "CRC": 0.532,
+        "unresolved function": 0.018
+      },
+      "frames": 14398,
+      "named_frames": 1639,
+      "leaf": [
+        {
+          "module": "ntdll",
+          "symbol": "crc32_sse42_simd_",
+          "samples": 532
+        },
+        {
+          "module": "ntoskrnl",
+          "symbol": null,
+          "samples": 13
+        },
+        {
+          "module": "python312",
+          "symbol": null,
+          "samples": 3
+        },
+        {
+          "module": "libffi-8",
+          "symbol": null,
+          "samples": 1
+        },
+        {
+          "module": "_ctypes.pyd",
+          "symbol": null,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "counts": {},
+      "weighted_seconds": {},
+      "frames": 0,
+      "named_frames": 0,
+      "leaf": []
+    },
+    {
+      "phase": 3,
+      "counts": {
+        "CRC": 529,
+        "unresolved function": 9
+      },
+      "weighted_seconds": {
+        "CRC": 0.529,
+        "unresolved function": 0.009
+      },
+      "frames": 13962,
+      "named_frames": 1599,
+      "leaf": [
+        {
+          "module": "ntdll",
+          "symbol": "crc32_sse42_simd_",
+          "samples": 529
+        },
+        {
+          "module": "python312",
+          "symbol": null,
+          "samples": 6
+        },
+        {
+          "module": "ntoskrnl",
+          "symbol": null,
+          "samples": 2
+        },
+        {
+          "module": "ucrtbase",
+          "symbol": null,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "counts": {},
+      "weighted_seconds": {},
+      "frames": 0,
+      "named_frames": 0,
+      "leaf": []
+    }
+  ],
+  "decision": "Synthetic function and scheduler feasibility demonstrated after OCR admission cutoff. The capture alone used about 112 s for two CPU/wait cycles. The four-read worker/recorder handshake, frozen run command, resource census and lease were not approved before the cutoff. No time-qualified OCR suite."
+}
