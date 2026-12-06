@@ -1,0 +1,362 @@
+{
+  "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+  "coverage": {
+    "unique correlation": 6972
+  },
+  "span_ms": 456.1194990234375,
+  "device_interval_union_ms": 16.8533984375,
+  "kernel_union_ms": 16.6284150390625,
+  "without_traced_device_activity_ms": 439.2661005859375,
+  "traced_device_fraction": 0.036949524134757494,
+  "events_by_category": {
+    "user_annotation": 520,
+    "cpu_op": 22454,
+    "kernel": 6686,
+    "cuda_runtime": 7739,
+    "gpu_memcpy": 288
+  },
+  "host_tag_counts": {
+    "model_forward": 2,
+    "decode_allow": 2,
+    "decoder_layer": 24,
+    "dash_decode": 24,
+    "rope_coords": 24,
+    "rotary2d": 48,
+    "cache_update": 24,
+    "indexer_rope": 24,
+    "router_qk": 24,
+    "block_scores": 24,
+    "route_select": 24,
+    "entmax": 24,
+    "decode_attend": 24,
+    "mlp": 156,
+    "moe": 22,
+    "moe_gate": 22,
+    "moe_infer": 22,
+    "ngram_guard": 2,
+    "page_guard": 2,
+    "stream_put": 2
+  },
+  "launch_to_device_start_us_median": 18.0126953125,
+  "groups": {
+    "attention conversion/copy (shape recorded in projection)": {
+      "events": 120,
+      "clipped_device_union_ms": 0.241466796875
+    },
+    "block_scores": {
+      "events": 912,
+      "clipped_device_union_ms": 1.210595703125
+    },
+    "cache_update": {
+      "events": 48,
+      "clipped_device_union_ms": 0.200701171875
+    },
+    "dash_decode": {
+      "events": 312,
+      "clipped_device_union_ms": 1.2795693359375
+    },
+    "decode_allow": {
+      "events": 44,
+      "clipped_device_union_ms": 0.0632587890625
+    },
+    "decode_attend": {
+      "events": 552,
+      "clipped_device_union_ms": 0.95089453125
+    },
+    "decoder_layer": {
+      "events": 432,
+      "clipped_device_union_ms": 0.5233349609375
+    },
+    "entmax": {
+      "events": 792,
+      "clipped_device_union_ms": 1.16473828125
+    },
+    "index concat (source-local direct cat)": {
+      "events": 72,
+      "clipped_device_union_ms": 0.1240654296875
+    },
+    "mlp": {
+      "events": 780,
+      "clipped_device_union_ms": 5.0154833984375
+    },
+    "model_forward": {
+      "events": 18,
+      "clipped_device_union_ms": 0.0248994140625
+    },
+    "moe": {
+      "events": 22,
+      "clipped_device_union_ms": 0.0185634765625
+    },
+    "moe_gate": {
+      "events": 132,
+      "clipped_device_union_ms": 0.2983994140625
+    },
+    "moe_infer": {
+      "events": 374,
+      "clipped_device_union_ms": 0.7430556640625
+    },
+    "outside tags": {
+      "events": 10,
+      "clipped_device_union_ms": 1.6081865234375
+    },
+    "rope_coords": {
+      "events": 192,
+      "clipped_device_union_ms": 0.2356787109375
+    },
+    "rotary2d": {
+      "events": 528,
+      "clipped_device_union_ms": 0.7806416015625
+    },
+    "route_select": {
+      "events": 600,
+      "clipped_device_union_ms": 1.11557421875
+    },
+    "router_qk": {
+      "events": 1032,
+      "clipped_device_union_ms": 1.254291015625
+    }
+  },
+  "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured.",
+  "by_decode": {
+    "201": {
+      "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+      "coverage": {
+        "unique correlation": 3463
+      },
+      "span_ms": 233.6835,
+      "device_interval_union_ms": 8.4608681640625,
+      "kernel_union_ms": 8.3575224609375,
+      "without_traced_device_activity_ms": 225.2226318359375,
+      "traced_device_fraction": 0.03620652790660231,
+      "events_by_category": {
+        "user_annotation": 520,
+        "cpu_op": 22454,
+        "kernel": 6686,
+        "cuda_runtime": 7739,
+        "gpu_memcpy": 288
+      },
+      "host_tag_counts": {
+        "model_forward": 1,
+        "decode_allow": 1,
+        "decoder_layer": 12,
+        "dash_decode": 12,
+        "rope_coords": 12,
+        "rotary2d": 24,
+        "cache_update": 12,
+        "indexer_rope": 12,
+        "router_qk": 12,
+        "block_scores": 12,
+        "route_select": 12,
+        "entmax": 12,
+        "decode_attend": 12,
+        "mlp": 78,
+        "moe": 11,
+        "moe_gate": 11,
+        "moe_infer": 11,
+        "ngram_guard": 1,
+        "page_guard": 1,
+        "stream_put": 1
+      },
+      "launch_to_device_start_us_median": 18.1982421875,
+      "groups": {
+        "attention conversion/copy (shape recorded in projection)": {
+          "events": 60,
+          "clipped_device_union_ms": 0.120763671875
+        },
+        "block_scores": {
+          "events": 432,
+          "clipped_device_union_ms": 0.5924892578125
+        },
+        "cache_update": {
+          "events": 24,
+          "clipped_device_union_ms": 0.1008623046875
+        },
+        "dash_decode": {
+          "events": 156,
+          "clipped_device_union_ms": 0.64265234375
+        },
+        "decode_allow": {
+          "events": 22,
+          "clipped_device_union_ms": 0.0365087890625
+        },
+        "decode_attend": {
+          "events": 276,
+          "clipped_device_union_ms": 0.472240234375
+        },
+        "decoder_layer": {
+          "events": 216,
+          "clipped_device_union_ms": 0.2623828125
+        },
+        "entmax": {
+          "events": 396,
+          "clipped_device_union_ms": 0.58564453125
+        },
+        "index concat (source-local direct cat)": {
+          "events": 36,
+          "clipped_device_union_ms": 0.062208984375
+        },
+        "mlp": {
+          "events": 390,
+          "clipped_device_union_ms": 2.5184248046875
+        },
+        "model_forward": {
+          "events": 9,
+          "clipped_device_union_ms": 0.012130859375
+        },
+        "moe": {
+          "events": 11,
+          "clipped_device_union_ms": 0.0091845703125
+        },
+        "moe_gate": {
+          "events": 66,
+          "clipped_device_union_ms": 0.1500498046875
+        },
+        "moe_infer": {
+          "events": 187,
+          "clipped_device_union_ms": 0.3809033203125
+        },
+        "outside tags": {
+          "events": 6,
+          "clipped_device_union_ms": 0.804125
+        },
+        "rope_coords": {
+          "events": 96,
+          "clipped_device_union_ms": 0.118943359375
+        },
+        "rotary2d": {
+          "events": 264,
+          "clipped_device_union_ms": 0.393255859375
+        },
+        "route_select": {
+          "events": 300,
+          "clipped_device_union_ms": 0.56596484375
+        },
+        "router_qk": {
+          "events": 516,
+          "clipped_device_union_ms": 0.6321328125
+        }
+      },
+      "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+    },
+    "202": {
+      "clock": "first-to-last named host ranges, clipped to same Kineto timeline; ms",
+      "coverage": {
+        "unique correlation": 3509
+      },
+      "span_ms": 222.4359990234375,
+      "device_interval_union_ms": 8.3925302734375,
+      "kernel_union_ms": 8.270892578125,
+      "without_traced_device_activity_ms": 214.04346875,
+      "traced_device_fraction": 0.03773009004964705,
+      "events_by_category": {
+        "user_annotation": 520,
+        "cpu_op": 22454,
+        "kernel": 6686,
+        "cuda_runtime": 7739,
+        "gpu_memcpy": 288
+      },
+      "host_tag_counts": {
+        "model_forward": 1,
+        "decode_allow": 1,
+        "decoder_layer": 12,
+        "dash_decode": 12,
+        "rope_coords": 12,
+        "rotary2d": 24,
+        "cache_update": 12,
+        "indexer_rope": 12,
+        "router_qk": 12,
+        "block_scores": 12,
+        "route_select": 12,
+        "entmax": 12,
+        "decode_attend": 12,
+        "mlp": 78,
+        "moe": 11,
+        "moe_gate": 11,
+        "moe_infer": 11,
+        "ngram_guard": 1,
+        "page_guard": 1,
+        "stream_put": 1
+      },
+      "launch_to_device_start_us_median": 17.7275390625,
+      "groups": {
+        "attention conversion/copy (shape recorded in projection)": {
+          "events": 60,
+          "clipped_device_union_ms": 0.120703125
+        },
+        "block_scores": {
+          "events": 480,
+          "clipped_device_union_ms": 0.6181064453125
+        },
+        "cache_update": {
+          "events": 24,
+          "clipped_device_union_ms": 0.0998388671875
+        },
+        "dash_decode": {
+          "events": 156,
+          "clipped_device_union_ms": 0.6369169921875
+        },
+        "decode_allow": {
+          "events": 22,
+          "clipped_device_union_ms": 0.02675
+        },
+        "decode_attend": {
+          "events": 276,
+          "clipped_device_union_ms": 0.478654296875
+        },
+        "decoder_layer": {
+          "events": 216,
+          "clipped_device_union_ms": 0.2609521484375
+        },
+        "entmax": {
+          "events": 396,
+          "clipped_device_union_ms": 0.57909375
+        },
+        "index concat (source-local direct cat)": {
+          "events": 36,
+          "clipped_device_union_ms": 0.0618564453125
+        },
+        "mlp": {
+          "events": 390,
+          "clipped_device_union_ms": 2.49705859375
+        },
+        "model_forward": {
+          "events": 9,
+          "clipped_device_union_ms": 0.0127685546875
+        },
+        "moe": {
+          "events": 11,
+          "clipped_device_union_ms": 0.00937890625
+        },
+        "moe_gate": {
+          "events": 66,
+          "clipped_device_union_ms": 0.148349609375
+        },
+        "moe_infer": {
+          "events": 187,
+          "clipped_device_union_ms": 0.36215234375
+        },
+        "outside tags": {
+          "events": 4,
+          "clipped_device_union_ms": 0.8040615234375
+        },
+        "rope_coords": {
+          "events": 96,
+          "clipped_device_union_ms": 0.1167353515625
+        },
+        "rotary2d": {
+          "events": 264,
+          "clipped_device_union_ms": 0.3873857421875
+        },
+        "route_select": {
+          "events": 300,
+          "clipped_device_union_ms": 0.549609375
+        },
+        "router_qk": {
+          "events": 516,
+          "clipped_device_union_ms": 0.622158203125
+        }
+      },
+      "limitations": "Gaps are absence of this process's captured activity. Group unions can overlap. Block scoring includes padding, summary and query work. Reuse savings, host starvation and counterfactual critical-path time are unmeasured."
+    }
+  }
+}

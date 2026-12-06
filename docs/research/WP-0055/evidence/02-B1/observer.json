@@ -1,0 +1,70 @@
+{
+  "backend": "kineto-cuda",
+  "reached": true,
+  "window": {
+    "generate_start_ns": 298635762670600,
+    "start_ns": 298659539323800,
+    "start_decode": 201,
+    "profiler_start_cost_ns": 37832200,
+    "closed_event": true,
+    "end_ns": 298660034703300,
+    "close_reason": "next_forward",
+    "end_decode": 203,
+    "profiler_stop_cost_ns": 717424000,
+    "generate_return_ns": 298682721547800
+  },
+  "armed_ns": 298635591855900,
+  "disarmed_ns": 298682746621600,
+  "device_window_ms": 495.3214416503906,
+  "tag_counts": {
+    "decode_allow": 2,
+    "rope_coords": 24,
+    "rotary2d": 48,
+    "cache_update": 24,
+    "indexer_rope": 24,
+    "router_qk": 24,
+    "block_scores": 24,
+    "entmax": 24,
+    "route_select": 24,
+    "decode_attend": 24,
+    "dash_decode": 24,
+    "mlp": 156,
+    "decoder_layer": 24,
+    "moe_gate": 22,
+    "moe_infer": 22,
+    "moe": 22,
+    "model_forward": 2,
+    "ngram_guard": 2,
+    "page_guard": 2,
+    "stream_put": 2
+  },
+  "missing_tags": [],
+  "records": 520,
+  "events_used": 0,
+  "events_exhausted": 0,
+  "errors": [],
+  "anomalies": [],
+  "trace": {
+    "file": "window-trace.json",
+    "bytes": 22228945,
+    "sha256": "ac807540a7fb431d8283acfe042324595bdfc573a72729458931c577b1df110b",
+    "category_counts": {
+      "": 9,
+      "user_annotation": 520,
+      "cpu_op": 22454,
+      "overhead": 1,
+      "kernel": 6686,
+      "ac2g": 14713,
+      "cuda_runtime": 7739,
+      "gpu_memcpy": 288,
+      "gpu_user_annotation": 490,
+      "Trace": 1
+    },
+    "kernel_events": 6686,
+    "device_busy_identifiable": true,
+    "export_ns": 663172200
+  },
+  "unknowns": [
+    "observer cost inside the window (callbacks, record_function, profiler start/stop) is included in B clocks"
+  ]
+}
