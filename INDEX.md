@@ -1888,3 +1888,5 @@ All four measured reads matched the 363-ID archive, stop, raw text and single so
 - /002 [eld-owner-probe report](https://github.com/jackgumpe/eledgercare/blob/9b0d429c83a7da2143048a90a37ad4b879b02ded/docs/agent-reports/eld-owner-probe/WP-0055/002_2026-12-06_research_eld-owner-probe.md) at `9b0d429c83a7da2143048a90a37ad4b879b02ded`.
 - /003 [eld-math-reviewer report](https://github.com/jackgumpe/eledgercare/blob/2b50ca1d6a169374c5871fd02d2a9dad6247fb95/docs/agent-reports/eld-math-reviewer/WP-0055/003_2026-12-06_review_eld-math-reviewer.md) at `2b50ca1d6a169374c5871fd02d2a9dad6247fb95`.
 - /004 [Coordinator decision](docs/agent-reports/eld-coordinator/WP-0055/004_2026-12-06_verification_eld-coordinator.md) · [Provider and replay receipt](docs/coordination/WP-0055/peer-receipt.json) · [Return](docs/coordination/WP-0055/returns/suite-01.json).
+
+The /004 disposition was published at `282a215c57cca24c54b85a110385c870f065ece5`. The [publication receipt](docs/coordination/WP-0055/publication.json) records raw public bytes for all 62 changed paths at that revision and the individual report commits.
