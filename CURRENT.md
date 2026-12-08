@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0060 active | Fixed-work Windows stack collection
+## WP-0060 closed | Fixed-work Windows stack collection
 
-Parallel CPU-side preparation, independent scorer and challenge roles. Qualification precedes any scored acquisition.
+All 16 fixed-work workers completed. Fifteen met the full recorder contract. The recovered observed blocking contrast was [−0.466850,+0.793425] ms. Elapsed averaged +20.8365125 ms ON minus OFF, descriptive 2/70. Both confirmatory decisions are incomplete. [Coordinator disposition](docs/agent-reports/eld-coordinator/WP-0060/004_2026-12-08_verification_eld-coordinator.md) · [Opus runtime review](docs/agent-reports/eld-owner-probe/WP-0060/001_2026-12-08_review_eld-owner-probe.md) · [Neon independent replay](docs/agent-reports/eld-math-reviewer/WP-0060/002_2026-12-08_review_eld-math-reviewer.md) · [Receipt](docs/coordination/WP-0060/receipt.json).
 
 ## WP-0059 closed | Archived CPU attribution
 
