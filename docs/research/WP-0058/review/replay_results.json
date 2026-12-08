@@ -1,0 +1,888 @@
+{
+  "control": {
+    "unit": "control",
+    "pid": 20040,
+    "tid": 4888,
+    "activity_count": 33,
+    "categories": {
+      "gpu_memset": 12,
+      "kernel": 21
+    },
+    "streams": [
+      7
+    ],
+    "device_contexts": [
+      [
+        0,
+        1
+      ]
+    ],
+    "overlap_pairs": 0,
+    "same_start_multi_islands": 0,
+    "matched_unique": 33,
+    "worker_issued": 33,
+    "nonzero_queued": 0,
+    "nonzero_submitted": 0,
+    "clocks": {
+      "host_qpc_offset_ns": [
+        -5798902035609412,
+        -5798902035596012
+      ],
+      "host_qpc_width_ns": 13400,
+      "begin_interval_ns": [
+        -5798902036884212,
+        -5798902035586312
+      ],
+      "end_interval_ns": [
+        -5798902035609412,
+        -5798902035596012
+      ],
+      "begin_end_overlap": true,
+      "host_device_raw_ns": [
+        -28478,
+        2734
+      ],
+      "host_device_offset_ns": [
+        -28978,
+        3234
+      ],
+      "host_device_width_ns": 32212,
+      "diag_any_sync_hi_ns": 3234,
+      "diag_pageable_dtoh_hi_ns": null,
+      "dev_to_qpc_width_ns": 45612
+    },
+    "span_and_gaps": {
+      "activities_span_ns": 2681574395,
+      "busy_union_ns": 194896064,
+      "gaps": 32,
+      "total_gap_ns": 2486678331,
+      "nominal": {
+        "by_successor": {
+          "late": [
+            10,
+            2486636953
+          ],
+          "issued": [
+            22,
+            41378
+          ]
+        },
+        "rotary_successor": {},
+        "rotary_by_caller_successor": {
+          "main": {},
+          "indexer": {}
+        },
+        "partition_ns": {
+          "pre": 2459915939,
+          "in": 8556083,
+          "post": 18206309,
+          "pre_lower": 2459883599,
+          "pre_upper": 2460205219
+        },
+        "partition_midpoint_ns": {
+          "pre": 2460044659,
+          "in": 8440235,
+          "post": 18193437
+        },
+        "empty_observed_queue": {
+          "gaps_with_no_future_traced_issue_at_boundary": 10,
+          "full_duration_of_these_gaps_ns": 2486636953,
+          "definitely_before_any_future_issue_ns": 2459883599
+        },
+        "control_scope": {
+          "staged/late": 1,
+          "staged/issued": 22,
+          "intentional/late": 1
+        }
+      },
+      "sensitivity": {
+        "5": {
+          "late": [
+            10,
+            2486636953
+          ],
+          "issued": [
+            22,
+            41378
+          ]
+        },
+        "25": {
+          "late": [
+            9,
+            2486581401
+          ],
+          "issued": [
+            22,
+            41378
+          ],
+          "ambiguous": [
+            1,
+            55552
+          ]
+        },
+        "100": {
+          "late": [
+            3,
+            2486182428
+          ],
+          "issued": [
+            22,
+            41378
+          ],
+          "ambiguous": [
+            7,
+            454525
+          ]
+        }
+      },
+      "diag_if_pageable_dtoh_tightened": null,
+      "diag_if_stream_sync_tightened": null
+    },
+    "wpr_and_scheduler": {
+      "etl_lost": 0,
+      "interior_qpc_ns": [
+        53800171742813,
+        53802853271596
+      ],
+      "interior_dur_ns": 2681528783,
+      "sample_positions": {
+        "gap": 2396,
+        "activity": 189,
+        "boundary": 2
+      },
+      "leaf_resolution": {
+        "gap/unresolved": 266,
+        "gap/module": 2128,
+        "activity/module": 188,
+        "activity/unresolved": 1,
+        "boundary/module": 2,
+        "gap/exact": 2
+      },
+      "rotary_host_scope_samples": {
+        "any": 0,
+        "main": 0,
+        "indexer": 0
+      },
+      "scheduler_ns": {
+        "waiting": 83374387,
+        "ready": 6815300,
+        "running": 2590521996,
+        "unknown": 817100
+      },
+      "scheduler_detailed_ns": {
+        "waiting": 83374387,
+        "ready": 6815300,
+        "running": 2590521996,
+        "standby": 765400,
+        "other:Running": 51700
+      },
+      "top_wait_intervals": [
+        {
+          "qpc_start": 53800390237500,
+          "qpc_end": 53800425560300,
+          "dur_ns": 35322800,
+          "reason": "UserRequest",
+          "host_approx_start": 5852702425840212,
+          "host_approx_end": 5852702461163012,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp58/intentional"
+          ]
+        },
+        {
+          "qpc_start": 53801119071400,
+          "qpc_end": 53801132982000,
+          "dur_ns": 13910600,
+          "reason": "Executive",
+          "host_approx_start": 5852703154674112,
+          "host_approx_end": 5852703168584712,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp58/intentional"
+          ]
+        },
+        {
+          "qpc_start": 53800175064000,
+          "qpc_end": 53800175692000,
+          "dur_ns": 628000,
+          "reason": "Executive",
+          "host_approx_start": 5852702210666712,
+          "host_approx_end": 5852702211294712,
+          "overlapping_api_count": 1,
+          "overlapping_api_names": {
+            "cuLaunchKernel": 1
+          },
+          "overlapping_scopes": [
+            "wp58/staged"
+          ]
+        },
+        {
+          "qpc_start": 53801172609500,
+          "qpc_end": 53801173110800,
+          "dur_ns": 501300,
+          "reason": "Executive",
+          "host_approx_start": 5852703208212212,
+          "host_approx_end": 5852703208713512,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp58/intentional"
+          ]
+        },
+        {
+          "qpc_start": 53801077812800,
+          "qpc_end": 53801078310300,
+          "dur_ns": 497500,
+          "reason": "Executive",
+          "host_approx_start": 5852703113415512,
+          "host_approx_end": 5852703113913012,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp58/intentional"
+          ]
+        }
+      ],
+      "concrete_samples": {
+        "gap_with_submit": {
+          "qpc_ns": 53800173096500,
+          "dev_interval_ns": [
+            5852702208689278,
+            5852702208734890
+          ],
+          "gap_bounds_ns": [
+            5852702207338727,
+            5852702231039831
+          ],
+          "gap_dur_ns": 23701104,
+          "stack_top12": [
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]"
+          ],
+          "stack_depth": 88
+        },
+        "activity_sample": {
+          "qpc_ns": 53800196208800,
+          "stack_top10": [
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64!cuCtxSynchronize_v2",
+            "nvcudart_hybrid64![unresolved]",
+            "nvcudart_hybrid64![unresolved]",
+            "c10_cuda![unresolved]",
+            "torch_python![unresolved]"
+          ]
+        },
+        "gap_exact_leaf": {
+          "qpc_ns": 53800550812000,
+          "leaf": "ntdll!RtlAllocateHeap",
+          "stack_top10": [
+            "ntdll!RtlAllocateHeap",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]",
+            "nvobjectloader64![unresolved]"
+          ]
+        }
+      }
+    },
+    "rotary": {
+      "rotary2d_ranges": {
+        "total": 0,
+        "main": 0,
+        "indexer": 0
+      },
+      "rotary2d_by_caller": {
+        "main": {
+          "activities": 0,
+          "device_union_ns": 0,
+          "host_issue_union_ns": 0,
+          "host_scope_union_ns": 0,
+          "operators": {}
+        },
+        "indexer": {
+          "activities": 0,
+          "device_union_ns": 0,
+          "host_issue_union_ns": 0,
+          "host_scope_union_ns": 0,
+          "operators": {}
+        }
+      },
+      "cat_outside_rotary2d": {},
+      "rope_coords": {
+        "ranges": 0,
+        "host_scope_union_ns": 0,
+        "activities": 0,
+        "device_union_ns": 0
+      }
+    },
+    "chair_comparison": {
+      "all_match": true,
+      "checks": {
+        "activity": true,
+        "gaps": true,
+        "total_gap_ns": true,
+        "busy_union_ns": true,
+        "host_qpc_offset_ns": true,
+        "host_device_offset_ns": true,
+        "nominal_by_successor": true,
+        "nominal_partition_ns": true,
+        "nominal_empty_queue": true,
+        "nominal_rotary_successor": true,
+        "sensitivity": true,
+        "rotary_device_union_ns": true,
+        "wpr_sample_count": true
+      }
+    }
+  },
+  "page": {
+    "unit": "page",
+    "pid": 9300,
+    "tid": 20168,
+    "activity_count": 6974,
+    "categories": {
+      "kernel": 6686,
+      "gpu_memcpy": 288
+    },
+    "streams": [
+      7
+    ],
+    "device_contexts": [
+      [
+        0,
+        1
+      ]
+    ],
+    "overlap_pairs": 0,
+    "same_start_multi_islands": 0,
+    "matched_unique": 6974,
+    "worker_issued": 6974,
+    "nonzero_queued": 0,
+    "nonzero_submitted": 0,
+    "clocks": {
+      "host_qpc_offset_ns": [
+        -5798902035602112,
+        -5798902035597712
+      ],
+      "host_qpc_width_ns": 4400,
+      "begin_interval_ns": [
+        -5798902035602912,
+        -5798902035597512
+      ],
+      "end_interval_ns": [
+        -5798902035602112,
+        -5798902035597712
+      ],
+      "begin_end_overlap": true,
+      "host_device_raw_ns": [
+        -10146,
+        103654
+      ],
+      "host_device_offset_ns": [
+        -10646,
+        104154
+      ],
+      "host_device_width_ns": 114800,
+      "diag_any_sync_hi_ns": 5256,
+      "diag_pageable_dtoh_hi_ns": 11682,
+      "dev_to_qpc_width_ns": 119200
+    },
+    "span_and_gaps": {
+      "activities_span_ns": 828885930,
+      "busy_union_ns": 17266558,
+      "gaps": 6973,
+      "total_gap_ns": 811619372,
+      "nominal": {
+        "by_successor": {
+          "late": [
+            991,
+            330905244
+          ],
+          "ambiguous": [
+            5891,
+            480552275
+          ],
+          "issued": [
+            91,
+            161853
+          ]
+        },
+        "rotary_successor": {
+          "late": [
+            99,
+            22218869
+          ],
+          "ambiguous": [
+            424,
+            35967496
+          ],
+          "issued": [
+            5,
+            8672
+          ]
+        },
+        "rotary_by_caller_successor": {
+          "main": {
+            "late": [
+              59,
+              14671300
+            ],
+            "ambiguous": [
+              200,
+              17680051
+            ],
+            "issued": [
+              5,
+              8672
+            ]
+          },
+          "indexer": {
+            "late": [
+              40,
+              7547569
+            ],
+            "ambiguous": [
+              224,
+              18287445
+            ]
+          }
+        },
+        "partition_ns": {
+          "pre": 628906290,
+          "in": 173722551,
+          "post": 8990531,
+          "pre_lower": 193479153,
+          "pre_upper": 701918456
+        },
+        "partition_midpoint_ns": {
+          "pre": 321817994,
+          "in": 314295456,
+          "post": 175505922
+        },
+        "empty_observed_queue": {
+          "gaps_with_no_future_traced_issue_at_boundary": 991,
+          "full_duration_of_these_gaps_ns": 330905244,
+          "definitely_before_any_future_issue_ns": 193479153
+        },
+        "control_scope": {}
+      },
+      "sensitivity": {
+        "5": {
+          "late": [
+            909,
+            319693220
+          ],
+          "ambiguous": [
+            5976,
+            491770123
+          ],
+          "issued": [
+            88,
+            156029
+          ]
+        },
+        "25": {
+          "late": [
+            668,
+            283058451
+          ],
+          "ambiguous": [
+            6238,
+            528440125
+          ],
+          "issued": [
+            67,
+            120796
+          ]
+        },
+        "100": {
+          "late": [
+            211,
+            198179760
+          ],
+          "ambiguous": [
+            6737,
+            613393533
+          ],
+          "issued": [
+            25,
+            46079
+          ]
+        }
+      },
+      "diag_if_pageable_dtoh_tightened": {
+        "late": [
+          6833,
+          809499388
+        ],
+        "issued": [
+          91,
+          161853
+        ],
+        "ambiguous": [
+          49,
+          1958131
+        ]
+      },
+      "diag_if_stream_sync_tightened": {
+        "late": [
+          6846,
+          810191256
+        ],
+        "issued": [
+          91,
+          161853
+        ],
+        "ambiguous": [
+          36,
+          1266263
+        ]
+      }
+    },
+    "wpr_and_scheduler": {
+      "etl_lost": 0,
+      "interior_qpc_ns": [
+        54500821382858,
+        54501650149588
+      ],
+      "interior_dur_ns": 828766730,
+      "sample_positions": {
+        "gap": 105,
+        "boundary": 597,
+        "activity": 2
+      },
+      "leaf_resolution": {
+        "gap/unresolved": 34,
+        "gap/exact": 8,
+        "boundary/unresolved": 228,
+        "boundary/module": 309,
+        "gap/module": 63,
+        "boundary/exact": 60,
+        "activity/module": 2
+      },
+      "rotary_host_scope_samples": {
+        "any": 54,
+        "main": 29,
+        "indexer": 25
+      },
+      "scheduler_ns": {
+        "running": 705991830,
+        "waiting": 118248300,
+        "ready": 4244100,
+        "unknown": 282500
+      },
+      "scheduler_detailed_ns": {
+        "running": 705991830,
+        "waiting": 118248300,
+        "ready": 4244100,
+        "standby": 209900,
+        "other:Running": 18000,
+        "other:Unknown": 54600
+      },
+      "top_wait_intervals": [
+        {
+          "qpc_start": 54501536822300,
+          "qpc_end": 54501572069400,
+          "dur_ns": 35247100,
+          "reason": "Executive",
+          "host_approx_start": 5853403572422212,
+          "host_approx_end": 5853403607669312,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp55/dash_decode",
+            "wp55/decoder_layer",
+            "wp55/model_forward",
+            "wp55/router_qk"
+          ]
+        },
+        {
+          "qpc_start": 54501423699100,
+          "qpc_end": 54501444041700,
+          "dur_ns": 20342600,
+          "reason": "Executive",
+          "host_approx_start": 5853403459299012,
+          "host_approx_end": 5853403479641612,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp55/decoder_layer",
+            "wp55/mlp",
+            "wp55/model_forward",
+            "wp55/moe"
+          ]
+        },
+        {
+          "qpc_start": 54501055177100,
+          "qpc_end": 54501072025000,
+          "dur_ns": 16847900,
+          "reason": "Executive",
+          "host_approx_start": 5853403090777012,
+          "host_approx_end": 5853403107624912,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp55/decoder_layer",
+            "wp55/mlp",
+            "wp55/model_forward",
+            "wp55/moe"
+          ]
+        },
+        {
+          "qpc_start": 54500829364900,
+          "qpc_end": 54500829710100,
+          "dur_ns": 345200,
+          "reason": "Executive",
+          "host_approx_start": 5853402864964812,
+          "host_approx_end": 5853402865310012,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp55/decode_allow",
+            "wp55/model_forward"
+          ]
+        },
+        {
+          "qpc_start": 54500929608000,
+          "qpc_end": 54500929952800,
+          "dur_ns": 344800,
+          "reason": "Executive",
+          "host_approx_start": 5853402965207912,
+          "host_approx_end": 5853402965552712,
+          "overlapping_api_count": 0,
+          "overlapping_api_names": {},
+          "overlapping_scopes": [
+            "wp55/decoder_layer",
+            "wp55/model_forward",
+            "wp55/moe",
+            "wp55/moe_infer"
+          ]
+        }
+      ],
+      "concrete_samples": {
+        "gap_exact_leaf": {
+          "qpc_ns": 54500827602700,
+          "leaf": "ntdll!RtlAcquireSRWLockExclusive",
+          "stack_top10": [
+            "ntdll!RtlAcquireSRWLockExclusive",
+            "msvcp140!_Mtx_lock",
+            "c10_cuda![unresolved]",
+            "c10_cuda![unresolved]",
+            "c10![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_python![unresolved]",
+            "python312![unresolved]"
+          ]
+        },
+        "gap_with_submit": {
+          "qpc_ns": 54500857707100,
+          "dev_interval_ns": [
+            5853402893200658,
+            5853402893319858
+          ],
+          "gap_bounds_ns": [
+            5853402892868930,
+            5853402893435838
+          ],
+          "gap_dur_ns": 566908,
+          "stack_top12": [
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]",
+            "unknown![unresolved]"
+          ],
+          "stack_depth": 100
+        },
+        "rotary_sample": {
+          "qpc_ns": 54500858843800,
+          "pos": "boundary",
+          "caller": "main",
+          "stack_top12": [
+            "torch_cpu![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_cuda![unresolved]",
+            "torch_cuda![unresolved]",
+            "torch_cuda![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_cuda![unresolved]",
+            "torch_cuda![unresolved]",
+            "torch_cpu![unresolved]",
+            "torch_cpu![unresolved]"
+          ]
+        },
+        "activity_sample": {
+          "qpc_ns": 54501250774600,
+          "stack_top10": [
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]",
+            "nvcuda64![unresolved]"
+          ]
+        }
+      }
+    },
+    "rotary": {
+      "rotary2d_ranges": {
+        "total": 48,
+        "main": 24,
+        "indexer": 24
+      },
+      "rotary2d_by_caller": {
+        "main": {
+          "activities": 264,
+          "device_union_ns": 410688,
+          "host_issue_union_ns": 14485100,
+          "host_scope_union_ns": 30984200,
+          "operators": {
+            "aten::_to_copy [[1, 1], [], [], [], [], [], []] [\"__int64\", \"Scalar\", \"\", \"\", \"\", \"Scalar\", \"\"]": 48,
+            "aten::cat [[[1, 1, 63], [1, 1, 1]], []] [\"TensorList\", \"Scalar\"]": 24,
+            "aten::cat [[[1, 1, 64], [1, 1, 64]], []] [\"TensorList\", \"Scalar\"]": 24,
+            "aten::cos [[1, 1, 128]] [\"float\"]": 24,
+            "aten::sin [[1, 1, 128]] [\"float\"]": 24,
+            "aten::_to_copy [[1, 1, 128], [], [], [], [], [], []] [\"float\", \"Scalar\", \"\", \"\", \"\", \"Scalar\", \"\"]": 48
+          }
+        },
+        "indexer": {
+          "activities": 264,
+          "device_union_ns": 387354,
+          "host_issue_union_ns": 12254500,
+          "host_scope_union_ns": 25080800,
+          "operators": {
+            "aten::_to_copy [[1, 1], [], [], [], [], [], []] [\"__int64\", \"Scalar\", \"\", \"\", \"\", \"Scalar\", \"\"]": 48,
+            "aten::cat [[[1, 1, 63], [1, 1, 1]], []] [\"TensorList\", \"Scalar\"]": 24,
+            "aten::cat [[[1, 1, 64], [1, 1, 64]], []] [\"TensorList\", \"Scalar\"]": 24,
+            "aten::cos [[1, 1, 128]] [\"float\"]": 24,
+            "aten::sin [[1, 1, 128]] [\"float\"]": 24,
+            "aten::_to_copy [[1, 1, 128], [], [], [], [], [], []] [\"float\", \"Scalar\", \"\", \"\", \"\", \"Scalar\", \"\"]": 48
+          }
+        }
+      },
+      "cat_outside_rotary2d": {
+        "dash_decode_direct [[[1, 10, 1, 64], [1, 10, 1, 64]], []]": 48,
+        "dash_decode_direct [[[1, 10, 479, 128], [1, 10, 1, 128]], []]": 24,
+        "router_qk [[[1, 1, 1, 64], [1, 1, 1, 64]], []]": 48,
+        "dash_decode_direct [[[1, 479, 128], [1, 1, 128]], []]": 12,
+        "dash_decode_direct [[[1, 1, 15]], []]": 12,
+        "other [[[1, 1280], [1, 1280], [1, 1280], [1, 1280], [1, 1280], [1, 1280]], []]": 22,
+        "dash_decode_direct [[[1, 10, 480, 128], [1, 10, 1, 128]], []]": 24,
+        "dash_decode_direct [[[1, 480, 128], [1, 1, 128]], []]": 12,
+        "dash_decode_direct [[[1, 1, 16]], []]": 12
+      },
+      "rope_coords": {
+        "ranges": 24,
+        "host_scope_union_ns": 22228700,
+        "activities": 192,
+        "device_union_ns": 243548
+      }
+    },
+    "chair_comparison": {
+      "all_match": true,
+      "checks": {
+        "activity": true,
+        "gaps": true,
+        "total_gap_ns": true,
+        "busy_union_ns": true,
+        "host_qpc_offset_ns": true,
+        "host_device_offset_ns": true,
+        "nominal_by_successor": true,
+        "nominal_partition_ns": true,
+        "nominal_empty_queue": true,
+        "nominal_rotary_successor": true,
+        "sensitivity": true,
+        "rotary_device_union_ns": true,
+        "wpr_sample_count": true,
+        "stacks_sample_positions": true,
+        "stacks_leaf_resolution": true,
+        "stacks_scheduler_ns": true,
+        "stacks_rotary_samples": true,
+        "scheduler_sum_exact": true
+      }
+    }
+  },
+  "page_parity_and_clocks": {
+    "parity": {
+      "token_ids_exact": true,
+      "id_count": 363,
+      "raw_output_exact": true,
+      "page_link_exact": true,
+      "raw_fields_exact": true,
+      "finish_reason_stop": true,
+      "eos_excluded": true,
+      "pages_1_of_1": true,
+      "prompt_len_279": true,
+      "visual_tokens_273": true,
+      "forward_count_364": true,
+      "kernel_path_exact": true,
+      "kwargs_exact": true,
+      "guard_calls_exact": true,
+      "all_exact": true
+    },
+    "native_sha256_match": {
+      "window-001.json": true,
+      "raw-001.json": true,
+      "page-001.json": true
+    },
+    "local_ocr_worker_source_sha256_match": true,
+    "wp58_worker_py_sha256": "e54c8c6cc089fa8f5416f6aaf71b243fd0d576a5ea5877b77551243dedd41950",
+    "clocks_ns": {
+      "outer_sync_ns": 73905907600,
+      "inner_page_sync_ns": 69130584600,
+      "outer_minus_inner_ns": 4775323000,
+      "engine_ns": 68964799600,
+      "first_token_after_gen_start_ns": 22966003200,
+      "post_first_ns": 45864927300,
+      "window_wall_ns": 1001313600,
+      "wpr_handshake_before_window_ns": 491589800,
+      "profiler_start_cost_ns": 132212500,
+      "profiler_stop_cost_ns": 739391000,
+      "max_float_diff_vs_page_clocks_s": 0.0
+    },
+    "resources": {
+      "vram_reserved_bytes": 7480541184,
+      "vram_ok": true,
+      "outer_time_ok": true,
+      "teardown_ok": true,
+      "page_01_setup_failed_line_331_exact": true,
+      "page_01_setup_doc_call_actual_line": 344,
+      "page_01_setup_cited_line": "later at line 346, across the synchronous exception"
+    }
+  }
+}
