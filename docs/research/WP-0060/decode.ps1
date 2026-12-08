@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Dir)
+param([Parameter(Mandatory)][string]$Dir,[switch]$Forensic)
 $ErrorActionPreference='Stop'
 $lib="$env:ProgramFiles\Microsoft Visual Studio\18\Community\Common7\IDE\PrivateAssemblies"
 $vs="$env:ProgramFiles\Microsoft Visual Studio\18\Community"
@@ -9,7 +9,8 @@ $env:PATH="$vs\Team Tools\DiagnosticsHub\Device\x64\Collector;$lib;$env:PATH"
 
 
 $ErrorActionPreference='Stop'
-$k=Get-Content -Raw -LiteralPath (Join-Path $Dir 'worker.json')|ConvertFrom-Json
+$idFile=if($Forensic){'forensic-id.json'}else{'worker.json'}
+$k=Get-Content -Raw -LiteralPath (Join-Path $Dir $idFile)|ConvertFrom-Json
 if($null -ne $k.error){throw "Worker returned failure"}
 $opt=[Microsoft.Diagnostics.Tracing.Etlx.TraceLogOptions]::new()
 $opt.LocalSymbolsOnly=$true
