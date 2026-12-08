@@ -30,9 +30,17 @@ def measure():
         return counter(kernel.QueryPerformanceCounter)
     freq = counter(kernel.QueryPerformanceFrequency)
     groups = subprocess.check_output(["whoami", "/groups"], text=True, errors="replace")
-    assert "S-1-16-8192" in groups and "S-1-16-12288" not in groups
+    if "S-1-16-8192" not in groups or "S-1-16-12288" in groups:
+        raise RuntimeError("ordinary worker integrity check failed")
+    kernel.GetCurrentProcess.argtypes = []
+    kernel.GetCurrentProcess.restype = wt.HANDLE
+    kernel.GetPriorityClass.argtypes = [wt.HANDLE]
+    kernel.GetPriorityClass.restype = wt.DWORD
     priority = kernel.GetPriorityClass(kernel.GetCurrentProcess())
-    assert priority == 32
+    if not priority:
+        raise ct.WinError(ct.get_last_error())
+    if priority != 32:
+        raise RuntimeError(f"priority class {priority}, expected normal (32)")
     reg = ct.c_ulonglong()
     guid = ct.create_string_buffer(uuid.UUID(PROVIDER).bytes_le, 16)
     rc = etw.EventRegister(ct.byref(guid), None, None, ct.byref(reg))
@@ -73,7 +81,11 @@ def measure():
 if __name__=="__main__":
     path=Path(sys.argv[1])
     try:result=measure()
-    except BaseException as exc:result=dict(error=type(exc).__name__+": "+str(exc))
+    except BaseException as exc:
+        import traceback
+        frame=traceback.extract_tb(exc.__traceback__)[-1]
+        result=dict(error=type(exc).__name__+": "+str(exc),line=frame.lineno,function=frame.name,
+                    pid=os.getpid(),tid=threading.get_native_id())
     temp=path.with_suffix(".tmp")
     temp.write_bytes(json.dumps(result).encode())
     temp.replace(path)
