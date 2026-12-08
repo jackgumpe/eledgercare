@@ -35,7 +35,7 @@ def report():
         waits = [w for phase in comp for w in phase["waits"]
                  if w["guaranteed_ticks"] * scale >= 10]
         rows.append(dict(**slot, valid=assessed["scored_valid"], freq=s["freq"],
-                         blocked_ticks=s["blocked"], elapsed_ticks=s["elapsed"],
+                         scheduler_observed=s["clock"] is not None, blocked_ticks=s["blocked"], elapsed_ticks=s["elapsed"],
                          blocked_ms=[ms(x) for x in s["blocked"]], elapsed_ms=ms(s["elapsed"][0]),
                          compute_states_ms={k: ms(sum(p["ticks"][k] for p in comp)) for k in comp[0]["ticks"]},
                          full_states_ms={k: ms(t) for k,t in s["phases"]["full"]["ticks"].items()},

@@ -22,14 +22,14 @@ def audit():
         d=inputs.get(r["id"])
         row=dict(id=r["id"],arm=r["arm"],order=r["order"],pair=r["pair"],
                  returned=c["returned"],worker_status=c.get("worker_rc"),bytes=r["files"].get("capture.etl",{}).get("bytes"),
-                 stop_seconds=c.get("stop_duration_ns",0)/1e9,
-                 pause_seconds=(c["start_utc_ns"]-previous)/1e9 if previous else None,
+                 stop_seconds=c["stop_duration_ns"]/1e9 if "stop_duration_ns" in c else None,
+                 pause_seconds=(c["start_utc_ns"]-previous)/1e9 if previous and c.get("start_utc_ns") else None,
                  external_set_changed=c.get("unrelated_sessions_changed"),
                  background_set=c["other_session_keys"])
-        previous=c["end_utc_ns"]
+        previous=c.get("end_utc_ns")
         row["collector_contract"]=sorted([v[k] for k in ["buffer_kb","min_buffers","max_buffers","keywords","mode","flush_s"]]
                                          for v in c.get("start_stats",{}).values())
-        if d:
+        if d and d.get("map_lo") is not None:
             edges=(d["map_lo"],d["map_hi"])
             row["bracket_us"]=(edges[1]-edges[0])*1e6/d["freq"]
             row["attachment"]=d["attachments"]
@@ -49,8 +49,8 @@ def audit():
         pair=[r for r in coverage if r["pair"]==i]
         if len(pair)==2:
             a,b=pair
-            pairs.append(dict(pair=i,common_contract=a["collector_contract"]==b["collector_contract"],
-                              same_background_at_start=a["background_set"]==b["background_set"]))
+            pairs.append(dict(pair=i,common_contract=(a["collector_contract"]==b["collector_contract"]) if a["collector_contract"] and b["collector_contract"] else None,
+                              same_background_at_start=(a["background_set"]==b["background_set"]) if a["background_set"] is not None and b["background_set"] is not None else None))
     return dict(runs=coverage,pairs=pairs)
 
 
