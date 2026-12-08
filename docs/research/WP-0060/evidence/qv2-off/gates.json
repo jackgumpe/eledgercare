@@ -1,0 +1,213 @@
+{
+  "unit": "qv2-off",
+  "arm": "OFF",
+  "pid": 24964,
+  "tid": 15016,
+  "checks": {
+    "header_clock": true,
+    "markers_in_running": true,
+    "sample_interval_observed": true,
+    "no_wrap": true,
+    "worker_images": true,
+    "raw_header_loss": true,
+    "raw_stack_record": true,
+    "recorder": true,
+    "profile": true,
+    "both_collectors": true,
+    "collector_losses": true,
+    "etlx_loss": true,
+    "interval_ms": true,
+    "raw_qpc": true,
+    "bound_lifetime": true,
+    "medium_normal_priority": true,
+    "work": true,
+    "base_events": true,
+    "stack_delivery": true,
+    "crc_on_witness": true,
+    "sleep_blocked": true,
+    "compute_running": true,
+    "closure": true
+  },
+  "qualifies": true,
+  "scored_valid": true,
+  "summary": {
+    "clock": [
+      -20,
+      11
+    ],
+    "freq": 10000000,
+    "phases": {
+      "compute1": {
+        "window": [
+          973754950343,
+          973755823672
+        ],
+        "ticks": {
+          "running": 865358,
+          "ready": 4335,
+          "blocked": 0,
+          "unknown": 3636
+        },
+        "elapsed": 873329,
+        "blocked": [
+          0,
+          3636
+        ],
+        "waits": [],
+        "waits_ge_10ms": {
+          "n": 0,
+          "guaranteed_ticks": 0,
+          "boundary_censored": 0
+        }
+      },
+      "sleep1": {
+        "window": [
+          973755823764,
+          973759828716
+        ],
+        "ticks": {
+          "running": 473,
+          "ready": 25,
+          "blocked": 4004361,
+          "unknown": 93
+        },
+        "elapsed": 4004952,
+        "blocked": [
+          4004361,
+          4004454
+        ],
+        "waits": [
+          {
+            "start": 973755823938,
+            "end": 973759828299,
+            "guaranteed_ticks": 4004361,
+            "phase_boundary_censored": false
+          }
+        ],
+        "waits_ge_10ms": {
+          "n": 1,
+          "guaranteed_ticks": 4004361,
+          "boundary_censored": 0
+        }
+      },
+      "compute2": {
+        "window": [
+          973759828862,
+          973760571082
+        ],
+        "ticks": {
+          "running": 741374,
+          "ready": 488,
+          "blocked": 0,
+          "unknown": 358
+        },
+        "elapsed": 742220,
+        "blocked": [
+          0,
+          358
+        ],
+        "waits": [],
+        "waits_ge_10ms": {
+          "n": 0,
+          "guaranteed_ticks": 0,
+          "boundary_censored": 0
+        }
+      },
+      "sleep2": {
+        "window": [
+          973760571175,
+          973764575632
+        ],
+        "ticks": {
+          "running": 494,
+          "ready": 13,
+          "blocked": 4003857,
+          "unknown": 93
+        },
+        "elapsed": 4004457,
+        "blocked": [
+          4003857,
+          4003950
+        ],
+        "waits": [
+          {
+            "start": 973760571403,
+            "end": 973764575260,
+            "guaranteed_ticks": 4003857,
+            "phase_boundary_censored": false
+          }
+        ],
+        "waits_ge_10ms": {
+          "n": 1,
+          "guaranteed_ticks": 4003857,
+          "boundary_censored": 0
+        }
+      },
+      "full": {
+        "window": [
+          973754950343,
+          973764575632
+        ],
+        "ticks": {
+          "running": 1608030,
+          "ready": 4861,
+          "blocked": 8008218,
+          "unknown": 4180
+        },
+        "elapsed": 9625289,
+        "blocked": [
+          8008218,
+          8012398
+        ],
+        "waits": [
+          {
+            "start": 973755823938,
+            "end": 973759828299,
+            "guaranteed_ticks": 4004361,
+            "phase_boundary_censored": false
+          },
+          {
+            "start": 973760571403,
+            "end": 973764575260,
+            "guaranteed_ticks": 4003857,
+            "phase_boundary_censored": false
+          }
+        ],
+        "waits_ge_10ms": {
+          "n": 2,
+          "guaranteed_ticks": 8008218,
+          "boundary_censored": 0
+        }
+      }
+    },
+    "blocked": [
+      0,
+      3994
+    ],
+    "elapsed": [
+      9625289,
+      9625289
+    ]
+  },
+  "attachments": {
+    "CSwitch": {
+      "attached": 0,
+      "base": 229
+    },
+    "ReadyThread": {
+      "attached": 0,
+      "base": 159
+    },
+    "SampledProfile": {
+      "attached": 0,
+      "base": 231
+    }
+  },
+  "crc": {
+    "count": 0,
+    "witness": null,
+    "ntdll_sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+    "optimized_crc_leaf_count": 0,
+    "optimized_crc_witness": null
+  }
+}

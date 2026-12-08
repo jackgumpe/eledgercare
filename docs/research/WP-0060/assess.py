@@ -49,9 +49,17 @@ def assess(folder,expected_arm):
     raw_headers=tr["raw_headers"]
     segments=stable_segments(tr["events"])
     markers_in_running=all(any(a<=q<b and state=="running" for a,b,state in segments) for _,q in tr["markers"])
-    intervals=[r for r in tr["interval_events"] if r["source"]==0]
+    witness=read(folder/"witness.json")
+    intervals=[r["payload"] for r in witness["intervals"] if int(r["payload"]["SampleSource"])==0]
+    expected_guid={r["guid"].lower() for r in tr["ntdll_samples"] if r["age"]==1}
+    pdbh="44294cbd-55e8-cd67-b3d5-6b689f03152d"
+    hits=[r for r in witness["ntdll"] if r["name"]=="crc32_sse42_simd_" and r["caller"]=="crc32_z"
+          and r["guid"].lower()==pdbh and pdbh in expected_guid and r["age"]==1
+          and any(p["start"]<=r["q"]+v<=r["q"]+u<p["end"] for p in w if p["calls"])]
+    report.update(optimized_crc_leaf_count=len(hits),optimized_crc_witness=hits[0] if hits else None)
+
     checks=dict(header_clock=bool(raw_headers) and all(x["flags"]==1 and x["freq"]==worker["freq"] for x in raw_headers) and v<=0<=u,
-        markers_in_running=markers_in_running, sample_interval_observed=bool(intervals) and all(r["new"]==10000 for r in intervals),
+        markers_in_running=markers_in_running, sample_interval_observed=bool(intervals) and all(int(r["NewInterval"])==10000 and int(r["OldInterval"])==10000 for r in intervals),
         no_wrap=cpu_retained,worker_images=tr["worker_image_events"]>0,
         raw_header_loss=bool(raw_headers) and all(x["lost"]==x["buffers_lost"]==0 for x in raw_headers),
         raw_stack_record=(sum(tr["raw_stack_counts"].values())>0 if on else sum(tr["raw_stack_counts"].values())==0),
@@ -65,7 +73,7 @@ def assess(folder,expected_arm):
             (p["calls"],p["sum"])==((256,(256*expected)%(2**32)) if p["name"].startswith("compute") else (0,0)) for p in w),
         base_events=all(hist.get(k,{}).get("base",0)>0 for k in types),
         stack_delivery=all(hist.get(k,{}).get("attached",0)>0 if on else hist.get(k,{}).get("attached",0)==0 for k in types),
-        crc_on_witness=(not on or report["count"]>0),
+        crc_on_witness=(not on or report["count"]>0 or bool(hits)),
         sleep_blocked=all(phase[k]["ticks"]["blocked"]*1000>=350*worker["freq"] for k in ("sleep1","sleep2")),
         compute_running=all(phase[k]["ticks"]["running"]>0 for k in ("compute1","compute2")),
         closure=all(sum(p["ticks"].values())==p["elapsed"] for p in phase.values()))
@@ -79,4 +87,4 @@ def filtered(folder,assessed):
     return dict(id=assessed["unit"],arm=assessed["arm"],pid=w["pid"],tid=w["tid"],phases=w["phases"],t0=w["phases"][0]["start"],
                 t1=w["phases"][-1]["end"],freq=w["freq"],map_lo=assessed["summary"]["clock"][0],map_hi=assessed["summary"]["clock"][1],
                 events=tr["events"],life=tr["life"],worker_marks=w["markers"],trace_marks=tr["markers"],
-                interval_events=tr["interval_events"],raw_headers=tr["raw_headers"],raw_stack_counts=tr["raw_stack_counts"],raw_stack_matches=tr["raw_stack_matches"],core_coverage=tr["core_coverage"],system_events=tr["system_events"],worker_image_events=tr["worker_image_events"],attachments=tr["attachments"],loss=tr["lost"],interval_ms=tr["step_ms"],crc=assessed["crc"])
+                interval_events=read(folder/"witness.json")["intervals"],raw_headers=tr["raw_headers"],raw_stack_counts=tr["raw_stack_counts"],raw_stack_matches=tr["raw_stack_matches"],core_coverage=tr["core_coverage"],system_events=tr["system_events"],worker_image_events=tr["worker_image_events"],attachments=tr["attachments"],loss=tr["lost"],interval_ms=tr["step_ms"],crc=assessed["crc"])

@@ -1,0 +1,220 @@
+{
+  "unit": "qv2-on",
+  "arm": "ON",
+  "pid": 23200,
+  "tid": 15764,
+  "checks": {
+    "header_clock": true,
+    "markers_in_running": true,
+    "sample_interval_observed": true,
+    "no_wrap": true,
+    "worker_images": true,
+    "raw_header_loss": true,
+    "raw_stack_record": true,
+    "recorder": true,
+    "profile": true,
+    "both_collectors": true,
+    "collector_losses": true,
+    "etlx_loss": true,
+    "interval_ms": true,
+    "raw_qpc": true,
+    "bound_lifetime": true,
+    "medium_normal_priority": true,
+    "work": true,
+    "base_events": true,
+    "stack_delivery": true,
+    "crc_on_witness": true,
+    "sleep_blocked": true,
+    "compute_running": true,
+    "closure": true
+  },
+  "qualifies": true,
+  "scored_valid": true,
+  "summary": {
+    "clock": [
+      -17,
+      9
+    ],
+    "freq": 10000000,
+    "phases": {
+      "compute1": {
+        "window": [
+          973512587625,
+          973513481751
+        ],
+        "ticks": {
+          "running": 877996,
+          "ready": 12449,
+          "blocked": 0,
+          "unknown": 3681
+        },
+        "elapsed": 894126,
+        "blocked": [
+          0,
+          3681
+        ],
+        "waits": [],
+        "waits_ge_10ms": {
+          "n": 0,
+          "guaranteed_ticks": 0,
+          "boundary_censored": 0
+        }
+      },
+      "sleep1": {
+        "window": [
+          973513481843,
+          973517485071
+        ],
+        "ticks": {
+          "running": 768,
+          "ready": 68,
+          "blocked": 4002314,
+          "unknown": 78
+        },
+        "elapsed": 4003228,
+        "blocked": [
+          4002314,
+          4002392
+        ],
+        "waits": [
+          {
+            "start": 973513482043,
+            "end": 973517484357,
+            "guaranteed_ticks": 4002314,
+            "phase_boundary_censored": false
+          }
+        ],
+        "waits_ge_10ms": {
+          "n": 1,
+          "guaranteed_ticks": 4002314,
+          "boundary_censored": 0
+        }
+      },
+      "compute2": {
+        "window": [
+          973517485198,
+          973518245103
+        ],
+        "ticks": {
+          "running": 759127,
+          "ready": 358,
+          "blocked": 0,
+          "unknown": 420
+        },
+        "elapsed": 759905,
+        "blocked": [
+          0,
+          420
+        ],
+        "waits": [],
+        "waits_ge_10ms": {
+          "n": 0,
+          "guaranteed_ticks": 0,
+          "boundary_censored": 0
+        }
+      },
+      "sleep2": {
+        "window": [
+          973518245179,
+          973522248489
+        ],
+        "ticks": {
+          "running": 628,
+          "ready": 64,
+          "blocked": 4002540,
+          "unknown": 78
+        },
+        "elapsed": 4003310,
+        "blocked": [
+          4002540,
+          4002618
+        ],
+        "waits": [
+          {
+            "start": 973518245374,
+            "end": 973522247914,
+            "guaranteed_ticks": 4002540,
+            "phase_boundary_censored": false
+          }
+        ],
+        "waits_ge_10ms": {
+          "n": 1,
+          "guaranteed_ticks": 4002540,
+          "boundary_censored": 0
+        }
+      },
+      "full": {
+        "window": [
+          973512587625,
+          973522248489
+        ],
+        "ticks": {
+          "running": 1638814,
+          "ready": 12939,
+          "blocked": 8004854,
+          "unknown": 4257
+        },
+        "elapsed": 9660864,
+        "blocked": [
+          8004854,
+          8009111
+        ],
+        "waits": [
+          {
+            "start": 973513482043,
+            "end": 973517484357,
+            "guaranteed_ticks": 4002314,
+            "phase_boundary_censored": false
+          },
+          {
+            "start": 973518245374,
+            "end": 973522247914,
+            "guaranteed_ticks": 4002540,
+            "phase_boundary_censored": false
+          }
+        ],
+        "waits_ge_10ms": {
+          "n": 2,
+          "guaranteed_ticks": 8004854,
+          "boundary_censored": 0
+        }
+      }
+    },
+    "blocked": [
+      0,
+      4101
+    ],
+    "elapsed": [
+      9660864,
+      9660864
+    ]
+  },
+  "attachments": {
+    "SampledProfile": {
+      "attached": 237,
+      "base": 237
+    },
+    "ReadyThread": {
+      "attached": 161,
+      "base": 161
+    },
+    "CSwitch": {
+      "attached": 240,
+      "base": 240
+    }
+  },
+  "crc": {
+    "count": 0,
+    "witness": null,
+    "ntdll_sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+    "optimized_crc_leaf_count": 161,
+    "optimized_crc_witness": {
+      "q": 973512589776,
+      "caller": "crc32_z",
+      "rva": 973997,
+      "guid": "44294cbd-55e8-cd67-b3d5-6b689f03152d",
+      "age": 1,
+      "name": "crc32_sse42_simd_"
+    }
+  }
+}
