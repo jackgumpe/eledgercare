@@ -1,0 +1,331 @@
+{
+  "events_lost": 0,
+  "qpc_hz": 10000000,
+  "waits": [
+    {
+      "out_ns": 53800390237500,
+      "end_wait_ns": 53800425560300,
+      "next_in_ns": 53800425569100,
+      "duration_ns": 35322800,
+      "events": [
+        {
+          "kind": "out",
+          "index": 226188,
+          "mode": "109",
+          "state": "Wait",
+          "cpu": 11,
+          "reason": "UserRequest",
+          "ns": 53800390237500,
+          "frame_count": 37,
+          "modules": {
+            "unresolved": 13,
+            "ntdll": 2,
+            "kernelbase": 2,
+            "python312": 18,
+            "python": 1,
+            "kernel32": 1
+          },
+          "verified": [
+            {
+              "depth": 13,
+              "module": "ntdll",
+              "symbol": "NtWaitForMultipleObjects",
+              "rva": 1470260,
+              "begin": 1470240,
+              "end": 1470264,
+              "module_sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+              "codeview_guid": "44294cbd-55e8-cd67-b3d5-6b689f03152d",
+              "age": 1
+            },
+            {
+              "depth": 14,
+              "module": "kernelbase",
+              "symbol": "WaitForMultipleObjectsEx",
+              "rva": 109395,
+              "begin": 109104,
+              "end": 109627,
+              "module_sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc",
+              "codeview_guid": "4957d45f-c8f7-39b9-5de0-abe1eae2bc1c",
+              "age": 1
+            },
+            {
+              "depth": 15,
+              "module": "kernelbase",
+              "symbol": "WaitForMultipleObjects",
+              "rva": 109089,
+              "begin": 109072,
+              "end": 109095,
+              "module_sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc",
+              "codeview_guid": "4957d45f-c8f7-39b9-5de0-abe1eae2bc1c",
+              "age": 1
+            },
+            {
+              "depth": 20,
+              "module": "python312",
+              "symbol": "PyObject_Vectorcall",
+              "rva": 530885,
+              "begin": 530832,
+              "end": 530890,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 21,
+              "module": "python312",
+              "symbol": "_PyEval_EvalFrameDefault",
+              "rva": 536229,
+              "begin": 534032,
+              "end": 563900,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 23,
+              "module": "python312",
+              "symbol": "PyEval_EvalCode",
+              "rva": 224102,
+              "begin": 223920,
+              "end": 224158,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 27,
+              "module": "python312",
+              "symbol": "_PyRun_SimpleFileObject",
+              "rva": 828466,
+              "begin": 828172,
+              "end": 828630,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 28,
+              "module": "python312",
+              "symbol": "_PyRun_AnyFileObject",
+              "rva": 838937,
+              "begin": 838860,
+              "end": 838968,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 32,
+              "module": "python312",
+              "symbol": "Py_RunMain",
+              "rva": 165632,
+              "begin": 165608,
+              "end": 165679,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 33,
+              "module": "python312",
+              "symbol": "Py_Main",
+              "rva": 165603,
+              "begin": 165560,
+              "end": 165608,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 35,
+              "module": "kernel32",
+              "symbol": "BaseThreadInitThunk",
+              "rva": 187815,
+              "begin": 187792,
+              "end": 187869,
+              "module_sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+              "codeview_guid": "e7d59a84-80ce-c3b1-5c62-a36ad505637e",
+              "age": 1
+            },
+            {
+              "depth": 36,
+              "module": "ntdll",
+              "symbol": "RtlUserThreadStart",
+              "rva": 826460,
+              "begin": 826416,
+              "end": 826508,
+              "module_sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+              "codeview_guid": "44294cbd-55e8-cd67-b3d5-6b689f03152d",
+              "age": 1
+            }
+          ]
+        },
+        {
+          "target_pid": 20040,
+          "adjust": "Unwait",
+          "waker_class": "other process",
+          "kind": "ready",
+          "index": 228687,
+          "flags": "ReadiedFromDPC",
+          "same_tid": false,
+          "ns": 53800425560300,
+          "frame_count": 0,
+          "modules": {},
+          "verified": []
+        },
+        {
+          "kind": "in",
+          "index": 228688,
+          "mode": null,
+          "state": null,
+          "cpu": 10,
+          "reason": null,
+          "ns": 53800425569100,
+          "frame_count": 37,
+          "modules": {
+            "unresolved": 13,
+            "ntdll": 2,
+            "kernelbase": 2,
+            "python312": 18,
+            "python": 1,
+            "kernel32": 1
+          },
+          "verified": [
+            {
+              "depth": 13,
+              "module": "ntdll",
+              "symbol": "NtWaitForMultipleObjects",
+              "rva": 1470260,
+              "begin": 1470240,
+              "end": 1470264,
+              "module_sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+              "codeview_guid": "44294cbd-55e8-cd67-b3d5-6b689f03152d",
+              "age": 1
+            },
+            {
+              "depth": 14,
+              "module": "kernelbase",
+              "symbol": "WaitForMultipleObjectsEx",
+              "rva": 109395,
+              "begin": 109104,
+              "end": 109627,
+              "module_sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc",
+              "codeview_guid": "4957d45f-c8f7-39b9-5de0-abe1eae2bc1c",
+              "age": 1
+            },
+            {
+              "depth": 15,
+              "module": "kernelbase",
+              "symbol": "WaitForMultipleObjects",
+              "rva": 109089,
+              "begin": 109072,
+              "end": 109095,
+              "module_sha256": "9eb6768c3020992f8f616f7edfead6254dd6d4c6042d1468d790ec3004cb4bbc",
+              "codeview_guid": "4957d45f-c8f7-39b9-5de0-abe1eae2bc1c",
+              "age": 1
+            },
+            {
+              "depth": 20,
+              "module": "python312",
+              "symbol": "PyObject_Vectorcall",
+              "rva": 530885,
+              "begin": 530832,
+              "end": 530890,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 21,
+              "module": "python312",
+              "symbol": "_PyEval_EvalFrameDefault",
+              "rva": 536229,
+              "begin": 534032,
+              "end": 563900,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 23,
+              "module": "python312",
+              "symbol": "PyEval_EvalCode",
+              "rva": 224102,
+              "begin": 223920,
+              "end": 224158,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 27,
+              "module": "python312",
+              "symbol": "_PyRun_SimpleFileObject",
+              "rva": 828466,
+              "begin": 828172,
+              "end": 828630,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 28,
+              "module": "python312",
+              "symbol": "_PyRun_AnyFileObject",
+              "rva": 838937,
+              "begin": 838860,
+              "end": 838968,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 32,
+              "module": "python312",
+              "symbol": "Py_RunMain",
+              "rva": 165632,
+              "begin": 165608,
+              "end": 165679,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 33,
+              "module": "python312",
+              "symbol": "Py_Main",
+              "rva": 165603,
+              "begin": 165560,
+              "end": 165608,
+              "module_sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120",
+              "codeview_guid": "bce8a026-179b-4df7-8f3a-5eb76c30a449",
+              "age": 1
+            },
+            {
+              "depth": 35,
+              "module": "kernel32",
+              "symbol": "BaseThreadInitThunk",
+              "rva": 187815,
+              "begin": 187792,
+              "end": 187869,
+              "module_sha256": "970e5e15eed7d53c8b88e06ddc71884c31804f1cb5286abf01fbce39b7f0e29f",
+              "codeview_guid": "e7d59a84-80ce-c3b1-5c62-a36ad505637e",
+              "age": 1
+            },
+            {
+              "depth": 36,
+              "module": "ntdll",
+              "symbol": "RtlUserThreadStart",
+              "rva": 826460,
+              "begin": 826416,
+              "end": 826508,
+              "module_sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+              "codeview_guid": "44294cbd-55e8-cd67-b3d5-6b689f03152d",
+              "age": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
