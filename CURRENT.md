@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0058 active | One stock page, conditional on timeline qualification
+## WP-0058 closed | Single-page Windows launch timeline
 
-The chair owns the ordinary worker and control. Gemini independently checks source and saved evidence. The one permitted page requires usable correlated GPU activity and actual worker symbols.
+One stock page matched all 363 IDs, text, page and native stop. For two sampled decode positions the primary calibration found 991 late host entries. The independently checked scalar-read bounds resolve 6,846 late, 91 already issued and 36 ambiguous, with at least 592.897801 ms before any future traced issue. Physical submission and ordinary speed benefit remain unresolved. Three device claims returned. [Disposition](docs/agent-reports/eld-coordinator/WP-0058/002_2026-12-08_verification_eld-coordinator.md) · [Independent replay](docs/agent-reports/eld-math-reviewer/WP-0058/001_2026-12-08_review_eld-math-reviewer.md) · [Receipt](docs/coordination/WP-0058/receipt.json).
 
 ## WP-0057 closed — known-thread WPR and source-only rotary review
 
