@@ -87,10 +87,13 @@ def page(args):
         def _start_window(self, d):
             begin(out)
             super()._start_window(d)
-            marker(self.torch, marks, "begin")
+            for i in range(4):
+                marker(self.torch, marks, f"begin{i}")
 
         def _stop_window(self, reason):
-            marker(self.torch, marks, "end")
+            self.torch.cuda.synchronize()  # Observation barrier, after the two sampled forwards.
+            for i in range(4):
+                marker(self.torch, marks, f"end{i}")
             super()._stop_window(reason)
             record(out / "markers.json", marks)
             record(out / "window-ended.json", {"qpc_ns": clock()})
