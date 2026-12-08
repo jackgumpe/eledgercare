@@ -82,7 +82,7 @@ try{
    if($links.ContainsKey($key)){$k2=$links[$key];$rAt[$k2]=1+$rAt[$k2]}
   }
   $raw.Kernel.add_StackWalkStack($cb);$raw.Kernel.add_StackWalkStackKeyKernel($cb);$raw.Kernel.add_StackWalkStackKeyUser($cb)
-  [void]$raw.Process()
+  [void]$raw.GetType().GetMethod("Process",[type[]]@()).Invoke($raw,@())
  }finally{$raw.Dispose()}
  $coverage=@($used.Keys|Sort-Object|ForEach-Object {@([int]$_,[long]$cores[$_][0],[long]$cores[$_][1]) -join ','})
  @{freq=$freq;raw_headers=$headers;raw_stack_counts=$rCounts;raw_stack_matches=$rAt;core_coverage=$coverage;system_events=$baseCounts;worker_image_events=$modulesSeen;step_ms=$l.SampleProfileInterval.TotalMilliseconds;lost=$l.EventsLost;life=$life;markers=$marks;events=$events;attachments=$hist;ntdll_samples=$crcSamples}|ConvertTo-Json -Depth 8 -Compress|Set-Content -Encoding utf8 -LiteralPath (Join-Path $Dir 'filtered.json')
