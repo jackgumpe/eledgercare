@@ -1,0 +1,5 @@
+# Additional checks on the saved evidence
+
+The original source and returns at b7be1f38 stay frozen. On each of the same three long waits and the single already archived 35 ms sleep control, try the ETLX system process image map for otherwise unresolved kernel program counters on the target's own stack. Record a module or symbol only with matching address and build evidence. DPC flags classify the ready event; the header process alone cannot identify the waker. No foreign-thread stacks or raw addresses enter the public report.
+
+For each long wait, identify complete and possible recorded operator intervals, intersect the wait with full/terminal target windows, and test both hulls for possibly overlapping recorded stream activity. An empty activity intersection applies only to the observed stream. Stratify joint residence by routed/shared/dense invocation and forward, with decoder-layer call ordinals. Compare robust same-name and individual-occurrence time. These checks qualify interpretation of the existing archive.

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Dir, [Parameter(Mandatory)][string]$Request, [Parameter(Mandatory)][string]$Out)
+param([Parameter(Mandatory)][string]$Dir, [Parameter(Mandatory)][string]$Request, [Parameter(Mandatory)][string]$Out, [switch]$IncludeKernelModules)
 $ErrorActionPreference='Stop'
 $lib="$env:ProgramFiles\Microsoft Visual Studio\18\Community\Common7\IDE\PrivateAssemblies"
 $vs="$env:ProgramFiles\Microsoft Visual Studio\18\Community"
@@ -14,6 +14,10 @@ function Frames($f,$proc,$ms) {
  while($null -ne $f -and $chain.Count -lt 180){
   $c=$f.CodeAddress
   $m=$proc.LoadedModules.GetModuleContainingAddress($c.Address,$ms)
+  if($IncludeKernelModules -and $null -eq $m -and [uint64]$c.Address -gt [uint64]::MaxValue/2){
+   $system=$log.Processes.GetProcess(4,$ms)
+   if($null -ne $system){$m=$system.LoadedModules.GetModuleContainingAddress($c.Address,$ms)}
+  }
   if($null -eq $m){$chain.Add(@('unknown',0))}else{
    $mf=$m.ModuleFile
    $key=[string]$mf.ModuleFileIndex
