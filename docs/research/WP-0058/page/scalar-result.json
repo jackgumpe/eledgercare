@@ -1,0 +1,38 @@
+{
+  "calibrants": 2,
+  "per_read_upper_ns": [
+    344335,
+    5256
+  ],
+  "clock_offset_ns": [
+    -10646,
+    5256
+  ],
+  "successor_counts_and_full_ns": {
+    "late": [
+      6846,
+      810191256
+    ],
+    "issued": [
+      91,
+      161853
+    ],
+    "ambiguous": [
+      36,
+      1266263
+    ]
+  },
+  "minimum_before_any_future_issue_ns": 592897801,
+  "note": "Secondary source-conditioned result on the frozen trace. It retains the primary device-wide barrier counts. The tighter of the two scalar witnesses occurs at the second read; carrying its offset across this 829 ms trace assumes stable relative clock rates.",
+  "source": {
+    "wheel_commit": "cf30153c4c131c8164ee7798e5022d810682e2cb",
+    "wheel_version_file_sha256": "0dd11eb0cc53be4400fde950473d5322e4150ee8dc4b0e75988ee7d536407a30",
+    "scalar_source_url": "https://github.com/pytorch/pytorch/blob/cf30153c4c131c8164ee7798e5022d810682e2cb/aten/src/ATen/native/cuda/CUDAScalar.cu",
+    "scalar_source_sha256": "fbe158090e0f1312a88d6283b2669894378dc4eb7915340e30bc518b07b6bb5c",
+    "header_url": "https://github.com/pytorch/pytorch/blob/cf30153c4c131c8164ee7798e5022d810682e2cb/c10/cuda/CUDAFunctions.h",
+    "remote_header_sha256": "574a03a19014c7335044410195877739dfb63c1914722f696591997c261832ef",
+    "installed_header_full_sha256": "c9515d4b41ff807481327e4ac8cfc75bab2be2dc3aa5a40d3e79404a47dffdbf",
+    "comparison": "memcpy_and_sync implementation matches. Installed header has an additional stable-API wrapper.",
+    "observed": "Concrete 8-byte pinned CUDA-to-host transfer inside real aten::_local_scalar_dense, its matching cudaMemcpyAsync and unique subsequent same-external-ID cudaStreamSynchronize inside aten::item; source passes identical stream to both calls and reads copied scalar after return."
+  }
+}
