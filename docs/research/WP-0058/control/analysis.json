@@ -1,0 +1,208 @@
+{
+  "activity": 33,
+  "categories": {
+    "gpu_memset": 12,
+    "kernel": 21
+  },
+  "streams": [
+    7
+  ],
+  "matched": 33,
+  "worker_issued": 33,
+  "nonzero_queued": 0,
+  "nonzero_submitted": 0,
+  "api_sync": {
+    "cudaDeviceSynchronize": 11
+  },
+  "host_qpc_offset_ns": [
+    -5798902035609412,
+    -5798902035596012
+  ],
+  "host_device_offset_ns": [
+    -28978,
+    3234
+  ],
+  "host_qpc_brackets_ns": {
+    "begin": [
+      -5798902036884212,
+      -5798902035586312
+    ],
+    "end": [
+      -5798902035609412,
+      -5798902035596012
+    ]
+  },
+  "activities_span_ns": 2681574395,
+  "busy_union_ns": 194896064,
+  "gaps": 32,
+  "total_gap_ns": 2486678331,
+  "nominal": {
+    "by_successor": {
+      "late": [
+        10,
+        2486636953
+      ],
+      "issued": [
+        22,
+        41378
+      ]
+    },
+    "rotary_successor": {},
+    "partition_ns": {
+      "pre": 2459915939,
+      "in": 8556083,
+      "post": 18206309,
+      "pre_lower": 2459883599,
+      "pre_upper": 2460205219
+    },
+    "empty_observed_queue": {
+      "gaps_with_no_future_traced_issue_at_boundary": 10,
+      "full_duration_of_these_gaps_ns": 2486636953,
+      "definitely_before_any_future_issue_ns": 2459883599
+    },
+    "control_scope": {
+      "staged/late": 1,
+      "staged/issued": 22,
+      "intentional/late": 1
+    }
+  },
+  "sensitivity": {
+    "5": {
+      "late": [
+        10,
+        2486636953
+      ],
+      "issued": [
+        22,
+        41378
+      ]
+    },
+    "25": {
+      "late": [
+        9,
+        2486581401
+      ],
+      "issued": [
+        22,
+        41378
+      ],
+      "ambiguous": [
+        1,
+        55552
+      ]
+    },
+    "100": {
+      "late": [
+        3,
+        2486182428
+      ],
+      "issued": [
+        22,
+        41378
+      ],
+      "ambiguous": [
+        7,
+        454525
+      ]
+    }
+  },
+  "rotary": {
+    "ranges": 0,
+    "host_scope_union_ns": 0,
+    "activities": 0,
+    "device_union_ns": 0,
+    "host_issue_union_ns": 0
+  },
+  "wpr_inside_activity_span": {
+    "samples": 2587,
+    "leaf": [
+      [
+        "nvobjectloader64![unresolved]",
+        2012
+      ],
+      [
+        "nvcuda64![unresolved]",
+        305
+      ],
+      [
+        "unknown![unresolved]",
+        267
+      ],
+      [
+        "ntdll!RtlAllocateHeap",
+        1
+      ],
+      [
+        "ntdll!NtFreeVirtualMemory",
+        1
+      ],
+      [
+        "ntdll![unresolved]",
+        1
+      ]
+    ],
+    "stack_contains": [
+      [
+        "python312!_PyRun_AnyFileObject",
+        2587
+      ],
+      [
+        "python312!PyObject_Vectorcall",
+        2587
+      ],
+      [
+        "python312!_PyEval_EvalFrameDefault",
+        2587
+      ],
+      [
+        "python312!_PyRun_SimpleFileObject",
+        2587
+      ],
+      [
+        "ntdll!RtlUserThreadStart",
+        2587
+      ],
+      [
+        "python312!Py_Main",
+        2587
+      ],
+      [
+        "kernel32!BaseThreadInitThunk",
+        2587
+      ],
+      [
+        "python312!Py_RunMain",
+        2587
+      ],
+      [
+        "python312!PyEval_EvalCode",
+        2587
+      ],
+      [
+        "nvcuda64!cuLibraryLoadData",
+        2368
+      ],
+      [
+        "nvcuda64!cuCtxSynchronize_v2",
+        209
+      ],
+      [
+        "ntdll!NtFreeVirtualMemory",
+        58
+      ],
+      [
+        "ntdll!RtlFreeHeap",
+        57
+      ],
+      [
+        "ntdll!RtlAllocateHeap",
+        11
+      ],
+      [
+        "nvcuda64!cuLaunchKernel",
+        6
+      ]
+    ]
+  },
+  "lost": 0
+}
