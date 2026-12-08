@@ -1,0 +1,2209 @@
+{
+  "waits": [
+    {
+      "out_ns": 54501055177100,
+      "end_ns": 54501072025000,
+      "covered_operator_ids": [
+        5558,
+        5562,
+        5565
+      ],
+      "feasible_operator_ids": [
+        5558,
+        5562,
+        5565
+      ],
+      "full_op_sites": [
+        {
+          "id": 5558,
+          "name": "aten::linear",
+          "ev": 5557,
+          "candidates": [
+            [
+              41,
+              5558,
+              "gate projection"
+            ]
+          ]
+        },
+        {
+          "id": 5562,
+          "name": "aten::matmul",
+          "ev": 5561,
+          "candidates": [
+            [
+              41,
+              5558,
+              "gate projection"
+            ]
+          ]
+        },
+        {
+          "id": 5565,
+          "name": "aten::mm",
+          "ev": 5564,
+          "candidates": [
+            [
+              41,
+              5558,
+              "gate projection"
+            ]
+          ]
+        }
+      ],
+      "device_possible_corrs": {
+        "primary": [],
+        "scalar": []
+      },
+      "intersections": [
+        {
+          "calibration": "primary",
+          "target": "wp55/mlp",
+          "ns": {
+            "0": 16847900,
+            "250": 120312
+          }
+        },
+        {
+          "calibration": "scalar",
+          "target": "wp55/mlp",
+          "ns": {
+            "0": 16847900,
+            "250": 120312
+          }
+        }
+      ]
+    },
+    {
+      "out_ns": 54501423699100,
+      "end_ns": 54501444041700,
+      "covered_operator_ids": [
+        17055,
+        17056
+      ],
+      "feasible_operator_ids": [
+        17055,
+        17056
+      ],
+      "full_op_sites": [
+        {
+          "id": 17055,
+          "name": "aten::linear",
+          "ev": 17054,
+          "candidates": [
+            [
+              131,
+              17055,
+              "up projection"
+            ]
+          ]
+        },
+        {
+          "id": 17056,
+          "name": "aten::t",
+          "ev": 17055,
+          "candidates": [
+            [
+              131,
+              17055,
+              "up projection"
+            ]
+          ]
+        }
+      ],
+      "device_possible_corrs": {
+        "primary": [],
+        "scalar": []
+      },
+      "intersections": [
+        {
+          "calibration": "primary",
+          "target": "wp55/mlp",
+          "ns": {
+            "0": 20342600
+          }
+        },
+        {
+          "calibration": "scalar",
+          "target": "wp55/mlp",
+          "ns": {
+            "0": 20342600
+          }
+        }
+      ]
+    },
+    {
+      "out_ns": 54501536822300,
+      "end_ns": 54501572069400,
+      "covered_operator_ids": [],
+      "feasible_operator_ids": [],
+      "full_op_sites": [],
+      "device_possible_corrs": {
+        "primary": [
+          81857
+        ],
+        "scalar": []
+      },
+      "intersections": [
+        {
+          "calibration": "primary",
+          "target": "wp55/router_qk",
+          "ns": {
+            "0": 35244425
+          }
+        },
+        {
+          "calibration": "scalar",
+          "target": "wp55/router_qk",
+          "ns": {
+            "0": 35247100
+          }
+        }
+      ]
+    }
+  ],
+  "invocation_context": [
+    {
+      "scope": 0,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 0
+    },
+    {
+      "scope": 1,
+      "subtype": "dense",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 0
+    },
+    {
+      "scope": 2,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 3,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 4,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 5,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 6,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 7,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 8,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 9,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 10,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 11,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 12,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 13,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 14,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 15,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 16,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 17,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 18,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 19,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 20,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 21,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 22,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 23,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 24,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 25,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 26,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 27,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 28,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 29,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 30,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 31,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 32,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 33,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 34,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 35,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 36,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 37,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 38,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 39,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 40,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 41,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 42,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 43,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 44,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 45,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 46,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 47,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 48,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 49,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 50,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 51,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 52,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 53,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 54,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 55,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 56,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 57,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 58,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 59,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 60,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 61,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 62,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 63,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 64,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 65,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 66,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 67,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 68,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 69,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 70,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 71,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 72,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 73,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 74,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 75,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 76,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 77,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 78,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 79,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 80,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 81,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 82,
+      "subtype": "router",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 83,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 84,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 85,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 86,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 87,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 88,
+      "subtype": "routed expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 89,
+      "subtype": "shared expert",
+      "forward": 201,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 90,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 0
+    },
+    {
+      "scope": 91,
+      "subtype": "dense",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 0
+    },
+    {
+      "scope": 92,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 93,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 94,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 95,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 96,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 97,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 98,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 99,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 1
+    },
+    {
+      "scope": 100,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 101,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 102,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 103,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 104,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 105,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 106,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 107,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 2
+    },
+    {
+      "scope": 108,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 109,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 110,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 111,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 112,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 113,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 114,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 115,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 3
+    },
+    {
+      "scope": 116,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 117,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 118,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 119,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 120,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 121,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 122,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 123,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 4
+    },
+    {
+      "scope": 124,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 125,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 126,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 127,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 128,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 129,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 130,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 131,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 5
+    },
+    {
+      "scope": 132,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 133,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 134,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 135,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 136,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 137,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 138,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 139,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 6
+    },
+    {
+      "scope": 140,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 141,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 142,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 143,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 144,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 145,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 146,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 147,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 7
+    },
+    {
+      "scope": 148,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 149,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 150,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 151,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 152,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 153,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 154,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 155,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 8
+    },
+    {
+      "scope": 156,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 157,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 158,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 159,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 160,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 161,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 162,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 163,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 9
+    },
+    {
+      "scope": 164,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 165,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 166,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 167,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 168,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 169,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 170,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 171,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 10
+    },
+    {
+      "scope": 172,
+      "subtype": "router",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 173,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 174,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 175,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 176,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 177,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 178,
+      "subtype": "routed expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    },
+    {
+      "scope": 179,
+      "subtype": "shared expert",
+      "forward": 202,
+      "decoder_layer_call_ordinal": 11
+    }
+  ],
+  "strata": [
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 0,
+      "scheduled_rows": 5,
+      "nonempty": 2,
+      "J_ns": 260188,
+      "W_ns": 794931,
+      "oplabel_resolved_ns": 99488,
+      "opid_resolved_ns": 99488,
+      "site_resolved_ns": 172488,
+      "root_resolved_ns": 172488
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 25,
+      "scheduled_rows": 5,
+      "nonempty": 2,
+      "J_ns": 41200,
+      "W_ns": 41200,
+      "oplabel_resolved_ns": 41200,
+      "opid_resolved_ns": 41200,
+      "site_resolved_ns": 41200,
+      "root_resolved_ns": 41200
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 100,
+      "scheduled_rows": 5,
+      "nonempty": 2,
+      "J_ns": 191200,
+      "W_ns": 191200,
+      "oplabel_resolved_ns": 93976,
+      "opid_resolved_ns": 93976,
+      "site_resolved_ns": 166976,
+      "root_resolved_ns": 166976
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 250,
+      "scheduled_rows": 5,
+      "nonempty": 2,
+      "J_ns": 260188,
+      "W_ns": 414808,
+      "oplabel_resolved_ns": 99488,
+      "opid_resolved_ns": 99488,
+      "site_resolved_ns": 172488,
+      "root_resolved_ns": 172488
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 0,
+      "scheduled_rows": 330,
+      "nonempty": 93,
+      "J_ns": 5871820,
+      "W_ns": 8583310,
+      "oplabel_resolved_ns": 3154183,
+      "opid_resolved_ns": 3154183,
+      "site_resolved_ns": 4284497,
+      "root_resolved_ns": 4284497
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 25,
+      "scheduled_rows": 330,
+      "nonempty": 93,
+      "J_ns": 1774970,
+      "W_ns": 1774970,
+      "oplabel_resolved_ns": 1628894,
+      "opid_resolved_ns": 1628894,
+      "site_resolved_ns": 1755346,
+      "root_resolved_ns": 1755346
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 100,
+      "scheduled_rows": 330,
+      "nonempty": 93,
+      "J_ns": 4460310,
+      "W_ns": 4740268,
+      "oplabel_resolved_ns": 2530450,
+      "opid_resolved_ns": 2530450,
+      "site_resolved_ns": 3570579,
+      "root_resolved_ns": 3570579
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 250,
+      "scheduled_rows": 330,
+      "nonempty": 93,
+      "J_ns": 5712434,
+      "W_ns": 7009558,
+      "oplabel_resolved_ns": 3015218,
+      "opid_resolved_ns": 3015218,
+      "site_resolved_ns": 4142911,
+      "root_resolved_ns": 4142911
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 0,
+      "scheduled_rows": 55,
+      "nonempty": 20,
+      "J_ns": 1802436,
+      "W_ns": 19004412,
+      "oplabel_resolved_ns": 810735,
+      "opid_resolved_ns": 810735,
+      "site_resolved_ns": 1120848,
+      "root_resolved_ns": 1120848
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 25,
+      "scheduled_rows": 55,
+      "nonempty": 20,
+      "J_ns": 359301,
+      "W_ns": 359301,
+      "oplabel_resolved_ns": 357953,
+      "opid_resolved_ns": 357953,
+      "site_resolved_ns": 358989,
+      "root_resolved_ns": 358989
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 100,
+      "scheduled_rows": 55,
+      "nonempty": 20,
+      "J_ns": 1191858,
+      "W_ns": 1194877,
+      "oplabel_resolved_ns": 706452,
+      "opid_resolved_ns": 706452,
+      "site_resolved_ns": 999532,
+      "root_resolved_ns": 999532
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 250,
+      "scheduled_rows": 55,
+      "nonempty": 20,
+      "J_ns": 1566731,
+      "W_ns": 2002279,
+      "oplabel_resolved_ns": 791116,
+      "opid_resolved_ns": 791116,
+      "site_resolved_ns": 1101229,
+      "root_resolved_ns": 1101229
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 0,
+      "scheduled_rows": 5,
+      "nonempty": 1,
+      "J_ns": 62103,
+      "W_ns": 62103,
+      "oplabel_resolved_ns": 27788,
+      "opid_resolved_ns": 27788,
+      "site_resolved_ns": 57088,
+      "root_resolved_ns": 57088
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 25,
+      "scheduled_rows": 5,
+      "nonempty": 1,
+      "J_ns": 20600,
+      "W_ns": 20600,
+      "oplabel_resolved_ns": 20600,
+      "opid_resolved_ns": 20600,
+      "site_resolved_ns": 20600,
+      "root_resolved_ns": 20600
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 100,
+      "scheduled_rows": 5,
+      "nonempty": 1,
+      "J_ns": 62103,
+      "W_ns": 62103,
+      "oplabel_resolved_ns": 27788,
+      "opid_resolved_ns": 27788,
+      "site_resolved_ns": 57088,
+      "root_resolved_ns": 57088
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 250,
+      "scheduled_rows": 5,
+      "nonempty": 1,
+      "J_ns": 62103,
+      "W_ns": 62103,
+      "oplabel_resolved_ns": 27788,
+      "opid_resolved_ns": 27788,
+      "site_resolved_ns": 57088,
+      "root_resolved_ns": 57088
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 0,
+      "scheduled_rows": 330,
+      "nonempty": 77,
+      "J_ns": 3623859,
+      "W_ns": 4499318,
+      "oplabel_resolved_ns": 2248021,
+      "opid_resolved_ns": 2248021,
+      "site_resolved_ns": 3069261,
+      "root_resolved_ns": 3069261
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 25,
+      "scheduled_rows": 330,
+      "nonempty": 77,
+      "J_ns": 1497180,
+      "W_ns": 1497180,
+      "oplabel_resolved_ns": 1351686,
+      "opid_resolved_ns": 1351686,
+      "site_resolved_ns": 1497180,
+      "root_resolved_ns": 1497180
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 100,
+      "scheduled_rows": 330,
+      "nonempty": 77,
+      "J_ns": 3285410,
+      "W_ns": 3634551,
+      "oplabel_resolved_ns": 1958499,
+      "opid_resolved_ns": 1958499,
+      "site_resolved_ns": 2772151,
+      "root_resolved_ns": 2772151
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 250,
+      "scheduled_rows": 330,
+      "nonempty": 77,
+      "J_ns": 3557018,
+      "W_ns": 4402189,
+      "oplabel_resolved_ns": 2181180,
+      "opid_resolved_ns": 2181180,
+      "site_resolved_ns": 3002420,
+      "root_resolved_ns": 3002420
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 0,
+      "scheduled_rows": 55,
+      "nonempty": 18,
+      "J_ns": 1599935,
+      "W_ns": 22088513,
+      "oplabel_resolved_ns": 1037113,
+      "opid_resolved_ns": 1037113,
+      "site_resolved_ns": 1389400,
+      "root_resolved_ns": 1389400
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 25,
+      "scheduled_rows": 55,
+      "nonempty": 18,
+      "J_ns": 346380,
+      "W_ns": 346380,
+      "oplabel_resolved_ns": 344744,
+      "opid_resolved_ns": 344744,
+      "site_resolved_ns": 346380,
+      "root_resolved_ns": 346380
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 100,
+      "scheduled_rows": 55,
+      "nonempty": 18,
+      "J_ns": 1073968,
+      "W_ns": 1124764,
+      "oplabel_resolved_ns": 576634,
+      "opid_resolved_ns": 576634,
+      "site_resolved_ns": 882875,
+      "root_resolved_ns": 882875
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 250,
+      "scheduled_rows": 55,
+      "nonempty": 18,
+      "J_ns": 1386710,
+      "W_ns": 1511600,
+      "oplabel_resolved_ns": 849934,
+      "opid_resolved_ns": 849934,
+      "site_resolved_ns": 1189221,
+      "root_resolved_ns": 1189221
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 0,
+      "scheduled_rows": 516,
+      "nonempty": 38,
+      "J_ns": 2834298,
+      "W_ns": 13225686,
+      "oplabel_resolved_ns": 1266252,
+      "opid_resolved_ns": 1217952,
+      "site_resolved_ns": 1644014,
+      "root_resolved_ns": 1644014
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 25,
+      "scheduled_rows": 516,
+      "nonempty": 38,
+      "J_ns": 692464,
+      "W_ns": 692464,
+      "oplabel_resolved_ns": 528126,
+      "opid_resolved_ns": 484226,
+      "site_resolved_ns": 661908,
+      "root_resolved_ns": 661908
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 100,
+      "scheduled_rows": 516,
+      "nonempty": 38,
+      "J_ns": 1669335,
+      "W_ns": 1790113,
+      "oplabel_resolved_ns": 841611,
+      "opid_resolved_ns": 797711,
+      "site_resolved_ns": 1206473,
+      "root_resolved_ns": 1206473
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 250,
+      "scheduled_rows": 516,
+      "nonempty": 38,
+      "J_ns": 2282297,
+      "W_ns": 2834975,
+      "oplabel_resolved_ns": 1027235,
+      "opid_resolved_ns": 978935,
+      "site_resolved_ns": 1392097,
+      "root_resolved_ns": 1392097
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 0,
+      "scheduled_rows": 516,
+      "nonempty": 42,
+      "J_ns": 2811975,
+      "W_ns": 38129179,
+      "oplabel_resolved_ns": 1687165,
+      "opid_resolved_ns": 1641665,
+      "site_resolved_ns": 1998290,
+      "root_resolved_ns": 1998290
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 25,
+      "scheduled_rows": 516,
+      "nonempty": 42,
+      "J_ns": 739346,
+      "W_ns": 739346,
+      "oplabel_resolved_ns": 562038,
+      "opid_resolved_ns": 516538,
+      "site_resolved_ns": 710448,
+      "root_resolved_ns": 710448
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 100,
+      "scheduled_rows": 516,
+      "nonempty": 42,
+      "J_ns": 1825345,
+      "W_ns": 1853683,
+      "oplabel_resolved_ns": 1046796,
+      "opid_resolved_ns": 1001296,
+      "site_resolved_ns": 1342321,
+      "root_resolved_ns": 1342321
+    },
+    {
+      "calibration": "primary",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 250,
+      "scheduled_rows": 516,
+      "nonempty": 42,
+      "J_ns": 2687666,
+      "W_ns": 2748545,
+      "oplabel_resolved_ns": 1578944,
+      "opid_resolved_ns": 1533444,
+      "site_resolved_ns": 1890069,
+      "root_resolved_ns": 1890069
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 0,
+      "scheduled_rows": 5,
+      "nonempty": 5,
+      "J_ns": 449322,
+      "W_ns": 1198123,
+      "oplabel_resolved_ns": 192832,
+      "opid_resolved_ns": 192832,
+      "site_resolved_ns": 300110,
+      "root_resolved_ns": 300110
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 25,
+      "scheduled_rows": 5,
+      "nonempty": 5,
+      "J_ns": 103000,
+      "W_ns": 103000,
+      "oplabel_resolved_ns": 94576,
+      "opid_resolved_ns": 94576,
+      "site_resolved_ns": 94576,
+      "root_resolved_ns": 94576
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 100,
+      "scheduled_rows": 5,
+      "nonempty": 5,
+      "J_ns": 380334,
+      "W_ns": 396596,
+      "oplabel_resolved_ns": 187320,
+      "opid_resolved_ns": 187320,
+      "site_resolved_ns": 294598,
+      "root_resolved_ns": 294598
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "dense",
+      "horizon_us": 250,
+      "scheduled_rows": 5,
+      "nonempty": 5,
+      "J_ns": 449322,
+      "W_ns": 696596,
+      "oplabel_resolved_ns": 192832,
+      "opid_resolved_ns": 192832,
+      "site_resolved_ns": 300110,
+      "root_resolved_ns": 300110
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 0,
+      "scheduled_rows": 330,
+      "nonempty": 316,
+      "J_ns": 18348950,
+      "W_ns": 29848566,
+      "oplabel_resolved_ns": 6811246,
+      "opid_resolved_ns": 6811246,
+      "site_resolved_ns": 10292954,
+      "root_resolved_ns": 10292954
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 25,
+      "scheduled_rows": 330,
+      "nonempty": 316,
+      "J_ns": 6464670,
+      "W_ns": 6465370,
+      "oplabel_resolved_ns": 4606518,
+      "opid_resolved_ns": 4606518,
+      "site_resolved_ns": 5222510,
+      "root_resolved_ns": 5222510
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 100,
+      "scheduled_rows": 330,
+      "nonempty": 316,
+      "J_ns": 15003629,
+      "W_ns": 20945249,
+      "oplabel_resolved_ns": 6025002,
+      "opid_resolved_ns": 6025002,
+      "site_resolved_ns": 9289342,
+      "root_resolved_ns": 9289342
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "routed expert",
+      "horizon_us": 250,
+      "scheduled_rows": 330,
+      "nonempty": 316,
+      "J_ns": 17748502,
+      "W_ns": 27034424,
+      "oplabel_resolved_ns": 6560434,
+      "opid_resolved_ns": 6560434,
+      "site_resolved_ns": 10004594,
+      "root_resolved_ns": 10004594
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 0,
+      "scheduled_rows": 55,
+      "nonempty": 54,
+      "J_ns": 4136038,
+      "W_ns": 22954601,
+      "oplabel_resolved_ns": 1550896,
+      "opid_resolved_ns": 1550896,
+      "site_resolved_ns": 2523852,
+      "root_resolved_ns": 2523852
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 25,
+      "scheduled_rows": 55,
+      "nonempty": 54,
+      "J_ns": 1112158,
+      "W_ns": 1112158,
+      "oplabel_resolved_ns": 869280,
+      "opid_resolved_ns": 869280,
+      "site_resolved_ns": 935320,
+      "root_resolved_ns": 935320
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 100,
+      "scheduled_rows": 55,
+      "nonempty": 54,
+      "J_ns": 3227598,
+      "W_ns": 3883585,
+      "oplabel_resolved_ns": 1330496,
+      "opid_resolved_ns": 1330496,
+      "site_resolved_ns": 2251876,
+      "root_resolved_ns": 2251876
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 201,
+      "subtype": "shared expert",
+      "horizon_us": 250,
+      "scheduled_rows": 55,
+      "nonempty": 54,
+      "J_ns": 3757438,
+      "W_ns": 5490478,
+      "oplabel_resolved_ns": 1446484,
+      "opid_resolved_ns": 1446484,
+      "site_resolved_ns": 2408540,
+      "root_resolved_ns": 2408540
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 0,
+      "scheduled_rows": 5,
+      "nonempty": 4,
+      "J_ns": 241119,
+      "W_ns": 308559,
+      "oplabel_resolved_ns": 71252,
+      "opid_resolved_ns": 71252,
+      "site_resolved_ns": 144952,
+      "root_resolved_ns": 144952
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 25,
+      "scheduled_rows": 5,
+      "nonempty": 4,
+      "J_ns": 82400,
+      "W_ns": 82400,
+      "oplabel_resolved_ns": 64064,
+      "opid_resolved_ns": 64064,
+      "site_resolved_ns": 73488,
+      "root_resolved_ns": 73488
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 100,
+      "scheduled_rows": 5,
+      "nonempty": 4,
+      "J_ns": 228931,
+      "W_ns": 243158,
+      "oplabel_resolved_ns": 71252,
+      "opid_resolved_ns": 71252,
+      "site_resolved_ns": 144952,
+      "root_resolved_ns": 144952
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "dense",
+      "horizon_us": 250,
+      "scheduled_rows": 5,
+      "nonempty": 4,
+      "J_ns": 241119,
+      "W_ns": 308559,
+      "oplabel_resolved_ns": 71252,
+      "opid_resolved_ns": 71252,
+      "site_resolved_ns": 144952,
+      "root_resolved_ns": 144952
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 0,
+      "scheduled_rows": 330,
+      "nonempty": 321,
+      "J_ns": 15695797,
+      "W_ns": 24724375,
+      "oplabel_resolved_ns": 5883444,
+      "opid_resolved_ns": 5883444,
+      "site_resolved_ns": 9102326,
+      "root_resolved_ns": 9102326
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 25,
+      "scheduled_rows": 330,
+      "nonempty": 321,
+      "J_ns": 6587820,
+      "W_ns": 6590220,
+      "oplabel_resolved_ns": 4464234,
+      "opid_resolved_ns": 4464234,
+      "site_resolved_ns": 5198512,
+      "root_resolved_ns": 5198512
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 100,
+      "scheduled_rows": 330,
+      "nonempty": 321,
+      "J_ns": 13798636,
+      "W_ns": 19964679,
+      "oplabel_resolved_ns": 5367230,
+      "opid_resolved_ns": 5367230,
+      "site_resolved_ns": 8432384,
+      "root_resolved_ns": 8432384
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "routed expert",
+      "horizon_us": 250,
+      "scheduled_rows": 330,
+      "nonempty": 321,
+      "J_ns": 15382548,
+      "W_ns": 24290829,
+      "oplabel_resolved_ns": 5706490,
+      "opid_resolved_ns": 5706490,
+      "site_resolved_ns": 8901760,
+      "root_resolved_ns": 8901760
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 0,
+      "scheduled_rows": 55,
+      "nonempty": 55,
+      "J_ns": 3757368,
+      "W_ns": 25981576,
+      "oplabel_resolved_ns": 1745648,
+      "opid_resolved_ns": 1745648,
+      "site_resolved_ns": 2736928,
+      "root_resolved_ns": 2736928
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 25,
+      "scheduled_rows": 55,
+      "nonempty": 55,
+      "J_ns": 1133000,
+      "W_ns": 1133000,
+      "oplabel_resolved_ns": 842168,
+      "opid_resolved_ns": 842168,
+      "site_resolved_ns": 923056,
+      "root_resolved_ns": 923056
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 100,
+      "scheduled_rows": 55,
+      "nonempty": 55,
+      "J_ns": 3035480,
+      "W_ns": 3831584,
+      "oplabel_resolved_ns": 1195012,
+      "opid_resolved_ns": 1195012,
+      "site_resolved_ns": 2117140,
+      "root_resolved_ns": 2117140
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/mlp",
+      "forward": 202,
+      "subtype": "shared expert",
+      "horizon_us": 250,
+      "scheduled_rows": 55,
+      "nonempty": 55,
+      "J_ns": 3453368,
+      "W_ns": 5206867,
+      "oplabel_resolved_ns": 1500560,
+      "opid_resolved_ns": 1500560,
+      "site_resolved_ns": 2469640,
+      "root_resolved_ns": 2469640
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 0,
+      "scheduled_rows": 516,
+      "nonempty": 515,
+      "J_ns": 19588881,
+      "W_ns": 39097038,
+      "oplabel_resolved_ns": 5744652,
+      "opid_resolved_ns": 5570268,
+      "site_resolved_ns": 9323548,
+      "root_resolved_ns": 9323548
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 25,
+      "scheduled_rows": 516,
+      "nonempty": 515,
+      "J_ns": 10225797,
+      "W_ns": 10546597,
+      "oplabel_resolved_ns": 4311664,
+      "opid_resolved_ns": 4164264,
+      "site_resolved_ns": 6515100,
+      "root_resolved_ns": 6515100
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 100,
+      "scheduled_rows": 516,
+      "nonempty": 515,
+      "J_ns": 17866181,
+      "W_ns": 25744500,
+      "oplabel_resolved_ns": 5205144,
+      "opid_resolved_ns": 5046560,
+      "site_resolved_ns": 8744368,
+      "root_resolved_ns": 8744368
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 201,
+      "subtype": "router",
+      "horizon_us": 250,
+      "scheduled_rows": 516,
+      "nonempty": 515,
+      "J_ns": 18703181,
+      "W_ns": 28019179,
+      "oplabel_resolved_ns": 5435864,
+      "opid_resolved_ns": 5261480,
+      "site_resolved_ns": 8994348,
+      "root_resolved_ns": 8994348
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 0,
+      "scheduled_rows": 516,
+      "nonempty": 511,
+      "J_ns": 19389292,
+      "W_ns": 63609165,
+      "oplabel_resolved_ns": 6356061,
+      "opid_resolved_ns": 6192289,
+      "site_resolved_ns": 9867907,
+      "root_resolved_ns": 9867907
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 25,
+      "scheduled_rows": 516,
+      "nonempty": 511,
+      "J_ns": 10105740,
+      "W_ns": 10437340,
+      "oplabel_resolved_ns": 4359789,
+      "opid_resolved_ns": 4211989,
+      "site_resolved_ns": 6457135,
+      "root_resolved_ns": 6457135
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 100,
+      "scheduled_rows": 516,
+      "nonempty": 511,
+      "J_ns": 17683092,
+      "W_ns": 25336609,
+      "oplabel_resolved_ns": 5456997,
+      "opid_resolved_ns": 5293337,
+      "site_resolved_ns": 8874195,
+      "root_resolved_ns": 8874195
+    },
+    {
+      "calibration": "scalar",
+      "target": "wp55/router_qk",
+      "forward": 202,
+      "subtype": "router",
+      "horizon_us": 250,
+      "scheduled_rows": 516,
+      "nonempty": 511,
+      "J_ns": 18970992,
+      "W_ns": 27724126,
+      "oplabel_resolved_ns": 6111297,
+      "opid_resolved_ns": 5947525,
+      "site_resolved_ns": 9596419,
+      "root_resolved_ns": 9596419
+    }
+  ]
+}

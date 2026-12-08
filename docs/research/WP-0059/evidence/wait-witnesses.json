@@ -1,0 +1,169 @@
+{
+  "kernel_export_aliases": {
+    "KeWaitForMutexObject": [
+      "KeWaitForMutexObject",
+      "KeWaitForSingleObject"
+    ],
+    "IofCallDriver": [
+      "IofCallDriver"
+    ],
+    "RtlWalkFrameChain": [
+      "RtlWalkFrameChain"
+    ],
+    "IofCompleteRequest": [
+      "IofCompleteRequest"
+    ]
+  },
+  "waits": [
+    {
+      "out_ns": 54501055177100,
+      "end_ns": 54501072025000,
+      "previous": {
+        "id": 5563,
+        "ev": 5562,
+        "name": "aten::reshape",
+        "source_candidates": [
+          [
+            41,
+            5558,
+            "gate projection"
+          ]
+        ],
+        "distance_ns": [
+          175900,
+          180300
+        ]
+      },
+      "subsequent": {
+        "id": 5566,
+        "ev": 5565,
+        "name": "aten::_unsafe_view",
+        "source_candidates": [
+          [
+            41,
+            5558,
+            "gate projection"
+          ]
+        ],
+        "distance_ns": [
+          281400,
+          285800
+        ]
+      },
+      "first_user_frame": {
+        "depth": 36,
+        "module": "cublaslt64_13",
+        "module_sha256": "e1c26671801ecd435baf97c6e9cfe28196cf55005c2039356b48030b09ce5dd5",
+        "guid": "00000000-0000-0000-0000-000000000000",
+        "age": 0,
+        "pc_rva": 830693,
+        "local_unwind_candidate": [
+          830672,
+          830738
+        ],
+        "qualification": "unqualified local candidate; archive CodeView absent or different",
+        "exact_names": []
+      }
+    },
+    {
+      "out_ns": 54501423699100,
+      "end_ns": 54501444041700,
+      "previous": {
+        "id": 17057,
+        "ev": 17056,
+        "name": "aten::transpose",
+        "source_candidates": [
+          [
+            131,
+            17055,
+            "up projection"
+          ]
+        ],
+        "distance_ns": [
+          73800,
+          78200
+        ]
+      },
+      "subsequent": {
+        "id": 17059,
+        "ev": 17058,
+        "name": "aten::matmul",
+        "source_candidates": [
+          [
+            131,
+            17055,
+            "up projection"
+          ]
+        ],
+        "distance_ns": [
+          206200,
+          210600
+        ]
+      },
+      "first_user_frame": {
+        "depth": 36,
+        "module": "torch_cpu",
+        "module_sha256": "9a046ce316519c0d51c5a1a8e5e732aeb3716973edfdc9ffd29805b69b7ac36c",
+        "guid": "00000000-0000-0000-0000-000000000000",
+        "age": 0,
+        "pc_rva": 194371525,
+        "local_unwind_candidate": [
+          194371520,
+          194371600
+        ],
+        "qualification": "unqualified local candidate; archive CodeView absent or different",
+        "exact_names": []
+      }
+    },
+    {
+      "out_ns": 54501536822300,
+      "end_ns": 54501572069400,
+      "previous": {
+        "id": 20293,
+        "ev": 20292,
+        "name": "aten::mul",
+        "source_candidates": [
+          [
+            156,
+            20293,
+            "rotary application"
+          ]
+        ],
+        "distance_ns": [
+          83000,
+          87400
+        ]
+      },
+      "subsequent": {
+        "id": 20294,
+        "ev": 20293,
+        "name": "aten::slice",
+        "source_candidates": [
+          [
+            156,
+            20294,
+            "rotary application"
+          ]
+        ],
+        "distance_ns": [
+          171700,
+          176100
+        ]
+      },
+      "first_user_frame": {
+        "depth": 36,
+        "module": "torch_python",
+        "module_sha256": "ae22d1472c28e10fd067118f9b67132a4188b98298d79543d8bd61b83f62d32d",
+        "guid": "00000000-0000-0000-0000-000000000000",
+        "age": 0,
+        "pc_rva": 4819653,
+        "local_unwind_candidate": [
+          4819648,
+          4819673
+        ],
+        "qualification": "unqualified local candidate; archive CodeView absent or different",
+        "exact_names": []
+      }
+    }
+  ]
+}
