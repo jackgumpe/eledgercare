@@ -69,6 +69,8 @@ def control(out):
 
 def page(args):
     import wp55 as stock
+    import wp55_observe as instrumentation
+    from unittest.mock import patch
     from wp55_observe import WindowObserver, ObservedNative, verify_teardown
     out = args.out
     args.warmup = stock.DEFAULT_WARMUP  # Archived file is hashed/raster-checked only.
@@ -106,7 +108,10 @@ def page(args):
         stock.publish(out / "plan.json", observer.plan(stock.REF_PROMPT))
         assert verify_teardown(eng.model, observer.dsv2)["ok"]
         progress.mark("page", "start", limit_s=120)
-        call = stock.run_row("page", "B", True, args, eng, renderer, rows, observer, args.ref)
+        # run_row constructs its own observer from this instrumentation module.
+        args.backend = "kineto-cuda"
+        with patch.object(instrumentation, "WindowObserver", TimedWindow):
+            call = stock.run_row("page", "B", True, args, eng, renderer, rows, observer, args.ref)
         progress.mark("page", "end")
         stock.publish(out / "teardown.json", verify_teardown(eng.model, observer.dsv2))
         if not (call["status"] == "completed" and call["parity"]["exact"] and call["gates"]["time_ok"] and call["gates"]["vram_ok"]):
