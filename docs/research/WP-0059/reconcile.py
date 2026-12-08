@@ -27,7 +27,12 @@ def reconcile(out,review):
     for r in left:
         key=(r["gap_index"],r["calibration"])
         q=right[key]
-        for a,b in mapping.items():test(a,key,r[a],int(q[b]))
+        for a,b in mapping.items():
+            if not q[b] and b.startswith(("C_", "B100_")):
+                prefix=b.split("_")[0]
+                assert q[prefix+"_empty"]=="1" and int(q[prefix+"_len_ns"])==0
+                assert (r["core_start_Q"]==r["core_end_Q"] if prefix=="C" else r["terminal_start_Q"]==r["terminal_end_Q"])
+            else:test(a,key,r[a],int(q[b]))
         test("successor",key,r["successor_tag"],q["target_label"])
     att=read_rows(out/"attribution-rows.jsonl.gz")
     independent={(int(r["gap_index"]),r["calibration"],r["window"]):r for r in csv_rows(review/"target_attribution_rows.csv")}
@@ -47,7 +52,9 @@ def reconcile(out,review):
         for k,v in fields.items():test(k,(i,c,win),v,int(q[k]))
         label="C" if t==0 else "B"+str(t)
         for side,where in (("start","start"),("end","end")):
-            test(label+"_"+side+"_ns",r["key"],r[where],int(right[i,c][label+"_"+side+"_ns"]))
+            value=right[i,c][label+"_"+side+"_ns"]
+            if value:test(label+"_"+side+"_ns",r["key"],r[where],int(value))
+            else:test(label+"_empty",r["key"],r["start"]==r["end"],right[i,c][label+"_empty"]=="1")
     return dict(target_rows=len(left),unique_peer_target_keys=len(right),chair_window_rows=len(att),unique_peer_window_keys=len(independent),
                 checks=dict(checked),differences=dict(mismatch),first_difference=first,missing_windows=dict(missing))
 if __name__=="__main__":
