@@ -54,11 +54,17 @@ def main(out,private,kernel,trace):
         event,=[e for e in raws["events"] if e["ns"]==l and e["kind"]=="out"]
         d,key,rva=next((d,k,r) for d,(k,r) in enumerate(event["frames"]) if k in raws["modules"])
         m=raws["modules"][key];meta=dict(guid=m["pdb"],size=m["size"],age=m["age"])
-        sha=validate(m["path"],meta);tab,names=tables(m["path"])
+        try:
+            sha=validate(m["path"],meta);qualification="CodeView matched"
+        except ValueError:
+            with Path(m["path"]).open("rb") as image:
+                sha=hashlib.file_digest(image,"sha256").hexdigest()
+            qualification="unqualified local candidate; archive CodeView absent or different"
+        tab,names=tables(m["path"])
         i=bisect.bisect_right(tab,(rva,2**32))-1
         containing=tab[i] if i>=0 and rva<tab[i][1] else None
         user=dict(depth=d,module=m["name"],module_sha256=sha,guid=m["pdb"],age=m["age"],pc_rva=rva,
-                  unwind_record=containing,exact_names=names.get(containing[0],[]) if containing else [])
+                  local_unwind_candidate=containing,qualification=qualification,exact_names=names.get(containing[0],[]) if containing and qualification=="CodeView matched" else [])
         result.append(dict(out_ns=l,end_ns=h,previous=row(prev,[l-prev["end"]-w,l-prev["end"]-v]),
             subsequent=row(nxt,[nxt["start"]+v-h,nxt["start"]+w-h]),first_user_frame=user))
     (out/"wait-witnesses.json").write_bytes((json.dumps(dict(kernel_export_aliases=aliases,waits=result),indent=2)+"\n").encode())
