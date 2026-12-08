@@ -1,0 +1,20 @@
+{
+  "source": {
+    "_sparse_base_impl.py": "86da9c5638704bb9338575040568a97b3e10820bbeb426f51c07e866f3423ccd",
+    "modeling_deepseekv2.py": "24a15dfd47578ab24a7a4d4e977dc5d7a23dfef0a2a4c4bf73fcf3e2ce7acaf2"
+  },
+  "model_revision": "0480966938291445591f69f08a13b041c073a96a",
+  "shape": "[1,1,128] float input to sin/cos, same issuing TID; main versus nested indexer_rope",
+  "per_caller": {
+    "main": {
+      "ranges": 24,
+      "aten::cos": 24,
+      "aten::sin": 24
+    },
+    "indexer": {
+      "ranges": 24,
+      "aten::cos": 24,
+      "aten::sin": 24
+    }
+  }
+}
