@@ -49,6 +49,18 @@ def convert(private,out):
                     if rva<hi:row.update(symbol=sym,begin=lo,end=hi)
             frames.append(row)
         obs.append(dict(event_index=ev["index"],ns=ev["ns"],kind=ev["kind"],kernel_frames=frames))
+    # Ready events interrupt arbitrary kernel contexts. Publish only the common
+    # root-of-observation prefix for the three page readies; redact deeper tails.
+    ready=[e for e in obs if e["kind"]=="target ready DPC kernel prefix"]
+    if len(ready)>1:
+        size=0
+        for frames in zip(*(e["kernel_frames"] for e in ready)):
+            if any(frame!=frames[0] for frame in frames):
+                break
+            size+=1
+        for e in ready:
+            e["withheld_noncommon_frames"]=len(e["kernel_frames"])-size
+            e["kernel_frames"]=e["kernel_frames"][:size]
     out.write_bytes((json.dumps(dict(images=images,events=obs,event_types_checked=src["schema"],worker_event_kinds=src["worker_events"]),indent=2)+"\n").encode())
 
 if __name__=="__main__":convert(*map(Path,sys.argv[1:]))
