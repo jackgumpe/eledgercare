@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0" Author="eLedgerCare">
+  <Profiles>
+    <SystemCollector Id="S" Name="ELD060System">
+      <BufferSize Value="256"/><Buffers Value="512"/>
+    </SystemCollector>
+    <EventCollector Id="E" Name="ELD060Markers">
+      <BufferSize Value="64"/><Buffers Value="32"/>
+    </EventCollector>
+    <SystemProvider Id="Kernel">
+      <Keywords>
+        <Keyword Value="ProcessThread"/><Keyword Value="Loader"/>
+        <Keyword Value="CSwitch"/><Keyword Value="ReadyThread"/><Keyword Value="SampledProfile"/>
+      </Keywords>
+
+    </SystemProvider>
+    <EventProvider Id="Marks" Name="7948046e-65ce-4a62-874e-af891e412c3b" Level="5"/>
+    <Profile Id="Fixed.Verbose.Memory" Name="Fixed" Description="WP0060 fixed CRC control" LoggingMode="Memory" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="S"><SystemProviderId Value="Kernel"/></SystemCollectorId>
+        <EventCollectorId Value="E"><EventProviders><EventProviderId Value="Marks"/></EventProviders></EventCollectorId>
+      </Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>
