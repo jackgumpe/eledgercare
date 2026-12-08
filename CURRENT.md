@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0060 active | Fixed-work Windows stack collection
+
+Parallel CPU-side preparation, independent scorer and challenge roles. Qualification precedes any scored acquisition.
+
 ## WP-0059 closed | Archived CPU attribution
 
 Independent reconstruction agreed across 6,973 gaps, 3,624 target rows and 14,496 window rows. The MLP gate projection led source residence on the primary clock only. Three earlier waits totaling 72.437600 ms showed filesystem / frame-walk blocking stacks and storage-completion ready stacks. Exclusive instruction cost, fault/object identity and ordinary-page speed benefit remain open. No new capture or lease. [Findings](docs/research/WP-0059/findings.md) · [Coordinator disposition](docs/agent-reports/eld-coordinator/WP-0059/003_2026-12-08_verification_eld-coordinator.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0059/002_2026-12-08_review_eld-math-reviewer.md) · [Receipt](docs/coordination/WP-0059/receipt.json).
