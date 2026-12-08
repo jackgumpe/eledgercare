@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0058 active | One stock page, conditional on timeline qualification
+
+The chair owns the ordinary worker and control. Gemini independently checks source and saved evidence. The one permitted page requires usable correlated GPU activity and actual worker symbols.
+
 ## WP-0057 closed — known-thread WPR and source-only rotary review
 
 WPR resolved native CRC frames after hardware admission closed. Scheduler waits were observable. Zero OCR calls and zero GPU leases. Rotary remains conditionally suitable for a per-call graph, with parity and benefit unmeasured. [Disposition](docs/agent-reports/eld-coordinator/WP-0057/003_2026-12-06_verification_eld-coordinator.md).

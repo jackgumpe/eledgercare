@@ -1919,3 +1919,10 @@ WP-0057 runs from 2026-12-06T20:40:03Z to 21:10:03 UTC, December 6. Full base `e
 WP-0057 /004 reserved for eld-math-reviewer, existing review/wp-0057-wpr in w052-math, exact signed saved-data addendum to /002, at `docs/agent-reports/eld-math-reviewer/WP-0057/004_2026-12-06_review_eld-math-reviewer.md`. Base `a2265466e7837ae8c899fbdc8eb4a4b2a006e76a`. Chair publishes original addendum bytes.
 
 [Signed independent addendum](docs/agent-reports/eld-math-reviewer/WP-0057/004_2026-12-06_review_eld-math-reviewer.md) at `2df9585cf8fa50805b964eccc3687f91244aa4eb` verified all four phase durations and CRC counts. [Final review receipt](docs/coordination/WP-0057/final-review.json).
+
+## WP-0058 | One stock page on the Windows launch and activity timeline
+
+Base `0cd8ca6887e1b1330b3bcddcb7b691b9a7d7edf1`. Jack released a known non-OCR control and at most one traced generation of the WP-0015 dense page after qualification. Establish submitting-thread symbol and timestamp coverage, correlated accelerator intervals, stream and dependency limits. Separate host API issue from physical submission. Keep raw traces private. Exact archive parity and resource return required.
+
+- Bound eld-coordinator 01a20a53-eec1-72c1-864c-9f8be8f4aff5, recorded Astra/xhigh, coordination/bootstrap / primary. Own docs/coordination/WP-0058, docs/research/WP-0058, private owned scratch WP-0058 and isolated ordinary worker in w058-run at freeze, GPU/WPR decisions, and `docs/agent-reports/eld-coordinator/WP-0058/002_2026-12-08_verification_eld-coordinator.md`. Return to Jack after independent review.
+- Independent eld-math-reviewer, existing Gemini session 9332267c-0e28-494d-9f19-1d4c96684bc3, Neon/xhigh requested, review/wp-0058-timeline / w052-math. Own saved-evidence replay and `docs/agent-reports/eld-math-reviewer/WP-0058/001_2026-12-08_review_eld-math-reviewer.md`. Return to chair. No device access.
