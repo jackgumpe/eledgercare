@@ -12,7 +12,7 @@ def csv_rows(path):
 
 def reconcile(out,review):
     left=read_rows(out/"target-rows.jsonl.gz")
-    right={(int(r["gap_index"]),r["calibration"]):r for r in csv_rows(review/"target_gaps_3624.csv")}
+    right={(1+int(r["gap_index"]),r["calibration"]):r for r in csv_rows(review/"target_gaps_3624.csv")}
     mapping=dict(forward="succ_forward",device="device",context="context",stream="stream",
                  predecessor_corr="pred_corr",successor_corr="succ_corr",suffix_witness_corr="earliest_future_corr",preceding_end_D="e_ns",
                  next_start_D="s_ns",entry_H="a_ns",return_H="b_ns",earliest_later_entry_H="f_ns",delta_lo="d_to_h_lo_ns",
@@ -35,7 +35,7 @@ def reconcile(out,review):
             else:test(a,key,r[a],int(q[b]))
         test("successor",key,r["successor_tag"],q["target_label"])
     att=read_rows(out/"attribution-rows.jsonl.gz")
-    independent={(int(r["gap_index"]),r["calibration"],r["window"]):r for r in csv_rows(review/"target_attribution_rows.csv")}
+    independent={(1+int(r["gap_index"]),r["calibration"],r["window"]):r for r in csv_rows(review/"target_attribution_rows.csv")}
     op=read_rows(out/"operator-rows.jsonl.gz")
     for r,o in zip(att,op,strict=True):
         i,c,t=r["key"];win="C" if t==0 else "B"+str(t)
@@ -55,7 +55,7 @@ def reconcile(out,review):
             value=right[i,c][label+"_"+side+"_ns"]
             if value:test(label+"_"+side+"_ns",r["key"],r[where],int(value))
             else:test(label+"_empty",r["key"],r["start"]==r["end"],right[i,c][label+"_empty"]=="1")
-    return dict(target_rows=len(left),unique_peer_target_keys=len(right),chair_window_rows=len(att),unique_peer_window_keys=len(independent),
+    return dict(gap_numbering="chair uses successor index, peer uses predecessor index; chair=peer+1. Every paired predecessor/successor correlation is checked.",target_rows=len(left),unique_peer_target_keys=len(right),chair_window_rows=len(att),unique_peer_window_keys=len(independent),
                 checks=dict(checked),differences=dict(mismatch),first_difference=first,missing_windows=dict(missing))
 if __name__=="__main__":
     out,rev=map(Path,sys.argv[1:]);result=reconcile(out,rev)

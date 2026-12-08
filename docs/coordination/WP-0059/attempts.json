@@ -10,5 +10,11 @@
     "check": "cross-implementation comparison",
     "outcome": "First read rejected the independent CSV blank empty-set endpoint. All independent gap keys present.",
     "repair": "Compare every nonempty endpoint exactly. Compare null and [x,x) only after checking explicit empty-set/zero-length witnesses. Preserve both source encodings."
+  },
+  {
+    "candidate": "d300e9182ebf0e962ddd1672e5b8a2b4cf936d94",
+    "check": "comparison using literal gap ordinal",
+    "outcome": "Off-by-one convention found. For example peer gap 78 joins correlations 1046 to 1061, chair gap 78 joins 1032 to 1046.",
+    "repair": "Compare successor-index chair gap i to predecessor-index peer i-1, verifying both correlation IDs for every row. No input or original output changes."
   }
 ]
