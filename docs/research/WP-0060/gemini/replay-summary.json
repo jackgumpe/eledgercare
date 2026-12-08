@@ -1,0 +1,3884 @@
+{
+  "base_revision": "424a0228be1129ad40ec662ae5d95f594fbf54e2",
+  "evidence_revisions": {
+    "initial_fragment_only_revision": "41ce45e2938e88d0f0b06d0a291ec93c8a19820f",
+    "offline_remerge_revision": "d9427177662b4e1a4bf9fdddbd18f01ee4277ac6",
+    "preserved_initial_outputs_sha256": {
+      "docs/agent-reports/eld-math-reviewer/WP-0060/002_2026-12-08_review_eld-math-reviewer.md": "265b279e83f9e139fbec815261ddecaa00deffff582c9b517f12dd2f8191d9e4",
+      "docs/research/WP-0060/gemini/replay-summary.json": "c040d21cd14112cb734f6a467ff48addc46e60ca34fb28759c4f2fae6d6ca687"
+    }
+  },
+  "frozen_sources": {
+    "all_7_sealed_files_byte_exact": true,
+    "combined_7file_tree_sha256": "94cf8a6b1f2c2a58411661a48b8f75a540ac1edf75d08140cbd90b0782a957b5",
+    "original_6file_tree_sha256": "d0d5e3b5a2e60befa62e9b25d6d08b1626338f39ec39351b4fba2078edf3f666",
+    "replay_py_path": "docs/research/WP-0060/gemini/replay.py",
+    "replay_py_sha256": "72f813bb696a3fb5879500274a223e5ea10cd7640f30ffbc6ccaa5c739553494"
+  },
+  "inputs": {
+    "all_18_elapsed_rows_unchanged": true,
+    "changed_row_ids_vs_initial": [
+      "p05-1"
+    ],
+    "fable_external_fixtures": 0,
+    "raw_replay_output_file": "recovered-observations-replay-raw.json",
+    "raw_replay_output_sha256": "82c2a8243902f7246233262d2944fb60ce3e441dc44431edd3855fef27b08c51",
+    "recovered_observations_bytes": 728108,
+    "recovered_observations_file": "recovered-observations.json",
+    "recovered_observations_sha256": "9574bc0f22ec797e3b448c9bd56ca7ae9389a517ba58a83291863de35a853828",
+    "recovered_receipt_file": "recovered-receipt.json",
+    "recovered_receipt_sha256": "4461b8781131ac1e61a0497b49904b2eaa23d700e204f724efecbe4465af9390",
+    "recovered_row_file": "recovered-row.json",
+    "recovered_row_sha256": "4422478dda0dfceafbf5759a26086366187809e6f4c89baa1331d63a3391b179"
+  },
+  "model": "Gemini 4 Neon (XHigh)",
+  "p05_1_recovery_audit": {
+    "attachments_ok": true,
+    "component_files_count": 4,
+    "compute_blocked_ticks_primary": 0,
+    "compute_blocked_ticks_sensitivity": 0,
+    "crc_ok": true,
+    "events_count": 792,
+    "gates_failed": [
+      "recorder",
+      "both_collectors"
+    ],
+    "live_collector_counters_available": false,
+    "live_collector_loss_status": "unknown (timed-out WPR stop; offline header lost=0 does not replace missing live collector statistics)",
+    "qual_only_crc_witness": false,
+    "recomputed_map": [
+      -18,
+      9
+    ],
+    "recomputed_map_matches_supplied": true,
+    "same_instance_offline_merge_bytes": 105906176,
+    "same_instance_offline_merge_sha256": "c28efcf6aeeba23b21caf072cc2e6b0cc08704b48fc58c8ca2775edf9a76f97c",
+    "valid_retained_false": true
+  },
+  "qualification": {
+    "arms_seen": {
+      "OFF": [
+        "qv2-off"
+      ],
+      "ON": [
+        "qv2-on"
+      ]
+    },
+    "issues": [],
+    "qualified": true,
+    "run_count": 2
+  },
+  "role": "eld-math-reviewer",
+  "rows": [
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 240,
+          "base": 240
+        },
+        "ReadyThread": {
+          "attached": 161,
+          "base": 161
+        },
+        "SampledProfile": {
+          "attached": 237,
+          "base": 237
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.4101,
+            "decimal": "0.410100",
+            "exact": "4101/10000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0643,
+            "decimal": "0.064300",
+            "exact": "643/10000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 966.0864,
+        "decimal": "966.086400",
+        "exact": "603804/625"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "qualification",
+      "id": "qv2-on",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -17,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": null,
+      "period": null,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 894126,
+            "Q": 12449,
+            "R": 877996,
+            "U": 3681
+          },
+          "compute2": {
+            "B": 0,
+            "E": 759905,
+            "Q": 358,
+            "R": 759127,
+            "U": 420
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1654031,
+            "Q": 12807,
+            "R": 1637123,
+            "U": 4101
+          },
+          "full": {
+            "B": 8004854,
+            "E": 9660864,
+            "Q": 12939,
+            "R": 1638814,
+            "U": 4257
+          },
+          "sleep1": {
+            "B": 4002314,
+            "E": 4003228,
+            "Q": 68,
+            "R": 768,
+            "U": 78
+          },
+          "sleep2": {
+            "B": 4002540,
+            "E": 4003310,
+            "Q": 64,
+            "R": 628,
+            "U": 78
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 894126,
+            "Q": 13931,
+            "R": 879712,
+            "U": 483
+          },
+          "compute2": {
+            "B": 0,
+            "E": 759905,
+            "Q": 436,
+            "R": 759309,
+            "U": 160
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1654031,
+            "Q": 14367,
+            "R": 1639021,
+            "U": 643
+          },
+          "full": {
+            "B": 8004906,
+            "E": 9660864,
+            "Q": 14551,
+            "R": 1640279,
+            "U": 1128
+          },
+          "sleep1": {
+            "B": 4002340,
+            "E": 4003228,
+            "Q": 94,
+            "R": 794,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4002566,
+            "E": 4003310,
+            "Q": 90,
+            "R": 169,
+            "U": 485
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 229
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 159
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 231
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.3994,
+            "decimal": "0.399400",
+            "exact": "1997/5000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0365,
+            "decimal": "0.036500",
+            "exact": "73/2000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 962.5289,
+        "decimal": "962.528900",
+        "exact": "9625289/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "qualification",
+      "id": "qv2-off",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -20,
+        11
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": null,
+      "period": null,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 873329,
+            "Q": 4335,
+            "R": 865358,
+            "U": 3636
+          },
+          "compute2": {
+            "B": 0,
+            "E": 742220,
+            "Q": 488,
+            "R": 741374,
+            "U": 358
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1615549,
+            "Q": 4823,
+            "R": 1606732,
+            "U": 3994
+          },
+          "full": {
+            "B": 8008218,
+            "E": 9625289,
+            "Q": 4861,
+            "R": 1608030,
+            "U": 4180
+          },
+          "sleep1": {
+            "B": 4004361,
+            "E": 4004952,
+            "Q": 25,
+            "R": 473,
+            "U": 93
+          },
+          "sleep2": {
+            "B": 4003857,
+            "E": 4004457,
+            "Q": 13,
+            "R": 494,
+            "U": 93
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 873329,
+            "Q": 5763,
+            "R": 867249,
+            "U": 317
+          },
+          "compute2": {
+            "B": 0,
+            "E": 742220,
+            "Q": 612,
+            "R": 741560,
+            "U": 48
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1615549,
+            "Q": 6375,
+            "R": 1608809,
+            "U": 365
+          },
+          "full": {
+            "B": 8008280,
+            "E": 9625289,
+            "Q": 6475,
+            "R": 1609841,
+            "U": 693
+          },
+          "sleep1": {
+            "B": 4004392,
+            "E": 4004952,
+            "Q": 56,
+            "R": 504,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4003888,
+            "E": 4004457,
+            "Q": 44,
+            "R": 197,
+            "U": 328
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 257,
+          "base": 257
+        },
+        "ReadyThread": {
+          "attached": 157,
+          "base": 157
+        },
+        "SampledProfile": {
+          "attached": 243,
+          "base": 243
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.5644,
+            "decimal": "0.564400",
+            "exact": "1411/2500"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.099,
+            "decimal": "0.099000",
+            "exact": "99/1000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 970.9166,
+        "decimal": "970.916600",
+        "exact": "4854583/5000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p01-1",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -17,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 1,
+      "period": 1,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 934144,
+            "Q": 21065,
+            "R": 907640,
+            "U": 5439
+          },
+          "compute2": {
+            "B": 0,
+            "E": 770296,
+            "Q": 310,
+            "R": 769781,
+            "U": 205
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1704440,
+            "Q": 21375,
+            "R": 1677421,
+            "U": 5644
+          },
+          "full": {
+            "B": 8002844,
+            "E": 9709166,
+            "Q": 21472,
+            "R": 1679050,
+            "U": 5800
+          },
+          "sleep1": {
+            "B": 4000443,
+            "E": 4001238,
+            "Q": 31,
+            "R": 686,
+            "U": 78
+          },
+          "sleep2": {
+            "B": 4002401,
+            "E": 4003176,
+            "Q": 66,
+            "R": 631,
+            "U": 78
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 934144,
+            "Q": 23197,
+            "R": 910058,
+            "U": 889
+          },
+          "compute2": {
+            "B": 0,
+            "E": 770296,
+            "Q": 336,
+            "R": 769859,
+            "U": 101
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1704440,
+            "Q": 23533,
+            "R": 1679917,
+            "U": 990
+          },
+          "full": {
+            "B": 8002896,
+            "E": 9709166,
+            "Q": 23682,
+            "R": 1681598,
+            "U": 990
+          },
+          "sleep1": {
+            "B": 4000469,
+            "E": 4001238,
+            "Q": 57,
+            "R": 712,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4002427,
+            "E": 4003176,
+            "Q": 92,
+            "R": 657,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 307
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 157
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 248
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.8985,
+            "decimal": "0.898500",
+            "exact": "1797/2000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.1815,
+            "decimal": "0.181500",
+            "exact": "363/2000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 981.2172,
+        "decimal": "981.217200",
+        "exact": "2453043/2500"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p01-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -18,
+        10
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 1,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 994769,
+            "Q": 15454,
+            "R": 970558,
+            "U": 8757
+          },
+          "compute2": {
+            "B": 0,
+            "E": 808209,
+            "Q": 426,
+            "R": 807555,
+            "U": 228
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1802978,
+            "Q": 15880,
+            "R": 1778113,
+            "U": 8985
+          },
+          "full": {
+            "B": 8007813,
+            "E": 9812172,
+            "Q": 15929,
+            "R": 1779277,
+            "U": 9153
+          },
+          "sleep1": {
+            "B": 4003199,
+            "E": 4003725,
+            "Q": 20,
+            "R": 422,
+            "U": 84
+          },
+          "sleep2": {
+            "B": 4004614,
+            "E": 4005146,
+            "Q": 29,
+            "R": 419,
+            "U": 84
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 994769,
+            "Q": 18461,
+            "R": 974553,
+            "U": 1755
+          },
+          "compute2": {
+            "B": 0,
+            "E": 808209,
+            "Q": 482,
+            "R": 807667,
+            "U": 60
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1802978,
+            "Q": 18943,
+            "R": 1782220,
+            "U": 1815
+          },
+          "full": {
+            "B": 8007869,
+            "E": 9812172,
+            "Q": 19048,
+            "R": 1783440,
+            "U": 1815
+          },
+          "sleep1": {
+            "B": 4003227,
+            "E": 4003725,
+            "Q": 48,
+            "R": 450,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4004642,
+            "E": 4005146,
+            "Q": 57,
+            "R": 447,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 324,
+          "base": 324
+        },
+        "ReadyThread": {
+          "attached": 155,
+          "base": 155
+        },
+        "SampledProfile": {
+          "attached": 239,
+          "base": 240
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 1.294,
+            "decimal": "1.294000",
+            "exact": "647/500"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.5029,
+            "decimal": "0.502900",
+            "exact": "5029/10000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 971.4973,
+        "decimal": "971.497300",
+        "exact": "9714973/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p02-1",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -17,
+        10
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 2,
+      "period": 1,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 974697,
+            "Q": 35641,
+            "R": 926185,
+            "U": 12871
+          },
+          "compute2": {
+            "B": 0,
+            "E": 731803,
+            "Q": 0,
+            "R": 731734,
+            "U": 69
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1706500,
+            "Q": 35641,
+            "R": 1657919,
+            "U": 12940
+          },
+          "full": {
+            "B": 8006532,
+            "E": 9714973,
+            "Q": 35743,
+            "R": 1659596,
+            "U": 13102
+          },
+          "sleep1": {
+            "B": 4004299,
+            "E": 4005178,
+            "Q": 43,
+            "R": 755,
+            "U": 81
+          },
+          "sleep2": {
+            "B": 4002233,
+            "E": 4002986,
+            "Q": 59,
+            "R": 613,
+            "U": 81
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 974697,
+            "Q": 39205,
+            "R": 930505,
+            "U": 4987
+          },
+          "compute2": {
+            "B": 0,
+            "E": 731803,
+            "Q": 0,
+            "R": 731761,
+            "U": 42
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1706500,
+            "Q": 39205,
+            "R": 1662266,
+            "U": 5029
+          },
+          "full": {
+            "B": 8006586,
+            "E": 9714973,
+            "Q": 39361,
+            "R": 1663997,
+            "U": 5029
+          },
+          "sleep1": {
+            "B": 4004326,
+            "E": 4005178,
+            "Q": 70,
+            "R": 782,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4002260,
+            "E": 4002986,
+            "Q": 86,
+            "R": 640,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 215
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 159
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 218
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.2945,
+            "decimal": "0.294500",
+            "exact": "589/2000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0359,
+            "decimal": "0.035900",
+            "exact": "359/10000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 957.0443,
+        "decimal": "957.044300",
+        "exact": "9570443/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p02-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -17,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 2,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 837575,
+            "Q": 10711,
+            "R": 823919,
+            "U": 2945
+          },
+          "compute2": {
+            "B": 0,
+            "E": 730457,
+            "Q": 0,
+            "R": 730457,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1568032,
+            "Q": 10711,
+            "R": 1554376,
+            "U": 2945
+          },
+          "full": {
+            "B": 8001075,
+            "E": 9570443,
+            "Q": 10760,
+            "R": 1555507,
+            "U": 3101
+          },
+          "sleep1": {
+            "B": 4000843,
+            "E": 4001353,
+            "Q": 16,
+            "R": 416,
+            "U": 78
+          },
+          "sleep2": {
+            "B": 4000232,
+            "E": 4000757,
+            "Q": 33,
+            "R": 414,
+            "U": 78
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 837575,
+            "Q": 11893,
+            "R": 825323,
+            "U": 359
+          },
+          "compute2": {
+            "B": 0,
+            "E": 730457,
+            "Q": 0,
+            "R": 730457,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1568032,
+            "Q": 11893,
+            "R": 1555780,
+            "U": 359
+          },
+          "full": {
+            "B": 8001127,
+            "E": 9570443,
+            "Q": 11994,
+            "R": 1556963,
+            "U": 359
+          },
+          "sleep1": {
+            "B": 4000869,
+            "E": 4001353,
+            "Q": 42,
+            "R": 442,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4000258,
+            "E": 4000757,
+            "Q": 59,
+            "R": 440,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 228
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 154
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 231
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.4558,
+            "decimal": "0.455800",
+            "exact": "2279/5000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0627,
+            "decimal": "0.062700",
+            "exact": "627/10000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 965.973,
+        "decimal": "965.973000",
+        "exact": "965973/1000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p03-1",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -22,
+        11
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 3,
+      "period": 1,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 914272,
+            "Q": 6447,
+            "R": 903267,
+            "U": 4558
+          },
+          "compute2": {
+            "B": 0,
+            "E": 738967,
+            "Q": 0,
+            "R": 738967,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1653239,
+            "Q": 6447,
+            "R": 1642234,
+            "U": 4558
+          },
+          "full": {
+            "B": 8004807,
+            "E": 9659730,
+            "Q": 6486,
+            "R": 1643681,
+            "U": 4756
+          },
+          "sleep1": {
+            "B": 4001931,
+            "E": 4002497,
+            "Q": 10,
+            "R": 457,
+            "U": 99
+          },
+          "sleep2": {
+            "B": 4002876,
+            "E": 4003683,
+            "Q": 29,
+            "R": 679,
+            "U": 99
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 914272,
+            "Q": 8035,
+            "R": 905610,
+            "U": 627
+          },
+          "compute2": {
+            "B": 0,
+            "E": 738967,
+            "Q": 0,
+            "R": 738967,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1653239,
+            "Q": 8035,
+            "R": 1644577,
+            "U": 627
+          },
+          "full": {
+            "B": 8004873,
+            "E": 9659730,
+            "Q": 8140,
+            "R": 1646090,
+            "U": 627
+          },
+          "sleep1": {
+            "B": 4001964,
+            "E": 4002497,
+            "Q": 43,
+            "R": 490,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4002909,
+            "E": 4003683,
+            "Q": 62,
+            "R": 712,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 277,
+          "base": 277
+        },
+        "ReadyThread": {
+          "attached": 158,
+          "base": 158
+        },
+        "SampledProfile": {
+          "attached": 289,
+          "base": 289
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.859,
+            "decimal": "0.859000",
+            "exact": "859/1000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.103,
+            "decimal": "0.103000",
+            "exact": "103/1000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 1023.1831,
+        "decimal": "1023.183100",
+        "exact": "10231831/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p03-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -26,
+        10
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 3,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 1222667,
+            "Q": 37172,
+            "R": 1177216,
+            "U": 8279
+          },
+          "compute2": {
+            "B": 0,
+            "E": 999935,
+            "Q": 1098,
+            "R": 998526,
+            "U": 311
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 2222602,
+            "Q": 38270,
+            "R": 2175742,
+            "U": 8590
+          },
+          "full": {
+            "B": 8006868,
+            "E": 10231831,
+            "Q": 38733,
+            "R": 2177424,
+            "U": 8806
+          },
+          "sleep1": {
+            "B": 4003757,
+            "E": 4004689,
+            "Q": 127,
+            "R": 697,
+            "U": 108
+          },
+          "sleep2": {
+            "B": 4003111,
+            "E": 4004240,
+            "Q": 336,
+            "R": 685,
+            "U": 108
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 1222667,
+            "Q": 40556,
+            "R": 1181176,
+            "U": 935
+          },
+          "compute2": {
+            "B": 0,
+            "E": 999935,
+            "Q": 1170,
+            "R": 998670,
+            "U": 95
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 2222602,
+            "Q": 41726,
+            "R": 2179846,
+            "U": 1030
+          },
+          "full": {
+            "B": 8006940,
+            "E": 10231831,
+            "Q": 42261,
+            "R": 2181600,
+            "U": 1030
+          },
+          "sleep1": {
+            "B": 4003793,
+            "E": 4004689,
+            "Q": 163,
+            "R": 733,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4003147,
+            "E": 4004240,
+            "Q": 372,
+            "R": 721,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 209
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 157
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 229
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.2439,
+            "decimal": "0.243900",
+            "exact": "2439/10000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0455,
+            "decimal": "0.045500",
+            "exact": "91/2000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 957.1039,
+        "decimal": "957.103900",
+        "exact": "9571039/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p04-1",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -17,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 4,
+      "period": 1,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 834814,
+            "Q": 3192,
+            "R": 829183,
+            "U": 2439
+          },
+          "compute2": {
+            "B": 0,
+            "E": 728260,
+            "Q": 0,
+            "R": 728260,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1563074,
+            "Q": 3192,
+            "R": 1557443,
+            "U": 2439
+          },
+          "full": {
+            "B": 8006226,
+            "E": 9571039,
+            "Q": 3350,
+            "R": 1558868,
+            "U": 2595
+          },
+          "sleep1": {
+            "B": 4002869,
+            "E": 4003694,
+            "Q": 139,
+            "R": 608,
+            "U": 78
+          },
+          "sleep2": {
+            "B": 4003357,
+            "E": 4003870,
+            "Q": 19,
+            "R": 416,
+            "U": 78
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 834814,
+            "Q": 3980,
+            "R": 830379,
+            "U": 455
+          },
+          "compute2": {
+            "B": 0,
+            "E": 728260,
+            "Q": 0,
+            "R": 728260,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1563074,
+            "Q": 3980,
+            "R": 1558639,
+            "U": 455
+          },
+          "full": {
+            "B": 8006278,
+            "E": 9571039,
+            "Q": 4190,
+            "R": 1560116,
+            "U": 455
+          },
+          "sleep1": {
+            "B": 4002895,
+            "E": 4003694,
+            "Q": 165,
+            "R": 634,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4003383,
+            "E": 4003870,
+            "Q": 45,
+            "R": 442,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 240,
+          "base": 240
+        },
+        "ReadyThread": {
+          "attached": 160,
+          "base": 160
+        },
+        "SampledProfile": {
+          "attached": 230,
+          "base": 230
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.4345,
+            "decimal": "0.434500",
+            "exact": "869/2000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0511,
+            "decimal": "0.051100",
+            "exact": "511/10000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 959.8828,
+        "decimal": "959.882800",
+        "exact": "2399707/2500"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p04-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -18,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 4,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 860190,
+            "Q": 15277,
+            "R": 840663,
+            "U": 4250
+          },
+          "compute2": {
+            "B": 0,
+            "E": 731851,
+            "Q": 111,
+            "R": 731645,
+            "U": 95
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1592041,
+            "Q": 15388,
+            "R": 1572308,
+            "U": 4345
+          },
+          "full": {
+            "B": 8004844,
+            "E": 9598828,
+            "Q": 15509,
+            "R": 1573968,
+            "U": 4507
+          },
+          "sleep1": {
+            "B": 4001970,
+            "E": 4002800,
+            "Q": 64,
+            "R": 685,
+            "U": 81
+          },
+          "sleep2": {
+            "B": 4002874,
+            "E": 4003648,
+            "Q": 57,
+            "R": 636,
+            "U": 81
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 860190,
+            "Q": 17059,
+            "R": 842634,
+            "U": 497
+          },
+          "compute2": {
+            "B": 0,
+            "E": 731851,
+            "Q": 138,
+            "R": 731699,
+            "U": 14
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1592041,
+            "Q": 17197,
+            "R": 1574333,
+            "U": 511
+          },
+          "full": {
+            "B": 8004898,
+            "E": 9598828,
+            "Q": 17372,
+            "R": 1576047,
+            "U": 511
+          },
+          "sleep1": {
+            "B": 4001997,
+            "E": 4002800,
+            "Q": 91,
+            "R": 712,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4002901,
+            "E": 4003648,
+            "Q": 84,
+            "R": 663,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 315,
+          "base": 315
+        },
+        "ReadyThread": {
+          "attached": 162,
+          "base": 162
+        },
+        "SampledProfile": {
+          "attached": 272,
+          "base": 272
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.8577,
+            "decimal": "0.857700",
+            "exact": "8577/10000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0828,
+            "decimal": "0.082800",
+            "exact": "207/2500"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 991.2987,
+        "decimal": "991.298700",
+        "exact": "9912987/10000"
+      },
+      "failure_reason": "Original WPR stop timed out and no final live-session counters survived. Offline merge of identical-instance components restores the scheduler observations.",
+      "freq_hz": 10000000,
+      "gates_failed": [
+        "recorder",
+        "both_collectors"
+      ],
+      "group": "scored",
+      "id": "p05-1",
+      "issues": [
+        "row marked valid=False ('Original WPR stop timed out and no final live-session counters survived. Offline merge of identical-instance components restores the scheduler observations.')"
+      ],
+      "live_collector_loss_known": false,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -18,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": true,
+      "pair": 5,
+      "period": 1,
+      "valid": false,
+      "view": "offline same-instance component recovery",
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 1117796,
+            "Q": 29966,
+            "R": 1079355,
+            "U": 8475
+          },
+          "compute2": {
+            "B": 0,
+            "E": 788655,
+            "Q": 84,
+            "R": 788469,
+            "U": 102
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1906451,
+            "Q": 30050,
+            "R": 1867824,
+            "U": 8577
+          },
+          "full": {
+            "B": 8004462,
+            "E": 9912987,
+            "Q": 30293,
+            "R": 1869493,
+            "U": 8739
+          },
+          "sleep1": {
+            "B": 4004243,
+            "E": 4005047,
+            "Q": 47,
+            "R": 676,
+            "U": 81
+          },
+          "sleep2": {
+            "B": 4000219,
+            "E": 4001188,
+            "Q": 196,
+            "R": 692,
+            "U": 81
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 1117796,
+            "Q": 33611,
+            "R": 1083378,
+            "U": 807
+          },
+          "compute2": {
+            "B": 0,
+            "E": 788655,
+            "Q": 111,
+            "R": 788523,
+            "U": 21
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1906451,
+            "Q": 33722,
+            "R": 1871901,
+            "U": 828
+          },
+          "full": {
+            "B": 8004516,
+            "E": 9912987,
+            "Q": 34019,
+            "R": 1873624,
+            "U": 828
+          },
+          "sleep1": {
+            "B": 4004270,
+            "E": 4005047,
+            "Q": 74,
+            "R": 703,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4000246,
+            "E": 4001188,
+            "Q": 223,
+            "R": 719,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 212
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 157
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 250
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.2606,
+            "decimal": "0.260600",
+            "exact": "1303/5000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0134,
+            "decimal": "0.013400",
+            "exact": "67/5000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 988.0439,
+        "decimal": "988.043900",
+        "exact": "9880439/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p05-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -17,
+        10
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 5,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 1039835,
+            "Q": 6647,
+            "R": 1030690,
+            "U": 2498
+          },
+          "compute2": {
+            "B": 0,
+            "E": 830843,
+            "Q": 193,
+            "R": 830542,
+            "U": 108
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1870678,
+            "Q": 6840,
+            "R": 1861232,
+            "U": 2606
+          },
+          "full": {
+            "B": 8008290,
+            "E": 9880439,
+            "Q": 6912,
+            "R": 1862469,
+            "U": 2768
+          },
+          "sleep1": {
+            "B": 4004319,
+            "E": 4004914,
+            "Q": 42,
+            "R": 472,
+            "U": 81
+          },
+          "sleep2": {
+            "B": 4003971,
+            "E": 4004537,
+            "Q": 30,
+            "R": 455,
+            "U": 81
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 1039835,
+            "Q": 7742,
+            "R": 1031959,
+            "U": 134
+          },
+          "compute2": {
+            "B": 0,
+            "E": 830843,
+            "Q": 247,
+            "R": 830596,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1870678,
+            "Q": 7989,
+            "R": 1862555,
+            "U": 134
+          },
+          "full": {
+            "B": 8008344,
+            "E": 9880439,
+            "Q": 8115,
+            "R": 1863846,
+            "U": 134
+          },
+          "sleep1": {
+            "B": 4004346,
+            "E": 4004914,
+            "Q": 69,
+            "R": 499,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4003998,
+            "E": 4004537,
+            "Q": 57,
+            "R": 482,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 227
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 154
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 234
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.4429,
+            "decimal": "0.442900",
+            "exact": "4429/10000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.041,
+            "decimal": "0.041000",
+            "exact": "41/1000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 972.154,
+        "decimal": "972.154000",
+        "exact": "486077/500"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p06-1",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -24,
+        11
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 6,
+      "period": 1,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 942426,
+            "Q": 4366,
+            "R": 933816,
+            "U": 4244
+          },
+          "compute2": {
+            "B": 0,
+            "E": 773410,
+            "Q": 3,
+            "R": 773222,
+            "U": 185
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1715836,
+            "Q": 4369,
+            "R": 1707038,
+            "U": 4429
+          },
+          "full": {
+            "B": 8004158,
+            "E": 9721540,
+            "Q": 4442,
+            "R": 1708306,
+            "U": 4634
+          },
+          "sleep1": {
+            "B": 4001419,
+            "E": 4001954,
+            "Q": 0,
+            "R": 435,
+            "U": 100
+          },
+          "sleep2": {
+            "B": 4002739,
+            "E": 4003438,
+            "Q": 73,
+            "R": 521,
+            "U": 105
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 942426,
+            "Q": 6008,
+            "R": 936053,
+            "U": 365
+          },
+          "compute2": {
+            "B": 0,
+            "E": 773410,
+            "Q": 38,
+            "R": 773327,
+            "U": 45
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1715836,
+            "Q": 6046,
+            "R": 1709380,
+            "U": 410
+          },
+          "full": {
+            "B": 8004228,
+            "E": 9721540,
+            "Q": 6184,
+            "R": 1710718,
+            "U": 410
+          },
+          "sleep1": {
+            "B": 4001454,
+            "E": 4001954,
+            "Q": 30,
+            "R": 470,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4002774,
+            "E": 4003438,
+            "Q": 108,
+            "R": 556,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 289,
+          "base": 289
+        },
+        "ReadyThread": {
+          "attached": 159,
+          "base": 159
+        },
+        "SampledProfile": {
+          "attached": 293,
+          "base": 293
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.6686,
+            "decimal": "0.668600",
+            "exact": "3343/5000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0654,
+            "decimal": "0.065400",
+            "exact": "327/5000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 1030.3522,
+        "decimal": "1030.352200",
+        "exact": "5151761/5000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p06-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -17,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 6,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 1410340,
+            "Q": 165025,
+            "R": 1238629,
+            "U": 6686
+          },
+          "compute2": {
+            "B": 0,
+            "E": 886286,
+            "Q": 0,
+            "R": 886286,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 2296626,
+            "Q": 165025,
+            "R": 2124915,
+            "U": 6686
+          },
+          "full": {
+            "B": 8005009,
+            "E": 10303522,
+            "Q": 165165,
+            "R": 2126506,
+            "U": 6842
+          },
+          "sleep1": {
+            "B": 4004984,
+            "E": 4005837,
+            "Q": 95,
+            "R": 680,
+            "U": 78
+          },
+          "sleep2": {
+            "B": 4000025,
+            "E": 4000753,
+            "Q": 45,
+            "R": 605,
+            "U": 78
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 1410340,
+            "Q": 167859,
+            "R": 1241827,
+            "U": 654
+          },
+          "compute2": {
+            "B": 0,
+            "E": 886286,
+            "Q": 0,
+            "R": 886286,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 2296626,
+            "Q": 167859,
+            "R": 2128113,
+            "U": 654
+          },
+          "full": {
+            "B": 8005061,
+            "E": 10303522,
+            "Q": 168051,
+            "R": 2129756,
+            "U": 654
+          },
+          "sleep1": {
+            "B": 4005010,
+            "E": 4005837,
+            "Q": 121,
+            "R": 706,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4000051,
+            "E": 4000753,
+            "Q": 71,
+            "R": 631,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 309,
+          "base": 309
+        },
+        "ReadyThread": {
+          "attached": 157,
+          "base": 157
+        },
+        "SampledProfile": {
+          "attached": 250,
+          "base": 250
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.8497,
+            "decimal": "0.849700",
+            "exact": "8497/10000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.1153,
+            "decimal": "0.115300",
+            "exact": "1153/10000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 986.8733,
+        "decimal": "986.873300",
+        "exact": "9868733/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p07-1",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -18,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 7,
+      "period": 1,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 1031456,
+            "Q": 33226,
+            "R": 990304,
+            "U": 7926
+          },
+          "compute2": {
+            "B": 0,
+            "E": 829756,
+            "Q": 291,
+            "R": 828894,
+            "U": 571
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1861212,
+            "Q": 33517,
+            "R": 1819198,
+            "U": 8497
+          },
+          "full": {
+            "B": 8005524,
+            "E": 9868733,
+            "Q": 33661,
+            "R": 1820889,
+            "U": 8659
+          },
+          "sleep1": {
+            "B": 4003362,
+            "E": 4004298,
+            "Q": 89,
+            "R": 766,
+            "U": 81
+          },
+          "sleep2": {
+            "B": 4002162,
+            "E": 4002925,
+            "Q": 55,
+            "R": 627,
+            "U": 81
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 1031456,
+            "Q": 36466,
+            "R": 994057,
+            "U": 933
+          },
+          "compute2": {
+            "B": 0,
+            "E": 829756,
+            "Q": 372,
+            "R": 829164,
+            "U": 220
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1861212,
+            "Q": 36838,
+            "R": 1823221,
+            "U": 1153
+          },
+          "full": {
+            "B": 8005578,
+            "E": 9868733,
+            "Q": 37036,
+            "R": 1824966,
+            "U": 1153
+          },
+          "sleep1": {
+            "B": 4003389,
+            "E": 4004298,
+            "Q": 116,
+            "R": 793,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4002189,
+            "E": 4002925,
+            "Q": 82,
+            "R": 654,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 267
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 155
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 232
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.6814,
+            "decimal": "0.681400",
+            "exact": "3407/5000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0955,
+            "decimal": "0.095500",
+            "exact": "191/2000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 961.2629,
+        "decimal": "961.262900",
+        "exact": "9612629/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p07-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -21,
+        11
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 7,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 872965,
+            "Q": 14930,
+            "R": 851490,
+            "U": 6545
+          },
+          "compute2": {
+            "B": 0,
+            "E": 732558,
+            "Q": 0,
+            "R": 732289,
+            "U": 269
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1605523,
+            "Q": 14930,
+            "R": 1583779,
+            "U": 6814
+          },
+          "full": {
+            "B": 8005728,
+            "E": 9612629,
+            "Q": 14968,
+            "R": 1584927,
+            "U": 7006
+          },
+          "sleep1": {
+            "B": 4004566,
+            "E": 4005088,
+            "Q": 7,
+            "R": 419,
+            "U": 96
+          },
+          "sleep2": {
+            "B": 4001162,
+            "E": 4001720,
+            "Q": 31,
+            "R": 431,
+            "U": 96
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 872965,
+            "Q": 17402,
+            "R": 854749,
+            "U": 814
+          },
+          "compute2": {
+            "B": 0,
+            "E": 732558,
+            "Q": 0,
+            "R": 732417,
+            "U": 141
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1605523,
+            "Q": 17402,
+            "R": 1587166,
+            "U": 955
+          },
+          "full": {
+            "B": 8005792,
+            "E": 9612629,
+            "Q": 17504,
+            "R": 1588378,
+            "U": 955
+          },
+          "sleep1": {
+            "B": 4004598,
+            "E": 4005088,
+            "Q": 39,
+            "R": 451,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4001194,
+            "E": 4001720,
+            "Q": 63,
+            "R": 463,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "OFF",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 0,
+          "base": 234
+        },
+        "ReadyThread": {
+          "attached": 0,
+          "base": 157
+        },
+        "SampledProfile": {
+          "attached": 0,
+          "base": 223
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.4572,
+            "decimal": "0.457200",
+            "exact": "1143/2500"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.103,
+            "decimal": "0.103000",
+            "exact": "103/1000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 959.1044,
+        "decimal": "959.104400",
+        "exact": "2397761/2500"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p08-1",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -18,
+        9
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 8,
+      "period": 1,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 859625,
+            "Q": 10808,
+            "R": 844305,
+            "U": 4512
+          },
+          "compute2": {
+            "B": 0,
+            "E": 726707,
+            "Q": 0,
+            "R": 726647,
+            "U": 60
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1586332,
+            "Q": 10808,
+            "R": 1570952,
+            "U": 4572
+          },
+          "full": {
+            "B": 8003178,
+            "E": 9591044,
+            "Q": 10882,
+            "R": 1572250,
+            "U": 4734
+          },
+          "sleep1": {
+            "B": 4001559,
+            "E": 4002231,
+            "Q": 51,
+            "R": 540,
+            "U": 81
+          },
+          "sleep2": {
+            "B": 4001619,
+            "E": 4002144,
+            "Q": 23,
+            "R": 421,
+            "U": 81
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 859625,
+            "Q": 12325,
+            "R": 846303,
+            "U": 997
+          },
+          "compute2": {
+            "B": 0,
+            "E": 726707,
+            "Q": 0,
+            "R": 726674,
+            "U": 33
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1586332,
+            "Q": 12325,
+            "R": 1572977,
+            "U": 1030
+          },
+          "full": {
+            "B": 8003232,
+            "E": 9591044,
+            "Q": 12453,
+            "R": 1574329,
+            "U": 1030
+          },
+          "sleep1": {
+            "B": 4001586,
+            "E": 4002231,
+            "Q": 78,
+            "R": 567,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4001646,
+            "E": 4002144,
+            "Q": 50,
+            "R": 448,
+            "U": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "ON",
+      "attachment_ok": true,
+      "attachments": {
+        "CSwitch": {
+          "attached": 275,
+          "base": 275
+        },
+        "ReadyThread": {
+          "attached": 159,
+          "base": 159
+        },
+        "SampledProfile": {
+          "attached": 243,
+          "base": 243
+        }
+      },
+      "blocked_compute_ms": {
+        "primary": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.8195,
+            "decimal": "0.819500",
+            "exact": "1639/2000"
+          }
+        ],
+        "sensitivity": [
+          {
+            "approx": 0.0,
+            "decimal": "0.000000",
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.1157,
+            "decimal": "0.115700",
+            "exact": "1157/10000"
+          }
+        ]
+      },
+      "closure_ok": {
+        "primary": true,
+        "sensitivity": true
+      },
+      "crc_ok": true,
+      "crc_total_calls": 512,
+      "crc_total_sum": 799355392,
+      "elapsed_full_ms": {
+        "approx": 974.5917,
+        "decimal": "974.591700",
+        "exact": "9745917/10000"
+      },
+      "failure_reason": null,
+      "freq_hz": 10000000,
+      "gates_failed": [],
+      "group": "scored",
+      "id": "p08-2",
+      "issues": [],
+      "live_collector_loss_known": true,
+      "map_matches_supplied": true,
+      "map_ok": true,
+      "map_recomputed": [
+        -23,
+        11
+      ],
+      "offline_header_loss": 0,
+      "offline_same_instance_recovery": false,
+      "pair": 8,
+      "period": 2,
+      "valid": true,
+      "view": null,
+      "windows_ticks": {
+        "primary_pointwise_core": {
+          "compute1": {
+            "B": 0,
+            "E": 997988,
+            "Q": 17439,
+            "R": 972422,
+            "U": 8127
+          },
+          "compute2": {
+            "B": 0,
+            "E": 739280,
+            "Q": 128,
+            "R": 739084,
+            "U": 68
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1737268,
+            "Q": 17567,
+            "R": 1711506,
+            "U": 8195
+          },
+          "full": {
+            "B": 8006754,
+            "E": 9745917,
+            "Q": 17676,
+            "R": 1713088,
+            "U": 8399
+          },
+          "sleep1": {
+            "B": 4002190,
+            "E": 4003039,
+            "Q": 60,
+            "R": 687,
+            "U": 102
+          },
+          "sleep2": {
+            "B": 4004564,
+            "E": 4005304,
+            "Q": 49,
+            "R": 589,
+            "U": 102
+          }
+        },
+        "sensitivity_global_offset": {
+          "compute1": {
+            "B": 0,
+            "E": 997988,
+            "Q": 20567,
+            "R": 976264,
+            "U": 1157
+          },
+          "compute2": {
+            "B": 0,
+            "E": 739280,
+            "Q": 162,
+            "R": 739118,
+            "U": 0
+          },
+          "compute_combined": {
+            "B": 0,
+            "E": 1737268,
+            "Q": 20729,
+            "R": 1715382,
+            "U": 1157
+          },
+          "full": {
+            "B": 8006822,
+            "E": 9745917,
+            "Q": 20906,
+            "R": 1717032,
+            "U": 1157
+          },
+          "sleep1": {
+            "B": 4002224,
+            "E": 4003039,
+            "Q": 94,
+            "R": 721,
+            "U": 0
+          },
+          "sleep2": {
+            "B": 4004598,
+            "E": 4005304,
+            "Q": 83,
+            "R": 623,
+            "U": 0
+          }
+        }
+      }
+    }
+  ],
+  "schema": "wp-0060-gemini-compact-reproduction/v2-offline-recovery",
+  "scored_summary": {
+    "confirmatory": {
+      "primary_pointwise_core": {
+        "blocked_call": "incomplete",
+        "confirmatory_complete": false,
+        "elapsed_call": "incomplete",
+        "joint_outcome": "incomplete_confirmatory"
+      },
+      "sensitivity_global_offset": {
+        "blocked_call": "incomplete",
+        "confirmatory_complete": false,
+        "elapsed_call": "incomplete",
+        "joint_outcome": "incomplete_confirmatory"
+      }
+    },
+    "descriptive_8_pair_blocked_with_offline_recovered_p05_1": {
+      "compute_waits_ge_10ms_confirmed_or_unknown_all_18_runs": 0,
+      "confirmed_compute_blocked_ticks_all_18_runs": 0,
+      "initial_fragment_only_worst_case_reference": {
+        "p_lower_num": 1,
+        "p_upper_num": 70,
+        "primary_tau_bounds_ms": [
+          "-0.466850",
+          "24.516850"
+        ],
+        "sensitivity_tau_bounds_ms": [
+          "-0.072312",
+          "23.962188"
+        ]
+      },
+      "note": "Descriptive only; confirmatory remains incomplete due to p05-1 timed-out WPR stop and unavailable final live collector counters.",
+      "primary_pointwise_core": {
+        "clears_conservative_rule_if_complete": false,
+        "compute_Q_mean_on_minus_off_ms": {
+          "approx": 3.5457,
+          "decimal": "3.545700",
+          "exact": "35457/10000"
+        },
+        "compute_R_mean_on_minus_off_ms": {
+          "approx": 16.895825,
+          "decimal": "16.895825",
+          "exact": "675833/40000"
+        },
+        "off_first_mean_ms": [
+          {
+            "approx": -0.39995,
+            "decimal": "-0.399950",
+            "exact": "-7999/20000"
+          },
+          {
+            "approx": 0.6954,
+            "decimal": "0.695400",
+            "exact": "3477/5000"
+          }
+        ],
+        "on_first_mean_ms": [
+          {
+            "approx": -0.53375,
+            "decimal": "-0.533750",
+            "exact": "-427/800"
+          },
+          {
+            "approx": 0.89145,
+            "decimal": "0.891450",
+            "exact": "17829/20000"
+          }
+        ],
+        "p_lower_den": 70,
+        "p_lower_exact": "1/70",
+        "p_lower_num": 1,
+        "p_lower_ties": 1,
+        "p_upper_den": 70,
+        "p_upper_exact": "1/1",
+        "p_upper_num": 70,
+        "p_upper_ties": 1,
+        "tau_high_ms": {
+          "approx": 0.793425,
+          "decimal": "0.793425",
+          "exact": "31737/40000"
+        },
+        "tau_high_reaches_1ms": false,
+        "tau_low_ms": {
+          "approx": -0.46685,
+          "decimal": "-0.466850",
+          "exact": "-9337/20000"
+        }
+      },
+      "sensitivity_global_offset": {
+        "clears_conservative_rule_if_complete": false,
+        "compute_Q_mean_on_minus_off_ms": {
+          "approx": 3.67745,
+          "decimal": "3.677450",
+          "exact": "73549/20000"
+        },
+        "compute_R_mean_on_minus_off_ms": {
+          "approx": 17.0210625,
+          "decimal": "17.021062",
+          "exact": "272337/16000"
+        },
+        "off_first_mean_ms": [
+          {
+            "approx": -0.06305,
+            "decimal": "-0.063050",
+            "exact": "-1261/20000"
+          },
+          {
+            "approx": 0.0838,
+            "decimal": "0.083800",
+            "exact": "419/5000"
+          }
+        ],
+        "on_first_mean_ms": [
+          {
+            "approx": -0.081575,
+            "decimal": "-0.081575",
+            "exact": "-3263/40000"
+          },
+          {
+            "approx": 0.2,
+            "decimal": "0.200000",
+            "exact": "1/5"
+          }
+        ],
+        "p_lower_den": 70,
+        "p_lower_exact": "1/70",
+        "p_lower_num": 1,
+        "p_lower_ties": 1,
+        "p_upper_den": 70,
+        "p_upper_exact": "1/1",
+        "p_upper_num": 70,
+        "p_upper_ties": 1,
+        "tau_high_ms": {
+          "approx": 0.1419,
+          "decimal": "0.141900",
+          "exact": "1419/10000"
+        },
+        "tau_high_reaches_1ms": false,
+        "tau_low_ms": {
+          "approx": -0.0723125,
+          "decimal": "-0.072312",
+          "exact": "-1157/16000"
+        }
+      }
+    },
+    "descriptive_8_pair_elapsed_unchanged": {
+      "clears_conservative_rule_if_complete": false,
+      "compute_elapsed_mean_on_minus_off_ms": {
+        "approx": 20.7681,
+        "decimal": "20.768100",
+        "exact": "207681/10000"
+      },
+      "early_pairs_1_4_mean_ms": {
+        "approx": 16.03535,
+        "decimal": "16.035350",
+        "exact": "320707/20000"
+      },
+      "late_pairs_5_8_mean_ms": {
+        "approx": 25.637675,
+        "decimal": "25.637675",
+        "exact": "1025507/40000"
+      },
+      "negative_pair_ids": [
+        1
+      ],
+      "note": "Unchanged across all 16 runs; descriptive only because confirmatory remains incomplete.",
+      "off_first_mean_ms": {
+        "approx": 33.418625,
+        "decimal": "33.418625",
+        "exact": "267349/8000"
+      },
+      "on_first_mean_ms": {
+        "approx": 8.2544,
+        "decimal": "8.254400",
+        "exact": "5159/625"
+      },
+      "order_diff_on_first_minus_off_first_ms": {
+        "approx": -25.164225,
+        "decimal": "-25.164225",
+        "exact": "-1006569/40000"
+      },
+      "p_lower_den": 70,
+      "p_lower_exact": "1/35",
+      "p_lower_num": 2,
+      "p_lower_ties": 1,
+      "p_upper_den": 70,
+      "p_upper_exact": "1/35",
+      "p_upper_num": 2,
+      "p_upper_ties": 1,
+      "period2_minus_period1_mean_ms": {
+        "approx": 12.5821125,
+        "decimal": "12.582112",
+        "exact": "1006569/80000"
+      },
+      "positive_pair_count": 7,
+      "sleep_elapsed_mean_on_minus_off_ms": {
+        "approx": 0.0699375,
+        "decimal": "0.069938",
+        "exact": "1119/16000"
+      },
+      "strict_exceedance_witnesses": [
+        {
+          "schedule": [
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "tau_ms": {
+            "approx": 22.7169375,
+            "decimal": "22.716938",
+            "exact": "363471/16000"
+          }
+        }
+      ],
+      "tau_high_ms": {
+        "approx": 20.8365125,
+        "decimal": "20.836512",
+        "exact": "1666921/80000"
+      },
+      "tau_high_reaches_1ms": true,
+      "tau_low_ms": {
+        "approx": 20.8365125,
+        "decimal": "20.836512",
+        "exact": "1666921/80000"
+      }
+    },
+    "descriptive_valid_7_pairs_unchanged": {
+      "blocked_primary_mean_on_minus_off_ms": [
+        {
+          "approx": -0.4963142857142857,
+          "decimal": "-0.496314",
+          "exact": "-17371/35000"
+        },
+        {
+          "approx": 0.7842428571428571,
+          "decimal": "0.784243",
+          "exact": "54897/70000"
+        }
+      ],
+      "blocked_sensitivity_mean_on_minus_off_ms": [
+        {
+          "approx": -0.08072857142857143,
+          "decimal": "-0.080729",
+          "exact": "-5651/70000"
+        },
+        {
+          "approx": 0.15034285714285714,
+          "decimal": "0.150343",
+          "exact": "2631/17500"
+        }
+      ],
+      "compute_Q_primary_mean_on_minus_off_ms": {
+        "approx": 3.7206571428571427,
+        "decimal": "3.720657",
+        "exact": "130223/35000"
+      },
+      "compute_Q_sensitivity_mean_on_minus_off_ms": {
+        "approx": 3.835185714285714,
+        "decimal": "3.835186",
+        "exact": "268463/70000"
+      },
+      "compute_R_primary_mean_on_minus_off_ms": {
+        "approx": 19.215342857142858,
+        "decimal": "19.215343",
+        "exact": "672537/35000"
+      },
+      "compute_R_sensitivity_mean_on_minus_off_ms": {
+        "approx": 19.31912857142857,
+        "decimal": "19.319129",
+        "exact": "1352339/70000"
+      },
+      "elapsed_mean_on_minus_off_ms": {
+        "approx": 23.348185714285716,
+        "decimal": "23.348186",
+        "exact": "1634373/70000"
+      },
+      "pairs_included": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ]
+    },
+    "failures_by_arm": {
+      "OFF": 0,
+      "ON": 1
+    },
+    "fully_valid_pairs": 7,
+    "fully_valid_runs": 15,
+    "incomplete_pairs": [
+      5
+    ],
+    "invalid_run_ids": [
+      "p05-1"
+    ],
+    "offline_recovered_invalid_runs": 1,
+    "pairs": [
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.8985,
+              "decimal": "-0.898500",
+              "exact": "-1797/2000"
+            },
+            {
+              "approx": 0.5644,
+              "decimal": "0.564400",
+              "exact": "1411/2500"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.1815,
+              "decimal": "-0.181500",
+              "exact": "-363/2000"
+            },
+            {
+              "approx": 0.099,
+              "decimal": "0.099000",
+              "exact": "99/1000"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 0.5495,
+            "decimal": "0.549500",
+            "exact": "1099/2000"
+          },
+          "sensitivity": {
+            "approx": 0.459,
+            "decimal": "0.459000",
+            "exact": "459/1000"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": -10.0692,
+            "decimal": "-10.069200",
+            "exact": "-25173/2500"
+          },
+          "sensitivity": {
+            "approx": -10.2303,
+            "decimal": "-10.230300",
+            "exact": "-102303/10000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": -10.3006,
+          "decimal": "-10.300600",
+          "exact": "-51503/5000"
+        },
+        "includes_offline_recovered_run": false,
+        "order": "ON_first",
+        "pair": 1,
+        "pair_fully_valid": true,
+        "period1_id": "p01-1",
+        "period2_id": "p01-2",
+        "s_i": -1
+      },
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.2945,
+              "decimal": "-0.294500",
+              "exact": "-589/2000"
+            },
+            {
+              "approx": 1.294,
+              "decimal": "1.294000",
+              "exact": "647/500"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.0359,
+              "decimal": "-0.035900",
+              "exact": "-359/10000"
+            },
+            {
+              "approx": 0.5029,
+              "decimal": "0.502900",
+              "exact": "5029/10000"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 2.493,
+            "decimal": "2.493000",
+            "exact": "2493/1000"
+          },
+          "sensitivity": {
+            "approx": 2.7312,
+            "decimal": "2.731200",
+            "exact": "1707/625"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": 10.3543,
+            "decimal": "10.354300",
+            "exact": "103543/10000"
+          },
+          "sensitivity": {
+            "approx": 10.6486,
+            "decimal": "10.648600",
+            "exact": "53243/5000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": 14.453,
+          "decimal": "14.453000",
+          "exact": "14453/1000"
+        },
+        "includes_offline_recovered_run": false,
+        "order": "ON_first",
+        "pair": 2,
+        "pair_fully_valid": true,
+        "period1_id": "p02-1",
+        "period2_id": "p02-2",
+        "s_i": -1
+      },
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.4558,
+              "decimal": "-0.455800",
+              "exact": "-2279/5000"
+            },
+            {
+              "approx": 0.859,
+              "decimal": "0.859000",
+              "exact": "859/1000"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.0627,
+              "decimal": "-0.062700",
+              "exact": "-627/10000"
+            },
+            {
+              "approx": 0.103,
+              "decimal": "0.103000",
+              "exact": "103/1000"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 3.1823,
+            "decimal": "3.182300",
+            "exact": "31823/10000"
+          },
+          "sensitivity": {
+            "approx": 3.3691,
+            "decimal": "3.369100",
+            "exact": "33691/10000"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": 53.3508,
+            "decimal": "53.350800",
+            "exact": "133377/2500"
+          },
+          "sensitivity": {
+            "approx": 53.5269,
+            "decimal": "53.526900",
+            "exact": "535269/10000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": 57.2101,
+          "decimal": "57.210100",
+          "exact": "572101/10000"
+        },
+        "includes_offline_recovered_run": false,
+        "order": "OFF_first",
+        "pair": 3,
+        "pair_fully_valid": true,
+        "period1_id": "p03-1",
+        "period2_id": "p03-2",
+        "s_i": 1
+      },
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.2439,
+              "decimal": "-0.243900",
+              "exact": "-2439/10000"
+            },
+            {
+              "approx": 0.4345,
+              "decimal": "0.434500",
+              "exact": "869/2000"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.0455,
+              "decimal": "-0.045500",
+              "exact": "-91/2000"
+            },
+            {
+              "approx": 0.0511,
+              "decimal": "0.051100",
+              "exact": "511/10000"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 1.2196,
+            "decimal": "1.219600",
+            "exact": "3049/2500"
+          },
+          "sensitivity": {
+            "approx": 1.3217,
+            "decimal": "1.321700",
+            "exact": "13217/10000"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": 1.4865,
+            "decimal": "1.486500",
+            "exact": "2973/2000"
+          },
+          "sensitivity": {
+            "approx": 1.5694,
+            "decimal": "1.569400",
+            "exact": "7847/5000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": 2.7789,
+          "decimal": "2.778900",
+          "exact": "27789/10000"
+        },
+        "includes_offline_recovered_run": false,
+        "order": "OFF_first",
+        "pair": 4,
+        "pair_fully_valid": true,
+        "period1_id": "p04-1",
+        "period2_id": "p04-2",
+        "s_i": 1
+      },
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.2606,
+              "decimal": "-0.260600",
+              "exact": "-1303/5000"
+            },
+            {
+              "approx": 0.8577,
+              "decimal": "0.857700",
+              "exact": "8577/10000"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.0134,
+              "decimal": "-0.013400",
+              "exact": "-67/5000"
+            },
+            {
+              "approx": 0.0828,
+              "decimal": "0.082800",
+              "exact": "207/2500"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 2.321,
+            "decimal": "2.321000",
+            "exact": "2321/1000"
+          },
+          "sensitivity": {
+            "approx": 2.5733,
+            "decimal": "2.573300",
+            "exact": "25733/10000"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": 0.6592,
+            "decimal": "0.659200",
+            "exact": "412/625"
+          },
+          "sensitivity": {
+            "approx": 0.9346,
+            "decimal": "0.934600",
+            "exact": "4673/5000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": 3.2548,
+          "decimal": "3.254800",
+          "exact": "8137/2500"
+        },
+        "includes_offline_recovered_run": true,
+        "order": "ON_first",
+        "pair": 5,
+        "pair_fully_valid": false,
+        "period1_id": "p05-1",
+        "period2_id": "p05-2",
+        "s_i": -1
+      },
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.4429,
+              "decimal": "-0.442900",
+              "exact": "-4429/10000"
+            },
+            {
+              "approx": 0.6686,
+              "decimal": "0.668600",
+              "exact": "3343/5000"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.041,
+              "decimal": "-0.041000",
+              "exact": "-41/1000"
+            },
+            {
+              "approx": 0.0654,
+              "decimal": "0.065400",
+              "exact": "327/5000"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 16.0656,
+            "decimal": "16.065600",
+            "exact": "10041/625"
+          },
+          "sensitivity": {
+            "approx": 16.1813,
+            "decimal": "16.181300",
+            "exact": "161813/10000"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": 41.7877,
+            "decimal": "41.787700",
+            "exact": "417877/10000"
+          },
+          "sensitivity": {
+            "approx": 41.8733,
+            "decimal": "41.873300",
+            "exact": "418733/10000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": 58.1982,
+          "decimal": "58.198200",
+          "exact": "290991/5000"
+        },
+        "includes_offline_recovered_run": false,
+        "order": "OFF_first",
+        "pair": 6,
+        "pair_fully_valid": true,
+        "period1_id": "p06-1",
+        "period2_id": "p06-2",
+        "s_i": 1
+      },
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.6814,
+              "decimal": "-0.681400",
+              "exact": "-3407/5000"
+            },
+            {
+              "approx": 0.8497,
+              "decimal": "0.849700",
+              "exact": "8497/10000"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.0955,
+              "decimal": "-0.095500",
+              "exact": "-191/2000"
+            },
+            {
+              "approx": 0.1153,
+              "decimal": "0.115300",
+              "exact": "1153/10000"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 1.8587,
+            "decimal": "1.858700",
+            "exact": "18587/10000"
+          },
+          "sensitivity": {
+            "approx": 1.9436,
+            "decimal": "1.943600",
+            "exact": "4859/2500"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": 23.5419,
+            "decimal": "23.541900",
+            "exact": "235419/10000"
+          },
+          "sensitivity": {
+            "approx": 23.6055,
+            "decimal": "23.605500",
+            "exact": "47211/2000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": 25.6104,
+          "decimal": "25.610400",
+          "exact": "32013/1250"
+        },
+        "includes_offline_recovered_run": false,
+        "order": "ON_first",
+        "pair": 7,
+        "pair_fully_valid": true,
+        "period1_id": "p07-1",
+        "period2_id": "p07-2",
+        "s_i": -1
+      },
+      {
+        "blocked_on_minus_off_ms": {
+          "primary": [
+            {
+              "approx": -0.4572,
+              "decimal": "-0.457200",
+              "exact": "-1143/2500"
+            },
+            {
+              "approx": 0.8195,
+              "decimal": "0.819500",
+              "exact": "1639/2000"
+            }
+          ],
+          "sensitivity": [
+            {
+              "approx": -0.103,
+              "decimal": "-0.103000",
+              "exact": "-103/1000"
+            },
+            {
+              "approx": 0.1157,
+              "decimal": "0.115700",
+              "exact": "1157/10000"
+            }
+          ]
+        },
+        "compute_Q_on_minus_off_ms": {
+          "primary": {
+            "approx": 0.6759,
+            "decimal": "0.675900",
+            "exact": "6759/10000"
+          },
+          "sensitivity": {
+            "approx": 0.8404,
+            "decimal": "0.840400",
+            "exact": "2101/2500"
+          }
+        },
+        "compute_R_on_minus_off_ms": {
+          "primary": {
+            "approx": 14.0554,
+            "decimal": "14.055400",
+            "exact": "70277/5000"
+          },
+          "sensitivity": {
+            "approx": 14.2405,
+            "decimal": "14.240500",
+            "exact": "28481/2000"
+          }
+        },
+        "elapsed_on_minus_off_ms": {
+          "approx": 15.4873,
+          "decimal": "15.487300",
+          "exact": "154873/10000"
+        },
+        "includes_offline_recovered_run": false,
+        "order": "OFF_first",
+        "pair": 8,
+        "pair_fully_valid": true,
+        "period1_id": "p08-1",
+        "period2_id": "p08-2",
+        "s_i": 1
+      }
+    ],
+    "realized_schedule_s_star": [
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      1
+    ],
+    "schedule_balanced_in_omega_70": true,
+    "scheduled_assignments": 16,
+    "valid_by_arm": {
+      "OFF": 8,
+      "ON": 7
+    }
+  }
+}
