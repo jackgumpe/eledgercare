@@ -1,0 +1,909 @@
+{
+  "schema_version": "wp0059-post-lock-verification-v1",
+  "script": "docs/research/WP-0059/review/verify_post_lock.py",
+  "lock_integrity": {
+    "lock_revision": "e700b807cad79aa97ac0c914a66177082690a441",
+    "all_locked_bytes_unchanged": true,
+    "files": {
+      "reconstruct_wp0059.py": {
+        "bytes": 91868,
+        "sha256": "ceba513081faa8a791eb45f4e8c7561d754c12f25c5873c5e1f5ad7aa5289a3a",
+        "matches_lock": true
+      },
+      "independent_results.json": {
+        "bytes": 867048,
+        "sha256": "4644a7ba3b126c1ed644224a3f3441ade36bb2a614facc8476f035888355fc71",
+        "matches_lock": true
+      },
+      "target_gaps_3624.csv": {
+        "bytes": 1510385,
+        "sha256": "3f9a48c38d150b176ff426e4ca339d9e8c51058a8bab0dbdefc533e16510d865",
+        "matches_lock": true
+      },
+      "target_attribution_rows.csv": {
+        "bytes": 1233448,
+        "sha256": "d44470ac0f68f0bf29b76988120dce4ba55e79fc52df63826b1cd65a3158f56a",
+        "matches_lock": true
+      }
+    }
+  },
+  "timing_reconciliation": {
+    "all_6973_gaps_mismatches": 0,
+    "target_3624_rows_mismatches": 0,
+    "attribution_14496_rows_mismatches": 0,
+    "time_summary_32_cells_mismatches": 0,
+    "sample_denominators_48_combos_mismatches": 0,
+    "sample_denominators_chair_nonzero_rows": 39,
+    "clock_sensitivity_12_rows_mismatches": 0,
+    "chair_controls_rerun_ok": true,
+    "chair_controls_count": 12,
+    "convention_notes": [
+      "Chair uses 1-based gap_index (1..6973); locked review CSV uses 0-based (0..6972), verified exact +1 offset across all 6,973 gaps.",
+      "Chair encodes empty intervals as [a, a); locked CSV encodes empty endpoints as '' with C_empty=1/B_empty=1 and len=0.",
+      "Chair sample-denominators.json omits 0-sample cells (9 cells at 25us); all 39 present rows and 9 absent zero rows match 100%."
+    ]
+  },
+  "operators_sites_observer_context": {
+    "operators_total": 22454,
+    "operators_zero_duration": 0,
+    "operators_crossing_ids": [],
+    "observer_records_count": 8,
+    "invocations_total": 180,
+    "invocations_mismatches": 0,
+    "invocations_matched_by_subtype": {
+      "dense": "2/2",
+      "routed expert": "132/132",
+      "router": "24/24",
+      "shared expert": "22/22"
+    },
+    "mlp_weight_shapes_by_subtype": {
+      "dense": {
+        "((6848, 1280), (6848, 1280), (1280, 6848))": 2
+      },
+      "routed expert": {
+        "((896, 1280), (896, 1280), (1280, 896))": 132
+      },
+      "shared expert": {
+        "((1792, 1280), (1792, 1280), (1280, 1792))": 22
+      }
+    },
+    "operator_site_map_exact_match": true,
+    "operator_summary_48_rows_mismatches": 0,
+    "observer_matched_tags": 520,
+    "observer_unqualified_pairs": 0,
+    "observer_guaranteed_enclosure_total_ns": 5794400,
+    "observer_overlap_with_J_ns": 0,
+    "dominant_rows_count": 10,
+    "dominant_rows": [
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          0
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 7934444,
+        "winner_lower_ns": 3753493,
+        "max_competitor_upper_ns": 3327899,
+        "outside_between_roots_ns": 2097883,
+        "uncertain_edge_ns": 258728
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          25
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 2175471,
+        "winner_lower_ns": 1564472,
+        "max_competitor_upper_ns": 274480,
+        "outside_between_roots_ns": 10824,
+        "uncertain_edge_ns": 9112
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          100
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 5843368,
+        "winner_lower_ns": 3357725,
+        "max_competitor_upper_ns": 1799643,
+        "outside_between_roots_ns": 894393,
+        "uncertain_edge_ns": 211888
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          250
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 7539353,
+        "winner_lower_ns": 3653565,
+        "max_competitor_upper_ns": 3047184,
+        "outside_between_roots_ns": 1868397,
+        "uncertain_edge_ns": 254328
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          0
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 5285897,
+        "winner_lower_ns": 3192728,
+        "max_competitor_upper_ns": 1587177,
+        "outside_between_roots_ns": 574732,
+        "uncertain_edge_ns": 195416
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          25
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 1864160,
+        "winner_lower_ns": 1565442,
+        "max_competitor_upper_ns": 124588,
+        "outside_between_roots_ns": 0,
+        "uncertain_edge_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          100
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 4421481,
+        "winner_lower_ns": 2898064,
+        "max_competitor_upper_ns": 1075406,
+        "outside_between_roots_ns": 531551,
+        "uncertain_edge_ns": 177816
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          250
+        ],
+        "dominant": [
+          "gate projection"
+        ],
+        "J_ns": 5005831,
+        "winner_lower_ns": 3077540,
+        "max_competitor_upper_ns": 1422299,
+        "outside_between_roots_ns": 566086,
+        "uncertain_edge_ns": 191016
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          201,
+          25
+        ],
+        "dominant": [
+          "input sanitize"
+        ],
+        "J_ns": 692464,
+        "winner_lower_ns": 234819,
+        "max_competitor_upper_ns": 157388,
+        "outside_between_roots_ns": 5200,
+        "uncertain_edge_ns": 25356
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          202,
+          25
+        ],
+        "dominant": [
+          "input sanitize"
+        ],
+        "J_ns": 739346,
+        "winner_lower_ns": 247200,
+        "max_competitor_upper_ns": 135287,
+        "outside_between_roots_ns": 1612,
+        "uncertain_edge_ns": 27286
+      }
+    ],
+    "dominant_outer_hull_survival": [
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          0
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 3753493,
+        "max_comp_upper_on_J_ns": 3327899,
+        "hull_minus_J_ns": 18959898,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          25
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 1564472,
+        "max_comp_upper_on_J_ns": 274480,
+        "hull_minus_J_ns": 8869053,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          100
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 3357725,
+        "max_comp_upper_on_J_ns": 1799643,
+        "hull_minus_J_ns": 16461787,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          250
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 3653565,
+        "max_comp_upper_on_J_ns": 3047184,
+        "hull_minus_J_ns": 18340741,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          0
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 3192728,
+        "max_comp_upper_on_J_ns": 1587177,
+        "hull_minus_J_ns": 18369787,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          25
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 1565442,
+        "max_comp_upper_on_J_ns": 124588,
+        "hull_minus_J_ns": 9355309,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          100
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 2898064,
+        "max_comp_upper_on_J_ns": 1075406,
+        "hull_minus_J_ns": 16374731,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          250
+        ],
+        "winner": "gate projection",
+        "winner_lower_ns": 3077540,
+        "max_comp_upper_on_J_ns": 1422299,
+        "hull_minus_J_ns": 17990473,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          201,
+          25
+        ],
+        "winner": "input sanitize",
+        "winner_lower_ns": 234819,
+        "max_comp_upper_on_J_ns": 157388,
+        "hull_minus_J_ns": 14124297,
+        "survives_outer_hull_rank": false
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          202,
+          25
+        ],
+        "winner": "input sanitize",
+        "winner_lower_ns": 247200,
+        "max_comp_upper_on_J_ns": 135287,
+        "hull_minus_J_ns": 13955603,
+        "survives_outer_hull_rank": false
+      }
+    ],
+    "alt_outside_as_other_mlp_100us": [
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          201,
+          100
+        ],
+        "chair_dominant": [
+          "gate projection"
+        ],
+        "alt_outside_as_other_dominant": [
+          "gate projection"
+        ],
+        "alt_bounds_ns": {
+          "activation": [
+            113411,
+            325299
+          ],
+          "down projection": [
+            693362,
+            905250
+          ],
+          "gate product": [
+            14485,
+            226373
+          ],
+          "gate projection": [
+            3357725,
+            3569613
+          ],
+          "up projection": [
+            558104,
+            769992
+          ],
+          "other / instrumentation": [
+            894393,
+            1106281
+          ]
+        }
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/mlp",
+          202,
+          100
+        ],
+        "chair_dominant": [
+          "gate projection"
+        ],
+        "alt_outside_as_other_dominant": [
+          "gate projection"
+        ],
+        "alt_bounds_ns": {
+          "activation": [
+            80389,
+            258205
+          ],
+          "down projection": [
+            289312,
+            467128
+          ],
+          "gate product": [
+            78310,
+            256126
+          ],
+          "gate projection": [
+            2898064,
+            3075880
+          ],
+          "up projection": [
+            366039,
+            543855
+          ],
+          "other / instrumentation": [
+            531551,
+            709367
+          ]
+        }
+      },
+      {
+        "key": [
+          "scalar",
+          "wp55/mlp",
+          201,
+          100
+        ],
+        "chair_dominant": [],
+        "alt_outside_as_other_dominant": [],
+        "alt_bounds_ns": {
+          "activation": [
+            874998,
+            3451828
+          ],
+          "down projection": [
+            3065584,
+            5642414
+          ],
+          "gate product": [
+            842608,
+            3419438
+          ],
+          "gate projection": [
+            3802756,
+            6379586
+          ],
+          "up projection": [
+            3249870,
+            5826700
+          ],
+          "other / instrumentation": [
+            4198915,
+            6775745
+          ]
+        }
+      },
+      {
+        "key": [
+          "scalar",
+          "wp55/mlp",
+          202,
+          100
+        ],
+        "chair_dominant": [],
+        "alt_outside_as_other_dominant": [],
+        "alt_bounds_ns": {
+          "activation": [
+            793720,
+            3464795
+          ],
+          "down projection": [
+            2819124,
+            5490199
+          ],
+          "gate product": [
+            801234,
+            3472309
+          ],
+          "gate projection": [
+            3278976,
+            5950051
+          ],
+          "up projection": [
+            3001422,
+            5672497
+          ],
+          "other / instrumentation": [
+            3697496,
+            6368571
+          ]
+        }
+      }
+    ],
+    "merged_vs_indiv_op_diffs_count": 16,
+    "merged_vs_indiv_op_diffs_sample": [
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          201,
+          0
+        ],
+        "op_label_resolved_ns": 1266252,
+        "op_occ_resolved_ns": 1217952,
+        "op_diff_ns": 48300,
+        "site_label_resolved_ns": 1644014,
+        "site_occ_resolved_ns": 1644014,
+        "site_diff_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          201,
+          25
+        ],
+        "op_label_resolved_ns": 528126,
+        "op_occ_resolved_ns": 484226,
+        "op_diff_ns": 43900,
+        "site_label_resolved_ns": 661908,
+        "site_occ_resolved_ns": 661908,
+        "site_diff_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          201,
+          100
+        ],
+        "op_label_resolved_ns": 841611,
+        "op_occ_resolved_ns": 797711,
+        "op_diff_ns": 43900,
+        "site_label_resolved_ns": 1206473,
+        "site_occ_resolved_ns": 1206473,
+        "site_diff_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          201,
+          250
+        ],
+        "op_label_resolved_ns": 1027235,
+        "op_occ_resolved_ns": 978935,
+        "op_diff_ns": 48300,
+        "site_label_resolved_ns": 1392097,
+        "site_occ_resolved_ns": 1392097,
+        "site_diff_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          202,
+          0
+        ],
+        "op_label_resolved_ns": 1687165,
+        "op_occ_resolved_ns": 1641665,
+        "op_diff_ns": 45500,
+        "site_label_resolved_ns": 1998290,
+        "site_occ_resolved_ns": 1998290,
+        "site_diff_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          202,
+          25
+        ],
+        "op_label_resolved_ns": 562038,
+        "op_occ_resolved_ns": 516538,
+        "op_diff_ns": 45500,
+        "site_label_resolved_ns": 710448,
+        "site_occ_resolved_ns": 710448,
+        "site_diff_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          202,
+          100
+        ],
+        "op_label_resolved_ns": 1046796,
+        "op_occ_resolved_ns": 1001296,
+        "op_diff_ns": 45500,
+        "site_label_resolved_ns": 1342321,
+        "site_occ_resolved_ns": 1342321,
+        "site_diff_ns": 0
+      },
+      {
+        "key": [
+          "primary",
+          "wp55/router_qk",
+          202,
+          250
+        ],
+        "op_label_resolved_ns": 1578944,
+        "op_occ_resolved_ns": 1533444,
+        "op_diff_ns": 45500,
+        "site_label_resolved_ns": 1890069,
+        "site_occ_resolved_ns": 1890069,
+        "site_diff_ns": 0
+      }
+    ],
+    "context_waits_mismatches": 0,
+    "context_mlp_strata_vs_locked_mismatches": 0
+  },
+  "waits_kernel_symbols": {
+    "wait_witnesses_neighbor_mismatches": 0,
+    "kernel_export_aliases": {
+      "KeWaitForMutexObject": [
+        "KeWaitForMutexObject",
+        "KeWaitForSingleObject"
+      ],
+      "IofCallDriver": [
+        "IofCallDriver"
+      ],
+      "RtlWalkFrameChain": [
+        "RtlWalkFrameChain"
+      ],
+      "IofCompleteRequest": [
+        "IofCompleteRequest"
+      ]
+    },
+    "first_user_frames_summary": [
+      {
+        "out_ns": 54501055177100,
+        "depth": 36,
+        "module": "cublaslt64_13",
+        "guid": "00000000-0000-0000-0000-000000000000",
+        "age": 0,
+        "qualification": "unqualified local candidate; archive CodeView absent or different",
+        "exact_names": []
+      },
+      {
+        "out_ns": 54501423699100,
+        "depth": 36,
+        "module": "torch_cpu",
+        "guid": "00000000-0000-0000-0000-000000000000",
+        "age": 0,
+        "qualification": "unqualified local candidate; archive CodeView absent or different",
+        "exact_names": []
+      },
+      {
+        "out_ns": 54501536822300,
+        "depth": 36,
+        "module": "torch_python",
+        "guid": "00000000-0000-0000-0000-000000000000",
+        "age": 0,
+        "qualification": "unqualified local candidate; archive CodeView absent or different",
+        "exact_names": []
+      }
+    ],
+    "page_waits_check": [
+      {
+        "out_ns": 54501055177100,
+        "duration_ns": 16847900,
+        "ready_to_in_ns": 15200,
+        "reason": "Executive",
+        "mode": "108",
+        "ready_flags": "ReadiedFromDPC",
+        "waker_class": "other process",
+        "out_in_stack_identical": true,
+        "verified_bounds_ok": true,
+        "frame_count": 180,
+        "unresolved_frames": 36
+      },
+      {
+        "out_ns": 54501423699100,
+        "duration_ns": 20342600,
+        "ready_to_in_ns": 12800,
+        "reason": "Executive",
+        "mode": "108",
+        "ready_flags": "ReadiedFromDPC",
+        "waker_class": "other process",
+        "out_in_stack_identical": true,
+        "verified_bounds_ok": true,
+        "frame_count": 166,
+        "unresolved_frames": 36
+      },
+      {
+        "out_ns": 54501536822300,
+        "duration_ns": 35247100,
+        "ready_to_in_ns": 11900,
+        "reason": "Executive",
+        "mode": "108",
+        "ready_flags": "ReadiedFromDPC",
+        "waker_class": "unresolved",
+        "out_in_stack_identical": true,
+        "verified_bounds_ok": true,
+        "frame_count": 121,
+        "unresolved_frames": 36
+      }
+    ],
+    "control_waits_check": [
+      {
+        "out_ns": 53800390237500,
+        "duration_ns": 35322800,
+        "ready_to_in_ns": 8800,
+        "reason": "UserRequest",
+        "mode": "109",
+        "ready_flags": "ReadiedFromDPC",
+        "waker_class": "other process",
+        "out_in_stack_identical": true,
+        "verified_bounds_ok": true,
+        "frame_count": 37,
+        "unresolved_frames": 13
+      }
+    ],
+    "stack_check_consistent_with_waits": {
+      "page": true,
+      "control": true
+    },
+    "kernel_named_bounds_ok": true,
+    "page_blocking_36_frames": {
+      "p1_equals_p3_bit_exact": true,
+      "p2_diffs_from_p1_p3": [
+        {
+          "depth": 23,
+          "p1_p3_rva": 2987763,
+          "p2_rva": 2984387,
+          "module": "ntoskrnl"
+        },
+        {
+          "depth": 24,
+          "p1_p3_rva": 2980935,
+          "p2_rva": 2980790,
+          "module": "ntoskrnl"
+        }
+      ],
+      "module_depth_runs": [
+        [
+          "ntoskrnl",
+          0,
+          9
+        ],
+        [
+          "ntfs.sys",
+          10,
+          13
+        ],
+        [
+          "ntoskrnl",
+          14,
+          14
+        ],
+        [
+          "fltmgr.sys",
+          15,
+          16
+        ],
+        [
+          "ntoskrnl",
+          17,
+          35
+        ]
+      ],
+      "named_symbols": [
+        {
+          "depth": 9,
+          "module": "ntoskrnl",
+          "symbol": "KeWaitForMutexObject",
+          "rva": 3099574,
+          "begin": 3097456,
+          "end": 3101556
+        },
+        {
+          "depth": 14,
+          "module": "ntoskrnl",
+          "symbol": "IofCallDriver",
+          "rva": 2911700,
+          "begin": 2911568,
+          "end": 2911779
+        },
+        {
+          "depth": 17,
+          "module": "ntoskrnl",
+          "symbol": "IofCallDriver",
+          "rva": 2911700,
+          "begin": 2911568,
+          "end": 2911779
+        },
+        {
+          "depth": 25,
+          "module": "ntoskrnl",
+          "symbol": "RtlWalkFrameChain",
+          "rva": 2998340,
+          "begin": 2998192,
+          "end": 2998379
+        }
+      ]
+    },
+    "page_ready_dpc_16_common_frames": {
+      "all_3_prefixes_identical": true,
+      "withheld_noncommon_frames": [
+        4,
+        41,
+        1
+      ],
+      "module_depth_runs": [
+        [
+          "ntoskrnl",
+          0,
+          5
+        ],
+        [
+          "ntfs.sys",
+          6,
+          6
+        ],
+        [
+          "ntoskrnl",
+          7,
+          8
+        ],
+        [
+          "classpnp.sys",
+          9,
+          9
+        ],
+        [
+          "ntoskrnl",
+          10,
+          11
+        ],
+        [
+          "storport.sys",
+          12,
+          13
+        ],
+        [
+          "ntoskrnl",
+          14,
+          15
+        ]
+      ],
+      "named_symbols": [
+        {
+          "depth": 8,
+          "module": "ntoskrnl",
+          "symbol": "IofCompleteRequest",
+          "rva": 2911859
+        },
+        {
+          "depth": 11,
+          "module": "ntoskrnl",
+          "symbol": "IofCompleteRequest",
+          "rva": 2911859
+        }
+      ]
+    },
+    "control_kernel": {
+      "blocking_frame_count": 13,
+      "blocking_modules": [
+        "ntoskrnl"
+      ],
+      "blocking_symbols": [
+        [
+          10,
+          "ObWaitForMultipleObjects"
+        ]
+      ],
+      "ready_frame_count": 11,
+      "ready_modules": [
+        "ntoskrnl"
+      ],
+      "ready_symbols": []
+    },
+    "page_etlx_fault_or_io_event_types": [],
+    "sample_symbols_count": 11,
+    "sample_symbols_matches_locked_exact_set": true,
+    "sample_symbols_bounds_ok": true
+  }
+}
