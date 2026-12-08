@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import sys
 import zlib
-from score import read_run
+from score import read_run, stable_segments
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"WP-0058"))
 from symbols import named_ranges
@@ -47,9 +47,14 @@ def assess(folder,expected_arm):
     coverage=[[int(v) for v in line.split(",")] for line in tr["core_coverage"]]
     cpu_retained=bool(coverage) and bool(starts[0]) and all(int(lo)<=starts[0][0] for cpu,lo,hi in coverage)
     raw_headers=tr["raw_headers"]
-    checks=dict(no_wrap=cpu_retained,worker_images=tr["worker_image_events"]>0,
+    segments=stable_segments(tr["events"])
+    markers_in_running=all(any(a<=q<b and state=="running" for a,b,state in segments) for _,q in tr["markers"])
+    intervals=[r for r in tr["interval_events"] if r["source"]==0]
+    checks=dict(header_clock=bool(raw_headers) and all(x["flags"]==1 and x["freq"]==worker["freq"] for x in raw_headers) and v<=0<=u,
+        markers_in_running=markers_in_running, sample_interval_observed=bool(intervals) and all(r["new"]==10000 for r in intervals),
+        no_wrap=cpu_retained,worker_images=tr["worker_image_events"]>0,
         raw_header_loss=bool(raw_headers) and all(x["lost"]==x["buffers_lost"]==0 for x in raw_headers),
-        raw_stack_record=(sum(tr["raw_stack_counts"].values())>0 if on else sum(tr["raw_stack_matches"].values())==0),
+        raw_stack_record=(sum(tr["raw_stack_counts"].values())>0 if on else sum(tr["raw_stack_counts"].values())==0),
         recorder=(cap.get("failure") is None and cap["arm"]==expected_arm and cap["start_rc"]==cap["worker_rc"]==cap["effective_status_rc"]==cap["stop_rc"]==0 and cap["returned"]),
         profile=cap["profile_sha256"]==sha(HERE/"profiles"/(expected_arm.lower()+".wprp")),
         both_collectors=len(profiles)==2 and set(profiles)==set(cap["start_stats"]),
@@ -74,4 +79,4 @@ def filtered(folder,assessed):
     return dict(id=assessed["unit"],arm=assessed["arm"],pid=w["pid"],tid=w["tid"],phases=w["phases"],t0=w["phases"][0]["start"],
                 t1=w["phases"][-1]["end"],freq=w["freq"],map_lo=assessed["summary"]["clock"][0],map_hi=assessed["summary"]["clock"][1],
                 events=tr["events"],life=tr["life"],worker_marks=w["markers"],trace_marks=tr["markers"],
-                raw_headers=tr["raw_headers"],raw_stack_counts=tr["raw_stack_counts"],raw_stack_matches=tr["raw_stack_matches"],core_coverage=tr["core_coverage"],system_events=tr["system_events"],worker_image_events=tr["worker_image_events"],attachments=tr["attachments"],loss=tr["lost"],interval_ms=tr["step_ms"],crc=assessed["crc"])
+                interval_events=tr["interval_events"],raw_headers=tr["raw_headers"],raw_stack_counts=tr["raw_stack_counts"],raw_stack_matches=tr["raw_stack_matches"],core_coverage=tr["core_coverage"],system_events=tr["system_events"],worker_image_events=tr["worker_image_events"],attachments=tr["attachments"],loss=tr["lost"],interval_ms=tr["step_ms"],crc=assessed["crc"])

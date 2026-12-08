@@ -73,8 +73,10 @@ try{
   if($null -ne $field){$freq=$field.GetValue($l)};$type=$type.BaseType
  }
  $raw=[Microsoft.Diagnostics.Tracing.ETWTraceEventSource]::new((Join-Path $Dir 'capture.etl'))
- $rCounts=@{};$rAt=@{};$headers=[Collections.Generic.List[object]]::new()
+ $intervalEvents=[Collections.Generic.List[object]]::new();$rCounts=@{};$rAt=@{};$headers=[Collections.Generic.List[object]]::new()
  try{
+  $captureInterval={param($x) $intervalEvents.Add(@{event=$x.EventName;source=[int]$x.SampleSource;new=[int]$x.NewInterval;old=[int]$x.OldInterval;q=[long]$x.TimeStampQPC})}
+  $raw.Kernel.add_PerfInfoSetInterval($captureInterval);$raw.Kernel.add_PerfInfoCollectionStart($captureInterval)
   $raw.Kernel.add_EventTraceHeader({param($x) $headers.Add(@{freq=$x.PerfFreq;lost=$x.EventsLost;buffers_lost=$x.BuffersLost;flags=$x.ReservedFlags})})
   $cb={param($x)
    $nm=$x.GetType().Name;$rCounts[$nm]=1+$rCounts[$nm]
@@ -85,5 +87,5 @@ try{
   [void]$raw.GetType().GetMethod("Process",[type[]]@()).Invoke($raw,@())
  }finally{$raw.Dispose()}
  $coverage=@($used.Keys|Sort-Object|ForEach-Object {@([int]$_,[long]$cores[$_][0],[long]$cores[$_][1]) -join ','})
- @{freq=$freq;raw_headers=$headers;raw_stack_counts=$rCounts;raw_stack_matches=$rAt;core_coverage=$coverage;system_events=$baseCounts;worker_image_events=$modulesSeen;step_ms=$l.SampleProfileInterval.TotalMilliseconds;lost=$l.EventsLost;life=$life;markers=$marks;events=$events;attachments=$hist;ntdll_samples=$crcSamples}|ConvertTo-Json -Depth 8 -Compress|Set-Content -Encoding utf8 -LiteralPath (Join-Path $Dir 'filtered.json')
+ @{freq=$freq;interval_events=$intervalEvents;raw_headers=$headers;raw_stack_counts=$rCounts;raw_stack_matches=$rAt;core_coverage=$coverage;system_events=$baseCounts;worker_image_events=$modulesSeen;step_ms=$l.SampleProfileInterval.TotalMilliseconds;lost=$l.EventsLost;life=$life;markers=$marks;events=$events;attachments=$hist;ntdll_samples=$crcSamples}|ConvertTo-Json -Depth 8 -Compress|Set-Content -Encoding utf8 -LiteralPath (Join-Path $Dir 'filtered.json')
 }finally{$l.Dispose()}
