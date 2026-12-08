@@ -1,0 +1,275 @@
+{
+  "activity": 6974,
+  "categories": {
+    "kernel": 6686,
+    "gpu_memcpy": 288
+  },
+  "streams": [
+    7
+  ],
+  "matched": 6974,
+  "worker_issued": 6974,
+  "nonzero_queued": 0,
+  "nonzero_submitted": 0,
+  "api_sync": {
+    "cudaStreamSynchronize": 28,
+    "cudaDeviceSynchronize": 2,
+    "cudaEventRecordWithFlags": 1
+  },
+  "host_qpc_offset_ns": [
+    -5798902035602112,
+    -5798902035597712
+  ],
+  "host_device_offset_ns": [
+    -10646,
+    104154
+  ],
+  "host_qpc_brackets_ns": {
+    "begin0": [
+      -5798902037199212,
+      -5798902035588812
+    ],
+    "begin1": [
+      -5798902035609812,
+      -5798902035596612
+    ],
+    "begin2": [
+      -5798902035603412,
+      -5798902035597512
+    ],
+    "begin3": [
+      -5798902035602912,
+      -5798902035597112
+    ],
+    "end0": [
+      -5798902035605212,
+      -5798902035596912
+    ],
+    "end1": [
+      -5798902035602312,
+      -5798902035597712
+    ],
+    "end2": [
+      -5798902035602812,
+      -5798902035597512
+    ],
+    "end3": [
+      -5798902035602112,
+      -5798902035597712
+    ]
+  },
+  "activities_span_ns": 828885930,
+  "busy_union_ns": 17266558,
+  "gaps": 6973,
+  "total_gap_ns": 811619372,
+  "nominal": {
+    "by_successor": {
+      "late": [
+        991,
+        330905244
+      ],
+      "ambiguous": [
+        5891,
+        480552275
+      ],
+      "issued": [
+        91,
+        161853
+      ]
+    },
+    "rotary_successor": {
+      "late": [
+        99,
+        22218869
+      ],
+      "ambiguous": [
+        424,
+        35967496
+      ],
+      "issued": [
+        5,
+        8672
+      ]
+    },
+    "partition_ns": {
+      "pre": 628906290,
+      "in": 173722551,
+      "post": 8990531,
+      "pre_lower": 193479153,
+      "pre_upper": 701918456
+    },
+    "empty_observed_queue": {
+      "gaps_with_no_future_traced_issue_at_boundary": 991,
+      "full_duration_of_these_gaps_ns": 330905244,
+      "definitely_before_any_future_issue_ns": 193479153
+    },
+    "control_scope": {}
+  },
+  "sensitivity": {
+    "5": {
+      "late": [
+        909,
+        319693220
+      ],
+      "ambiguous": [
+        5976,
+        491770123
+      ],
+      "issued": [
+        88,
+        156029
+      ]
+    },
+    "25": {
+      "late": [
+        668,
+        283058451
+      ],
+      "ambiguous": [
+        6238,
+        528440125
+      ],
+      "issued": [
+        67,
+        120796
+      ]
+    },
+    "100": {
+      "late": [
+        211,
+        198179760
+      ],
+      "ambiguous": [
+        6737,
+        613393533
+      ],
+      "issued": [
+        25,
+        46079
+      ]
+    }
+  },
+  "rotary": {
+    "ranges": 48,
+    "host_scope_union_ns": 56065000,
+    "activities": 528,
+    "device_union_ns": 798042,
+    "host_issue_union_ns": 26739600
+  },
+  "wpr_inside_activity_span": {
+    "samples": 704,
+    "leaf": [
+      [
+        "unknown![unresolved]",
+        261
+      ],
+      [
+        "torch_cpu![unresolved]",
+        84
+      ],
+      [
+        "nvcuda64![unresolved]",
+        68
+      ],
+      [
+        "cupti64_2025.3.0![unresolved]",
+        47
+      ],
+      [
+        "c10![unresolved]",
+        37
+      ],
+      [
+        "ntdll![unresolved]",
+        32
+      ],
+      [
+        "python312![unresolved]",
+        31
+      ],
+      [
+        "torch_cuda![unresolved]",
+        20
+      ],
+      [
+        "c10_cuda![unresolved]",
+        19
+      ],
+      [
+        "torch_python![unresolved]",
+        14
+      ],
+      [
+        "nvcudart_hybrid64![unresolved]",
+        9
+      ],
+      [
+        "ntdll!RtlFreeHeap",
+        8
+      ]
+    ],
+    "stack_contains": [
+      [
+        "python312!PyObject_Call",
+        703
+      ],
+      [
+        "python312!_PyEval_EvalFrameDefault",
+        703
+      ],
+      [
+        "python312!_PyObject_Call_Prepend",
+        698
+      ],
+      [
+        "python312!_PyObject_FastCallDictTstate",
+        698
+      ],
+      [
+        "python312!PyObject_Vectorcall",
+        692
+      ],
+      [
+        "nvcuda64!cuLaunchKernel",
+        317
+      ],
+      [
+        "python312!PyEval_EvalCode",
+        315
+      ],
+      [
+        "python312!_PyRun_SimpleFileObject",
+        273
+      ],
+      [
+        "python312!_PyRun_AnyFileObject",
+        266
+      ],
+      [
+        "win32u!NtGdiDdDDISubmitCommandToHwQueue",
+        250
+      ],
+      [
+        "python312!Py_RunMain",
+        220
+      ],
+      [
+        "python312!Py_Main",
+        208
+      ],
+      [
+        "kernel32!BaseThreadInitThunk",
+        189
+      ],
+      [
+        "ntdll!RtlUserThreadStart",
+        175
+      ],
+      [
+        "python312!_PyObject_Call",
+        62
+      ]
+    ]
+  },
+  "lost": 0
+}

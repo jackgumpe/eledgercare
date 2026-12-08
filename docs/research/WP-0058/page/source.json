@@ -1,0 +1,52 @@
+{
+  "input_refs": {
+    "source": {
+      "file": "source.pdf",
+      "sha256": "a2fd2c3d5d3c4800fd8e47d2326ebcc4a98c95e395b6b2212358131a2e159d64",
+      "rgb_sha256": "01ea630bb7ae73deb5d6a305327d741692cf5508b3dd657f9bb56494fb2ce98c"
+    },
+    "warmup": {
+      "file": "docs/research/WP-0014/eld-latency-author/A.pdf",
+      "sha256": "25c14530845cad96329b528f860032c27a1259ed46de3ccb56f0e57730aa0858",
+      "rgb_sha256": "a189916661ad64469762ea65a693b49c0d59ca2508df2742cc5d92b60f7dd18d"
+    },
+    "reference": {
+      "file": "docs/research/WP-0015/carbon-evidence/carbon-dense-ab/segment-01-native/02-dense-native/window-001.json",
+      "sha256": "9533bc39c203f661e734e82859487b43b73b47f64d4210dc369672ef9499ae12",
+      "page_sha256": "cd78c12aa803c51800d5dbe9a379a8cb8bbc0542ead0e174d70a9e3fab0a989b",
+      "raw_sha256": "c6bab60fd5d2c76e196beace2d26e58101bda2388aed241a2f0b7aaa1b1da900"
+    }
+  },
+  "runtime_versions": {
+    "torch": "2.13.0+cu130",
+    "transformers": "4.52.1",
+    "tokenizers": "0.21.4",
+    "safetensors": "0.6.2",
+    "accelerate": null,
+    "numpy": "2.2.6",
+    "pillow": "13.0.0",
+    "pypdfium2": "5.15.2"
+  },
+  "worker_source": "c1c324c36e27f57c3c4ac4a1462984fbe586ad43ab82af3a2883bb7eac4c0d54",
+  "lock": "582071bf20eaca1836c3d1cef21d31cbdaa1e1407184033a918a40612c128111",
+  "manifest": "0df07bc60abf6937c917040bced32afabd7e4d11bafc0bd99902abca610a81be",
+  "checks": {
+    "interpreter": true,
+    "no_torch_or_hf_imported": true,
+    "environment_audit": true,
+    "model_dir_present": true,
+    "source_pdf": true,
+    "warmup_pdf": true,
+    "reference_window": true,
+    "reference_kwargs": true,
+    "reference_peers": true,
+    "dependency_lock": true,
+    "renderer": true,
+    "source_raster": true,
+    "warmup_raster": true,
+    "no_torch_after_cpu_checks": true
+  },
+  "notice": "Warm-up input was verified by the reused CPU preflight; no warm-up generation.",
+  "worker_candidate": "f66d739962b2204e5b7e8b5b49a6bb1f1748030b",
+  "checkpoint": "0480966938291445591f69f08a13b041c073a96a"
+}
