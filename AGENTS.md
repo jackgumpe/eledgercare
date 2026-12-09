@@ -110,3 +110,15 @@ Every handoff that proposes or materially changes an algorithm, model, inference
 4. Give the independent reviewer enough information to reconstruct the argument and reproduce the worked checks. Record which claims were proved, observed, disproved or left open. Bind the handoff to its source and evidence revisions. On amendment, identify which premises, proofs and decisions changed.
 
 Apply the depth of the argument to the claim. Routine administrative handoffs may point to the operative design. A mathematical result and a decision to release work each require their own evidence under the existing ownership and review rules.
+
+## Fable research architect pilot for eLedgerCare
+
+The local coordinator may assign Fable as a fourth, on-demand research architect when a choice among designs, an open proof obligation, or an experiment with ambiguous results could change an architectural decision. The coordinator may engage Fable at the start of a new design or after an unresolved finding. Record the decision at stake and why a bounded research assignment is worth the usage.
+
+Give Fable one question, pinned evidence, the strongest existing alternative, a deliverable, and a stopping point. Its return may be a proposed architecture with assumptions, a checkable proof or counterexample, or two mechanisms consistent with the evidence and the smallest observation that distinguishes them. Include a falsifiable prediction and mark empirical quantities that still require measurement. A constructed fixture is an appropriate deliverable when it settles the question.
+
+For the pilot, budget one research memo. Open a follow-up when the coordinator identifies a specific objection or new evidence that could change the decision. Record available usage information and the actual provider, model, effort if exposed, and session. If the route is unavailable, record the unfilled assignment and continue other authorized work. Keep routine capture, implementation and independent reconstruction with their assigned owners.
+
+Local Codex owns reservation, release and disposition. Opus reviews the source and runtime assumptions. Gemini independently reconstructs the mathematics and tests. Attribute every proposed design to its author and assign an uninvolved reviewer to any claim selected for acceptance. Cloud Codex may draft research and synthesize reviews under the existing advisory arrangement.
+
+After the first completed Fable assignment, the coordinator records whether it changed a design, resolved a proof obligation, exposed a counterexample, avoided an experiment, or added no decision-relevant evidence. Use that return and the observed usage to retain, revise or retire the pilot. Preserve the historical WP-0060 fixture assignment and its recorded outcome.
