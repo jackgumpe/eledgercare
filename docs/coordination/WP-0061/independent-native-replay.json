@@ -1,0 +1,149 @@
+{
+  "source": "49271fee37bc7f43b3cbfe021e425464db227ca9",
+  "source_path": "docs/research/WP-0061/gemini/native_etw_reader.py",
+  "source_sha256": "6fd293f58b4493bc0cc366b90623f9c9f98d33e246b5d6bbee43102658c3c746",
+  "private_comparison": "f8b80133f09c6f15c4bcd8a1706655af3e351b70",
+  "admission_utc": "2026-12-09T03:50:00.248960+00:00",
+  "scope": "Only three private copies of retained ETLs. Target thread base-event payloads. Does not independently reconstruct symbol lifetimes, PDB extents or unavailable terminal collector counters.",
+  "selftest": {
+    "capture_zero": true,
+    "opentrace_empty_file_error": 1392,
+    "selftest": "passed",
+    "structs_verified_x64": true
+  },
+  "processes": [
+    {
+      "unit": "qv2-on",
+      "trace": "e7f2b3ead586e57fd28821ad42a9bdb62f70d555d68af3a487e00b1336e42535",
+      "start": "2026-12-09T03:50:00.404878+00:00",
+      "end": "2026-12-09T03:50:01.194702+00:00",
+      "exit": 0,
+      "summary": {
+        "buffers_lost": 0,
+        "buffers_read": 0,
+        "capture_zero": true,
+        "clean_rows": 237,
+        "clock_is_qpc": true,
+        "clock_type": 1,
+        "events_lost": 0,
+        "fault_rows": 0,
+        "matched_rows": 237,
+        "mode": "offline_file_replay_only",
+        "perf_freq": 10000000,
+        "reader": "native-win32-opentrace-processtrace-v1",
+        "target_tid": 15764,
+        "trace_pointer_size": 8,
+        "unreadable_perfinfo46_other_tid": 0
+      }
+    },
+    {
+      "unit": "qv2-off",
+      "trace": "4bba34a014a73cc777abf463aec77f63de0d10e07e56e11e5721d3393cc5823b",
+      "start": "2026-12-09T03:50:01.277173+00:00",
+      "end": "2026-12-09T03:50:01.726618+00:00",
+      "exit": 0,
+      "summary": {
+        "buffers_lost": 0,
+        "buffers_read": 0,
+        "capture_zero": true,
+        "clean_rows": 231,
+        "clock_is_qpc": true,
+        "clock_type": 1,
+        "events_lost": 0,
+        "fault_rows": 0,
+        "matched_rows": 231,
+        "mode": "offline_file_replay_only",
+        "perf_freq": 10000000,
+        "reader": "native-win32-opentrace-processtrace-v1",
+        "target_tid": 15016,
+        "trace_pointer_size": 8,
+        "unreadable_perfinfo46_other_tid": 0
+      }
+    },
+    {
+      "unit": "p05-1",
+      "trace": "c28efcf6aeeba23b21caf072cc2e6b0cc08704b48fc58c8ca2775edf9a76f97c",
+      "start": "2026-12-09T03:50:01.821021+00:00",
+      "end": "2026-12-09T03:50:02.733966+00:00",
+      "exit": 0,
+      "summary": {
+        "buffers_lost": 0,
+        "buffers_read": 0,
+        "capture_zero": true,
+        "clean_rows": 272,
+        "clock_is_qpc": true,
+        "clock_type": 1,
+        "events_lost": 0,
+        "fault_rows": 0,
+        "matched_rows": 272,
+        "mode": "offline_file_replay_only",
+        "perf_freq": 10000000,
+        "reader": "native-win32-opentrace-processtrace-v1",
+        "target_tid": 23496,
+        "trace_pointer_size": 8,
+        "unreadable_perfinfo46_other_tid": 0
+      }
+    }
+  ],
+  "comparison": {
+    "method": "Exact private comparison on raw QPC, CPU, TID, full unsigned PC, version, width and payload size. Map an observed tuple to its original chair ordinal only if unique. No absolute addresses released.",
+    "rows": [
+      {
+        "unit": "qv2-on",
+        "trace": "e7f2b3ead586e57fd28821ad42a9bdb62f70d555d68af3a487e00b1336e42535",
+        "all_target_records_reader": 237,
+        "filtered_reference": 237,
+        "equal_complete_tuples": 237,
+        "missing_reference": 0,
+        "extra_target_records": 0,
+        "ambiguous_occurrences": 0,
+        "high_bit_matches": 39,
+        "unique_exact_ordinal_keys": 237,
+        "joined_key_sha256": "1f90415df46ba3ffb525756f30be534e1ebe27cd83499484af450c14f3c4fd31",
+        "qualified": true
+      },
+      {
+        "unit": "qv2-off",
+        "trace": "4bba34a014a73cc777abf463aec77f63de0d10e07e56e11e5721d3393cc5823b",
+        "all_target_records_reader": 231,
+        "filtered_reference": 231,
+        "equal_complete_tuples": 231,
+        "missing_reference": 0,
+        "extra_target_records": 0,
+        "ambiguous_occurrences": 0,
+        "high_bit_matches": 39,
+        "unique_exact_ordinal_keys": 231,
+        "joined_key_sha256": "02871e70abd75deb749963219cf3b4fc1f3314332a59ea4aef553802c13af3f5",
+        "qualified": true
+      },
+      {
+        "unit": "p05-1",
+        "trace": "c28efcf6aeeba23b21caf072cc2e6b0cc08704b48fc58c8ca2775edf9a76f97c",
+        "all_target_records_reader": 272,
+        "filtered_reference": 272,
+        "equal_complete_tuples": 272,
+        "missing_reference": 0,
+        "extra_target_records": 0,
+        "ambiguous_occurrences": 0,
+        "high_bit_matches": 52,
+        "unique_exact_ordinal_keys": 272,
+        "joined_key_sha256": "4c2976e0a15a46764375c2e97845cb3033d90f246e121c919accd75fec767121",
+        "qualified": true
+      }
+    ]
+  },
+  "verdicts": [
+    {
+      "unit": "qv2-on",
+      "qualified": true
+    },
+    {
+      "unit": "qv2-off",
+      "qualified": true
+    },
+    {
+      "unit": "p05-1",
+      "qualified": true
+    }
+  ]
+}
