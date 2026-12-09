@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "units": [
+    {
+      "unit": "qv2-off",
+      "arm": "OFF",
+      "expected": 231,
+      "observed": 231,
+      "trace_sha256": "4bba34a014a73cc777abf463aec77f63de0d10e07e56e11e5721d3393cc5823b",
+      "checks": {
+        "raw_frequency_and_type": true,
+        "matched_lifetime": true,
+        "markers": true,
+        "exact_base_count": true,
+        "prior_tick_cpu_multiset": true,
+        "unsigned_payload": true,
+        "etlx_target_pcs": true,
+        "original_ordinals_unique": true
+      },
+      "high_bit": 39,
+      "unsigned_dual_decode_mismatches": 0,
+      "zero_or_missing": 0,
+      "prior_leaf_comparisons": {
+        "no_stack": 231
+      },
+      "prior_compute_crc_agree": 0,
+      "prior_crc_disagreements": 0,
+      "exact_images": 231,
+      "after_thread_stop": 3
+    },
+    {
+      "unit": "qv2-on",
+      "arm": "ON",
+      "expected": 237,
+      "observed": 237,
+      "trace_sha256": "e7f2b3ead586e57fd28821ad42a9bdb62f70d555d68af3a487e00b1336e42535",
+      "checks": {
+        "raw_frequency_and_type": true,
+        "matched_lifetime": true,
+        "markers": true,
+        "exact_base_count": true,
+        "prior_tick_cpu_multiset": true,
+        "unsigned_payload": true,
+        "etlx_target_pcs": true,
+        "original_ordinals_unique": true
+      },
+      "high_bit": 39,
+      "unsigned_dual_decode_mismatches": 0,
+      "zero_or_missing": 0,
+      "prior_leaf_comparisons": {
+        "agrees": 237
+      },
+      "prior_compute_crc_agree": 161,
+      "prior_crc_disagreements": 0,
+      "exact_images": 237,
+      "after_thread_stop": 3
+    }
+  ],
+  "scope": "Two corrected unscored workers. The raw merged-ETL payload and typed property agree at full width. Target event occurrences match independently indexed ETLX entries; known CRC stack leaves are secondary witnesses only. All original PID/TID base occurrences kept; after-thread-stop cleanup samples stay outside both compute windows."
+}
