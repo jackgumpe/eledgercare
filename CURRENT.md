@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0061 active | Symmetric original-PC archive analysis
+## WP-0061 archive disposition published | Opus runtime signoff pending | Original sampled instruction addresses
 
-Offline custody and qualification with Opus and an independently frozen Neon reconstruction. No live capture. [Bindings](docs/coordination/WP-0061/inputs.json).
+The archive execution and numerical disposition are complete. Keep /001 available for the named non-author runtime review when the subscription route is restored. No new measurement is released. All 3,925 scored and 468 qualification base samples reconciled. Mean optimized-CRC excess per fixed workload across seven complete pairs was [87/7,88/7] samples. Across eight retained pairs it was [−93/8,+51/4]. Recorder durability remains the prerequisite for a later timing decision. [Coordinator disposition](docs/agent-reports/eld-coordinator/WP-0061/004_2026-12-09_verification_eld-coordinator.md) · [Counts, assumptions and tables](docs/research/WP-0061/README.md) · [Neon independent replay](docs/agent-reports/eld-math-reviewer/WP-0061/002_2026-12-09_review_eld-math-reviewer.md) · Opus runtime review withheld because subscription authentication failed before a substantive return · [Receipt](docs/coordination/WP-0061/receipt.json).
 
 ## WP-0060 closed | Fixed-work Windows stack collection
 
