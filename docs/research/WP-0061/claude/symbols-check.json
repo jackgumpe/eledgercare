@@ -1,0 +1,559 @@
+{
+ "pe": {
+  "sha256": "a0f81bf5c610c0ff0a550adc020a58446f214790c748057bb575042e972e6a34",
+  "size": 2539520,
+  "stamp": 2729984534,
+  "checksum": 2601644,
+  "machine": 34404,
+  "rsds": [
+   [
+    "44294cbd-55e8-cd67-b3d5-6b689f03152d",
+    1
+   ]
+  ],
+  "pdata_entries": 5668
+ },
+ "pdb": {
+  "sha256": "26d65ee88992ad9c3b258142f7dd3aac3b56f9e271587d9043d01dab3552163c",
+  "info": {
+   "version": 20000404,
+   "age": 4,
+   "guid": "44294cbd-55e8-cd67-b3d5-6b689f03152d"
+  },
+  "dbi_age": 1,
+  "dbi_machine": 34404,
+  "publics": 6995,
+  "modules": 556,
+  "contributions": 7858,
+  "contribution_version": 4046371373
+ },
+ "match": {
+  "guid": true
+ },
+ "targets": {
+  "crc32_sse42_simd_": {
+   "publics": [
+    [
+     973856,
+     2
+    ]
+   ],
+   "aliases_at_start": [
+    "crc32_sse42_simd_"
+   ],
+   "prev_public": [
+    972944,
+    "crc32_z"
+   ],
+   "next_public": [
+    974324,
+    "crc32_avx512_simd_"
+   ],
+   "pdata": [
+    973856,
+    974316
+   ],
+   "unwind": {
+    "version": 1,
+    "flags": 0,
+    "chained": false
+   },
+   "chained_fragments": [],
+   "prev_pdata": [
+    972944,
+    973809
+   ],
+   "next_pdata": [
+    974324,
+    974942
+   ],
+   "gap_before": {
+    "bytes": 47,
+    "distinct": [
+     0,
+     1,
+     4,
+     5,
+     8,
+     9,
+     12,
+     15,
+     51,
+     65,
+     72,
+     73,
+     117,
+     125,
+     131,
+     139,
+     141,
+     144,
+     182,
+     184,
+     193,
+     195,
+     204,
+     209,
+     216,
+     232,
+     233,
+     234
+    ]
+   },
+   "gap_after": {
+    "bytes": 8,
+    "distinct": [
+     204
+    ]
+   },
+   "overlapping_pdata": [],
+   "publics_inside": [],
+   "section_contribution": {
+    "begin": 973856,
+    "end": 974316,
+    "module_index": 419,
+    "module": "crc32_simd.obj",
+    "publics_inside": [
+     [
+      973856,
+      "crc32_sse42_simd_"
+     ]
+    ]
+   },
+   "section": ".text",
+   "disasm": {
+    "instructions": 104,
+    "first": [
+     973856,
+     "sub"
+    ],
+    "last": [
+     974315,
+     "int"
+    ],
+    "last_text": "3",
+    "branches": [
+     {
+      "at": 973903,
+      "op": "jb",
+      "target": 974084,
+      "inside": true
+     },
+     {
+      "at": 974078,
+      "op": "jne",
+      "target": 973931,
+      "inside": true
+     },
+     {
+      "at": 974162,
+      "op": "jb",
+      "target": 974212,
+      "inside": true
+     },
+     {
+      "at": 974210,
+      "op": "jne",
+      "target": 974168,
+      "inside": true
+     }
+    ],
+    "returns": 1
+   }
+  },
+  "crc32_z": {
+   "publics": [
+    [
+     972944,
+     2
+    ]
+   ],
+   "aliases_at_start": [
+    "crc32_z"
+   ],
+   "prev_public": [
+    972880,
+    "RtlFreeHandle"
+   ],
+   "next_public": [
+    973856,
+    "crc32_sse42_simd_"
+   ],
+   "pdata": [
+    972944,
+    973809
+   ],
+   "unwind": {
+    "version": 1,
+    "flags": 0,
+    "chained": false
+   },
+   "chained_fragments": [],
+   "prev_pdata": [
+    972880,
+    972935
+   ],
+   "next_pdata": [
+    973856,
+    974316
+   ],
+   "gap_before": {
+    "bytes": 9,
+    "distinct": [
+     204
+    ]
+   },
+   "gap_after": {
+    "bytes": 47,
+    "distinct": [
+     0,
+     1,
+     4,
+     5,
+     8,
+     9,
+     12,
+     15,
+     51,
+     65,
+     72,
+     73,
+     117,
+     125,
+     131,
+     139,
+     141,
+     144,
+     182,
+     184,
+     193,
+     195,
+     204,
+     209,
+     216,
+     232,
+     233,
+     234
+    ]
+   },
+   "overlapping_pdata": [],
+   "publics_inside": [],
+   "section_contribution": {
+    "begin": 972944,
+    "end": 973809,
+    "module_index": 404,
+    "module": "crc32.obj",
+    "publics_inside": [
+     [
+      972944,
+      "crc32_z"
+     ]
+    ]
+   },
+   "section": ".text",
+   "disasm": {
+    "instructions": 216,
+    "first": [
+     972944,
+     "mov"
+    ],
+    "last": [
+     973804,
+     "jmp"
+    ],
+    "last_text": "rva:973136",
+    "branches": [
+     {
+      "at": 972976,
+      "op": "je",
+      "target": 973802,
+      "inside": true
+     },
+     {
+      "at": 972989,
+      "op": "jne",
+      "target": 973400,
+      "inside": true
+     },
+     {
+      "at": 972999,
+      "op": "jae",
+      "target": 973340,
+      "inside": true
+     },
+     {
+      "at": 973019,
+      "op": "jae",
+      "target": 973158,
+      "inside": true
+     },
+     {
+      "at": 973029,
+      "op": "jb",
+      "target": 973091,
+      "inside": true
+     },
+     {
+      "at": 973083,
+      "op": "jne",
+      "target": 973051,
+      "inside": true
+     },
+     {
+      "at": 973089,
+      "op": "jne",
+      "target": 973045,
+      "inside": true
+     },
+     {
+      "at": 973094,
+      "op": "je",
+      "target": 973130,
+      "inside": true
+     },
+     {
+      "at": 973128,
+      "op": "jne",
+      "target": 973096,
+      "inside": true
+     },
+     {
+      "at": 973162,
+      "op": "je",
+      "target": 973198,
+      "inside": true
+     },
+     {
+      "at": 973196,
+      "op": "jne",
+      "target": 973158,
+      "inside": true
+     },
+     {
+      "at": 973258,
+      "op": "jne",
+      "target": 973460,
+      "inside": true
+     },
+     {
+      "at": 973270,
+      "op": "call",
+      "target": 973816,
+      "inside": false
+     },
+     {
+      "at": 973283,
+      "op": "call",
+      "target": 973816,
+      "inside": false
+     },
+     {
+      "at": 973296,
+      "op": "call",
+      "target": 973816,
+      "inside": false
+     },
+     {
+      "at": 973309,
+      "op": "call",
+      "target": 973816,
+      "inside": false
+     },
+     {
+      "at": 973323,
+      "op": "call",
+      "target": 973816,
+      "inside": false
+     },
+     {
+      "at": 973335,
+      "op": "jmp",
+      "target": 973025,
+      "inside": true
+     },
+     {
+      "at": 973347,
+      "op": "je",
+      "target": 973005,
+      "inside": true
+     },
+     {
+      "at": 973372,
+      "op": "call",
+      "target": 973856,
+      "symbol": "crc32_sse42_simd_",
+      "inside": false
+     },
+     {
+      "at": 973386,
+      "op": "je",
+      "target": 973133,
+      "inside": true
+     },
+     {
+      "at": 973395,
+      "op": "jmp",
+      "target": 973005,
+      "inside": true
+     },
+     {
+      "at": 973407,
+      "op": "jb",
+      "target": 972995,
+      "inside": true
+     },
+     {
+      "at": 973432,
+      "op": "call",
+      "target": 974324,
+      "symbol": "crc32_avx512_simd_",
+      "inside": false
+     },
+     {
+      "at": 973446,
+      "op": "je",
+      "target": 973133,
+      "inside": true
+     },
+     {
+      "at": 973455,
+      "op": "jmp",
+      "target": 972995,
+      "inside": true
+     },
+     {
+      "at": 973749,
+      "op": "jl",
+      "target": 973595,
+      "inside": true
+     },
+     {
+      "at": 973776,
+      "op": "jne",
+      "target": 973460,
+      "inside": true
+     },
+     {
+      "at": 973797,
+      "op": "jmp",
+      "target": 973264,
+      "inside": true
+     },
+     {
+      "at": 973804,
+      "op": "jmp",
+      "target": 973136,
+      "inside": true
+     }
+    ],
+    "returns": 1
+   }
+  },
+  "RtlComputeCrc32": {
+   "publics": [
+    [
+     1067040,
+     2
+    ]
+   ],
+   "aliases_at_start": [
+    "RtlComputeCrc32"
+   ],
+   "prev_public": [
+    1067024,
+    "RtlAddAtomToAtomTable"
+   ],
+   "next_public": [
+    1067056,
+    "RtlNumberOfSetBitsEx"
+   ],
+   "pdata": null,
+   "enclosing_pdata": null,
+   "first_bytes_hex": "e95fd9ffffcccccccccccccccccccccc",
+   "jmp_rel32_target": 1057156,
+   "section_contribution": {
+    "begin": 1067040,
+    "end": 1067045,
+    "module_index": 297,
+    "module": "checksum.obj",
+    "publics_inside": [
+     [
+      1067040,
+      "RtlComputeCrc32"
+     ]
+    ]
+   },
+   "section": ".text",
+   "jmp_lands_on": [
+    "crc32"
+   ],
+   "jmp_target_pdata": null
+  }
+ },
+ "unnamed_and_neighbour_code": {
+  "export_jump_target": {
+   "begin": 1057156,
+   "end": 1057172,
+   "terminal": [
+    "ret"
+   ],
+   "branches": [
+    {
+     "op": "je",
+     "target": 1057169,
+     "symbol": null,
+     "inside": true
+    },
+    {
+     "op": "jmp",
+     "target": 972944,
+     "symbol": "crc32_z",
+     "inside": false
+    }
+   ],
+   "pdata": [],
+   "publics_at": [
+    "crc32"
+   ],
+   "contribution": {
+    "begin": 1057156,
+    "end": 1057173,
+    "module": "crc32.obj"
+   }
+  },
+  "crc32_z_callee_in_gap": {
+   "begin": 973816,
+   "end": 973847,
+   "terminal": [
+    "ret"
+   ],
+   "branches": [
+    {
+     "op": "jne",
+     "target": 973822,
+     "symbol": null,
+     "inside": true
+    }
+   ],
+   "pdata": [],
+   "publics_at": [],
+   "contribution": {
+    "begin": 973816,
+    "end": 973848,
+    "module": "crc32.obj"
+   }
+  },
+  "crc32_avx512_simd_": {
+   "begin": 974324,
+   "pdata": [
+    974324,
+    974942
+   ],
+   "contribution": {
+    "begin": 974324,
+    "end": 974942,
+    "module": "crc32_simd.obj"
+   }
+  }
+ }
+}
