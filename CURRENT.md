@@ -2,9 +2,9 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
-## WP-0062 | Can recorder loss counts survive an interrupted WPR export?
+## WP-0062 closed | Recorder counters survived interrupted export
 
-Reserved for two fixed-work CPU runs. The chair owns recording and publication. Opus reviews the acquisition source and Neon independently recovers the saved counters. The decision concerns counter durability under normal and interrupted export.
+Both CRC workers completed. Opus qualified the runtime and Neon independently recovered all 12 persistent-recorder loss counters from disk. All were zero at the certified pre-export ticks. Later observations bounded the blind tails to 31.5720 ms (normal) and 29.1857 ms (timeout). Terminal loss counts remain unknown. The normal export completed, the other client timed out after output creation, and all owned recorders, tasks and processes returned. This closes the prerequisite. [Disposition](docs/agent-reports/eld-coordinator/WP-0062/003_2026-12-11_verification_eld-coordinator.md) · [Runtime review](docs/agent-reports/eld-owner-probe/WP-0062/001_2026-12-11_review_eld-owner-probe.md) · [Independent disk recovery](docs/agent-reports/eld-math-reviewer/WP-0062/002_2026-12-11_review_eld-math-reviewer.md) · [Public byte receipt](docs/coordination/WP-0062/receipt.json).
 
 ## WP-0061 closed | Independent runtime review complete
 
