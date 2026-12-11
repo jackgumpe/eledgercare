@@ -76,6 +76,8 @@ def run(arm):
                      candidate=gate["candidate"])
     halt = threading.Event()
     progress = threading.Event()
+    watch_export = threading.Event()
+    triggers = []
     samples, errors, link_errors = [], [], set()
     watcher = None
     owned = False
@@ -84,7 +86,14 @@ def run(arm):
     def monitor():
         while True:
             try:
-                samples.append(inventory(name))
+                sample = inventory(name)
+                samples.append(sample)
+                if watch_export.is_set() and sample["lo"] > lifecycle["export_after_spawn"] and not progress.is_set():
+                    missing = sorted(expected - set(sample["rows"]))
+                    merged_exists = (unit / "capture.etl").exists()
+                    if missing or merged_exists:
+                        triggers.append(dict(observed=tick(), absent=missing, merged_path_present=merged_exists, sample_lo=sample["lo"], sample_hi=sample["hi"]))
+                        progress.set()
             except OSError as exc:
                 errors.append(dict(qpc=tick(), error=str(exc)))
             # Preserve an additional directory entry to each observed original in our unique instance.
@@ -96,10 +105,6 @@ def run(arm):
                             os.link(original, dest)
                         except OSError as exc:
                             link_errors.add((original.name, exc.winerror))
-                    if dest.exists():
-                        progress.set()
-            if (unit / "capture.etl").exists():
-                progress.set()
             if halt.wait(0.020):
                 return
 
@@ -138,9 +143,11 @@ def run(arm):
             proc = subprocess.Popen([str(WPR), "-stop", str(unit / "capture.etl"), "-skipPdbGen",
                                      "-instancename", name], stdout=stream, stderr=subprocess.STDOUT)
             lifecycle["export_pid"] = proc.pid
+            lifecycle["export_after_spawn"] = tick()
+            watch_export.set()
             if arm == "timeout":
-                # Trigger the deadline at first observed ETL artifact, or at 1 s if none is observed.
-                lifecycle["artifact_triggered"] = progress.wait(1.0)
+                # Wait for a post-spawn state change, or use the fixed two-second fallback.
+                lifecycle["transition_triggered"] = progress.wait(2.0)
             deadline = 0.001 if arm == "timeout" else 90.0
             lifecycle["wait_begin"] = tick()
             lifecycle["wait_seconds"] = deadline
@@ -175,6 +182,7 @@ def run(arm):
         halt.set()
         if watcher:
             watcher.join()
+        lifecycle["trigger_observations"] = triggers
         lifecycle["monitor_errors"] = errors
         lifecycle["link_errors"] = sorted(link_errors)
         durable(journal / "presence.json", samples)
