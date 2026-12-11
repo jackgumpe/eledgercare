@@ -2,6 +2,10 @@
 
 Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
 
+## WP-0062 | Can recorder loss counts survive an interrupted WPR export?
+
+Reserved for two fixed-work CPU runs. The chair owns recording and publication. Opus reviews the acquisition source and Neon independently recovers the saved counters. The decision concerns counter durability under normal and interrupted export.
+
 ## WP-0061 closed | Independent runtime review complete
 
 Opus returned qualified accept after independent raw replay of 18/18 traces and 4,393/4,393 retained rows. The optimized-CRC sample excess is positive on seven complete pairs and unresolved across all eight under the frozen rule. The same-build eight-pair sensitivity is +10.875 samples per workload. No timing attribution or successor release. [Opus /001](docs/agent-reports/eld-owner-probe/WP-0061/001_2026-12-10_review_eld-owner-probe.md) · [Final disposition /006](docs/agent-reports/eld-coordinator/WP-0061/006_2026-12-10_verification_eld-coordinator.md) · [Final byte receipt](docs/coordination/WP-0061/runtime-receipt.json).
