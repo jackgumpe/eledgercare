@@ -134,9 +134,9 @@ def run(arm):
             lifecycle["snapshot_receipts"].append(receipt)
             if k == "before_anchor":
                 lifecycle["anchor"] = tick()
-        durable(journal / "pre-export.json", lifecycle)
+        lifecycle["pre_manifest_receipt"] = durable(journal / "pre-export.json", lifecycle)
         lifecycle["pre_manifest_readback"] = digest(journal / "pre-export.json")
-        watcher = threading.Thread(target=monitor)
+        watcher = threading.Thread(target=monitor, daemon=True)
         watcher.start()
         with (unit / "stop.log").open("xb") as stream:
             lifecycle["export_before_spawn"] = tick()
@@ -168,31 +168,57 @@ def run(arm):
     except Exception as exc:
         lifecycle["error"] = type(exc).__name__ + ": " + str(exc)
     finally:
-        if proc is not None and proc.poll() is None:
-            proc.terminate()
-            proc.wait(timeout=10)
-        present = inventory(name)
-        # A failed start can still leave an instance. Clean up that exact unique name only.
-        if present["rows"] or (owned and lifecycle.get("wait_outcome") != "completed"):
+        cleanup_errors = []
+        def inspect(label):
             try:
-                lifecycle["cancel_rc"] = command([WPR, "-cancel", "-instancename", name], unit / "cancel.log", 35)
-            except (subprocess.TimeoutExpired, OSError) as exc:
-                lifecycle["cancel_error"] = type(exc).__name__
-        lifecycle["returned"] = inventory(name)
-        halt.set()
-        if watcher:
-            watcher.join()
+                return inventory(name)
+            except Exception as exc:
+                cleanup_errors.append([label, type(exc).__name__, getattr(exc, "winerror", None)])
+                return None
+        try:
+            if proc is not None and proc.poll() is None:
+                try:
+                    proc.terminate()
+                    proc.wait(timeout=10)
+                except (OSError, subprocess.TimeoutExpired) as exc:
+                    cleanup_errors.append(["export-client", type(exc).__name__])
+            present = inspect("before-cleanup")
+            lifecycle["before_cleanup"] = present
+            # The pre-start census passed and the name belongs exclusively to this invocation.
+            # Even a failed census cannot suppress cleanup of that exact name.
+            if present is None or present["rows"] or (owned and
+                    (lifecycle.get("wait_outcome") != "completed" or lifecycle.get("stop_rc") != 0)):
+                try:
+                    lifecycle["cancel_rc"] = command([WPR, "-cancel", "-instancename", name], unit / "cancel.log", 35)
+                except (subprocess.TimeoutExpired, OSError) as exc:
+                    cleanup_errors.append(["cancel", type(exc).__name__])
+        finally:
+            lifecycle["returned"] = inspect("after-cleanup")
+            halt.set()
+            if watcher:
+                watcher.join(timeout=5)
+                if watcher.is_alive():
+                    cleanup_errors.append(["watcher", "join deadline"])
+        lifecycle["cleanup_errors"] = cleanup_errors
         lifecycle["trigger_observations"] = triggers
         lifecycle["monitor_errors"] = errors
         lifecycle["link_errors"] = sorted(link_errors)
-        durable(journal / "presence.json", samples)
-        files = sorted(set(components.glob("*.etl")) | set(scratch.glob("*.etl")) | set(unit.glob("*.etl")))
-        lifecycle["artifacts"] = [dict(relative=p.relative_to(unit).as_posix(), bytes=p.stat().st_size,
-                                       sha256=digest(p)) for p in files]
+        try:
+            lifecycle["presence_receipt"] = durable(journal / "presence.json", samples)
+        except OSError as exc:
+            cleanup_errors.append(["presence-file", type(exc).__name__, exc.winerror])
+        lifecycle["artifacts"] = []
+        try:
+            files = sorted(set(components.glob("*.etl")) | set(scratch.glob("*.etl")) | set(unit.glob("*.etl")))
+            for p in files:
+                lifecycle["artifacts"].append(dict(relative=p.relative_to(unit).as_posix(), bytes=p.stat().st_size, sha256=digest(p)))
+        except OSError as exc:
+            cleanup_errors.append(["artifact-readback", type(exc).__name__, exc.winerror])
         lifecycle["end_utc_ns"] = time.time_ns()
         durable(journal / "lifecycle.json", lifecycle)
-    print(arm, lifecycle.get("wait_outcome"), lifecycle.get("error"), "remaining", len(lifecycle["returned"]["rows"]))
-    return int(bool(lifecycle.get("error") or lifecycle["returned"]["rows"]))
+    returned = lifecycle["returned"]
+    print(arm, lifecycle.get("wait_outcome"), lifecycle.get("error"), "remaining", len(returned["rows"]) if returned else "unknown")
+    return int(bool(lifecycle.get("error") or cleanup_errors or returned is None or returned["rows"]))
 
 
 if __name__ == "__main__":
