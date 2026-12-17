@@ -1,0 +1,136 @@
+WP-0063 independent bounds and counterexample verification
+Python 3.12.10 (stdlib only, dont_write_bytecode=1)
+
+[1] Pins and digests
+  branch=review/wp-0063-bounds head=88192834986a58f837c948a0dd66df49367a7d6d matches_reservation=True
+  git_objects=18 ordinary=49 mismatches=0 stock_matches_candidate=True
+  summary_sha256=54 harness_sha256=3 reused_sha256=5 mismatches=0
+
+[2] Identity and raw intervals
+  pid=23024 tid=28840 parity=6/6 exact_1/64_readings=56/56 100ns_grid=True nesting=18/18
+  row     M_s         O_s         D_s         K_s        K_out_s    M-O_ms   u_s        k_s        c_hat_s    p_hat_s    other_s   M-c_hat_s
+  01-A1  47.6759794  47.6362377  46.8966588  0.7793206  0.7395789  39.7417  33.765625  12.890625  46.656250  47.718750  1.062500  1.0197294
+  02-A2  47.9870893  47.9388516  47.3223407  0.6647486  0.6165109  48.2377  33.437500  13.687500  47.125000  48.203125  1.078125  0.8620893
+  03-A3  47.4586032  47.4173464  46.7809128  0.6776904  0.6364336  41.2568  34.187500  12.578125  46.765625  47.718750  0.953125  0.6929782
+  04-A4  47.9874435  47.9483094  47.3239774  0.6634661  0.6243320  39.1341  33.921875  13.203125  47.125000  48.156250  1.031250  0.8624435
+  05-A5  48.3743661  48.3305879  47.7482248  0.6261413  0.5823631  43.7782  34.578125  12.937500  47.515625  48.515625  1.000000  0.8587411
+  06-A6  40.8240773  40.7860450  40.1321406  0.6919367  0.6539044  38.0323  29.687500  10.625000  40.312500  41.343750  1.031250  0.5115773
+  Sub-segments of K and D (s):
+  row     L_lead     sb->eb     eb->gs     gs->t1     t1->tl      tl->t2     t2->se     R_tail     time_s-gen_ms
+  01-A1  0.0027863  0.1056927  0.1023240  0.5030296  46.7604822  0.1361766  0.0285326  0.0369554  -3.046
+  02-A2  0.0034768  0.0755774  0.0792439  0.4344116  47.2020750  0.1202657  0.0272780  0.0447609  0.189
+  03-A3  0.0030861  0.0870782  0.0904237  0.4325324  46.6594032  0.1215096  0.0263993  0.0381707  -1.279
+  04-A4  0.0025197  0.0782678  0.0836263  0.4374718  47.2175694  0.1064080  0.0249661  0.0366144  -4.902
+  05-A5  0.0025031  0.0782542  0.0879542  0.3890173  47.6130471  0.1351777  0.0271374  0.0412751  -2.469
+  06-A6  0.0028183  0.0850837  0.0979191  0.4474218  40.0271696  0.1049710  0.0234798  0.0352140  -4.882
+  Inter-row gaps (ms):
+    00-warmup->01-A1  me->ms=2.1802  se->sb=33.3634  dC_thr=0.0000  dC_proc=0.0000
+    01-A1->02-A2  me->ms=2.0943  se->sb=42.5265  dC_thr=15.6250  dC_proc=15.6250
+    02-A2->03-A3  me->ms=2.2548  se->sb=50.1018  dC_thr=0.0000  dC_proc=0.0000
+    03-A3->04-A4  me->ms=1.8799  se->sb=42.5703  dC_thr=0.0000  dC_proc=0.0000
+    04-A4->05-A5  me->ms=1.8291  se->sb=40.9466  dC_thr=0.0000  dC_proc=0.0000
+    05-A5->06-A6  me->ms=2.1471  se->sb=46.2405  dC_thr=0.0000  dC_proc=0.0000
+
+[3] Single-row bounds and error sensitivity
+  Model M1 (delta = 1 * eps)
+    eps=  0 delta=0.0  A1=[45.8769294, 46.6562500] (97.8256%..99.4874%)  A6=[39.6205633, 40.1321406] (98.7253%..100.0000%)  A6_N_max=0.5115773
+    eps=0.1 delta=0.1  A1=[45.7769294, 46.7562500] (97.6123%..99.7006%)  A6=[39.5205633, 40.1321406] (98.4761%..100.0000%)  A6_N_max=0.6115773
+    eps=  1 delta=1.0  A1=[44.8769294, 46.8966588] (95.6932%..100.0000%)  A6=[38.6205633, 40.1321406] (96.2335%..100.0000%)  A6_N_max=1.5115773
+    eps=1.5 delta=1.5  A1=[44.3769294, 46.8966588] (94.6271%..100.0000%)  A6=[38.1205633, 40.1321406] (94.9876%..100.0000%)  A6_N_max=2.0115773
+  Model M2u (delta = 2 * eps)
+    eps=  0 delta=0.0  A1=[45.8769294, 46.6562500] (97.8256%..99.4874%)  A6=[39.6205633, 40.1321406] (98.7253%..100.0000%)  A6_N_max=0.5115773
+    eps=0.1 delta=0.2  A1=[45.6769294, 46.8562500] (97.3991%..99.9138%)  A6=[39.4205633, 40.1321406] (98.2269%..100.0000%)  A6_N_max=0.7115773
+    eps=  1 delta=2.0  A1=[43.8769294, 46.8966588] (93.5609%..100.0000%)  A6=[37.6205633, 40.1321406] (93.7417%..100.0000%)  A6_N_max=2.5115773
+    eps=1.5 delta=3.0  A1=[42.8769294, 46.8966588] (91.4285%..100.0000%)  A6=[36.6205633, 40.1321406] (91.2500%..100.0000%)  A6_N_max=3.5115773
+  Model M4 (delta = 4 * eps)
+    eps=  0 delta=0.0  A1=[45.8769294, 46.6562500] (97.8256%..99.4874%)  A6=[39.6205633, 40.1321406] (98.7253%..100.0000%)  A6_N_max=0.5115773
+    eps=0.1 delta=0.4  A1=[45.4769294, 46.8966588] (96.9726%..100.0000%)  A6=[39.2205633, 40.1321406] (97.7286%..100.0000%)  A6_N_max=0.9115773
+    eps=  1 delta=4.0  A1=[41.8769294, 46.8966588] (89.2962%..100.0000%)  A6=[35.6205633, 40.1321406] (88.7582%..100.0000%)  A6_N_max=4.5115773
+    eps=1.5 delta=6.0  A1=[39.8769294, 46.8966588] (85.0315%..100.0000%)  A6=[33.6205633, 40.1321406] (83.7747%..100.0000%)  A6_N_max=6.5115773
+  Full 6-row bounds at delta=0 (valid M bracket vs invalid O bracket):
+    01-A1  L=45.8769294  U=46.6562500  share=[97.8256%, 99.4874%]  N=[0.2404088, 1.0197294]  out_min=0.0000000  O_bias_ms=39.7417
+    02-A2  L=46.4602514  U=47.1250000  share=[98.1783%, 99.5830%]  N=[0.1973407, 0.8620893]  out_min=0.0000000  O_bias_ms=48.2377
+    03-A3  L=46.0879346  U=46.7656250  share=[98.5187%, 99.9673%]  N=[0.0152878, 0.6929782]  out_min=0.0000000  O_bias_ms=41.2568
+    04-A4  L=46.4615339  U=47.1250000  share=[98.1776%, 99.5795%]  N=[0.1989774, 0.8624435]  out_min=0.0000000  O_bias_ms=39.1341
+    05-A5  L=46.8894837  U=47.5156250  share=[98.2015%, 99.5129%]  N=[0.2325998, 0.8587411]  out_min=0.0000000  O_bias_ms=43.7782
+    06-A6  L=39.6205633  U=40.1321406  share=[98.7253%, 100.0000%]  N=[0.0000000, 0.5115773]  out_min=0.1803594  O_bias_ms=38.0323
+
+[4] Coupled cumulative-reading LP (M2c, exact primal-dual verified)
+  eps=   0  mean5-x6=[6.2257921, 7.4169367]  A1-x6_lo=5.7548427  A1_lo_gain_ms=10.0539  warmup_invariant=True
+  eps=1/64  mean5-x6=[6.2183494, 7.4575617]  A1-x6_lo=5.7235927  A1_lo_gain_ms=10.0539  warmup_invariant=True
+  eps= 0.1  mean5-x6=[6.1845994, 7.6600617]  A1-x6_lo=5.5548427  A1_lo_gain_ms=10.0539  warmup_invariant=True
+  eps=   1  mean5-x6=[5.8245994, 9.5938596]  A1-x6_lo=3.7548427  A1_lo_gain_ms=10.0539  warmup_invariant=True
+  eps= 1.5  mean5-x6=[5.6245994, 10.5938596]  A1-x6_lo=2.7548427  A1_lo_gain_ms=10.0539  warmup_invariant=True
+  eps=   2  mean5-x6=[5.4245994, 11.5938596]  A1-x6_lo=1.7548427  A1_lo_gain_ms=10.0539  warmup_invariant=True
+  eps=   3  mean5-x6=[5.0245994, 13.5938596]  A1-x6_lo=-0.2451573  A1_lo_gain_ms=10.0539  warmup_invariant=True
+  joint A1+A2 lower-bound gain over uncoupled at eps=0: 13.5307 ms
+
+[5] First five vs sixth contrast and critical thresholds
+  M          mean5=47.8966963 med5=47.9870893 [47.4586032, 48.3743661] r6=40.8240773 r6-mean5=-7.0726190 (-14.766%)
+  O          mean5=47.8542666 med5=47.9388516 [47.4173464, 48.3305879] r6=40.7860450 r6-mean5=-7.0682216 (-14.770%)
+  D          mean5=47.2144229 med5=47.3223407 [46.7809128, 47.7482248] r6=40.1321406 r6-mean5=-7.0822823 (-15.000%)
+  K          mean5=0.6822734 med5=0.6647486 [0.6261413, 0.7793206] r6=0.6919367 r6-mean5=0.0096633 (1.416%)
+  K_out      mean5=0.6398437 med5=0.6243320 [0.5823631, 0.7395789] r6=0.6539044 r6-mean5=0.0140607 (2.198%)
+  du         mean5=33.9781250 med5=33.9218750 [33.4375000, 34.5781250] r6=29.6875000 r6-mean5=-4.2906250 (-12.628%)
+  dk         mean5=13.0593750 med5=12.9375000 [12.5781250, 13.6875000] r6=10.6250000 r6-mean5=-2.4343750 (-18.641%)
+  dt         mean5=47.0375000 med5=47.1250000 [46.6562500, 47.5156250] r6=40.3125000 r6-mean5=-6.7250000 (-14.297%)
+  dp         mean5=48.0625000 med5=48.1562500 [47.7187500, 48.5156250] r6=41.3437500 r6-mean5=-6.7187500 (-13.979%)
+  other_tot  mean5=1.0250000 med5=1.0312500 [0.9531250, 1.0781250] r6=1.0312500 r6-mean5=0.0062500 (0.610%)
+  other_u    mean5=0.8500000 med5=0.9062500 [0.7031250, 0.9375000] r6=0.7656250 r6-mean5=-0.0843750 (-9.926%)
+  other_k    mean5=0.1750000 med5=0.1250000 [0.0937500, 0.2968750] r6=0.2656250 r6-mean5=0.0906250 (51.786%)
+  M_minus_dt mean5=0.8591963 med5=0.8620893 [0.6929782, 1.0197294] r6=0.5115773 r6-mean5=-0.3476190 (-40.459%)
+  kern_share mean5=0.2776305 med5=0.2762894 [0.2689609, 0.2904509] r6=0.2635659 r6-mean5=-0.0140646 (-5.066%)
+  spreads  O5=1.925965%  O6=18.497854%  D5=2.067749%  D6=18.977518%
+  Bounded (mean5(x) - x6) and min5_lo - x6_hi across models:
+    M1  eps=  0  diff=[6.2230860, 7.4169367]  wall_drop_share=[87.87%, 104.73%]  min_pair_lo=5.7447888
+    M1  eps=0.1  diff=[6.1230860, 7.5999943]  wall_drop_share=[86.46%, 107.31%]  min_pair_lo=5.6447888
+    M1  eps=  1  diff=[5.2230860, 8.5938596]  wall_drop_share=[73.75%, 121.34%]  min_pair_lo=4.7447888
+    M1  eps=1.5  diff=[4.7230860, 9.0938596]  wall_drop_share=[66.69%, 128.40%]  min_pair_lo=4.2447888
+    M2u eps=  0  diff=[6.2230860, 7.4169367]  wall_drop_share=[87.87%, 104.73%]  min_pair_lo=5.7447888
+    M2u eps=0.1  diff=[6.0230860, 7.7792579]  wall_drop_share=[85.04%, 109.84%]  min_pair_lo=5.5447888
+    M2u eps=  1  diff=[4.2230860, 9.5938596]  wall_drop_share=[59.63%, 135.46%]  min_pair_lo=3.7447888
+    M2u eps=1.5  diff=[3.2230860, 10.5938596]  wall_drop_share=[45.51%, 149.58%]  min_pair_lo=2.7447888
+    M4  eps=  0  diff=[6.2230860, 7.4169367]  wall_drop_share=[87.87%, 104.73%]  min_pair_lo=5.7447888
+    M4  eps=0.1  diff=[5.8230860, 7.9938596]  wall_drop_share=[82.22%, 112.87%]  min_pair_lo=5.3447888
+    M4  eps=  1  diff=[2.2230860, 11.5938596]  wall_drop_share=[31.39%, 163.70%]  min_pair_lo=1.7447888
+    M4  eps=1.5  diff=[0.2230860, 13.5938596]  wall_drop_share=[3.15%, 191.94%]  min_pair_lo=-0.2552112
+    M2c eps=  0  diff=[6.2257921, 7.4169367]  wall_drop_share=[87.91%, 104.73%]  min_pair_lo=5.7548427
+    M4c eps=  0  diff=[6.2257921, 7.4169367]  wall_drop_share=[87.91%, 104.73%]  min_pair_lo=5.7548427
+    M2c eps=0.1  diff=[6.1845994, 7.6600617]  wall_drop_share=[87.32%, 108.16%]  min_pair_lo=5.5548427
+    M4c eps=0.1  diff=[6.1445994, 7.9000617]  wall_drop_share=[86.76%, 111.55%]  min_pair_lo=5.3548427
+    M2c eps=  1  diff=[5.8245994, 9.5938596]  wall_drop_share=[82.24%, 135.46%]  min_pair_lo=3.7548427
+    M4c eps=  1  diff=[5.4245994, 11.5938596]  wall_drop_share=[76.59%, 163.70%]  min_pair_lo=1.7548427
+    M2c eps=1.5  diff=[5.6245994, 10.5938596]  wall_drop_share=[79.42%, 149.58%]  min_pair_lo=2.7548427
+    M4c eps=1.5  diff=[5.0245994, 13.5938596]  wall_drop_share=[70.95%, 191.94%]  min_pair_lo=-0.2451573
+  Critical thresholds (s):
+    A1 vs A6 zero drop: delta=5.7447888  M2u_eps=2.8723944  M4_eps=1.4361972  M2c_eps=2.8774214
+    mean5 vs A6 zero drop: delta=6.2230860  M2u_eps=3.1115430  M4_eps=1.5557715  M2c_eps=15.5614985
+    mean5 >=50% non-CPU: delta=2.6819449  M2u_eps=1.3409724  M4_eps=0.6704862
+    mean5 <=5% mean5(D): delta=3.8623649  user_only_zero_delta=1.8041758  kern_only_zero_delta=0.8760508
+    A1 permanent M2c gain: 10.0539 ms
+
+[6] Infeasibility tests
+  real thread records (incl warmup) feasible at delta=0: True
+  real process records under single-thread cap infeasible at delta=0: 6/6, at delta=0.1: 5/6
+    01-A1  p_hat - M = 0.0427706 s
+    02-A2  p_hat - M = 0.2160357 s
+    03-A3  p_hat - M = 0.2601468 s
+    04-A4  p_hat - M = 0.1688065 s
+    05-A5  p_hat - M = 0.1412589 s
+    06-A6  p_hat - M = 0.5196727 s
+  synthetic infeasibility cases passed: 6/6 (pinned A1->A2 min eps = 6.76535 ms)
+
+[7] Tightness witness verification
+  real endpoint witnesses verified: 132/132  synthetic corners: 7/7  M2c primal-dual: True
+
+[8] Counterexamples
+  CE1a spin vs work: A saves 22.5 s, B saves 0.0 s from identical x1=46 s
+  CE1b freq vs instr: +15.00% freq or -13.0435% cycles both yield 46 -> 40 s
+  CE2 O-bracket violation (ms): {'01-A1': '29.6878', '02-A2': '48.2377', '03-A3': '41.2568', '04-A4': '39.1341', '05-A5': '43.7782', '06-A6': '38.0323'}
+  CE3a WP-0056 null 3-pair flips exceeding 5%: O=6/8 D=6/8
+  CE3b 6-pair balanced period-4 null = -8 s (-16.67%) 6/6; step-masked tau=-2.4 s -> -1.1426 s (-2.38%)
+  CE3c 6-pair unbalanced AB drift (WP-0055 slope 2.5256 s/call): +5.92% of A1, +4.57% of mean A
+  CE3d WP-0055 ABBA mean = +4.5427 s (+9.781%), matched by linear+bump at tau=0
+  CE4 64 Hz tick sampling (40 s, 1 ms/tick): true=2.5600 s, straddle=40.0000 s, interior=0.0000 s
+
+ALL CHECKS PASSED
