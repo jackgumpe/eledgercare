@@ -1,0 +1,315 @@
+{
+  "decisions": [
+    "positive",
+    "unresolved",
+    "no positive gain",
+    "veto",
+    "incomplete",
+    "incomplete",
+    "incomplete",
+    "unresolved",
+    "incomplete"
+  ],
+  "denominators": {
+    "first_two": [
+      "1/2",
+      "1/126"
+    ],
+    "net_fraction": "1/30",
+    "net_seconds": 1,
+    "score_sum": 126,
+    "stock_seconds": 30
+  },
+  "finite": {
+    "cast_before_and_after_shared": [
+      0.0,
+      0.00390625
+    ],
+    "f32_and_bf16_weight": [
+      0.001953125,
+      0.0
+    ],
+    "left_and_reordered": [
+      0.0,
+      5.960464477539063e-08
+    ],
+    "six_ones_native_and_renormalized": [
+      0.75,
+      1
+    ],
+    "tied_subsets": [
+      0.0,
+      0.125
+    ]
+  },
+  "flush": {
+    "with_and_without_us": [
+      332,
+      420
+    ]
+  },
+  "grids": {
+    "chains": 5292,
+    "fixed_cases": 10125,
+    "fixed_gain_counts": {
+      "0": 2598,
+      "1": 1620,
+      "2": 1794,
+      "3": 1602,
+      "4": 1337,
+      "5": 768,
+      "6": 335,
+      "7": 66,
+      "8": 5
+    }
+  },
+  "interaction": {
+    "grid": 6561,
+    "masked": {
+      "A": 90,
+      "B": 92,
+      "C": 50,
+      "D": 50
+    },
+    "negative": {
+      "A": 102,
+      "B": 92,
+      "C": 29,
+      "D": 26
+    },
+    "signs": {
+      "negative": 306,
+      "positive": 306,
+      "zero": 5949
+    }
+  },
+  "memory": {
+    "flops_per_six_linears_only": 41287680,
+    "ideal_cold_us": 46.08,
+    "per_layer_scratch_payload": {
+      "fp32_terms": 30720,
+      "gate_up": 21504,
+      "gathered": 15360,
+      "products": 10752,
+      "routed": 15360
+    },
+    "route_tables_bytes": 16896,
+    "selected_pointer_bytes": 144,
+    "weight_bytes": {
+      "banks": 4844421120,
+      "combined": 55050240,
+      "gate": 163840,
+      "one": 6881280,
+      "routed": 41287680,
+      "shared": 13762560,
+      "six_per_decode_page": 164861706240
+    }
+  },
+  "permutations": {
+    "distinct_sets": 74974368,
+    "index_bits": 27,
+    "ordered_routes": 53981544960,
+    "pairs": 518400
+  },
+  "pilot": {
+    "aggregate_120us": 479160,
+    "bank_bytes": 4844421120,
+    "dot": [
+      0.0,
+      2.0
+    ],
+    "expert_elements": 30666240,
+    "extra_expert_activities_per_forward": 3190,
+    "projection_elements": 73598976,
+    "reordered": [
+      1.0,
+      1.0078125
+    ],
+    "scratch_write_bytes": 164861706240
+  },
+  "randomization": {
+    "assignments": 24,
+    "max_contrast_tail": "1/12",
+    "rows": [
+      "ABDC",
+      "BCAD",
+      "CDBA",
+      "DACB"
+    ],
+    "tied_tail": "1"
+  },
+  "simulations": {
+    "cooperative": {
+      "best": [
+        "D"
+      ],
+      "finish": {
+        "A": 169,
+        "B": 161,
+        "C": 32,
+        "D": 22
+      },
+      "interaction": 2,
+      "parameters": [
+        10,
+        8,
+        6,
+        6,
+        1,
+        3,
+        5,
+        1,
+        0,
+        0
+      ]
+    },
+    "coupling": {
+      "best": [
+        "C"
+      ],
+      "finish": {
+        "A": 134,
+        "B": 130,
+        "C": 47,
+        "D": 51
+      },
+      "interaction": -8,
+      "parameters": [
+        10,
+        8,
+        3,
+        9,
+        2,
+        4,
+        1,
+        6,
+        0,
+        8
+      ]
+    },
+    "issue_pressure": {
+      "best": [
+        "D"
+      ],
+      "finish": {
+        "A": 134,
+        "B": 130,
+        "C": 47,
+        "D": 43
+      },
+      "interaction": 0,
+      "parameters": [
+        10,
+        8,
+        3,
+        9,
+        2,
+        4,
+        1,
+        6,
+        0,
+        0
+      ]
+    },
+    "masked": {
+      "best": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "finish": {
+        "A": 200,
+        "B": 200,
+        "C": 200,
+        "D": 200
+      },
+      "interaction": 0,
+      "parameters": [
+        10,
+        8,
+        3,
+        9,
+        2,
+        4,
+        1,
+        6,
+        200,
+        0
+      ]
+    },
+    "saturated_and_costly": {
+      "best": [
+        "A"
+      ],
+      "finish": {
+        "A": 134,
+        "B": 139,
+        "C": 144,
+        "D": 149
+      },
+      "interaction": 0,
+      "parameters": [
+        10,
+        8,
+        3,
+        9,
+        9,
+        1,
+        4,
+        26,
+        0,
+        0
+      ]
+    },
+    "serial_device_wins": {
+      "best": [
+        "B"
+      ],
+      "finish": {
+        "A": 139,
+        "B": 132,
+        "C": 159,
+        "D": 152
+      },
+      "interaction": 0,
+      "parameters": [
+        10,
+        8,
+        8,
+        9,
+        2,
+        1,
+        4,
+        28,
+        0,
+        0
+      ]
+    },
+    "service_pressure": {
+      "best": [
+        "B",
+        "D"
+      ],
+      "finish": {
+        "A": 134,
+        "B": 132,
+        "C": 134,
+        "D": 132
+      },
+      "interaction": 0,
+      "parameters": [
+        10,
+        8,
+        3,
+        9,
+        2,
+        1,
+        4,
+        24,
+        0,
+        0
+      ]
+    }
+  }
+}

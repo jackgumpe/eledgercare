@@ -1,0 +1,684 @@
+{
+  "packet": "WP-0064",
+  "repository": "https://github.com/jackgumpe/eledgercare.git",
+  "recorded_utc": "2026-12-17T10:38:49Z",
+  "author": {
+    "role": "eld-coordinator",
+    "session": "01a2831b-a84d-7eb3-95c0-b1303cc5423a",
+    "model": "gpt-6.3-astra",
+    "exposed_effort": "max",
+    "branch": "coordination/bootstrap",
+    "worktree": "eledgercare"
+  },
+  "handoff": "92f64b703d30f86f5e7c92e97dd3d4cf211a58d8",
+  "acceptance": "a39826e72742d868ee714d13c164b39bc6ba42a9",
+  "archive": "287db652faf967524798ed21b44e5fc6cc62688f",
+  "predecessor": "518b1ab0986653c591f9a3c8bc40de65f9c18942",
+  "integration_base": "8af6d7eb753c9826024e785523071c142093790c",
+  "intervening_commits": 0,
+  "reservation": "dbff4ff5474c26836fe2ae785ef710738ddb69bc",
+  "original_design": "a66b7054d3e2b9bd9ea4feebbec29c4243a5274e",
+  "original_design_commit_utc": "2026-12-17T10:20:25+00:00",
+  "first_returns_merged": "0ced2f44c2f7276643749fde6dfe215422a88140",
+  "reconciliation_reservation": "7ae44c8006c0927b48c438062ddf2a684b0e8a3d",
+  "reviewed_design": "bdf516f71ff1e711ab82329ba5d61b266064afd8",
+  "printing": "0f053438b503ac648b033279296252219f8acbf3",
+  "printing_tree": "b28010023b1baad6b4ada13ce0c7689141a28158",
+  "reviewed_design_commit_utc": "2026-12-17T10:33:05+00:00",
+  "research_tree": "3d56b6203c86db30b6a046c084ea856caacb1605",
+  "integrated_reviews": "291a1d08135949fefe7856f95ccc8e09dfb9685a",
+  "disposition": "Offline hold. Keep native A. No implementation, inference, GPU work or successor released.",
+  "publication": {
+    "utc": "2026-12-17T10:38:17Z",
+    "heads": {
+      "refs/heads/coordination/bootstrap": "0f053438b503ac648b033279296252219f8acbf3",
+      "refs/heads/research/wp-0064-architect": "f1513da92c8dcb706835d31515d15a1b6ae83170",
+      "refs/heads/review/wp-0064-runtime": "d3568be94f2311991faaa68505a7a86be76de623",
+      "refs/heads/review/wp-0064-schedule": "3b39baaaf5676bb8227de4ff433515bd16999f6c"
+    },
+    "objects_equal": true,
+    "integration_ancestry": true,
+    "diff_check": true,
+    "connectivity": true
+  },
+  "dispatch": [
+    {
+      "owner": "eld-owner-probe",
+      "worktree": "w064-claude",
+      "branch": "review/wp-0064-runtime",
+      "model": "claude-opus-5-5",
+      "effort_requested": "high",
+      "effort_metered": false,
+      "session": "7ee9df53-f8bd-4cca-b070-f685aa993633",
+      "cli": "Claude Code 2.1.351",
+      "turns": [
+        {
+          "phase": "initial",
+          "head": "dbff4ff5474c26836fe2ae785ef710738ddb69bc",
+          "utc": "2026-12-17T10:01:50.834436+00:00",
+          "prompt_sha256": "f5eb2b7bec2d5afaed8a8a905843b23bfb1257dfbb064283e43abf9def84f45a",
+          "completed_utc": "2026-12-17T10:14:01.073026+00:00",
+          "exit": 0,
+          "denied_tool_requests": 8,
+          "usage_since_previous_result": {
+            "inputTokens": 98,
+            "outputTokens": 79434,
+            "cacheReadInputTokens": 4922013,
+            "cacheCreationInputTokens": 182901,
+            "costUSD": 4.0366826,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 4.0366826
+        },
+        {
+          "phase": "review",
+          "head": "5e7d90dc7955059597868d0c5fcd91d63ac6b815",
+          "utc": "2026-12-17T10:20:58.255879+00:00",
+          "prompt_sha256": "23165f80d0ebfc37adf2a64fee5e8ce277becccd8b2f5b7536d216c38378f962",
+          "completed_utc": "2026-12-17T10:28:14.559367+00:00",
+          "exit": 0,
+          "denied_tool_requests": 3,
+          "usage_since_previous_result": {
+            "inputTokens": 54,
+            "outputTokens": 44913,
+            "cacheReadInputTokens": 6940030,
+            "cacheCreationInputTokens": 107552,
+            "costUSD": 3.146898,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 7.1835806
+        },
+        {
+          "phase": "reconcile",
+          "head": "bdf516f71ff1e711ab82329ba5d61b266064afd8",
+          "utc": "2026-12-17T10:33:30.952447+00:00",
+          "prompt_sha256": "410afebd8186c661df7286e90d163592dcdbb54d0ccc13149e888050322535b2",
+          "completed_utc": "2026-12-17T10:36:20.555338+00:00",
+          "exit": 0,
+          "denied_tool_requests": 3,
+          "usage_since_previous_result": {
+            "inputTokens": 36,
+            "outputTokens": 16833,
+            "cacheReadInputTokens": 5924954,
+            "cacheCreationInputTokens": 58385,
+            "costUSD": 1.9888748,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 9.1724554
+        }
+      ],
+      "first_pass_parent": "dbff4ff5474c26836fe2ae785ef710738ddb69bc",
+      "first_pass": "4e8486b4a50d054c5b0f11c28fdf650eca9b7b80",
+      "reports": [
+        {
+          "path": "docs/agent-reports/eld-owner-probe/WP-0064/001_2026-12-17_review_eld-owner-probe.md",
+          "commit": "3e570a472f0f64a3a5b7a1ecefe6ddf88abe28ea"
+        },
+        {
+          "path": "docs/agent-reports/eld-owner-probe/WP-0064/005_2026-12-17_review_eld-owner-probe.md",
+          "commit": "d3568be94f2311991faaa68505a7a86be76de623"
+        }
+      ],
+      "frozen_commit_utc": "2026-12-17T10:14:09+00:00"
+    },
+    {
+      "owner": "eld-math-reviewer",
+      "worktree": "w064-gemini",
+      "branch": "review/wp-0064-schedule",
+      "model": "gemini-4-neon-xhigh",
+      "effort_requested": "xhigh",
+      "effort_metered": false,
+      "session": "7d4683e8-10c5-4dcd-a67a-0d3edcaba7a7",
+      "cli": "Antigravity agy 1.5.32",
+      "turns": [
+        {
+          "phase": "initial",
+          "head": "dbff4ff5474c26836fe2ae785ef710738ddb69bc",
+          "utc": "2026-12-17T10:01:50.667234+00:00",
+          "prompt_sha256": "a83b5d1589578b8c4f7a220938c8a066b62c3fd4592d851f749700b7d4d749d3",
+          "completed_utc": "2026-12-17T10:16:35.450545+00:00",
+          "exit": 0,
+          "cli_usage_snapshot": {
+            "input_tokens": 310635,
+            "output_tokens": 128807,
+            "cache_read_tokens": 6298512,
+            "total_tokens": 439442
+          }
+        },
+        {
+          "phase": "review",
+          "head": "6a86b45c8c564cfc976b29ad11e1b8f32f3ad65c",
+          "utc": "2026-12-17T10:20:59.766319+00:00",
+          "prompt_sha256": "b1a23b85a81df5fca44d1247931be15cad5189577c3f50f802b866306194b3fc",
+          "completed_utc": "2026-12-17T10:28:00.736599+00:00",
+          "exit": 0,
+          "cli_usage_snapshot": {
+            "input_tokens": 421262,
+            "output_tokens": 183952,
+            "cache_read_tokens": 10513314,
+            "total_tokens": 605214
+          }
+        },
+        {
+          "phase": "reconcile",
+          "head": "bdf516f71ff1e711ab82329ba5d61b266064afd8",
+          "utc": "2026-12-17T10:33:31.162616+00:00",
+          "prompt_sha256": "81c482e1219c15b4e0eda847c9db7e1e6c2b5cd6b9814d8c20dabdb70c9f08af",
+          "completed_utc": "2026-12-17T10:36:22.505950+00:00",
+          "exit": 0,
+          "cli_usage_snapshot": {
+            "input_tokens": 472881,
+            "output_tokens": 197619,
+            "cache_read_tokens": 13951847,
+            "total_tokens": 670500
+          }
+        }
+      ],
+      "first_pass_parent": "dbff4ff5474c26836fe2ae785ef710738ddb69bc",
+      "first_pass": "746f95ed6859bf681b6e96b2ff59924cfaff53bf",
+      "reports": [
+        {
+          "path": "docs/agent-reports/eld-math-reviewer/WP-0064/002_2026-12-17_review_eld-math-reviewer.md",
+          "commit": "dea556a20c53c0230dc9c2ad15a6669d9b2a54ed"
+        },
+        {
+          "path": "docs/agent-reports/eld-math-reviewer/WP-0064/006_2026-12-17_review_eld-math-reviewer.md",
+          "commit": "3b39baaaf5676bb8227de4ff433515bd16999f6c"
+        }
+      ],
+      "frozen_commit_utc": "2026-12-17T10:16:52+00:00"
+    },
+    {
+      "owner": "eld-fixture-fable",
+      "worktree": "w064-fable",
+      "branch": "research/wp-0064-architect",
+      "model": "claude-fable-5-2",
+      "effort_requested": "high",
+      "effort_metered": false,
+      "session": "e49deb8f-4588-422e-920f-ae605d6e35c7",
+      "cli": "Claude Code 2.1.351",
+      "turns": [
+        {
+          "phase": "initial",
+          "head": "dbff4ff5474c26836fe2ae785ef710738ddb69bc",
+          "utc": "2026-12-17T10:01:51.123671+00:00",
+          "prompt_sha256": "b532e9d6ab8d6a2162a4eaf2a121d4760c11fe48731f2df96a359a576cbd0b19",
+          "completed_utc": "2026-12-17T10:11:15.841320+00:00",
+          "exit": 0,
+          "denied_tool_requests": 0,
+          "usage_since_previous_result": {
+            "inputTokens": 20,
+            "outputTokens": 51221,
+            "cacheReadInputTokens": 505686,
+            "cacheCreationInputTokens": 114489,
+            "costUSD": 3.9819612,
+            "canonicalModel": "claude-fable-5-2",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 3.9819612
+        },
+        {
+          "phase": "report",
+          "head": "2a592d352143e581beb08eea7ac90746bb666175",
+          "utc": "2026-12-17T10:11:54.645555+00:00",
+          "prompt_sha256": "461c55adac477ac4447413c39e43570134a1a0f794545a2cda08aa8c2624caf3",
+          "completed_utc": "2026-12-17T10:12:19.060397+00:00",
+          "exit": 0,
+          "denied_tool_requests": 0,
+          "usage_since_previous_result": {
+            "inputTokens": 6,
+            "outputTokens": 1719,
+            "cacheReadInputTokens": 364636,
+            "cacheCreationInputTokens": 8668,
+            "costUSD": 0.2804232,
+            "canonicalModel": "claude-fable-5-2",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 4.2623844
+        }
+      ],
+      "first_pass_parent": "dbff4ff5474c26836fe2ae785ef710738ddb69bc",
+      "first_pass": "2a592d352143e581beb08eea7ac90746bb666175",
+      "reports": [
+        {
+          "path": "docs/agent-reports/eld-fixture-fable/WP-0064/003_2026-12-17_research_eld-fixture-fable.md",
+          "commit": "f1513da92c8dcb706835d31515d15a1b6ae83170"
+        }
+      ],
+      "frozen_commit_utc": "2026-12-17T10:11:47+00:00"
+    }
+  ],
+  "usage_note": "Provider CLI fields. Requests are not measured effort. Claude usage_since_previous_result is incremental at list pricing. Session totals and agy snapshots are not additive. Costs do not establish charges.",
+  "fable": {
+    "research_memos": 1,
+    "administrative_receipts": 1,
+    "output_tokens": 52940,
+    "list_usd": 4.2623844,
+    "impact": "Address-dependence objection and staging alternative changed controls. Arithmetic witness reproduced. See pages 9 and 18 for limits. Retain on demand."
+  },
+  "environment": {
+    "python": "3.12.10",
+    "git": "git version 2.55.0.windows.1",
+    "platform": "Windows",
+    "reviewed_checkout": "bdf516f71ff1e711ab82329ba5d61b266064afd8",
+    "independent_checkout": "Remote clone using --reference --dissociate. No alternates. Clean before and after.",
+    "neon_original_checkout": "Scratch local shared clone at reservation, using original script blob from frozen submission.",
+    "stdout_format": "Windows Python stdout bytes. Published JSON files are LF serializations of the parsed chair results.",
+    "integrity": "WP-0063 replay unchanged. All prior research and worker files unchanged. Existing web edit and stash retained."
+  },
+  "commands": {
+    "prefix": "python -I -B",
+    "cloud": "WP0063-routing-check.py --git . --detail (external, save stdout in scratch)",
+    "records": "docs/research/WP-0064/records.py",
+    "compare": "docs/research/WP-0064/records.py --compare <saved-cloud.json>",
+    "schedules": "docs/research/WP-0064/schedules.py",
+    "wp0063": "docs/research/WP-0063/replay.py",
+    "opus": "docs/research/WP-0064/claude/audit.py",
+    "neon": "docs/research/WP-0064/gemini/check.py"
+  },
+  "checks": {
+    "proposal_stdout": {
+      "cloud": {
+        "bytes": 9069,
+        "sha256": "83dc36c09ecfc2dc0a4b2a57f2b8d3f531999f2689defc4f9e953d2b8297d17a"
+      },
+      "compare": {
+        "bytes": 36262,
+        "sha256": "41228e2d0ef14ca026b49df6d45ea3e464d3f67627eeb411aef2ca25a8f8d33f"
+      },
+      "records": {
+        "bytes": 36230,
+        "sha256": "dff74b72ab4a4a7c0d7cc8fe66a11c86ab56360d34b6515fcc8ec0426e87a738"
+      },
+      "schedules": {
+        "bytes": 4314,
+        "sha256": "e372679328cc18a9d2a1a3794abf2252a10556bccb4a78cf28bea5b9316a739c"
+      },
+      "wp0063": {
+        "bytes": 9797,
+        "sha256": "4a24488f3ea0325372777153278783205fe3f388c8883b166369e8ac685c8154"
+      }
+    },
+    "amendment_stdout": {
+      "cloud": {
+        "bytes": 9069,
+        "sha256": "83dc36c09ecfc2dc0a4b2a57f2b8d3f531999f2689defc4f9e953d2b8297d17a"
+      },
+      "compare": {
+        "bytes": 37056,
+        "sha256": "1bc4275e18c068c81989b96775ef9658ff018e353dc484f8f092bb24d45e64ff"
+      },
+      "neon": {
+        "bytes": 12369,
+        "sha256": "5116a829df4f3573f5e514c793b8d13fd7b099887f0f23a3c5bd3aeec51f7a77"
+      },
+      "opus": {
+        "bytes": 6023,
+        "sha256": "f4e7b09772afcc15fc1be6ddff5c79be59907de41b068c8c10e5d29c8b15c13b"
+      },
+      "records": {
+        "bytes": 37024,
+        "sha256": "dfed8ea283b24a751c22da73fd2ecb563ce680eb28b488fc50e555061a7919a9"
+      },
+      "schedules": {
+        "bytes": 5204,
+        "sha256": "88affd6aba9ebe5bbd96a0fa66104fc56ade43db27825ad30e65f22ae2634721"
+      },
+      "wp0063": {
+        "bytes": 9797,
+        "sha256": "4a24488f3ea0325372777153278783205fe3f388c8883b166369e8ac685c8154"
+      }
+    },
+    "extra_checks": {
+      "utc": "2026-12-17T10:34:39Z",
+      "rev": "bdf516f71ff1e711ab82329ba5d61b266064afd8",
+      "original_fields_retained": 1194,
+      "utf16_comparison_identical": true,
+      "controlled_advisory_corruption": [
+        {
+          "mutation": "drop",
+          "rejected": "advisory population"
+        },
+        {
+          "mutation": "duplicate",
+          "rejected": "advisory row"
+        },
+        {
+          "mutation": "clock",
+          "rejected": "advisory population"
+        },
+        {
+          "mutation": "correlation",
+          "rejected": "advisory row"
+        }
+      ]
+    },
+    "proposal_pdf": {
+      "utc": "2026-12-17T10:21:42Z",
+      "revision": "a66b7054d3e2b9bd9ea4feebbec29c4243a5274e",
+      "typst": "0.14.9",
+      "pymupdf": "1.26.7",
+      "pages": 19,
+      "bytes": 333986,
+      "sha256": "529c77b3fb56aaf96710fac4115a8560290963a36ac18dfe30923414b10c61c9",
+      "warnings": 0,
+      "rebuilt_identically": true,
+      "links": [
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/inputs/bootstrap-kit/04-ENVIRONMENT-RECEIPT.txt",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/worker.py#L74-L116",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0015/astra/native.py#L62-L80",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/local_ocr/worker.py#L141-L163",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_unlimitedocr.py.txt#L1-L28",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_deepseekv2.py.txt#L36-L58",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-config.json.txt",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3647-L3655",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0055/harness/wp55_observe.py#L120-L149",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/source.json",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L553-L573",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L622-L627",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L751-L757",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L790-L824",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L503-L519",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L721-L748",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3708-L3717",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3708-L3717",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L815-L824",
+        "https://docs.pytorch.org/docs/stable/generated/torch.topk.html",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/timeline.json.gz",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0059/evidence/operators.json.gz",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/page-clocks.json",
+        "https://github.com/jackgumpe/eledgercare/blob/518b1ab0986653c591f9a3c8bc40de65f9c18942/docs/research/WP-0063/host.pdf",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#results-reproducibility",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#cublasgemmgroupedbatchedex",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#cublasgemmgroupedbatchedex",
+        "https://www.nvidia.com/en-me/geforce/graphics-cards/50-series/rtx-5070-family/",
+        "https://docs.nvidia.com/cuda/archive/13.0.0/pdf/CUDA_C_Best_Practices_Guide.pdf#page=65",
+        "https://github.com/jackgumpe/eledgercare/blob/518b1ab0986653c591f9a3c8bc40de65f9c18942/docs/research/WP-0063/host.pdf",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0063/host.typ"
+      ]
+    },
+    "amended_pdf": {
+      "utc": "2026-12-17T10:33:42Z",
+      "revision": "bdf516f71ff1e711ab82329ba5d61b266064afd8",
+      "typst": "0.14.9",
+      "pymupdf": "1.26.7",
+      "pages": 22,
+      "bytes": 403321,
+      "sha256": "a1c36f2454c7b371799670bdf51ae2a47c4132e1a10318a152119924768d4df7",
+      "warnings": 0,
+      "rebuilt_identically": true,
+      "links": [
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/inputs/bootstrap-kit/04-ENVIRONMENT-RECEIPT.txt",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/worker.py#L74-L116",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0015/astra/native.py#L62-L80",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/local_ocr/worker.py#L146-L162",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_unlimitedocr.py.txt#L1-L28",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_deepseekv2.py.txt#L36-L58",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-config.json.txt",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3647-L3655",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0055/harness/wp55_observe.py#L120-L149",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/source.json",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L553-L573",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L622-L627",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L751-L757",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L790-L801",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L790-L824",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L503-L519",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L721-L748",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3708-L3717",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3708-L3717",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L815-L824",
+        "https://docs.pytorch.org/docs/stable/generated/torch.topk.html",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/timeline.json.gz",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0059/evidence/operators.json.gz",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/page-clocks.json",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_unlimitedocr.py.txt#L1176-L1193",
+        "https://github.com/jackgumpe/eledgercare/blob/518b1ab0986653c591f9a3c8bc40de65f9c18942/docs/research/WP-0063/host.pdf",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#results-reproducibility",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#cublasgemmgroupedbatchedex",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#cublasgemmgroupedbatchedex",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/manifests/dependency-lock.json",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/manifests/dependency-lock.json",
+        "https://www.nvidia.com/en-me/geforce/graphics-cards/50-series/rtx-5070-family/",
+        "https://docs.nvidia.com/cuda/archive/13.0.0/pdf/CUDA_C_Best_Practices_Guide.pdf#page=65",
+        "https://github.com/jackgumpe/eledgercare/blob/518b1ab0986653c591f9a3c8bc40de65f9c18942/docs/research/WP-0063/host.pdf",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0063/host.typ",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/local_ocr/worker.py#L283-L289",
+        "https://github.com/jackgumpe/eledgercare/blob/a66b7054d3e2b9bd9ea4feebbec29c4243a5274e/docs/research/WP-0064/moe.typ",
+        "https://github.com/jackgumpe/eledgercare/blob/3e570a472f0f64a3a5b7a1ecefe6ddf88abe28ea/docs/agent-reports/eld-owner-probe/WP-0064/001_2026-12-17_review_eld-owner-probe.md",
+        "https://github.com/jackgumpe/eledgercare/blob/dea556a20c53c0230dc9c2ad15a6669d9b2a54ed/docs/agent-reports/eld-math-reviewer/WP-0064/002_2026-12-17_review_eld-math-reviewer.md",
+        "https://github.com/jackgumpe/eledgercare/blob/4e8486b4a50d054c5b0f11c28fdf650eca9b7b80/docs/research/WP-0064/claude/source.md",
+        "https://github.com/jackgumpe/eledgercare/blob/746f95ed6859bf681b6e96b2ff59924cfaff53bf/docs/research/WP-0064/gemini/graph.md",
+        "https://github.com/jackgumpe/eledgercare/blob/2a592d352143e581beb08eea7ac90746bb666175/docs/research/WP-0064/fable/memo.md"
+      ]
+    },
+    "printing_pdf": {
+      "utc": "2026-12-17T10:38:19Z",
+      "revision": "0f053438b503ac648b033279296252219f8acbf3",
+      "typst": "0.14.9",
+      "pymupdf": "1.26.7",
+      "pages": 22,
+      "bytes": 402179,
+      "sha256": "7bc94fcdea6f8ac0e4f1b05b7df15f4967be690eb2e398ab338a7daf913da8fb",
+      "warnings": 0,
+      "rebuilt_identically": true,
+      "links": [
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/inputs/bootstrap-kit/04-ENVIRONMENT-RECEIPT.txt",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/worker.py#L74-L116",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0015/astra/native.py#L62-L80",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/local_ocr/worker.py#L146-L162",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_unlimitedocr.py.txt#L1-L28",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_deepseekv2.py.txt#L36-L58",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-config.json.txt",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3647-L3655",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0055/harness/wp55_observe.py#L120-L149",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/source.json",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L553-L573",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L622-L627",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L751-L757",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L790-L801",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L790-L824",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L503-L519",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L721-L748",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3708-L3717",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L3708-L3717",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-_sparse_base_impl.py.txt#L815-L824",
+        "https://docs.pytorch.org/docs/stable/generated/torch.topk.html",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/timeline.json.gz",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0059/evidence/operators.json.gz",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0058/page/page-clocks.json",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/research/astra/sources/hf-modeling_unlimitedocr.py.txt#L1176-L1193",
+        "https://github.com/jackgumpe/eledgercare/blob/518b1ab0986653c591f9a3c8bc40de65f9c18942/docs/research/WP-0063/host.pdf",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#results-reproducibility",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#cublasgemmgroupedbatchedex",
+        "https://docs.nvidia.com/cuda/archive/13.0.2/cublas/index.html#cublasgemmgroupedbatchedex",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/manifests/dependency-lock.json",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/manifests/dependency-lock.json",
+        "https://www.nvidia.com/en-me/geforce/graphics-cards/50-series/rtx-5070-family/",
+        "https://docs.nvidia.com/cuda/archive/13.0.0/pdf/CUDA_C_Best_Practices_Guide.pdf#page=65",
+        "https://github.com/jackgumpe/eledgercare/blob/518b1ab0986653c591f9a3c8bc40de65f9c18942/docs/research/WP-0063/host.pdf",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/docs/research/WP-0063/host.typ",
+        "https://github.com/jackgumpe/eledgercare/blob/8af6d7eb753c9826024e785523071c142093790c/workers/local_ocr/local_ocr/worker.py#L283-L289",
+        "https://github.com/jackgumpe/eledgercare/blob/a66b7054d3e2b9bd9ea4feebbec29c4243a5274e/docs/research/WP-0064/moe.typ",
+        "https://github.com/jackgumpe/eledgercare/blob/3e570a472f0f64a3a5b7a1ecefe6ddf88abe28ea/docs/agent-reports/eld-owner-probe/WP-0064/001_2026-12-17_review_eld-owner-probe.md",
+        "https://github.com/jackgumpe/eledgercare/blob/dea556a20c53c0230dc9c2ad15a6669d9b2a54ed/docs/agent-reports/eld-math-reviewer/WP-0064/002_2026-12-17_review_eld-math-reviewer.md",
+        "https://github.com/jackgumpe/eledgercare/blob/4e8486b4a50d054c5b0f11c28fdf650eca9b7b80/docs/research/WP-0064/claude/source.md",
+        "https://github.com/jackgumpe/eledgercare/blob/746f95ed6859bf681b6e96b2ff59924cfaff53bf/docs/research/WP-0064/gemini/graph.md",
+        "https://github.com/jackgumpe/eledgercare/blob/2a592d352143e581beb08eea7ac90746bb666175/docs/research/WP-0064/fable/memo.md"
+      ]
+    },
+    "typesetting_only": {
+      "reviewed": "bdf516f71ff1e711ab82329ba5d61b266064afd8",
+      "printing": "0f053438b503ac648b033279296252219f8acbf3",
+      "typst_spaces_added": 2,
+      "changed_pages": {
+        "3": {
+          "start_pt": 166.67,
+          "end_pt": 200.0
+        },
+        "5": {
+          "start_pt": 257.33,
+          "end_pt": 712.67
+        }
+      },
+      "unchanged_text_outside_display": {
+        "3": [
+          "4de21da8828796e4c9cfd91f5523eb26dd6d48c485597d3569bd60c2f6d1b1b6",
+          "b6d33e968817dbfe5e047737b0c2168e3b2948d113f320f80f98e65f15213d1d"
+        ],
+        "5": [
+          "8f710aea87944d00d386025a7396c35c191a5127ea315c6f3aa713f83430f446",
+          "af25d97037510423a3c39cb7ad4755822bdbb563971b2ac27fd56d5dfc053056"
+        ]
+      },
+      "renderer_scale": 1.5,
+      "other_pages_identical": 20
+    },
+    "printing_stdout": {
+      "cloud": {
+        "bytes": 9069,
+        "sha256": "83dc36c09ecfc2dc0a4b2a57f2b8d3f531999f2689defc4f9e953d2b8297d17a"
+      },
+      "compare": {
+        "bytes": 37056,
+        "sha256": "1bc4275e18c068c81989b96775ef9658ff018e353dc484f8f092bb24d45e64ff"
+      },
+      "neon": {
+        "bytes": 12369,
+        "sha256": "32de2cacbb7e637b8b0bd6ce294d9c8b2d9e4f876667dccba41f90227ac923a5"
+      },
+      "opus": {
+        "bytes": 6023,
+        "sha256": "f4e7b09772afcc15fc1be6ddff5c79be59907de41b068c8c10e5d29c8b15c13b"
+      },
+      "records": {
+        "bytes": 37024,
+        "sha256": "dfed8ea283b24a751c22da73fd2ecb563ce680eb28b488fc50e555061a7919a9"
+      },
+      "schedules": {
+        "bytes": 5204,
+        "sha256": "88affd6aba9ebe5bbd96a0fa66104fc56ade43db27825ad30e65f22ae2634721"
+      },
+      "wp0063": {
+        "bytes": 9797,
+        "sha256": "4a24488f3ea0325372777153278783205fe3f388c8883b166369e8ac685c8154"
+      }
+    },
+    "original_opus_stdout": {
+      "bytes": 6023,
+      "sha256": "f4e7b09772afcc15fc1be6ddff5c79be59907de41b068c8c10e5d29c8b15c13b"
+    },
+    "original_neon_stdout": {
+      "bytes": 12369,
+      "sha256": "a80b6352fcf9fbd6ad1ed268d00da302d4e6862c1dad1bf69a2e2e9ea2e1658d"
+    },
+    "original_neon_lf": {
+      "bytes": 11884,
+      "sha256": "d419df70bf849ccfd462cc6f8ec0c73a6eecf5b312ce8361a2b4047a075349a5"
+    },
+    "neon_at_initial_commit": {
+      "bytes": 12369,
+      "sha256": "a85eb3980ef1201df35edcacfe9306d40b7d84cf119da669f3eeed8f18111274"
+    },
+    "published_json": {
+      "records.json": {
+        "bytes": 35675,
+        "sha256": "1377cde03cbea2e37999e6b907e79fbfe1cab1857aea5e86d95aecca2b0dbd19"
+      },
+      "schedules.json": {
+        "bytes": 4889,
+        "sha256": "3f7a859cdd0953f0b4158cddaacc60593f436d6b6c1ed07363581e7364e669bd"
+      }
+    }
+  },
+  "files_at_printing": {
+    "CURRENT.md": {
+      "bytes": 58741,
+      "sha256": "e5d89263b80151526816360252dd0000f148be81d38604c625642e63b7c98f0e"
+    },
+    "INDEX.md": {
+      "bytes": 380512,
+      "sha256": "20cd501c6dccc01105cccf0f387ef434e639713bf47db492fdd3d4a4cd409756"
+    },
+    "docs/agent-reports/eld-fixture-fable/WP-0064/003_2026-12-17_research_eld-fixture-fable.md": {
+      "bytes": 2065,
+      "sha256": "d27d55baf6e5eefd3f680f9955338c420f3043ffe178243a192ed36dc75662e5"
+    },
+    "docs/agent-reports/eld-math-reviewer/WP-0064/002_2026-12-17_review_eld-math-reviewer.md": {
+      "bytes": 21634,
+      "sha256": "02b51106fe38205a82eaaefd47ccfe28bdb3169648bdc7ab7ff7d12d81249cde"
+    },
+    "docs/agent-reports/eld-math-reviewer/WP-0064/006_2026-12-17_review_eld-math-reviewer.md": {
+      "bytes": 5781,
+      "sha256": "c6884d16c435332a49fba36d8a7c057e9c6210d49abaa0dd06b100061aa91c66"
+    },
+    "docs/agent-reports/eld-owner-probe/WP-0064/001_2026-12-17_review_eld-owner-probe.md": {
+      "bytes": 15835,
+      "sha256": "8e293b76da26f8eefbcfab34614a20b78ca823652835b2d39618a764dd235ad6"
+    },
+    "docs/agent-reports/eld-owner-probe/WP-0064/005_2026-12-17_review_eld-owner-probe.md": {
+      "bytes": 5881,
+      "sha256": "6b202a774d9bd213799d4777ee774597cb99d7ef90345d26ef2458cead0d1c07"
+    },
+    "docs/coordination/WP-0064/assignment.md": {
+      "bytes": 5374,
+      "sha256": "a92b02904888c9d24479af854f8c7b6422523f8833f747d17a635c4291643643"
+    },
+    "docs/coordination/WP-0064/inputs.json": {
+      "bytes": 4098,
+      "sha256": "68a86344c7a40568d29f9128ce876ddf79527eccdeb30a674c7ae9a4c0a9b629"
+    },
+    "docs/research/WP-0064/.gitattributes": {
+      "bytes": 20,
+      "sha256": "fd1a2652be6fbb3a604695f2690136e41051da27b8c9cbafdc2c83f08604f760"
+    },
+    "docs/research/WP-0064/README.md": {
+      "bytes": 3932,
+      "sha256": "d6a57a19864657afd14bf87d2e9fb32c20d0cbd9727ae51abc206178433db146"
+    },
+    "docs/research/WP-0064/claude/audit.py": {
+      "bytes": 15877,
+      "sha256": "b1a55d07f34f04b158152c7455eb4c7d49c5002791cbd47930dbde3ff25f03b5"
+    },
+    "docs/research/WP-0064/claude/source.md": {
+      "bytes": 17443,
+      "sha256": "f55addc32116ed95d0a037f3afca402bdb49cafba2e1994ed41a1ef880851a93"
+    },
+    "docs/research/WP-0064/fable/memo.md": {
+      "bytes": 11540,
+      "sha256": "b242525c83cfff5b495a9fdb8612faaa2aa56fe93907823401320f7f39a09b86"
+    },
+    "docs/research/WP-0064/gemini/check.py": {
+      "bytes": 41375,
+      "sha256": "166cee2bc55bbd3ba865535d821578cf477a06fce964b2760d62d1cfac3198fd"
+    },
+    "docs/research/WP-0064/gemini/graph.md": {
+      "bytes": 20806,
+      "sha256": "daf3b2ffa2b0528559b5fd5d730b0f19d70679cafff52d0e42252b233264b971"
+    },
+    "docs/research/WP-0064/moe.pdf": {
+      "bytes": 402179,
+      "sha256": "7bc94fcdea6f8ac0e4f1b05b7df15f4967be690eb2e398ab338a7daf913da8fb"
+    },
+    "docs/research/WP-0064/moe.typ": {
+      "bytes": 62195,
+      "sha256": "5e2e632976aa3f4e2e382a6a21fd071423059ba00c01bf64bee0523315499b40"
+    },
+    "docs/research/WP-0064/records.py": {
+      "bytes": 20655,
+      "sha256": "265a3159438050e6d0407741d9608c5ed9324b1631e2a69bd0e02789619be324"
+    },
+    "docs/research/WP-0064/schedules.py": {
+      "bytes": 13266,
+      "sha256": "793ffd2565707eea9edd664d1ff7cb48d2a17e0ac590d1f7dce0d5adbc89fadf"
+    }
+  }
+}
