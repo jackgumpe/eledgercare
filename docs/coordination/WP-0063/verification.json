@@ -1,0 +1,399 @@
+{
+  "packet": "WP-0063",
+  "repository": "https://github.com/jackgumpe/eledgercare.git",
+  "author": {
+    "role": "eld-coordinator",
+    "session": "01a2831b-a84d-7eb3-95c0-b1303cc5423a",
+    "model": "gpt-6.3-astra",
+    "exposed_effort": "max",
+    "branch": "coordination/bootstrap",
+    "worktree": "eledgercare"
+  },
+  "handoff": "92f64b703d30f86f5e7c92e97dd3d4cf211a58d8",
+  "acceptance": "a39826e72742d868ee714d13c164b39bc6ba42a9",
+  "archive": "287db652faf967524798ed21b44e5fc6cc62688f",
+  "reservation": "88192834986a58f837c948a0dd66df49367a7d6d",
+  "original_design": "49c84359e539eb59bd61bb0e98551f2e37c8eddc",
+  "first_returns_merged": "73216bb78d22cadbf9b01ec56225cbb62ea3b95a",
+  "reconciliation_reservation": "5943ec434e155f23344a5e848577bb7dfbc421b1",
+  "reviewed_design": "518b1ab0986653c591f9a3c8bc40de65f9c18942",
+  "integrated_reviews": "22b654b230296d694f6d04804c09d3c496e490b4",
+  "disposition": "Accepted offline hold. No experiment, implementation or successor released.",
+  "publication": {
+    "utc": "2026-12-17T09:34:20Z",
+    "heads": {
+      "refs/heads/coordination/bootstrap": "22b654b230296d694f6d04804c09d3c496e490b4",
+      "refs/heads/research/wp-0063-architect": "b34578f194eebfdd3aecadc139b2bfc7aa79f0b8",
+      "refs/heads/review/wp-0063-bounds": "b09f5773aeded3d5197b18b98ea19fcc9693b970",
+      "refs/heads/review/wp-0063-runtime": "ba267e8b9f74a3fc7471e5d7b4c2dbe0e5b097b4"
+    },
+    "objects_equal": true,
+    "integration_ancestry": true,
+    "diff_check": true,
+    "connectivity": true
+  },
+  "dispatch": [
+    {
+      "owner": "eld-owner-probe",
+      "worktree": "w063-claude",
+      "branch": "review/wp-0063-runtime",
+      "model": "claude-opus-5-5",
+      "effort_requested": "high",
+      "effort_metered": false,
+      "session": "bbb1bf30-cb96-4bfb-a5f5-86d3f8bac1f0",
+      "cli": "Claude Code 2.1.351",
+      "turns": [
+        {
+          "phase": "initial",
+          "head": "88192834986a58f837c948a0dd66df49367a7d6d",
+          "utc": "2026-12-17T08:56:18.413799+00:00",
+          "prompt_sha256": "9af652a9caad35ed57e1f4eea8c4189b3c87870a665c6f5d6c606810de2671e9",
+          "completed_utc": "2026-12-17T09:09:17.764281+00:00",
+          "exit": 0,
+          "denied_tool_requests": 8,
+          "usage_since_previous_result": {
+            "inputTokens": 148,
+            "outputTokens": 82315,
+            "cacheReadInputTokens": 9983272,
+            "cacheCreationInputTokens": 222067,
+            "costUSD": 5.4200824,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 5.4200824
+        },
+        {
+          "phase": "review",
+          "head": "5f3e6d02afbdffe66fc5e7fa65aa5d19002a01f4",
+          "utc": "2026-12-17T09:16:25.727744+00:00",
+          "prompt_sha256": "09dbe01271cdcbba576c8252c45579c22328060907c981750f86ef8383b6d5fc",
+          "completed_utc": "2026-12-17T09:20:02.068230+00:00",
+          "exit": 0,
+          "denied_tool_requests": 4,
+          "usage_since_previous_result": {
+            "inputTokens": 38,
+            "outputTokens": 22820,
+            "cacheReadInputTokens": 5091940,
+            "cacheCreationInputTokens": 60378,
+            "costUSD": 1.957964,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 7.3780464
+        },
+        {
+          "phase": "reconcile",
+          "head": "518b1ab0986653c591f9a3c8bc40de65f9c18942",
+          "utc": "2026-12-17T09:30:20.029488+00:00",
+          "prompt_sha256": "f1e85a86aa87575243c8c1046b8fd0d8ca331cf837a9eccfca57ee002a14a86b",
+          "completed_utc": "2026-12-17T09:31:49.883377+00:00",
+          "exit": 0,
+          "denied_tool_requests": 0,
+          "usage_since_previous_result": {
+            "inputTokens": 24,
+            "outputTokens": 8591,
+            "cacheReadInputTokens": 3757552,
+            "cacheCreationInputTokens": 36395,
+            "costUSD": 1.2145864,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 8.5926328
+        }
+      ],
+      "first_pass_parent": "88192834986a58f837c948a0dd66df49367a7d6d",
+      "first_pass": "f921595e6dbb467436bb4d440ae85f8a80169a93",
+      "reports": [
+        {
+          "path": "docs/agent-reports/eld-owner-probe/WP-0063/001_2026-12-17_review_eld-owner-probe.md",
+          "commit": "3457e14ba55999f7eaa93f8abded1057e7792a57"
+        },
+        {
+          "path": "docs/agent-reports/eld-owner-probe/WP-0063/005_2026-12-17_review_eld-owner-probe.md",
+          "commit": "ba267e8b9f74a3fc7471e5d7b4c2dbe0e5b097b4"
+        }
+      ]
+    },
+    {
+      "owner": "eld-math-reviewer",
+      "worktree": "w063-gemini",
+      "branch": "review/wp-0063-bounds",
+      "model": "gemini-4-neon-xhigh",
+      "effort_requested": "xhigh",
+      "effort_metered": false,
+      "session": "71bf5644-3228-48e2-9745-518c40f59f26",
+      "cli": "Antigravity agy 1.5.32",
+      "turns": [
+        {
+          "phase": "initial",
+          "head": "88192834986a58f837c948a0dd66df49367a7d6d",
+          "utc": "2026-12-17T08:56:18.370360+00:00",
+          "prompt_sha256": "4598ec4aadc4a4da133a6983bb1c5c79cc758b0a1aae20931aec9d0e72337469",
+          "completed_utc": "2026-12-17T09:10:16.975640+00:00",
+          "exit": 0,
+          "cli_usage_snapshot": {
+            "input_tokens": 298216,
+            "output_tokens": 125682,
+            "cache_read_tokens": 5889453,
+            "total_tokens": 423898
+          }
+        },
+        {
+          "phase": "review",
+          "head": "94c38ef96e509cb544dfd594c3e42651fd699051",
+          "utc": "2026-12-17T09:16:25.040778+00:00",
+          "prompt_sha256": "2c08e62e70a825a381b9f2e4867ece7168b638b05ab0da5325ac2f5b0afe0fb8",
+          "completed_utc": "2026-12-17T09:22:15.003754+00:00",
+          "exit": 0,
+          "cli_usage_snapshot": {
+            "input_tokens": 399969,
+            "output_tokens": 174754,
+            "cache_read_tokens": 10664067,
+            "total_tokens": 574723
+          }
+        },
+        {
+          "phase": "reconcile",
+          "head": "518b1ab0986653c591f9a3c8bc40de65f9c18942",
+          "utc": "2026-12-17T09:30:20.168432+00:00",
+          "prompt_sha256": "f808937bebf88d4ed0b3aec7e0dbb37624950b2739ac5e7c49d485a3778a2a92",
+          "completed_utc": "2026-12-17T09:32:36.706295+00:00",
+          "exit": 0,
+          "cli_usage_snapshot": {
+            "input_tokens": 445791,
+            "output_tokens": 188245,
+            "cache_read_tokens": 13447404,
+            "total_tokens": 634036
+          }
+        }
+      ],
+      "first_pass_parent": "88192834986a58f837c948a0dd66df49367a7d6d",
+      "first_pass": "0e194179ca30a648c3701eec450a7d71d45f295d",
+      "reports": [
+        {
+          "path": "docs/agent-reports/eld-math-reviewer/WP-0063/002_2026-12-17_review_eld-math-reviewer.md",
+          "commit": "54a495ea8a41f863f684b1f6b8cac625f6e95ff8"
+        },
+        {
+          "path": "docs/agent-reports/eld-math-reviewer/WP-0063/006_2026-12-17_review_eld-math-reviewer.md",
+          "commit": "b09f5773aeded3d5197b18b98ea19fcc9693b970"
+        }
+      ]
+    },
+    {
+      "owner": "eld-fixture-fable",
+      "worktree": "w063-fable",
+      "branch": "research/wp-0063-architect",
+      "model": "claude-fable-5-2",
+      "effort_requested": "high",
+      "effort_metered": false,
+      "session": "ec62b3c0-470f-4e30-a5c7-750fa5790b25",
+      "cli": "Claude Code 2.1.351",
+      "turns": [
+        {
+          "phase": "initial",
+          "head": "88192834986a58f837c948a0dd66df49367a7d6d",
+          "utc": "2026-12-17T08:56:18.412789+00:00",
+          "prompt_sha256": "d29d84d23d7db92f703f42d02481396ae42347ce3dfb1358b5b9f0854e4a9d0a",
+          "completed_utc": "2026-12-17T09:08:27.332654+00:00",
+          "exit": 0,
+          "denied_tool_requests": 0,
+          "usage_since_previous_result": {
+            "inputTokens": 20,
+            "outputTokens": 65308,
+            "cacheReadInputTokens": 784950,
+            "cacheCreationInputTokens": 176173,
+            "costUSD": 5.588238,
+            "canonicalModel": "claude-fable-5-2",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 5.588238
+        },
+        {
+          "phase": "report",
+          "head": "573b03c0a79f2fb6055fa657d20594bc1e7aa652",
+          "utc": "2026-12-17T09:09:15.728593+00:00",
+          "prompt_sha256": "2dd70d84597cf9ee4f051521d7490c85ff27d40742358702b9e25aa95c22671d",
+          "completed_utc": "2026-12-17T09:09:35.336216+00:00",
+          "exit": 0,
+          "denied_tool_requests": 0,
+          "usage_since_previous_result": {
+            "inputTokens": 4,
+            "outputTokens": 1263,
+            "cacheReadInputTokens": 355269,
+            "cacheCreationInputTokens": 5386,
+            "costUSD": 0.2077818,
+            "canonicalModel": "claude-fable-5-2",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "list_total_usd_snapshot": 5.7960198
+        }
+      ],
+      "first_pass_parent": "88192834986a58f837c948a0dd66df49367a7d6d",
+      "first_pass": "573b03c0a79f2fb6055fa657d20594bc1e7aa652",
+      "reports": [
+        {
+          "path": "docs/agent-reports/eld-fixture-fable/WP-0063/003_2026-12-17_research_eld-fixture-fable.md",
+          "commit": "b34578f194eebfdd3aecadc139b2bfc7aa79f0b8"
+        }
+      ]
+    }
+  ],
+  "usage_note": "CLI fields only. Effort requests do not measure effort. Anthropic usage_since_previous_result is incremental at list pricing. Session totals and agy snapshots are not additive. Costs do not establish billing.",
+  "commands_environment": {
+    "python": "3.12.10",
+    "git": "git version 2.55.0.windows.1",
+    "platform": "Windows",
+    "reviewed_checkout": "518b1ab0986653c591f9a3c8bc40de65f9c18942",
+    "independent_checkout": "Remote clone with local Git object reference and --dissociate. No alternates after clone.",
+    "reference_checkout": "88192834986a58f837c948a0dd66df49367a7d6d",
+    "reference_branch": "review/wp-0063-bounds",
+    "stdout_format": "Original Windows stdout bytes. replay.json is a separately serialized LF copy of the parsed result.",
+    "clean_before_and_after": true,
+    "external_advisory_files": 14,
+    "source_match": "49 Git blobs, 42 SHA-256 digests, six rows",
+    "synthetic_match": "2970 placements, 4 invalid cases and 13 screens"
+  },
+  "checks": {
+    "cloud_git": {
+      "bytes": 1147,
+      "sha256": "a2bf6f3d2be8f236e7e481dba2f9277b47c16c4d039ab2349ab337561588ca14"
+    },
+    "cloud_synthetic": {
+      "bytes": 583,
+      "sha256": "5f7c1f9af95c0a1ff7737f2ec77de203450c61c56a5f6fa065e86788bb670f40"
+    },
+    "original_stdout": {
+      "bytes": 6675,
+      "sha256": "00ffb09252bd490226835b6d02d6d1b0c504a816a81e107b44459b6df51cc763"
+    },
+    "amended_stdout": {
+      "bytes": 9797,
+      "sha256": "4a24488f3ea0325372777153278783205fe3f388c8883b166369e8ac685c8154"
+    },
+    "published_json": {
+      "bytes": 9284,
+      "sha256": "15951e521a6ba95b1c574eb80ecb8132a2a5d2606aabe9f4dc2ef87899788bbd"
+    },
+    "opus_stdout": {
+      "bytes": 2347,
+      "sha256": "a721ddf4f297b438a8cc01e730048a48d01351e4c6822589608021c5033aa803"
+    },
+    "neon_json": {
+      "bytes": 141943,
+      "sha256": "f492e98b688070b6d147e2a22d4cd89cac6865612dea6a18eabcf550e870e593"
+    },
+    "neon_text": {
+      "bytes": 12021,
+      "sha256": "1e023fd0058ee25ca23b907177d0963322538bf36a20725095e768535d0ce4cf"
+    },
+    "pdf": {
+      "typesetter": "Typst 0.14.9",
+      "pdf_reader": "PyMuPDF 1.26.7",
+      "pages": 12,
+      "warnings": 0,
+      "rebuilt_identically": true,
+      "links_to_archived_files": 21,
+      "pdf": {
+        "bytes": 262857,
+        "sha256": "d3de97e26f5a43e4442b34bd6d7ea038725e2c68a33c17fe7f34566e39208ca1"
+      },
+      "utc": "2026-12-17T09:31:55Z"
+    }
+  },
+  "files_at_integrated_reviews": {
+    "CURRENT.md": {
+      "bytes": 57904,
+      "sha256": "d924f2a98644380ced110862b8dbde217badf304704980d8191b246644d6e578"
+    },
+    "INDEX.md": {
+      "bytes": 372915,
+      "sha256": "810749323437c38a5453bb7d12a8b13ecf6a8395b78c98c3a08fb5fc1b4f3f14"
+    },
+    "docs/agent-reports/eld-fixture-fable/WP-0063/003_2026-12-17_research_eld-fixture-fable.md": {
+      "bytes": 2215,
+      "sha256": "8f4f3d10716a0ac22c5fe81c5b5bafacb24e0d0cb30706b5d9db7bafcbf0a0a4"
+    },
+    "docs/agent-reports/eld-math-reviewer/WP-0063/002_2026-12-17_review_eld-math-reviewer.md": {
+      "bytes": 7871,
+      "sha256": "9ee2daaaab0553f2b16cf34c88d22b84c292ad0211d11036abf70ceaea3c63cd"
+    },
+    "docs/agent-reports/eld-math-reviewer/WP-0063/006_2026-12-17_review_eld-math-reviewer.md": {
+      "bytes": 4167,
+      "sha256": "ee1c632126fd2c6290fe69e543ffad6d00f23915321e8368fa15835a9c8aab37"
+    },
+    "docs/agent-reports/eld-owner-probe/WP-0063/001_2026-12-17_review_eld-owner-probe.md": {
+      "bytes": 8430,
+      "sha256": "18f43bed03fa25a5e9c0949f64973cd48aceca599bc3e30c3e27a3115f84a889"
+    },
+    "docs/agent-reports/eld-owner-probe/WP-0063/005_2026-12-17_review_eld-owner-probe.md": {
+      "bytes": 4124,
+      "sha256": "bcd5672933b71361b29709585e544c97cac1c843bf18b6dc9023dfbcf59c94ee"
+    },
+    "docs/coordination/WP-0063/assignment.md": {
+      "bytes": 3674,
+      "sha256": "417e3b53c3fea1a8321155470f170f2c94321861c9edaf222b91dddec434df62"
+    },
+    "docs/coordination/WP-0063/inputs.json": {
+      "bytes": 8422,
+      "sha256": "99e5f416b93b2666ee20f67922917ade121aad9d1a73027fff0575c4e7930829"
+    },
+    "docs/research/WP-0063/.gitattributes": {
+      "bytes": 173,
+      "sha256": "2068268f06367835b471cdc516e2ad1cb7d8aa14bf8829c82a00351134c76cc3"
+    },
+    "docs/research/WP-0063/README.md": {
+      "bytes": 3119,
+      "sha256": "c51b5790ab6d093c83edffe357626848f38a453b7065b3ba73d8251af7ce6423"
+    },
+    "docs/research/WP-0063/claude/record_checks.out.txt": {
+      "bytes": 2347,
+      "sha256": "a721ddf4f297b438a8cc01e730048a48d01351e4c6822589608021c5033aa803"
+    },
+    "docs/research/WP-0063/claude/record_checks.py": {
+      "bytes": 4016,
+      "sha256": "25f45c896e8aa4bce0aba87173d07e0d44491b9a407a97bc4d4f125aebbc3777"
+    },
+    "docs/research/WP-0063/claude/source.md": {
+      "bytes": 21298,
+      "sha256": "d1e462804a14b3e3fdb59cfdbf9d767f63b1bac52c3a28a908866a46f6f87d58"
+    },
+    "docs/research/WP-0063/fable/memo.md": {
+      "bytes": 11572,
+      "sha256": "08c4eb6b4b998822e32392d7f595d324302d1b83e57c731d5cffbc48d89b3914"
+    },
+    "docs/research/WP-0063/gemini/bounds.md": {
+      "bytes": 32205,
+      "sha256": "e89c679ea5ff79574a54fd1aba94bb738cd4b516024157d8364c4ac66bcd2fc9"
+    },
+    "docs/research/WP-0063/gemini/bounds_check.py": {
+      "bytes": 61078,
+      "sha256": "1e44ca9262fec6b82d21cc9bbc63bf56a703ced1b9d08597715269b445ad507a"
+    },
+    "docs/research/WP-0063/gemini/bounds_output.json": {
+      "bytes": 141943,
+      "sha256": "f492e98b688070b6d147e2a22d4cd89cac6865612dea6a18eabcf550e870e593"
+    },
+    "docs/research/WP-0063/gemini/bounds_output.txt": {
+      "bytes": 12021,
+      "sha256": "1e023fd0058ee25ca23b907177d0963322538bf36a20725095e768535d0ce4cf"
+    },
+    "docs/research/WP-0063/host.pdf": {
+      "bytes": 262857,
+      "sha256": "d3de97e26f5a43e4442b34bd6d7ea038725e2c68a33c17fe7f34566e39208ca1"
+    },
+    "docs/research/WP-0063/host.typ": {
+      "bytes": 36424,
+      "sha256": "4be4470e6618cc42594b8188019b7ec5746407c9ba103dd7bc7f933916cdffe4"
+    },
+    "docs/research/WP-0063/replay.py": {
+      "bytes": 28463,
+      "sha256": "1bffef72fe5d0112735acae728b5fd92917a14c600f16967930a6e9b1c65dc68"
+    }
+  }
+}
