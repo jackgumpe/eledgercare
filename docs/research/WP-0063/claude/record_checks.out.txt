@@ -1,0 +1,35 @@
+R1/R2  row  wall_s  n  util_mean  busy_s  other_s  ms/token  thr_cpu/wall  kern_share  tick_ok  utils
+       01-A1  47.636 22    9.455   4.504  43.132   131.23        0.979      0.276    True  [10, 9, 10, 10, 10, 9, 9, 9, 10, 10, 10, 8, 9, 10, 10, 9, 10, 9, 9, 10, 9, 9]
+       02-A2  47.939 22    9.273   4.445  43.494   132.06        0.983      0.290    True  [9, 9, 9, 9, 9, 10, 10, 10, 9, 9, 11, 10, 10, 10, 8, 11, 9, 8, 10, 8, 8, 8]
+       03-A3  47.417 22    9.318   4.418  42.999   130.63        0.986      0.269    True  [11, 9, 11, 9, 9, 8, 9, 9, 8, 9, 10, 9, 8, 10, 9, 10, 11, 9, 9, 10, 9, 9]
+       04-A4  47.948 22    9.182   4.403  43.546   132.09        0.983      0.280    True  [9, 9, 9, 9, 9, 9, 9, 9, 11, 9, 10, 9, 10, 9, 9, 9, 8, 9, 9, 9, 9, 10]
+       05-A5  48.331 22    9.000   4.350  43.981   133.14        0.983      0.272    True  [10, 8, 9, 10, 9, 9, 8, 9, 9, 10, 9, 8, 9, 10, 8, 9, 9, 9, 9, 9, 9, 9]
+       06-A6  40.786 19   10.684   4.358  36.428   112.36        0.988      0.264    True  [7, 9, 9, 10, 9, 11, 11, 11, 11, 11, 11, 12, 12, 11, 12, 12, 12, 11, 11]
+R3     adjacent differences (s, fraction of earlier row)
+       A1->A2 +0.303 +0.0064
+       A2->A3 -0.522 -0.0109
+       A3->A4 +0.531 +0.0112
+       A4->A5 +0.382 +0.0080
+       A5->A6 -7.545 -0.1561
+R4     WP-0055 row order and clocks
+       01-A1 native_ms=42538 post_first_ms=42044.2
+       02-B1 native_ms=47041 post_first_ms=46558.3 window_ms=495.4 start_ms=37.8 stop_ms=717.4 export_ms=663.2
+       03-B2 native_ms=53273 post_first_ms=52692.1 window_ms=499.2 start_ms=1.5 stop_ms=654.8 export_ms=742.6
+       04-A2 native_ms=50121 post_first_ms=49491.8
+R5     model source copies vs manifest git_blob_sha1
+       _sparse_base_impl.py: match
+       config.json: match
+       configuration_deepseek_v2.py: not in tree
+       conversation.py: not in tree
+       dash_attention.py: match
+       deepencoder.py: match
+       generation_config.json: match
+       model.safetensors.index.json: not in tree
+       modeling_deepseekv2.py: match
+       modeling_unlimitedocr.py: match
+       packing_patch.py: not in tree
+       sparse_gather_e2e_triton.py: match
+       sparse_gather_triton.py: match
+       special_tokens_map.json: not in tree
+       tokenizer.json: not in tree
+       tokenizer_config.json: not in tree
