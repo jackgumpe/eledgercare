@@ -1,8 +1,12 @@
 # Current routing
 
-Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0062 is closed. The Windows OCR CPU question has no packet or execution release in this transfer.
+Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0062 is closed. The [WP-0063 assignment](docs/coordination/WP-0063/assignment.md) covers offline design review only.
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
+
+## WP-0063 | Windows OCR CPU model and independent review
+
+Reserved after Jack’s authorization. The stopping point is one proposed next experiment or a justified hold. No new measurement or implementation. [Pins](docs/coordination/WP-0063/inputs.json) · [Ledger](INDEX.md#wp-0063--can-a-host-side-change-shorten-an-unchanged-windows-ocr-page)
 
 ## WP-0062 closed | Recorder counters survived interrupted export
 
