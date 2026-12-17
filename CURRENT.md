@@ -4,9 +4,9 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0064 | GPU-resident routing and parallel expert execution
+## WP-0064 | Independent review and reconciliation
 
-Reserved for a four-way comparison against the unchanged native ledger reading. [Assignment](docs/coordination/WP-0064/assignment.md) · [Ledger](INDEX.md#wp-0064--gpu-resident-mixture-of-experts-routing-and-parallel-expert-execution). No inference, device work, product changes or successor.
+All three original returns and two initial reviews are preserved at `0ced2f44c2f7276643749fde6dfe215422a88140`. [Assignment](docs/coordination/WP-0064/assignment.md) · [Reconciliation](INDEX.md#wp-0064-reconciliation-reservations). One offline amendment and recheck remain. No live trial, product change or successor.
 
 ## WP-0063 closed | Preserve the native Windows OCR page path
 
