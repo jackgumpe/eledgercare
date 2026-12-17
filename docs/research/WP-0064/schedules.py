@@ -31,6 +31,21 @@ def fold(xs):
     return result
 
 
+def denominators():
+    # Real softmax example, using exact exp(log(63)) = 63, exp(0) = 1.
+    # This checks the normalization, not an exponential kernel.
+    nums = [63] + [1] * 63
+    weights = [F(num, sum(nums)) for num in nums]
+    require(sum(weights) == 1 and weights[:2] == [F(1, 2), F(1, 126)], 'softmax denominator')
+    require(F(1, sum([1] * 64)) == F(1, 64), 'equal logits')
+    stock, trial, setup = [10, 20], [9, 18], 2
+    net = sum(stock) - sum(trial) - setup
+    ratio = F(net, sum(stock))
+    require(net == 1 and ratio == F(1, 30), 'page denominator')
+    return dict(score_sum=sum(nums), first_two=[str(v) for v in weights[:2]],
+                stock_seconds=sum(stock), net_seconds=net, net_fraction=str(ratio))
+
+
 def finite():
     tiny = 2.0**-24
     six = [8, 8*tiny, -8, 0, 0, 0]
@@ -143,7 +158,12 @@ def pilot():
     terms = [1., 2.**-8, 2.**-24, 2.**-24]
     a, b = bf(fold(terms)), bf(fold(terms[::-1]))
     require((a, b) == (1., 1.0078125), 'Fable order witness')
-    return dict(reordered=[a, b], expert_elements=3993*6*1280, bank_bytes=11*64*6881280,
+    # Neon tiled product witness. Every multiplicand is exactly BF16.
+    terms = [bf(x) for x in [2**24, 1, 1, -(2**24)]]
+    dot = [bf(fold(terms)), bf(fold([fold(terms[::3]), fold(terms[1:3])]))]
+    require(dot == [0, 2], 'dot tree')
+    return dict(reordered=[a, b], dot=dot, projection_elements=3993*6*(896+896+1280),
+                expert_elements=3993*6*1280, bank_bytes=11*64*6881280,
                 scratch_write_bytes=3993*6*6881280, aggregate_120us=3993*120,
                 extra_expert_activities_per_forward=11*(64-6)*5)
 
@@ -185,18 +205,83 @@ def scenarios():
     return rows
 
 
-def decision(gains, budget, setup, exact=True, qualified=True):
+def interaction_check():
+    # Neon R3. Common issue interval, no outside competitor or joint cost.
+    counts = Counter()
+    for r, h, c, p, m, a, s, sg in product(range(3), repeat=8):
+        t = arms(r, h, c, p, m, a, s, sg)
+        x = max(r, p)+m-p-a
+        u, v = 29*max(0, a-s), 4*max(0, a-sg)
+        i = interaction(t)
+        require(i == max(0, x-u)-max(0, x-v), 'difference of excesses')
+        require((i > 0) == (v > u and x > u), 'positive interaction condition')
+        require(i <= 0 or sg < s, 'conditional service restriction')
+        counts['positive' if i > 0 else ('negative' if i < 0 else 'zero')] += 1
+    negative = arms(10, 0, 1, 1, 1, 3, 1, 3)
+    masked = arms(0, 0, 0, 0, 2, 0, 3, 3, 50)
+    require(negative == dict(A=102, B=92, C=29, D=26) and interaction(negative) == -7,
+            'intrinsic negative interaction')
+    require(masked == dict(A=90, B=92, C=50, D=50) and interaction(masked) == 2,
+            'masked regression')
+    return dict(grid=sum(counts.values()), signs=dict(counts), negative=negative, masked=masked)
+
+
+def flush():
+    # Neon R2. Artificial FIFO, 20 jobs per flush, final return drains the queue.
+    def run(force):
+        host = gpu = 0
+        pending = []
+        for index in range(30):
+            light = index < 10
+            host += 10 if light else 1
+            pending.append(1 if light else 10)
+            fence = force and index == 9
+            if fence or len(pending) == 20:
+                host += int(fence)
+                gpu = max(host, gpu) + sum(pending)
+                pending.clear()
+                if fence:
+                    host = gpu + 1
+        return max(host+200, gpu) + sum(pending)
+    times = [run(True), run(False)]
+    require(times == [332, 420], 'changed flush phase')
+    return dict(with_and_without_us=times)
+
+
+def balanced():
+    # One full Williams square. Permute labels once per block, keeping positions fixed.
+    rows = ('ABDC', 'BCAD', 'CDBA', 'DACB')
+    require(all(sorted(r) == list('ABCD') for r in [*rows, *zip(*rows)]), 'position balance')
+    pairs = Counter(edge for row in rows for edge in zip(row, row[1:]))
+    require(pairs == Counter(permutations('ABCD', 2)), 'ordered pairs')
+    def test(times):
+        values = []
+        for perm in permutations('ABCD'):
+            relabel = dict(zip('ABCD', perm))
+            totals = Counter()
+            for x in ''.join(rows):
+                totals[relabel[x]] += times[x]
+            values.append(totals['A'] - totals['D'])
+        return F(sum(x >= values[0] for x in values), len(values))
+    best = test(dict(A=10, B=9, C=8, D=7))
+    tie = test(dict.fromkeys('ABCD', 1))
+    require((best, tie) == (F(1, 12), 1), 'randomization ranks')
+    return dict(rows=rows, assignments=24, max_contrast_tail=str(best), tied_tail=str(tie))
+
+
+def decision(gains, budget, setup, exact=True, qualified=True, setup_budget=0):
     """Paired net savings interval with one price for setup. Integer time units."""
     if exact is False:
         return 'veto'
     if (not qualified or exact is not True or not gains or len(budget) != len(gains)
-            or any(type(v) is not int for v in [*gains, *budget, setup])
-            or min(*budget, setup) < 0):
+            or any(type(v) is not int for v in [*gains, *budget, setup, setup_budget])
+            or min(*budget, setup, setup_budget) < 0):
         return 'incomplete'
     centre = sum(gains) - setup
-    if centre > sum(budget):
+    radius = sum(budget) + setup_budget
+    if centre > radius:
         return 'positive'
-    if centre + sum(budget) <= 0:
+    if centre + radius <= 0:
         return 'no positive gain'
     return 'unresolved'
 
@@ -207,9 +292,13 @@ def price():
               decision([1, None], [0, 0], 0), decision([1], [0], 0, True, False)]
     require(tests == ['positive', 'unresolved', 'no positive gain', 'veto']+['incomplete']*3,
             'economic decision')
+    tests.extend([decision([4, 5], [1, 1], 6, setup_budget=b) for b in (1, -1)])
+    require(tests[-2:] == ['unresolved', 'incomplete'], 'setup uncertainty')
     return tests
 
 
 if __name__ == '__main__':
-    print(json.dumps(dict(pilot=pilot(), finite=finite(), permutations=slots(), memory=memory(), grids=verify_grids(),
-                          simulations=scenarios(), decisions=price()), sort_keys=True, indent=2))
+    print(json.dumps(dict(denominators=denominators(), pilot=pilot(), finite=finite(), permutations=slots(),
+                          memory=memory(), grids=verify_grids(),
+                          simulations=scenarios(), decisions=price(), flush=flush(),
+                          interaction=interaction_check(), randomization=balanced()), sort_keys=True, indent=2))

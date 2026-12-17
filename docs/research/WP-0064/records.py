@@ -55,6 +55,11 @@ def provenance():
         h.update(f'{f}:{len(b)}:{sha(b)}\n'.encode())
     check(h.hexdigest() == pre['worker_source_sha256'] == trace['worker_source'], 'worker digest')
     lock = get(root + 'manifests/dependency-lock.json')
+    dep = json.loads(lock)
+    check(dep['cuda']['required_arch'] == 'sm_120' and
+          dep['cuda']['torch_cuda_version_expected'] == '13.0' and
+          dep['triton_policy'] == 'absent' and 'triton' in dep['forbidden_importable_modules']
+          and dep['allowed_unlocked_tooling'] == ['pip'], 'runtime boundary')
     manifest = get(root + 'manifests/model-files.json')
     check(sha(lock) == pre['lock_sha256'] == trace['lock'], 'environment')
     check(sha(manifest) == pre['manifest_sha256'] == trace['manifest'], 'manifest')
@@ -90,7 +95,7 @@ def ordinary():
         check(row['parity'] is True and w['finish_reason'] == 'stop' and w['pages'] == 1 and
               w['kernel_path'] == 'triton_import_failed_dense_fallback' and
               w['triton_starts'] == w['triton_none_returns'] == w['dense_starts'] == 12, 'path')
-    return dict(stock_ns=[r['outer_ns'] for r in rows], peak_reserved=[r['peak_reserved'] for r in rows],
+    return dict(post_first_ns=[r['post_first_ns'] for r in rows], stock_ns=[r['outer_ns'] for r in rows], peak_reserved=[r['peak_reserved'] for r in rows],
                 kernel_path=profile['kernel_path'], ids=len(profile['window_token_ids']),
                 source=profile['source_sha256'], raw_utf8=sha(profile['raw_output'].encode()))
 
@@ -212,6 +217,30 @@ def reconstruct(t, op):
           (audit['actual_pid'], audit['actual_tid']) == (t['pid'], t['tid']), 'trace binding')
     rows, edges, shared_events = [], [], []
     positions = {x['corr']: j for j, x in enumerate(gpu)}
+    # Larger context. All times below remain within this same instrumented window.
+    dash = ranges('dash_decode')
+    check([len(within(x, dash)) for x in frames] == [12, 12], 'attention membership')
+    ordered(dash+blocks)
+    syncs = ordered(x for x in t['api'] if worker(x) and x['name'] == 'cudaStreamSynchronize')
+    check(len(syncs) == 28 and not any(within(x, syncs) for x in dash), 'synchronization census')
+    copies = [gpu[positions[x['corr']-1]] for x in syncs]
+    check(all(calls[y['corr']]['name'] == 'cudaMemcpyAsync'
+              and calls[y['corr']]['end'] <= x['start'] for x, y in zip(syncs, copies)), 'copy association')
+    for i, frame in enumerate(frames):
+        tail = syncs[14*i+11:14*i+14]
+        check(within(frame, syncs) == syncs[14*i:14*i+11] and frame['end'] <= tail[0]['start']
+              and (i == 1 or tail[-1]['end'] <= frames[1]['start']), 'synchronization placement')
+        check([x['name'] for x in copies[14*i:14*i+14]] ==
+              ['Memcpy DtoH (Device -> Pageable)']*11 + ['Memcpy DtoH (Device -> Pinned)']
+              + ['Memcpy HtoD (Pageable -> Device)']*2, 'directions')
+        only(x for x in op['ops'] if x['name'] == 'aten::_local_scalar_dense' and contained(x, tail[0]))
+    unpadded = [max(calls[x['corr']]['start'] - x['start'] for x in gpu),
+                min(x['end'] - y['end'] for x, y in zip(syncs, copies))]
+    check([unpadded[0]-500, unpadded[1]+500] == offsets['scalar_fences'], 'all stream fences')
+    window = dict(forward_host_ns=sum(map(span, frames)), dash_decode_host_ns=sum(map(span, dash)),
+                  stream_synchronizations=len(syncs), inside_dash=0, unpadded_shift_ns=unpadded,
+                  sync_classes_per_step=dict(routing=11, scalar=1, host_to_device=2))
+    floor_margins = []
     relax = {k: [] for k in offsets}
     for ix, device in enumerate(gpu):
         if device['name'] != 'Memcpy DtoH (Device -> Pageable)':
@@ -268,6 +297,8 @@ def reconstruct(t, op):
             entry = calls[right[0]['corr']]['start']
             edges.append(end-entry)
         routed = [x for bank in groups for x in bank]
+        floor_margins.extend(x['start'] - calls[x['corr']]['start'] + offsets['scalar_fences'][0]
+                             for x in routed)
         whole = kernels(m)
         prefix = [x for x in whole if calls[x['corr']]['end'] <= route[0]['start']]
         restore = [only(kernels(only(operations(m, name)))) for name in ('cat', 'index_put_')]
@@ -279,6 +310,13 @@ def reconstruct(t, op):
         shared_events.append((*serial, shared))
         for key, (_, upper) in offsets.items():
             relax[key].append(dict(location=serial, **frozen_issue(routed, calls, upper)))
+        if serial == [202, 5]:
+            check((gather['corr'], device['corr']) == (68447, 68459), 'late gather')
+            window['gather_68447_ns'] = dict(
+                launch_return_to_copy_entry=issue['start']-calls[gather['corr']]['end'],
+                launch_return_to_start_raw=gather['start']-calls[gather['corr']]['end'],
+                duration=span(gather), end_to_device_copy=device['start']-gather['end'],
+                end_minus_copy_return_raw=gather['end']-issue['end'])
         delta = gather['end'] - issue['start']
         rows.append(dict(
             forward=201+frames.index(frame), layer=within(frame, layers).index(layer),
@@ -304,7 +342,9 @@ def reconstruct(t, op):
                 ('forward', 'layer', 'correlation', 'count_correlation', 'gather_correlation',
                  'count_end_minus_entry_ns', 'preceding_end_minus_entry_ns_before_offset', *offsets)}
 
-    return dict(trace_sha256=fingerprint, offsets_ns=offsets, reads=len(rows), rows=rows,
+    check(len(floor_margins) == 660 and min(floor_margins) >= 0, 'routed release floor')
+    window['min_routed_start_minus_entry_ns'] = min(floor_margins)
+    return dict(window=window, trace_sha256=fingerprint, offsets_ns=offsets, reads=len(rows), rows=rows,
                 totals=total(rows), by_forward={str(f): total([r for r in rows if r['forward'] == f])
                                                for f in (201, 202)},
                 count_end_vs_entry=counts([r['count_end_minus_entry_ns'] for r in rows]),
