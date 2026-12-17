@@ -2002,3 +2002,23 @@ Jack authorized offline modeling and independent design review through one propo
 - **eld-math-reviewer** (gemini-4-neon-xhigh, requested xhigh, session `71bf5644-3228-48e2-9745-518c40f59f26`) in `w063-gemini` on `review/wp-0063-bounds` after `54a495ea8a41f863f684b1f6b8cac625f6e95ff8`. Error models, carryover, dose sensitivity, opportunity cost and identifiability. Own `docs/agent-reports/eld-math-reviewer/WP-0063/006_2026-12-17_review_eld-math-reviewer.md`.
 
 Fable session `ec62b3c0-470f-4e30-a5c7-750fa5790b25` completed its one memo and publication at `b34578f194eebfdd3aecadc139b2bfc7aa79f0b8`. No follow-up assigned.
+
+### WP-0063 closed on 2026-12-17 UTC
+
+**Accepted offline decision.** Preserve native reading. The stock contrast identifies no minimum recoverable gain. Hold per-call 2D rotary replay. The proposed 8 ms delay test is withdrawn after independent review. Earlier routing dependencies, the short profiled reads and lag bias undermine its ability to discriminate. No experiment, implementation, GPU work or successor is released.
+
+- [Model and checks](docs/research/WP-0063/README.md) · [Paper](docs/research/WP-0063/host.pdf) · [Evidence and provider receipts](docs/coordination/WP-0063/verification.json) · [Results](docs/coordination/WP-0063/replay.json)
+- Acceptance `a39826e72742d868ee714d13c164b39bc6ba42a9`. Reservation `88192834986a58f837c948a0dd66df49367a7d6d`. Original proposal `49c84359e539eb59bd61bb0e98551f2e37c8eddc`. Initial returns integrated at `73216bb78d22cadbf9b01ec56225cbb62ea3b95a`.
+- Reconciliation reserved at `5943ec434e155f23344a5e848577bb7dfbc421b1`. Exact reviewed amendment `518b1ab0986653c591f9a3c8bc40de65f9c18942`. Independent dispositions integrated at `22b654b230296d694f6d04804c09d3c496e490b4`. Verification evidence published at `eba2afd868f540901223d8fe970b0490bfc14bc6`.
+- First passes on separate branches were Opus `f921595e6dbb467436bb4d440ae85f8a80169a93`, Neon `0e194179ca30a648c3701eec450a7d71d45f295d` and Fable `573b03c0a79f2fb6055fa657d20594bc1e7aa652`. Keep Fable on demand for a bounded question where transfer matters. The memo informed the one-sided delay bound. Its standalone cutoff is rejected. All three sessions completed. No further turn assigned.
+
+| Packet report | Disposition | Verified publication |
+| --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0063/001_2026-12-17_review_eld-owner-probe.md) | Changes requested for the diagnostic | `3457e14ba55999f7eaa93f8abded1057e7792a57` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0063/002_2026-12-17_review_eld-math-reviewer.md) | Changes requested for the diagnostic | `54a495ea8a41f863f684b1f6b8cac625f6e95ff8` |
+| [003 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0063/003_2026-12-17_research_eld-fixture-fable.md) | One pilot memo and authorship receipt | `b34578f194eebfdd3aecadc139b2bfc7aa79f0b8` |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0063/004_2026-12-17_verification_eld-coordinator.md) | Coordinator verification and disposition | `89c19ab9aeaa660f820dadc71153f8f97550124d` |
+| [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0063/005_2026-12-17_review_eld-owner-probe.md) | Accepted the amended hold | `ba267e8b9f74a3fc7471e5d7b4c2dbe0e5b097b4` |
+| [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0063/006_2026-12-17_review_eld-math-reviewer.md) | Accepted the amended hold | `b09f5773aeded3d5197b18b98ea19fcc9693b970` |
+
+At 2026-12-17T09:36:52Z all four owned remote branches matched their published revisions. A second clone verified the acceptance, deliverables, evidence, six report commits, file contents and ancestry through report 004. The chair retains custody and the hold.

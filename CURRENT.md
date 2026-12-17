@@ -1,12 +1,14 @@
 # Current routing
 
-Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0062 is closed. The [WP-0063 assignment](docs/coordination/WP-0063/assignment.md) covers offline design review only.
+Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0063 is closed after offline design review. No live work or successor packet is released.
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0063 | Windows OCR CPU model and independent review
+## WP-0063 closed | Preserve the native Windows OCR page path
 
-Both first reviews support the hold and request changes to the proposed test. One evidence reconciliation is reserved on the amended paper. No new measurement or implementation. [Pins](docs/coordination/WP-0063/inputs.json) · [Ledger](INDEX.md#wp-0063--can-a-host-side-change-shorten-an-unchanged-windows-ocr-page)
+The sixth ordinary stock reading finished 7.068 s earlier than the first-five mean. The evidence localizes almost all of that difference to generation but cannot establish recoverable wall time. Hold per-call rotary replay. The proposed token delay test is withdrawn. It could miss waits at earlier reads and its order could bias the result.
+
+Opus and Gemini Neon accepted [the amended paper](docs/research/WP-0063/host.pdf) at `518b1ab0986653c591f9a3c8bc40de65f9c18942`. [Coordinator disposition](docs/agent-reports/eld-coordinator/WP-0063/004_2026-12-17_verification_eld-coordinator.md) published at `89c19ab9aeaa660f820dadc71153f8f97550124d`. [Checks](docs/research/WP-0063/README.md) · [All reviews and receipts](INDEX.md#wp-0063--can-a-host-side-change-shorten-an-unchanged-windows-ocr-page)
 
 ## WP-0062 closed | Recorder counters survived interrupted export
 
