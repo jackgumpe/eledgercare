@@ -1,12 +1,16 @@
 # Current routing
 
-Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0063 remains closed. Jack authorized WP-0064 through independent mathematical disposition only.
+Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0063 and WP-0064 are closed. No successor is released.
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0064 | Independent review and reconciliation
+## WP-0064 closed | Keep native expert execution
 
-All three original returns and two initial reviews are preserved at `0ced2f44c2f7276643749fde6dfe215422a88140`. [Assignment](docs/coordination/WP-0064/assignment.md) · [Reconciliation](INDEX.md#wp-0064-reconciliation-reservations). One offline amendment and recheck remain. No live trial, product change or successor.
+Opus and Neon accepted the research hold at `bdf516f71ff1e711ab82329ba5d61b266064afd8`. [Final paper](docs/research/WP-0064/moe.pdf) · [Editable source](docs/research/WP-0064/moe.typ) · [Reproduction](docs/research/WP-0064/README.md) · [Publication ledger](INDEX.md#wp-0064-closed--independently-reviewed-research-hold) · [Chair report](docs/agent-reports/eld-coordinator/WP-0064/004_2026-12-17_verification_eld-coordinator.md).
+
+The two profiled forwards contain 22 expert-count transfers and 132 routed calls. With the tighter clock constraints, removing only inter-expert order while fixing issue times, durations and residual delays advances none of the 22 joins. Grouping could issue earlier. No supported binding, numerical equivalence or ordinary page gain is established. A future exactness test would first require a qualified interface and separate authority.
+
+The two-space typesetting correction is `0f053438b503ac648b033279296252219f8acbf3`. Evidence `499345ffb9763f34072aaa40155ab950aece14dd`. Report 004 `44bc143c90c7f97fb46f47e92b0f444f6d66b91f`. WP-0063 and all live-work holds stand. No implementation, inference, device work, capture, model or decoding changes, or successor released.
 
 ## WP-0063 closed | Preserve the native Windows OCR page path
 

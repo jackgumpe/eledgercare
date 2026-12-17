@@ -2040,3 +2040,24 @@ The first reports and research are integrated at `0ced2f44c2f7276643749fde6dfe21
 
 - **eld-owner-probe** (claude-opus-5-5, high requested, same session `7ee9df53-f8bd-4cca-b070-f685aa993633`) on `review/wp-0064-runtime` in `w064-claude`. Prior report `3e570a472f0f64a3a5b7a1ecefe6ddf88abe28ea`. Recheck source and runtime constraints. Write only `docs/agent-reports/eld-owner-probe/WP-0064/005_2026-12-17_review_eld-owner-probe.md` and role scratch. Return to eld-coordinator.
 - **eld-math-reviewer** (gemini-4-neon-xhigh, xhigh requested, same session `7d4683e8-10c5-4dcd-a67a-0d3edcaba7a7`) on `review/wp-0064-schedule` in `w064-gemini`. Prior report `dea556a20c53c0230dc9c2ad15a6669d9b2a54ed`. Recheck mathematical validity of the bounds. Write only `docs/agent-reports/eld-math-reviewer/WP-0064/006_2026-12-17_review_eld-math-reviewer.md` and role scratch. Return to eld-coordinator.
+
+### WP-0064 closed | Independently reviewed research hold
+
+Keep native A. Device selection is algebraically possible with another address consumer. The evidence cannot establish bit equivalence, a supported binding or a positive reduction in ordinary page time. No live experiment, implementation or successor is authorized. WP-0063 remains intact.
+
+[Final paper](docs/research/WP-0064/moe.pdf) · [Editable source](docs/research/WP-0064/moe.typ) · [Offline checks](docs/research/WP-0064/README.md) · [Sessions, usage, evidence and publication](docs/coordination/WP-0064/verification.json)
+
+- Reservation `dbff4ff5474c26836fe2ae785ef710738ddb69bc`. Independent Opus source audit `4e8486b4a50d054c5b0f11c28fdf650eca9b7b80`, Neon reconstruction `746f95ed6859bf681b6e96b2ff59924cfaff53bf` and Fable memo `2a592d352143e581beb08eea7ac90746bb666175` were frozen before review of the initial proposal `a66b7054d3e2b9bd9ea4feebbec29c4243a5274e`.
+- All original reports were preserved. Final review reservation `7ae44c8006c0927b48c438062ddf2a684b0e8a3d`. Both reviewers accepted the amended hold at `bdf516f71ff1e711ab82329ba5d61b266064afd8`. Review integration `291a1d08135949fefe7856f95ccc8e09dfb9685a`. The [printing change](https://github.com/jackgumpe/eledgercare/compare/291a1d08135949fefe7856f95ccc8e09dfb9685a...0f053438b503ac648b033279296252219f8acbf3) at `0f053438b503ac648b033279296252219f8acbf3` adds only the two requested spaces in the source and regenerates the PDF. All seven replays match after allowing for Neon's recorded checkout revision.
+- Evidence `499345ffb9763f34072aaa40155ab950aece14dd`. The receipt links actual sessions and list-price usage to their original stable IDs. Keep Fable on demand. No further memo or assignment is reserved.
+
+| Report | Disposition | Publication commit |
+| --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0064/001_2026-12-17_review_eld-owner-probe.md) | Initial source review, changes requested | `3e570a472f0f64a3a5b7a1ecefe6ddf88abe28ea` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0064/002_2026-12-17_review_eld-math-reviewer.md) | Initial mathematics review, changes requested | `dea556a20c53c0230dc9c2ad15a6669d9b2a54ed` |
+| [003 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0064/003_2026-12-17_research_eld-fixture-fable.md) | One memo, unchanged authorship receipt | `f1513da92c8dcb706835d31515d15a1b6ae83170` |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0064/004_2026-12-17_verification_eld-coordinator.md) | Verification and final disposition | `44bc143c90c7f97fb46f47e92b0f444f6d66b91f` |
+| [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0064/005_2026-12-17_review_eld-owner-probe.md) | Source and runtime review accepted the hold | `d3568be94f2311991faaa68505a7a86be76de623` |
+| [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0064/006_2026-12-17_review_eld-math-reviewer.md) | Mathematical review accepted the hold | `3b39baaaf5676bb8227de4ff433515bd16999f6c` |
+
+At 2026-12-17T10:39:54Z the four remote refs matched, and a second clone verified objects, ancestry, connectivity and identical contents through report 004. Author reports were published unchanged by eld-coordinator. The final ledger update stands outside those report commits.
