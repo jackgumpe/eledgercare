@@ -6,7 +6,7 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 ## WP-0063 | Windows OCR CPU model and independent review
 
-Reserved after Jack’s authorization. The stopping point is one proposed next experiment or a justified hold. No new measurement or implementation. [Pins](docs/coordination/WP-0063/inputs.json) · [Ledger](INDEX.md#wp-0063--can-a-host-side-change-shorten-an-unchanged-windows-ocr-page)
+Both first reviews support the hold and request changes to the proposed test. One evidence reconciliation is reserved on the amended paper. No new measurement or implementation. [Pins](docs/coordination/WP-0063/inputs.json) · [Ledger](INDEX.md#wp-0063--can-a-host-side-change-shorten-an-unchanged-windows-ocr-page)
 
 ## WP-0062 closed | Recorder counters survived interrupted export
 
