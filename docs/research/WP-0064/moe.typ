@@ -84,7 +84,7 @@ The 279-position prompt and visual prefill stay unchanged. Forwards 201 and 202 
 = What information must survive routing?
 
 Index experts by $i=0,...,63$. Let $x in RR^h$ be a normalized row entering one MoE layer, written as a column, $h=1280$. The #base("553-L573","gate") has BF16 weights $W in RR^(64 times h)$. Let $F$ denote conversion to FP32, $B$ conversion to BF16. A superscript “nat” on an operation denotes the original machine operation including its evaluation order. In evaluation mode the observed operator inputs to the gate linear map are FP32.
-$ z = "linear"^"nat"(F(x),F(W)), quad s_i = frac(exp(z_i), sum_(a=0)^63 exp(z_a)). $
+$ z = "linear"^"nat" (F(x),F(W)), quad s_i = frac(exp(z_i), sum_(a=0)^63 exp(z_a)). $
 The real linear map is $W x$. The real softmax divides by the *sum of all 64 exponentials*. For $z_0=ln(63)$ and the rest zero, its denominator is $63+63=126$, giving $s_0=1/2$ and $s_1=1/126$. Equal logits give $1/64$. The machine uses native FP32 softmax. These real examples do not predict the rounded logits. For slots $j=0,...,5$, let $(w_j,e_j)$ be the values and distinct indices returned by native greedy top-k with sorting disabled, after #base("622-L627","scaling") the values by 1. No normalization over six follows. In particular six weights of $1/8$ multiplying six unit outputs give $3/4$, whereas renormalizing gives 1.
 
 == The permutation is a contract
@@ -133,7 +133,7 @@ In real arithmetic the slot proof permits a direct write to $Z_j$. On the machin
 Use the identical native gate invocation and preserve the returned slot IDs and weight bits. For each selected expert require the same input and parameter bytes, the same BF16 boundaries for gate projection, SiLU, up projection, product and down projection, and verified equivalent intermediate arithmetic. FP32 tensor inputs alone do not specify a dot-product tree, reduced-precision mode, activation approximation, denormal policy or fused operations.
 
 #base("815-L824","Native restoration") produces a six by 1,280 BF16 tensor, viewed with a leading singleton. For coordinate $a=0,...,1279$, let $R_"nat"$ denote the actual reduction along the six slots and $⊕_B$ the original BF16 addition. The observed FP32 multiplication and sum are followed by a cast, then the shared addition.
-$ y_a = B(R_"nat"((F(Z_(j,a)) times_"nat" w_j)_(j=0)^5)) ⊕_B S(x)_a. $
+$ y_a = B(R_"nat" ((F(Z_(j,a)) times_"nat" w_j)_(j=0)^5)) ⊕_B S(x)_a. $
 Keeping logical order alone leaves the reduction tree open. Preserve layout, strides, operation path and workspace or demonstrate equivalent operations. Reusing a top-k kernel on a new run is weaker than consuming the exact original result. #link("https://docs.pytorch.org/docs/stable/generated/torch.topk.html","PyTorch warns about tied indices"). That general warning does not certify a particular archived invocation.
 
 == Four exact witnesses
