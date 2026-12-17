@@ -1,8 +1,12 @@
 # Current routing
 
-Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0063 is closed after offline design review. No live work or successor packet is released.
+Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0063 remains closed. Jack authorized WP-0064 through independent mathematical disposition only.
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
+
+## WP-0064 | GPU-resident routing and parallel expert execution
+
+Reserved for a four-way comparison against the unchanged native ledger reading. [Assignment](docs/coordination/WP-0064/assignment.md) · [Ledger](INDEX.md#wp-0064--gpu-resident-mixture-of-experts-routing-and-parallel-expert-execution). No inference, device work, product changes or successor.
 
 ## WP-0063 closed | Preserve the native Windows OCR page path
 
