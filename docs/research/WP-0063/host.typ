@@ -9,7 +9,7 @@
 #let rule() = line(length: 100%, stroke: 0.5pt + rgb("#b7c9cf"))
 #set page(paper: "us-letter", margin: (top: 0.82in, bottom: 0.75in, left: 0.83in, right: 0.83in),
   header: [#tiny[eLedgerCare   /   RESEARCH     #h(1fr) WP-0063    ·    17 DEC 2026]#v(-3pt)#rule()],
-  footer: context [#rule()#v(-3pt)#tiny[WINDOWS   /   SINGLE-PAGE LATENCY #h(1fr) #counter(page).display("01")]])
+  footer: context [#rule()#v(-3pt)#tiny[WINDOWS   /   SINGLE-PAGE LATENCY #h(1fr) #counter(page).display("1")]])
 #set text(font: "Libertinus Serif", fill: ink, size: 11.5pt, lang: "en")
 #set par(leading: 0.59em, spacing: 0.88em)
 #show heading.where(level: 1): set text(size: 21pt, weight: "bold", fill: ink)
@@ -35,7 +35,7 @@
 
 The baseline is a resident Baidu Unlimited-OCR-2 worker on Windows, ordinary depth, batch one, original BF16 checkpoint and greedy decoding. A useful change would deliver the same ledger page sooner. Changing any native token, text byte, guard decision, stop, page or source link disqualifies it.
 
-#note[*Decision.* Keep the native path. A faster sixth read localizes a difference to generation. It supplies no positive lower bound on removable host work. Propose one matched delay test at the native token read before considering per-call rotary replay. No live trial is released.]
+#note[*Decision after independent review.* Keep the native path. Hold both the rotary change and the proposed delay test. A faster sixth read localizes a difference to generation but gives no positive lower bound on recoverable time. The test would miss plausible waits and its order can bias the result.]
 
 == Where the difference appears
 #let bar(label,t,color) = grid(columns:(24pt,1fr,56pt),align:(left,horizon),column-gutter:6pt,
@@ -67,7 +67,7 @@ For each read, let $P$ be the wall span between progress marks, $T$ the synchron
 
 #small[#paper("WP-0056/stock.py#L54-L73","stock.py") brackets #paper("WP-0055/harness/wp55.py#L317-L374","run_row"). The first synchronization precedes the page clock. A final synchronization precedes its end. Parity, fingerprinting and publication extend the CPU bracket. #paper("WP-0015/astra/native.py#L23-L54","StageMonitor") records callbacks. The ordinary arm keeps #paper("WP-0055/harness/wp55_observe.py#L54-L95","CommonMonitor") and its vision fences.]
 
-Assume nested, fixed wall marks, one continuing thread, at most one CPU second per wall second and $abs(C-X-Y) <= epsilon$ for the entire delta. No calibration establishes $epsilon$. The bracket contains $D$ and fits in $P$, so $0 <= Y <= P-D$, $0 <= X <= D$. Subtract the largest and smallest possible $Y$ and intersect with the inner interval.
+In Neon's M1 model assume nested, fixed wall marks, one continuing thread, at most one CPU second per wall second and $abs(C-X-Y) <= epsilon$ for the whole delta. No calibration establishes $epsilon$. The bracket contains $D$ and fits in $P$, so $0 <= Y <= P-D$, $0 <= X <= D$. Subtract extreme values of $Y$ and intersect with the inner interval.
 $ L = max(0, C-epsilon-(P-D)) <= X <= min(D, C+epsilon) = U $
 For any $x$ in this interval choose $y=max(0,C-epsilon-x)$. Then $y <= P-D$ and $C-epsilon <= x+y <= C+epsilon$. This proves sharpness in the relaxed model with unknown bracketing slack. It does not claim all schedules physically occur. Reject $L>U$. If $P=D$ and $epsilon=0$, feasible $X=C$. If $C<=P-D$ the lower endpoint is zero.
 
@@ -81,7 +81,7 @@ For any $x$ in this interval choose $y=max(0,C-epsilon-x)$. Then $y <= P-D$ and 
 
 For A6, outside time is at most 0.6919367 s. Its zero-error lower bound is $40.3125-0.6919367=39.6205633$. The difference lies in $[overline(L) - U_6, overline(U) - L_6]$, where bars average reads 1–5. Subtracting opposite extrema requires no independent sampling assumption.
 
-#tbl((1fr,1fr,1fr,1fr),th[Error per read],th[Minimum $L/D$],th[Low $Delta X$],th[High $Delta X$],
+#tbl((1fr,1fr,1fr,1fr),th[M1 error],th[Minimum $L/D$],th[Low $Delta X$],th[High $Delta X$],
 [0 s],[97.826%],[6.2231 s],[7.4169 s],
 [0.10 s],[97.612%],[6.1231 s],[7.6000 s],
 [1.00 s],[95.693%],[5.2231 s],[8.5939 s],
@@ -124,7 +124,7 @@ $ F_v^z = d_v^z + max_(w in "pred"_z(v)) F_w^z, quad T_z = F_"end"^z. $
 An empty maximum is zero. By induction over the order, this is the longest predecessor path plus the current duration. A join takes the later endpoint. Represent a wait by that dependency, charging only extra overhead separately. Do not charge the wait again as a full serial task. A change may alter the edges or timings, so the two graphs need separate evaluation.
 
 == Why a busy thread need not be the limiting path
-In a 100 ms inner interval with 98 ms of thread time, one schedule uses 90 ms for serial issue, 8 ms for other CPU work and 2 ms off CPU. Another uses 8 ms of host issue while independent work already runs, then 90 ms polling an endpoint fixed at 98 ms and 2 ms off CPU. Both can consume the same user and kernel totals. A 4 ms reduction in exposed issue saves 4 ms in the first and extends polling by 4 ms in the second. A log of CPU totals alone has no way to choose.
+In a constructed 100 ms interval with 98 ms of CPU time, one schedule uses 90 ms for serial issue, 8 ms for other CPU work and 2 ms off CPU. Another uses 8 ms of issue while independent work runs, then 90 ms polling an endpoint fixed at 98 ms and 2 ms off CPU. Both can have identical charges. A 4 ms issue reduction saves 4 ms in the first and extends polling by 4 ms in the second. This is a counterexample for aggregate clocks. It assigns no actual device duty cycle. Waiting could also occur while an idle device awaits a driver flush.
 
 More generally a join at $max(h,g)$, host readiness $h$ and independent device readiness $g$, saves $min(x,max(0,h-g))$ for a host reduction $0 <= x <= h$ with $g$ fixed. Split the cases $h<=g$, $h-x >= g$ and $h-x<g<h$. This formula does not apply if the change also shifts the release of the device work. In particular, a later submission can move both endpoints.
 
@@ -146,7 +146,7 @@ If $m$ covered calls account for the entire end-to-end difference, their average
 [Observer or blocking cost],[Resolve measurement-specific effects if the claimed gain exists only under observation. The durable CRC journal cannot establish this.],
 [Per-call rotary replay],[A small reversible arithmetic boundary with explicit parity tests. Useful as a future comparison if exposed cost and coverage are credible.])
 
-== A concrete candidate, conditional on identity
+== The smallest arithmetic candidate
 #paper("WP-0057/rotary-audit.md","WP-0057") describes the cut. The profiled pair of forwards shows 24 main and 24 indexer calls. Host scopes span 56.065 ms, matched API intervals 26.740 ms, and 528 device activities 0.798 ms in union. Those spans overlap. This makes repeated dispatch plausible without establishing a full-page opportunity of 2.393 s.
 
 For an eligible step, integer token coordinate $t$ and page coordinate $p$ each have shape $[1,1]$. Let $f$ and $g$ be the actual placed frequency buffers of lengths 63 and 1, each converted to FP32. Broadcast their products across the last axis. With autocast off and brackets denoting concatenation,
@@ -157,7 +157,7 @@ Here $a$ has width 64, $b$ width 128 and each result shape $[1,1,128]$. The prim
 
 #note[*Lifetime condition.* In #src("modeling_deepseekv2.py#L483-L513","DASH decode") the main pair feeds Q/K rotation before the cache update. The indexer can produce another pair, take a 1D path or reuse the main pair. Preserve those choices. Keep separate storage or prove every last read precedes overwrite on all streams, including aliases.]
 
-From equal entering state, equal inputs, frequencies, operations, results and lifetimes give equal rotation inputs. With equal deterministic continuation the next state agrees. Induction requires this at every eligible call. At page 2 the page angle is zero. At page 3 it uses $g$. Reusing a stale input can preserve the shape and violate the induction. Re-entering after a failed staging step can advance twice. Capture support and bit equality remain open.
+From equal entering state, equal inputs, frequencies, operations, results and lifetimes give equal rotation inputs. With equal deterministic continuation the next state agrees. Induction requires this at every eligible call. Page coordinates 2 and 3 give angles zero and $g$. Stale inputs can preserve shape while violating the induction. Re-entry after a failed staging step can advance twice. Capture support and bit equality remain open.
 
 #pagebreak()
 = Which native decisions are protected?
@@ -179,12 +179,15 @@ Let $m_j$ count page markers 128827 in the prefix. Let $k_j$ count IDs since the
 
 #note[*Reconstruction.* Across all 364 prefixes on this one saved output, the predicted 35-gram ban is always empty. The page guard suppresses EOS once at the empty prefix and otherwise leaves logits unchanged. This is weak coverage of the guard branches. A second marker would require retaining only EOS.]
 
-Equal prefixes and parameters determine the intended actions. The saved call totals cannot show that each actual mask, suppressed position or state transition matched. A future qualification must establish branch and banned-set equivalence, including terminal state, and validate byte equality of both rotary outputs before any positive timing decision. Include marker reset, repeated n-grams and unequal placed frequencies as controls. Treat missing evidence as incomplete and any actual divergence as a veto, even when final text agrees.
+With unchanged source, arguments, fresh guard state and identical prefix, the intended branches and banned sets agree by induction, as Opus observed. Counts alone do not verify device writes. Require unchanged guard inputs, logic, effects and terminal state and byte equality of both rotary outputs. Test resets, repeated n-grams and unequal frequencies. Missing evidence is incomplete. Any actual divergence vetoes a timing win, even with equal text.
+
+== A single page can use both rotary parities
+Opus asked whether a one-page run clamps to zero. In the #src("modeling_unlimitedocr.py#L1075-L1081","default layout") one marker precedes the image. The #src("_sparse_base_impl.py#L2545-L2566","cumulative count") peaks at 1 and the trailing instruction returns to bucket 0. Thus two buckets exist. The #src("_sparse_base_impl.py#L1472-L1489","cached page") starts at 0. Marker 128827, the first saved ID, advances it to 1 and resets token position to that bucket’s prefill count. This is conditional on that path. An artificial two-image case reaches 2, then clamps on an extra marker. The archive leaves those transitions untested.
 
 #pagebreak()
 = Can six pairs decide a five percent gain?
 
-Cloud v0.1 proposes six adjacent stock/replay pairs on a single warmed page, ordered EG, GE, GE, EG, EG, GE. A letter denotes the path, not a timing interval. In pair $j$, write $E_j$ and $G_j$ for synchronized page seconds. For a nonempty group $J$ of pairs and path $Z$, define
+Cloud v0.1 proposes six adjacent stock/replay pairs on a single warmed page, ordered EG, GE, GE, EG, EG, GE. A letter denotes the path. In pair $j$, write $E_j$ and $G_j$ for synchronized page seconds. For a nonempty group $J$ of pairs and path $Z$, define
 $ s(J)=1-(sum_(j in J) G_j + abs(J) H/6)/(sum_(j in J) E_j), quad r(Z)=(max_j Z_j-min_j Z_j)/(min_j Z_j). $
 The two disjoint order groups together pay setup $H$ once. Keep all twelve assigned slots. Changed output vetoes a positive finding. Missing parity evidence, a changed schedule, unpriced setup, timeout, unexplained fallback, unqualified coverage or a failed safety check makes it incomplete. The draft flags either $r>5%$ as unstable, then requests review only if both order groups save at least 5%. A complete miss is a hold. This is a local screen.
 
@@ -203,81 +206,104 @@ For each order, define slack $M_J=sum_(j in J)(0.95E_j-G_j)-abs(J)H/6$. If nuisa
 #pagebreak()
 = A delay can test one side of the argument
 
-The first completed Fable pilot memo proposes inserting delays into standalone rotary dispatch. Its most useful contribution is an asymmetry. A small delay that disappears can expose slack in a fixed schedule. A delay that survives cannot tell us how much time a rewrite would recover.
+Fable’s pilot memo proposes inserting delays into standalone rotary dispatch. Its most useful contribution is an asymmetry. A small delay that disappears can expose slack in a fixed schedule. A delay that survives cannot tell us how much time a rewrite would recover.
 
 == What transfers from the memo
 For a fixed execution with unchanged dependencies, add $x$ seconds to each of $m$ selected host sites. Suppose finish time is $T(x)=max_p (a_p + k_p x)$ over a finite fixed set of paths, with path intercept $a_p$ in seconds and $0 <= k_p <= m$ sites on that path. This excludes changes to batching, cache, clocks or issue count. For $x,d>0$ with feasible durations at $-d$, let $beta_x=(T(x)-T(0))/(m x)$.
 $ 0 <= T(0)-T(-d) <= m d beta_x, quad 0 <= beta_x <= 1. $
 Each line is nondecreasing with slope at most $m$, as is their upper envelope in the secant sense. Choose a maximizing path at zero. Its slope times $d$ upper-bounds the saving at $-d$, and its slope times $x$ lower-bounds the increase at $x$. This proves the inequality, including ties. It does not cover replacing eleven launches with three.
 
-For one site let $T(x)=max(10+x,10)$ ms. An extra millisecond appears in full, while removing a millisecond saves nothing. Alternatively, one unit of measured slope can coexist with almost universal waiting if most waits are short relative to the dose. A high slope does not refute waiting in general. Low slope can come from overlap without polling.
+For one site let $T(x)=max(10+x,10)$ ms. An extra millisecond appears in full, while removing a millisecond saves nothing. In Fable’s World B the 101.184 µs gate already opens before the 106.184 µs host period ends. Delay passes through in full even with a gate in the mechanism. Neon identified the conflict with the proposed high-slope rejection rule. Even a binding 1 µs wait with a 20 µs dose gives slope 19/20 if the delay exhausts the slack. Overlap without polling can give a low slope.
 
 == What would change the choice
 Fable's illustrative ceiling of 8,712 calls assumes 24 eligible calls at every one of 363 singleton forwards. With that coverage, a 5% gain needs 274.646 µs net per call. A model that saves exactly 8/11 of each period with zero added costs needs about 377.638 µs of original period. Neither assumption was measured. An isolated loop’s synchronized time divided by its count measures throughput with its own queue and drain, so it cannot set a hard page cutoff.
 
-The memo's 56.629 ms and the trace's 56.065 ms use distinct endpoints. Summing all 48 matched outer QPC brackets gives 56.628700 ms and the inner Kineto brackets give 56.065000 ms. The 0.563700 ms difference is a bracket difference. It is no estimate of the overhead absent instrumentation. Nor is a page mean an upper bound on forwards 201 and 202. We withhold the memo's estimated inflation, projected speed and rules based on them.
+As the memo notes, the two timers use different endpoints. For 48 calls the outer QPC sum is 56.628700 ms and the inner Kineto sum 56.065000 ms. Their difference of 0.563700 ms cannot estimate cost without instrumentation. Also, a mean cannot bound forwards 201–202. For A1, $D/363$ is 129.192 ms per decode forward, including overhead. The memo’s 362 divides by emitted-to-emitted transitions. We withhold its inflation and speed projections.
 
-#note[*Choice.* Preserve Fable’s delay idea, move the delay across one existing native dependency and compare equal doses. This avoids modifying the inside of a CUDA issue or assuming standalone timing transfers. It tests local readiness. Opus’s alternative of changing synchronization policy would also alter wake-up costs across many sites.]
+#note[*What changed.* Fable motivated the one-sided bound and an alternative to changing synchronization policy. I moved the proposed delay across an existing dependency. Opus and Neon then found that this comparison could miss the very mechanism under study. The next pages reconstruct why I withdrew it.]
 
 #pagebreak()
-= One proposed test at the native token read
+= Why the token-read test falls short
 
-#text(fill:copper, weight:"bold")[Design only. Two matched, instrumented stock reads of the existing exposed page.]
-Use the greedy branch of #src("modeling_unlimitedocr.py#L1165-L1196","the native generation loop"). After the argmax tensor exists, the host needs its integer before checking EOS. Keep the argmax, conversion and control flow exactly once. Move a calibrated busy delay from immediately before that conversion to immediately after it, still before the EOS test. No extra fence, replay, graph, Kineto or stack capture.
+#text(fill:copper, weight:"bold")[Withdrawn design · reconstructed for falsification only]
 
-== Why this contrast
+The proposed comparison used the greedy branch of #src("modeling_unlimitedocr.py#L1165-L1196","the native loop"). After the argmax tensor exists, the host needs its integer before checking EOS. A matched busy delay would move from immediately before this conversion to immediately after it, still before EOS. The argmax, conversion and decision would run exactly once.
+
+== What the delay could identify
 Let $w$ be the host time to request the scalar, $r$ the time its independent prerequisite is ready and $c$ the remaining fixed conversion and instrumentation cost, in milliseconds from the same local start (for $c$, a duration). With a matched dose $d$, fixed readiness and no interference,
 $ L_"pre" = max(w+d,r)+c, quad L_"post" = max(w,r)+c+d, $
 $ A=L_"post"-L_"pre" = min(d, max(0,r-w)). $
 Split at $r <= w$, $w < r < w+d$, and $r >= w+d$. With $d=8$ ms the predictions for 0, 3 and 12 ms of slack are 0, 3 and 8 ms. A read that itself triggers work can give zero even if it waits a long time. This contrast locates a prerequisite that progresses during host work. It cannot identify the driver instruction, polling policy or the cause of A6.
 
-== Minimum comparison under position and run effects
-Use positions $j=1,...,362$ after the first emitted ID and before the terminal decision. Leave positions 0 and 363 untouched. Randomize one pre and one post within each adjacent pair on read one. Reverse assignments on read two. This is the smallest crossover giving both placements at every retained position. Measure the local interval from just after argmax through conversion and delay, with identical wrappers. Also retain full synchronized page clocks. Two pages supply one diagnostic, never 362 independent pages.
+== A narrow boundary in a much larger loop
+Opus identified eleven other reads per singleton. In the pinned evaluation path with one expert partition, #src("_sparse_base_impl.py#L3647-L3655","layers 1 through 11") of 12 route to 64 experts. Each #src("_sparse_base_impl.py#L745-L790","expert dispatch") exposes counts to the host. The final integer read is just one of twelve source-implied dependencies. They constrain progress without proving complete device drains or measuring the waits. A standalone loop with one final fence has a different queue.
 
-Average post minus pre at matched positions, then divide by $d$ to get $hat(a)$. A fixed position effect cancels by subtraction. An additive shift common to a whole read cancels because 181 positions have each orientation. If residual contrast error averages at most $B$ ms in absolute value, bound mean absorbed fraction by $hat(a) plus.minus B/d$ intersected with $[0,1]$. Reject an empty interval. Arbitrary carryover is not covered. A post-only stall of 8 ms on a serial path mimics full absorption.
+#tbl((91pt,83pt,1fr,1fr),th[Launch → copy],th[Item duration],th[End vs argmax exit],th[End vs item entry],
+[46032 → 46039],[449.9 µs],[+248.1 to +362.9],[−1348.1 to −1233.3],
+[92531 → 92538],[484.8 µs],[+469.5 to +584.3],[+461.7 to +576.5])
+#small[Times in µs. For each archived scalar copy, match the preceding activity to the launch inside argmax. Subtract each host stamp from the activity end plus the broad offset on page 3. The narrower offset gives the same signs. Host gaps from argmax exit to item entry are 1,596.2 and 7.8 µs.]
 
-#note[Eight milliseconds is an illustrative stress dose. It adds 2.896 s of requested host work per page, above the 2.393 s opportunity scale. A smaller dose caps the observable contrast. Neither the dose nor the absorbed time is a proposed speedup. Changing the host regime invalidates the fixed-readiness interpretation.]
+An end after item entry is consistent with useful overlap. An end before entry removes that particular prerequisite. Neither endpoint observes readiness in the unprofiled path. Even if 0.8 ms were advanceable at every position, an 8 ms dose would show only 0.10 absorption. Deferred submission at the read can show zero. Both fall in the same low range.
+
+#note[*Scale check.* Across 362 positions, eliminating 0.8 ms at each would save at most 0.2896 s if everything else were fixed. Recovering 5% of the 47.854 s illustration at this site alone would need 6.61 ms per position before costs. The profiled endpoints motivate this comparison. They cannot impose a ceiling on other reads.]
 
 #pagebreak()
-= What result would change the decision?
+= How the crossover could mislead us
 
-A material difference would redirect investigation to readiness before the integer read. A null would remove that one explanation for large absorbable delays under the stated controls. A small local overlap can coexist with a large page cost elsewhere. Neither observation releases a graph substitution.
+The withdrawn comparison assigned positions $j=1,...,362$ after the first emitted ID, excluding the terminal decision. In each of 181 adjacent pairs, one position received pre and the other post in random order. A second page reversed every placement. Each local interval would span the argmax return through conversion and delay. The two pages together constitute one comparison.
 
-== Admission, falsifiers and abstention
-Before a later release, qualify the unchanged source contract, same raster, resident state, native entry conditions, monotonic time, dose accuracy and safety limits. Freeze the random draw, position log, error budget and all stopping criteria before outcomes. A purely serial control must show near-zero absorption and a separately known ready-late gate must show near-unit absorption for the same wrappers. Record both actual doses and clock overhead. These controls test apparatus only. They cannot certify natural drift or interference on a page.
+Let $a$ be mean absorbed time divided by $d$ across positions. Let $hat(a)$ average matched post minus pre intervals divided by $d$. Fixed position effects cancel by subtraction. Constant additive read shifts cancel across the 181 positions of each orientation. A position-dependent rate change can remain.
 
-*Proposed local contrast.* Define near-serial as mean absorbed fraction at most 0.2 and long overlap as at least 0.8 of this dose across the 362 positions. These are separated operating hypotheses, not a partition of nature. Require a justified $B$ covering differential dose error, clock placement, perturbation, carryover and position-by-run effects. For $d=8$ ms and illustrative $B=0.8$ ms, a mean difference of 7.4 ms gives $[0.825,1]$ after clipping. A 0.4 ms difference gives $[0,0.15]$. A 4 ms difference gives $[0.4,0.6]$, excluding both extremes. Missing justification leaves only sensitivity analysis.
+== Neon’s order counterexample
+Suppose the preceding pre placement adds $gamma$ ms to the next interval. Position 1 has no predecessor. At each subsequent position, a switch adds $gamma$ to the post minus pre contrast, a repeat subtracts it. The other page is complementary. With $s$ switches among the 361 transitions the bias is
+$ gamma (2s-361)/(362d). $
+Within a pair every orientation switches. Between independently drawn pairs a switch occurs with probability one half. Thus $"E"[s]=181+180/2=271$ and expected bias is $gamma/(2d)$. With $gamma=2$ ms and $d=8$ ms this is *0.125*. Strict alternation gives 0.2493. My earlier fixed pattern, pre post post pre, gives just 0.00069. It concealed the problem. Even if earlier device work always retires, host carryover can remain.
 
-#tbl((125pt,1fr),th[First applicable outcome],th[Disposition for this local question],
-[Changed native decision],[Veto. Include all 364 decisions, 363 IDs and text, page and source bytes or links, on both reads.],
-[Missing data or invalid control],[Incomplete. Include timeouts, altered order, unverified readiness assumptions, failed dose or safety gates. No replacement.],
-[Lower bound at least 0.8],[Reject near-serial. Prioritize the prerequisite at this boundary before considering dispatch changes.],
-[Upper bound at most 0.2],[Reject long advanceable overlap here. Keep host dispatch in consideration without claiming its cost.],
-[Other feasible results],[Report which hypotheses are excluded. Hold selection.])
+== Sensitivity only
+If mean differential error including drift, timing and interference is bounded by $B$ ms, then $a in [hat(a)-B/d,hat(a)+B/d] inter [0,1]$. An empty intersection rejects the model. The former low and high cutoffs 0.2 and 0.8 correspond to 1.6 and 6.4 ms per position, or 0.5792 and 2.3168 s per page. With $B=0.8$ ms, observed contrasts of 0.4, 4 and 7.4 ms yield $[0,0.15]$, $[0.4,0.6]$ and $[0.825,1]$. A low result could exclude large advanceable wait here only. A 40 µs wait here gives 0.005. Earlier per-launch waits are outside the contrast.
 
-If a waiter is off CPU, it may absorb delay just like a polling loop. For the two reads combined, let $W$ sum the true wait spans in post positions inside the CPU brackets. The total off-CPU allowance is at most $sum_i(P_i-C_i+epsilon_i)$ for feasible whole-delta budgets. Thus at least $max(0,W-sum_i(P_i-C_i+epsilon_i))$ seconds of the waits must be scheduled on CPU. Under the fixed join, $W$ is at least the total absorbed time, after converting units and deducting error. A zero bound is uninformative. Even a positive one cannot prove a specific spin loop.
+#note[*No calibrated decision rule.* A known serial control and a known delayed gate could check the apparatus. Neither certifies independent readiness, carryover or rate stability on an ordinary page. A smaller dose also increases $B/d$ for fixed error. The archive supports no defensible choice. Without those premises the test cannot decide. No failed read may be replaced or ignored.]
 
-#note[*Stop.* If a defensible nuisance bound or the native guard evidence is unavailable, hold the comparison. No live experiment is authorized by the analysis.]
+#pagebreak()
+= Which assumptions change the answer?
+
+== Error budgets have different units of application
+Neon reconstructed the CPU interval before seeing v0.1. Page 2 uses whole-delta error. If each endpoint total has error at most $e$ s, subtracting two totals costs up to $2e$ (M2u). If each endpoint’s user and kernel components separately have that budget, summing components then differencing costs $4e$ (M4). The common per-reading budgets for a 95% lower share become 0.66255177 and 0.331275885 s respectively.
+
+At $e=1.5$ s in M4 the smallest share bound is 83.775%. The mean CPU difference can be as small as 0.223086 s and the A1 versus A6 difference as low as −0.2552112 s. The 1/64 s charge grid supplies no error bound.
+
+A continuing thread permits a different check (M2c, total error $e$ per endpoint). Link the before sample of A1 to the after sample of A5. The cumulative charge rose 235.203125 s. Between the outer progress marks, 3.4194251 s lie outside the five inner intervals, including all gaps. Subtract that full allowance, both endpoint errors, and the sixth interval after averaging.
+$ Delta X >= (235.203125 - 3.4194251 - 2e)/5 - 40.1321406. $
+At $e=1.5$ s this gives 5.62459938 s, matching Neon’s coupled solution to display precision. This check needs continuity across reads. Even this stronger constraint cannot assign a saving.
+
+== Can an absorbed delay establish active waiting?
+Let $W$ sum actual post waits inside the two CPU brackets. Total off-CPU time there is at most $sum_i(P_i-C_i+epsilon_i)$ s under M1. With fixed independent readiness and mean observed contrast $z$ ms, $W>=362 max(0,z-B)/1000$ s. The error deduction is $362B/1000$ s. Subtract the off-CPU allowance from that lower bound and clamp at zero to bound scheduled wait from below. Blocking can absorb delay too.
+
+For illustration only, assign each hypothetical page the exact ordinary median $P-C=0.8604152$ s. At $z=8$ ms and $B=0.8$ ms the error deduction is 0.2896 s. At zero charge error at least 0.8855696 s of wait must be scheduled under those premises. At 0.4427848 s error per read the bound vanishes. These are synthetic substitutions. No such delay was run.
+
+#note[*Hold.* Reducing latency requires exposure on the ordinary page. Neither the isolated rotary slope nor the token-read contrast establishes that exposure. Reconsider only with evidence tying earlier submission at covered sites to earlier completion, with bounded interference and exact native behavior. No live experiment is selected.]
 
 #pagebreak()
 = Reproduction and scope of the claims
 
 The companion program reads Git objects without loading model code. From a local clone with the archived revision, run the following with Python 3.12 and Git.
 #block(fill:grey,inset:9pt,width:100%, text(font:"DejaVu Sans Mono",size:9pt)[python -I -B docs/research/WP-0063/replay.py])
-The JSON separates the ordinary rows, the profiled run, reconstructed guards and synthetic tests. Arithmetic uses integer nanoseconds or rational comparisons before display. The small-grid test enumerates the feasible inside and outside busy ticks and rejects impossible charges. The dose example includes an artificial position-by-treatment bias to show why a control can fail. It never waits or invokes a device.
+JSON separates scored rows, profiled events, reconstructed guards and synthetic tests. The program checks 4,472 interval cases including signed noisy observations, 15 paired screens, two reductions and 2,046 small crossover schedules. It uses no timers. The six scored outputs are compared with A1, the archived summary and the WP-0015 dense reference. It excludes warm-up. The independent Neon reconstruction additionally checks warm-up and the joint endpoint model.
 
-== Amendments to the prior proposal
+== What changed under review
 #tbl((103pt,1fr),th[Source],th[Retained result and consequence of the changed premise],
 [Cloud Codex v0.1],[Retain the nested CPU bound and exact-output veto. Separate absolute repeatability from a causal comparison. Fixed order makes an apparent gain possible at zero effect. Neither six pairs nor 5% is established as adequate.],
-[Neon, initial bounds],[The assumed error applies to a whole delta. If each cumulative total has error at most $e$, subtraction allows $2e$ per delta. Separate per-component endpoint budgets allow $4e$. The 1/64 s grid cannot supply any of those budgets.],
-[Opus, source audit],[Keep the synchronization and observer caveats. Sampled utilization times wall duration cannot certify device service or recoverable host time. Use the observed source ordering to choose an existing scalar boundary.],
-[Fable, pilot memo],[Keep the conditional one-sided sensitivity proof. Abandon per-issue delay injection and a standalone cutoff. The endpoint, costs and state of an isolated loop differ from a page.])
+[Neon, review 002],[Distinguish endpoint and component error budgets. The original crossover missed lag bias and lacked a defensible admission rule. Withdraw it and retain sensitivity calculations.],
+[Opus, review 001],[The available scale and eleven earlier routing reads make the final scalar a poor discriminator. Qualify the gate and page-state assumptions. Timing of two profiled reads cannot bound ordinary readiness.],
+[Fable, pilot memo],[Keep the conditional one-sided bound. Reject a general high-slope falsifier and transfer from standalone throughput. Preserve the submitted memo and reviewers’ first passes alongside the paper.])
 
-The first two scored reads illustrate the distinction between charge and actual execution. Their adjacent samples differ by 15.625 ms even though the progress marks are separated by only 2.0943 ms. The sample interval can include work on both sides of those marks. Treating the mark gap as the counter interval would be wrong. The full independent analysis considers cross-row restrictions. This paper uses the looser row-by-row bound throughout.
+The first two scored calls illustrate why clock assumptions matter. Adjacent samples differ by 15.625 ms although the progress marks are separated by only 2.0943 ms. The sample interval can include work on both sides of those marks. Treating the mark gap as the counter interval would be wrong.
 
 == Evidence identification
 #small[Author · eld-coordinator, local Codex. WP-0063 offline design, 17 December 2026. Cloud Codex authored the external predecessor. It is preserved in place. The input register contains its hashes, the 49 ordinary files and 18 archive objects. Separate reports and the final disposition govern review status. No comparison arm, calibration, model or hardware ran for this paper.
 
 Archive #tiny[287db652faf967524798ed21b44e5fc6cc62688f] \
 Model #tiny[0480966938291445591f69f08a13b041c073a96a] \
-Reservation #tiny[88192834986a58f837c948a0dd66df49367a7d6d]]
+Reservation #tiny[88192834986a58f837c948a0dd66df49367a7d6d] \
+Withdrawn design #tiny[49c84359e539eb59bd61bb0e98551f2e37c8eddc] \
+Review archive #tiny[73216bb78d22cadbf9b01ec56225cbb62ea3b95a]]

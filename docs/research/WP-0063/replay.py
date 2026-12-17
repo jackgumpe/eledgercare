@@ -52,12 +52,15 @@ def pin_check():
         oid = hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()
         need(oid == by_name[name]['git_blob_sha1'], name)
         if name == 'config.json':
-            need(json.loads(b)['sparse_attention_config']['page_token_id'] == 128827, 'marker')
+            cfg = json.loads(b)
+            need(cfg['sparse_attention_config']['page_token_id'] == 128827, 'marker')
+            need([cfg[x] for x in ('num_hidden_layers', 'first_k_dense_replace', 'moe_layer_freq',
+                                    'n_routed_experts', 'ep_size')] == [12, 1, 1, 64, 1], 'routing')
 
 
 def bounds(p, d, c, eps):
     need(all(type(t) is int for t in (p, d, c, eps)) and 0 < d <= p
-         and min(c, eps) >= 0, 'invalid clock')
+         and eps >= 0, 'invalid clock')
     lo, hi = max(0, c - eps - (p - d)), min(d, c + eps)
     need(lo <= hi, 'infeasible charge')
     return lo, hi
@@ -105,6 +108,12 @@ def ordinary():
             checked.add(part)
         return json.loads(b, parse_float=Decimal)
 
+    refdir = ('docs/research/WP-0015/carbon-evidence/carbon-dense-ab/'
+              'segment-01-native/02-dense-native')
+    need(git('rev-parse', PIN + ':' + refdir).strip() ==
+         b'64d6b584b6f458e633a1e862e0c59c9086e18664', 'dense reference tree')
+    gold, gold_page = (json.loads(data(refdir + '/' + f + '.json'), parse_float=Decimal)
+                       for f in ('window-001', 'page-001'))
     out, last = [], -1
     for i, row in enumerate(summary['rows'][1:], 1):
         label = f'0{i}-A{i}'
@@ -148,6 +157,10 @@ def ordinary():
         need(kw['ngram_window'] == 128 and kw['no_repeat_ngram_size'] == 35
              and kw['ngram_whitelist_token_ids'] is None and kw['page_count_guard']
              and kw['max_page_tokens'] == 20000 and kw['temperature'] == 0, 'guard contract')
+        need(win['prompt'] == gold['prompt'] == 'Multi page parsing.' and ids[0] == 128827
+             and ids == gold['window_token_ids'] and win['raw_output'] == gold['raw_output']
+             and kw == gold['native_call_kwargs'] and page == gold_page and
+             pred == {'source_sha256': gold['source_sha256'], 'pages': [gold_page]}, 'WP-0015')
         signature = (ids, win['raw_output'], page, pred, kw, win['kernel_path'], call['request'])
         if i == 1:
             ref = signature
@@ -321,7 +334,7 @@ def audit_bounds():
     tests = 0
     for p in range(1, 13):
         for d, eps in product(range(1, p+1), range(4)):
-            for charge in range(p+eps+2):
+            for charge in range(-eps-1, p+eps+2):
                 xs = {x for x in range(d+1) for y in range(p-d+1) if abs(x+y-charge) <= eps}
                 try:
                     lo, hi = bounds(p, d, charge, eps)
@@ -337,7 +350,6 @@ def audit_bounds():
             continue
         raise ValueError('bad bound accepted')
     return tests
-
 
 
 def delay_check():
@@ -356,7 +368,7 @@ def delay_check():
             checked += 1
 
     def simulate(slack, bias=0):
-        # Synthetic draw of orientations. Reverse each item on the other page.
+        # One fixed pattern, unsuitable for assessing random carryover. See carryover().
         diffs = []
         for j in range(362):
             post_page = (j + j//2) % 2
@@ -385,9 +397,178 @@ def observer_check():
     kineto = sum(a['kineto_end']-a['kineto_start'] for a in rot)
     return dict(qpc_sum_ns=qpc, kineto_sum_ns=kineto, difference_ns=qpc-kineto)
 
+def unique(xs):
+    x, = xs
+    return x
+
+
+def tails(profile):
+    def source(name):
+        buf = data('docs/research/' + name)
+        return json.loads(gzip.decompress(buf) if name.endswith('.gz') else buf)
+
+    timeline = source("WP-0058/page/timeline.json.gz")
+    ops = source("WP-0059/evidence/operators.json.gz")
+    fences = source("WP-0058/page/scalar-fences.json")
+    endpoints = [source("WP-0058/page/analysis.json")["host_device_offset_ns"],
+                 source("WP-0058/page/scalar-result.json")["clock_offset_ns"]]
+    need(endpoints == [profile[k]['offset_ns'] for k in ('primary', 'scalar')], 'calibration')
+    if len(fences) != 2 or (timeline["pid"], timeline["tid"]) != (ops["pid"], ops["tid"]):
+        raise ValueError("population")
+    gpu = sorted(timeline["gpu"], key=lambda r: r["start"])
+    out = []
+    for event in fences:
+        j = unique(i for i, g in enumerate(gpu) if g["corr"] == event["gpu"]["correlation"])
+        prev = gpu[j-1]
+        api = unique(a for a in timeline["api"] if a["corr"] == prev["corr"])
+        call = unique(r for r in ops["ops"] if r["name"] == "aten::argmax"
+                      and r["start"] <= api["start"] <= api["end"] <= r["end"])
+        item = unique(r for r in ops["ops"] if r["name"] == "aten::item"
+                      and r["id"] == event["item"]["external"])
+        if not (j > 0 and prev["stream"] == gpu[j]["stream"] == 7 and
+                prev["context"] == gpu[j]["context"] == 1 and
+                api["tid"] == timeline["tid"] and api["name"] == "cudaLaunchKernel" and
+                call["end"] <= item["start"] == event["item"]["start_ns"]
+                and item["end"] == event["item"]["end_ns"]):
+            raise ValueError("correlation")
+        # Estimate end of the matched device activity relative to host item entry.
+        # These are timing-order bounds, not observation of a hardware submit packet.
+        out.append(dict(launch=prev["corr"], copy=gpu[j]["corr"],
+                        host_argmax_exit_to_item_ns=item["start"]-call["end"],
+                        host_item_ns=item["end"]-item["start"],
+                        end_minus_argmax_exit_ns=[[prev["end"] + shift - call["end"]
+                                                   for shift in interval] for interval in endpoints],
+                        end_minus_item_start_ns=[[prev["end"] + shift - item["start"]
+                                                  for shift in interval] for interval in endpoints]))
+    need([(r['launch'], r['copy'], r['host_item_ns']) for r in out] ==
+         [(46032, 46039, 449900), (92531, 92538, 484800)] and
+         out[0]['end_minus_item_start_ns'][0][1] < 0 <
+         out[1]['end_minus_item_start_ns'][0][0], 'two signs')
+    return out
+
+
+def clock_models(rows):
+    """Whole delta, endpoint and component errors. A telescoping check on Neon's LP."""
+    e = 3*NS//2
+    margin = min((r['C']-r['P'])*20+r['D'] for r in rows)
+    budgets = {k: int(F(margin, 20*factor)) for k, factor in [('M1', 1), ('M2u', 2), ('M4', 4)]}
+    need(budgets == dict(M1=1325103540, M2u=662551770, M4=331275885), 'error scales')
+    m4 = sensitivity(rows, 4*e)
+    pair = m4['intervals_ns'][0][0] - m4['intervals_ns'][5][1]
+    # Inside the bracket spanning rows 1 through 5, all time outside the five
+    # disjoint D intervals (including all inter-row gaps) could be on CPU.
+    root = 'docs/research/WP-0056/evidence/'
+    def load(path):
+        return json.loads(data(root + path), parse_float=Decimal)
+
+    def total(label, edge):
+        cpu = load('cpu/' + label + '.cpu.json')[edge]
+        return sum(ns(cpu['thread_' + c + '_s']) for c in ['user', 'kernel'])
+
+    delta = total('05-A5', 'after') - total('01-A1', 'before')
+    outer = load('progress/16-05-A5-end.json')['ns'] - load('progress/07-01-A1-start.json')['ns']
+    spare = outer - sum(r['D'] for r in rows[:5])
+    lower = F(delta - 2*e - spare, 5) - rows[5]['D']
+    need(lower == 5624599380 and pair == -255211200 and
+         m4['contrast_ns'][0] == 223086000, 'endpoint contrasts')
+    return dict(common_95pct_budget_ns=budgets, per_endpoint_e_ns=e, M4=m4,
+                M4_pair_floor_ns=pair, M2c_five_charge_ns=delta, M2c_spare_ns=spare,
+                M2c_mean_contrast_lower_ns=int(lower))
+
+
+def carryover():
+    """Counterfactual lag after pre. Equal and opposite placements on two reads."""
+    n, d, lag = 362, 8, 2  # positions, dose ms, carryover ms
+    def score(order):
+        # Direct two-read contrast, then independent edge-count formula.
+        shift = 0
+        for sequence in (order, [1-x for x in order]):
+            for prev, x in zip(sequence, sequence[1:]):
+                if prev == 0:
+                    shift += lag if x == 1 else -lag
+        formula = lag * sum(1 if u != v else -1 for u, v in zip(order, order[1:]))
+        need(shift == formula, 'carryover sign')
+        return F(shift, len(order)*d)
+
+    def flatten(orientations):
+        return [z for x in orientations for z in (x, 1-x)]
+
+    for m in range(1, 11):
+        sims = [score(flatten(bits)) for bits in product([0, 1], repeat=m)]
+        need(sum(sims)/len(sims) == F(lag, 2*d), 'expected crossover bias')
+    prior = score([(j+j//2) % 2 for j in range(n)])
+    alternating = score([j % 2 for j in range(n)])
+    mean = F(lag, 2*d)
+    need((prior, alternating, mean) == (F(1, 1448), F(361, 1448), F(1, 8)), 'bias')
+    return dict(enumerated_schedules=2**11-2, lag_ms=lag, dose_ms=d,
+                earlier_pattern=float(prior), alternating=float(alternating),
+                random_pair_expected=float(mean))
+
+
+def withdrawn(rows):
+    """Sensitivity only. Never a live test or a transferable bound."""
+    n, d = 362, 8*MS
+
+    def classify(diff, b, exact=True, ready=True):
+        if exact is False:
+            return 'veto'
+        if exact is not True or not ready or b is None or b < 0:
+            return 'incomplete'
+        low, high = max(0, diff-b), min(d, diff+b)
+        if low > high:
+            return 'infeasible'
+        if 5*low >= 4*d:
+            return 'high'
+        return 'low' if 5*high <= d else 'unresolved'
+
+    b = 800000
+    labels = [classify(x, b) for x in (0, 400000, 800000, 4*MS, 7200000, 7400000, 9*MS)]
+    labels += [classify(0, None), classify(0, b, ready=False), classify(0, None, False)]
+    need(labels == ['low']*3 + ['unresolved', 'high', 'high', 'infeasible',
+                                'incomplete', 'incomplete', 'veto'], 'sensitivity rule')
+    # At each dose the two reads together supply exactly n post positions.
+    off = sorted(r['P']-r['C'] for r in rows)
+    proxy = F(off[2]+off[3], 2)
+    def lower(diff, error, eps):
+        return max(0, n*max(0, diff-error) - 2*(proxy+eps))
+
+    need(proxy == 860415200 and lower(d, b, 0) == 885569600 and
+         lower(d, b, 442784800) == 0 and lower(0, b, 0) == 0, 'conditional wait floor')
+    return dict(thresholds_ns=[d//5, 4*d//5], page_thresholds_ns=[n*d//5, 4*n*d//5],
+                sensitivity_cases=labels, aggregate_error_ns=n*b, proxy_off_ns=int(proxy),
+                full_dose_wait_floor_ns=int(lower(d, b, 0)),
+                counter_error_at_zero_floor_ns=int(lower(d, b, 0)/2), carryover=carryover())
+
+
+def page_examples():
+    # Tiny artificial prompt. M = marker, I = image token, X = other.
+    def decode(prompt, answer):
+        end = prompt.rindex('I') + 1
+        pages = prompt[:end].count('M')
+        buckets = [prompt[:i+1].count('M') - (pages if i >= end else 0)
+                   for i in range(len(prompt))]
+        p = buckets[-1]
+        t = buckets.count(p)-1
+        used = [(p, t)]
+        for c in answer:
+            if c == 'M':
+                p = min(p+1, max(buckets))
+                t = buckets[:end].count(p)
+            else:
+                t += 1
+            used.append((p, t))
+        return used
+
+    one, two = decode('XMIXX', 'MX'), decode('XMIMIIXX', 'MXMM')
+    need(one == [(0, 2), (1, 2), (1, 3)] and
+         two == [(0, 2), (1, 2), (1, 3), (2, 3), (2, 3)], 'marker reset and clamp')
+    return dict(single=one, double_with_extra_marker=two)
+
+
 def main():
     pin_check()
     rows, guard = ordinary()
+    profile = profiled()
     pages = [r['T'] for r in rows]
     contrast_ns = {k: int(contrast(rows, k)) for k in ('T', 'D', 'middle', 'C', 'user')}
     need(contrast_ns['T'] == 7068221600 and contrast_ns['D'] == 7082282300, 'archive contrast')
@@ -399,8 +580,9 @@ def main():
         common_95pct_budget_ns=min((r['C']-r['P'])*20+r['D'] for r in rows)//20,
         cpu=[sensitivity(rows, e) for e in [0, NS//10, NS, 3*NS//2]],
         gross_floor_ns_before_overhead={str(percent): int(mean*percent/100) for percent in (5, 10, 15, 20)},
-        dose=delay_check(), observer=observer_check(),
-        profile=profiled(), counterexample_ms=witness(), grid_tests=audit_bounds(), pairs=paired_tests(pages)
+        dose=delay_check(), observer=observer_check(), clock_models=clock_models(rows),
+        withdrawal=withdrawn(rows), scalar_tails=tails(profile), synthetic_coordinates=page_examples(),
+        profile=profile, counterexample_ms=witness(), grid_tests=audit_bounds(), pairs=paired_tests(pages)
     ), indent=2, sort_keys=True))
 
 
