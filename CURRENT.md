@@ -1,6 +1,6 @@
 # Current routing
 
-**Ledger parked after WP-0062.** Publication of this handoff is the final coordination write of outgoing `eld-coordinator` session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. Jack's exact-ID designation and the successor's verified acceptance are pending. The existing INDEX owner header and latest dated acceptance identify the outgoing writer during this gap. The pending Windows OCR CPU modeling question is unnumbered and unreleased.
+Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0062 is closed. The Windows OCR CPU question has no packet or execution release in this transfer.
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
