@@ -1,6 +1,8 @@
 # Current routing
 
-Sole coordinator and shared-ledger writer: **eld-coordinator**, local Codex session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. The receiver launched with `gpt-6.2-astra` and `xhigh` reasoning effort. Repository [jackgumpe/eledgercare](https://github.com/jackgumpe/eledgercare) is public; default/integration branch is `coordination/bootstrap`. Normal owned commits and pushes are authorized. [INDEX.md](INDEX.md) and immutable canonical reports retain the full history and reservations.
+**Ledger parked after WP-0062.** Publication of this handoff is the final coordination write of outgoing `eld-coordinator` session `01a20a53-eec1-72c1-864c-9f8be8f4aff5`. Jack's exact-ID designation and the successor's verified acceptance are pending. The existing INDEX owner header and latest dated acceptance identify the outgoing writer during this gap. The pending Windows OCR CPU modeling question is unnumbered and unreleased.
+
+[December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
 ## WP-0062 closed | Recorder counters survived interrupted export
 
