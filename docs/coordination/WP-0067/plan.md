@@ -1,0 +1,5 @@
+# Fresh, single-use supervisor
+
+Carry forward the [full WP-0066 resource plan](../WP-0066/plan.md) and [M1 supervision condition](../WP-0066/admission.md). Use fresh ~/eLedgerCare-Speed/WP-0067/ for chair scratch, review receipts, run, caches and logs. Reuse only the read-only WP-0066 venv with its 51 pinned Linux wheels and CPython 3.12.10. The product-wide advisory lock is ~/eLedgerCare-Speed/eledgercare-gpu.lock. No permission to reuse the earlier live directory or lease. Recheck admissions, runtime and package evidence first.
+
+The new scope is one disjoint excluded A.pdf call, then at most six dense/source.pdf reads. Same fixed rasters and 0480966938291445591f69f08a13b041c073a96a BF16, exactly the WP-0065 pins. A new detached user service must have a 4,200 s timeout above the maximum 3,600 s lease, group cleanup, private caches and a temporary sleep inhibitor. Stop on any failed slot or resource guard, record the return and every unstarted slot. Independent replay requires the original audit rules and full chronological disclosure of the earlier warm-up failure. A repeatable series is evidence only for this monitored Ubuntu configuration.

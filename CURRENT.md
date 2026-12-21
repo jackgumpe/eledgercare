@@ -4,6 +4,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## WP-0067 | Correct the Linux observer for the outstanding stock series
+
+[Assignment](docs/coordination/WP-0067/assignment.md) · [Limits](docs/coordination/WP-0067/plan.md). Research observer correction and review only until a fresh bounded release. The existing GPU lease is closed.
+
 ## WP-0066 closed | Linux observer failure before any scored reading
 
 [Failed series](docs/research/WP-0066/evidence/terminal.json) · [Disposition](docs/agent-reports/eld-coordinator/WP-0066/003_2026-12-21_verification_eld-coordinator.md). Warm-up failed at the first decode in the research observer. All six dense readings remain unstarted. The lease was returned and consumed. No model or production change.

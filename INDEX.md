@@ -2088,3 +2088,13 @@ Jack authorized one isolated Linux runtime, device checks and a finite baseline 
 WP-0066 /001 published unchanged on review/wp-0066-runtime at `c7e55caf9fc55037f9128ca2d43f9b732ce19157` and integrated at `b40e76ebca6318f16c3f52440ddd75643e23b57d`. Opus accepted source `e09a891b3e2f7df9033d24a5dffef6966b20659b` subject to M1 supervision and remaining admission, execution and review checks. No lease issued by this entry. The observer owner is independent of the chair's source.
 
 WP-0066 closed. Source e09a891b3e2f7df9033d24a5dffef6966b20659b, release 6f91740c343af102036f4954ff87be80d9427971, returned evidence 758f6fa4d9b96ff5005332dcb10415857f6b24c4, Neon /002 3b27f477fa46b3004d5813735b1fd3d919f634c9 and chair /003 8ed61ec33e3208fefa8db65dc6d87c0c6cc5d988. Warm-up failed in observer. No scored calls started. No live authority remains in WP-0066.
+
+## WP-0067 | Correct the Linux observer and finish the stock baseline
+
+The WP-0066 observer failed at warm-up. All six measurements are outstanding. Jack's grant for the isolated stock baseline on synthetic Linux input continues. New, bounded release required after independent review. [Scope and assignments](docs/coordination/WP-0067/assignment.md) · [Resources and stop rule](docs/coordination/WP-0067/plan.md). Integration base `747da670226ffe599dede61e985a02cd2d043db1` in jackgumpe/eledgercare. Worktrees under /home/eledgercare/dev/. Fresh provider IDs on dispatch or return. The chair publishes returned report bytes unchanged.
+
+| Stable ID and requested route | Branch and worktree | Reserved report | Objective and next owner |
+| --- | --- | --- | --- |
+| eld-owner-probe · Claude Opus 5.5 high | review/wp-0067-runtime · eledgercare-worktrees/w067-claude | `docs/agent-reports/eld-owner-probe/WP-0067/001_2026-12-21_review_eld-owner-probe.md` | Independent review of frozen research observer and runner, offline checks, decision to chair. |
+| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0067-replay · eledgercare-worktrees/w067-gemini | `docs/agent-reports/eld-math-reviewer/WP-0067/002_2026-12-21_review_eld-math-reviewer.md` | Reconstruct outcome based on exact released artifacts and checks. Decision to chair. |
+| eld-coordinator · OpenAI gpt-6.3-astra max, 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0067/003_2026-12-21_verification_eld-coordinator.md` | Correct research observer, isolate runner, own docs/research/WP-0067/, docs/coordination/WP-0067/, ledger, independent dispatch, preflight, sole lease and disposition to Jack. |
