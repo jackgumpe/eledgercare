@@ -4,9 +4,9 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0066 | Isolated Linux stock baseline
+## WP-0066 closed | Linux observer failure before any scored reading
 
-[Jack’s authorization and assignments](docs/coordination/WP-0066/assignment.md) · [Resource limits](docs/coordination/WP-0066/plan.md) · [Reservations](INDEX.md#wp-0066--native-linux-stock-qualification). [Opus source review](docs/agent-reports/eld-owner-probe/WP-0066/001_2026-12-21_review_eld-owner-probe.md) accepted with a supervision condition. Isolated Linux wheel staging is in progress. Model execution waits for full preflight and a bounded sole lease. No product or optimization changes.
+[Failed series](docs/research/WP-0066/evidence/terminal.json) · [Disposition](docs/agent-reports/eld-coordinator/WP-0066/003_2026-12-21_verification_eld-coordinator.md). Warm-up failed at the first decode in the research observer. All six dense readings remain unstarted. The lease was returned and consumed. No model or production change.
 
 ## WP-0065 closed | Native Linux baseline preparation
 
