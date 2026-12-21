@@ -4,6 +4,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## WP-0070 open | Native Linux attention routing
+
+Jack authorized refocused Priority 2. [Assignment](docs/coordination/WP-0070/assignment.md) · [Bounded comparison](docs/coordination/WP-0070/plan.md) · [Reservations](INDEX.md#wp-0070--priority-2-native-linux-attention-routing). Balanced host timing first, then research-only replay of one layer. Release held for independent source review and a new sole lease. No modified page generation or production release.
+
 ## WP-0069 closed | Priority 1 native Linux decode attribution
 
 [Measured findings](docs/research/WP-0069/findings.md) · [Independent checks and caveats](docs/coordination/WP-0069/reconciliation.md) · [Chair disposition](docs/agent-reports/eld-coordinator/WP-0069/003_2026-12-21_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0069--priority-1-native-linux-decode-attribution).

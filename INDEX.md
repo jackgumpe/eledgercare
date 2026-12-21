@@ -2162,3 +2162,13 @@ WP-0069 /004 accepted at `d1178905cdfcb6a69b886788085fc8f035445d61` on corrected
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0069/003_2026-12-21_verification_eld-coordinator.md) | Closed after independent review | `b7f084046502c19f9b918d313efd9a0f7f8f3c32` |
 
 Corrected source `0abd292566f5acc3c4c6c4730eb3b0b1cf8412e7`, one-use release `b6a8650604a751362fdf2ebd33014ff3ff3dc74f`, evidence `9c81388b487016a45bddcc6d08a6322ff9db8073`, supplemental analysis `3372d5756d3edbcf63ac8380dccd4a8be0822146`, reconciliation and receipts `be5199d009270051609143d6235edfc2ee635de4`.
+
+## WP-0070 | Priority 2 native Linux attention routing
+
+Jack said “Okay proceed then” to the refocused Priority 2 recommendation after WP-0069. [Assignment](docs/coordination/WP-0070/assignment.md) · [Finite plan](docs/coordination/WP-0070/plan.md). Base `3f2d50f8d577dd7df4c933c39007e9c1d6adcded`, jackgumpe/eledgercare. Paths relative to /home/eledgercare/dev/. Chair records actual dispatch revisions and publishes the unchanged review bytes on their assigned branches.
+
+| Owner and requested route | Branch and worktree | Reserved report | Responsibility and next owner |
+| --- | --- | --- | --- |
+| eld-owner-probe · Claude Opus 5.5 high | review/wp-0070-runtime · eledgercare-worktrees/w070-claude | `docs/agent-reports/eld-owner-probe/WP-0070/001_2026-12-21_review_eld-owner-probe.md` | Independent review of design, source, runtime and release gates. Return to chair before launch. |
+| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0070-replay · eledgercare-worktrees/w070-gemini | `docs/agent-reports/eld-math-reviewer/WP-0070/002_2026-12-21_review_eld-math-reviewer.md` | Independent outcome replay, numerical and timing claims. Return to chair for disposition. |
+| eld-coordinator · OpenAI gpt-6.3-astra max, session 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0070/003_2026-12-21_verification_eld-coordinator.md` | Research harness and analysis only. Own docs/research/WP-0070/, docs/coordination/WP-0070/, private packet storage, ledger, finite supervised lease and return. Report to Jack. |
