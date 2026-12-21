@@ -2165,10 +2165,12 @@ Corrected source `0abd292566f5acc3c4c6c4730eb3b0b1cf8412e7`, one-use release `b6
 
 ## WP-0070 | Priority 2 native Linux attention routing
 
-Jack said “Okay proceed then” to the refocused Priority 2 recommendation after WP-0069. [Assignment](docs/coordination/WP-0070/assignment.md) · [Finite plan](docs/coordination/WP-0070/plan.md). Base `3f2d50f8d577dd7df4c933c39007e9c1d6adcded`, jackgumpe/eledgercare. Paths relative to /home/eledgercare/dev/. Chair records actual dispatch revisions and publishes the unchanged review bytes on their assigned branches.
+Jack authorized the refocused Priority 2 study at base `3f2d50f8d577dd7df4c933c39007e9c1d6adcded`. Reservation `3fe0e7e464e1d453ccb70f6b918e83877ae1a08c` · [Scope](docs/coordination/WP-0070/assignment.md) · [Plan](docs/coordination/WP-0070/plan.md) · [Findings](docs/research/WP-0070/findings.md) · [Evidence index](docs/coordination/WP-0070/checks.json). Closed on sole lease return and independent review. No full-page treatment or successor release.
 
-| Owner and requested route | Branch and worktree | Reserved report | Responsibility and next owner |
+| Report | Owner, requested route and worktree | Disposition | Verified publication |
 | --- | --- | --- | --- |
-| eld-owner-probe · Claude Opus 5.5 high | review/wp-0070-runtime · eledgercare-worktrees/w070-claude | `docs/agent-reports/eld-owner-probe/WP-0070/001_2026-12-21_review_eld-owner-probe.md` | Independent review of design, source, runtime and release gates. Return to chair before launch. |
-| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0070-replay · eledgercare-worktrees/w070-gemini | `docs/agent-reports/eld-math-reviewer/WP-0070/002_2026-12-21_review_eld-math-reviewer.md` | Independent outcome replay, numerical and timing claims. Return to chair for disposition. |
-| eld-coordinator · OpenAI gpt-6.3-astra max, session 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0070/003_2026-12-21_verification_eld-coordinator.md` | Research harness and analysis only. Own docs/research/WP-0070/, docs/coordination/WP-0070/, private packet storage, ledger, finite supervised lease and return. Report to Jack. |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0070/001_2026-12-21_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0070-runtime · w070-claude | Reviewed source before admission | `6a8bd5d5df12107e6d2fa76d37c72f7c41aaae0c` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0070/002_2026-12-21_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0070-replay · w070-gemini | Reviewed the evidence and decision | `381ae49811e10d5d3585494f8935e49575822a99` |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0070/003_2026-12-21_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Closed and returned to Jack | `ea0f9e79389914035303b20ab1c58e8ce166ed1f` |
+
+Source `0371ee8e306f1ef8dd675a21d7858475fa8c459e`, release `a801cdca26cb34cccc9e76c838b1b6b2e6b9f748`, stock and layer evidence `b0e7cd46166062ad6e9532697d4bdbe8ce1d3458`, reconciled findings and receipts `04eb479b341b2302a4bc5e2388842f2c8f9fdb42`. [Source review receipt](docs/coordination/WP-0070/source-review.json) · [Outcome review receipt](docs/coordination/WP-0070/outcome-review.json).

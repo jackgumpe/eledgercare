@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0070 open | Native Linux attention routing
+## WP-0070 closed | Native Linux attention routing
 
-Jack authorized refocused Priority 2. [Assignment](docs/coordination/WP-0070/assignment.md) · [Bounded comparison](docs/coordination/WP-0070/plan.md) · [Reservations](INDEX.md#wp-0070--priority-2-native-linux-attention-routing). Balanced host timing first, then research-only replay of one layer. Release held for independent source review and a new sole lease. No modified page generation or production release.
+[Measured findings](docs/research/WP-0070/findings.md) · [Reviewer disposition](docs/agent-reports/eld-math-reviewer/WP-0070/002_2026-12-21_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0070/003_2026-12-21_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0070--priority-2-native-linux-attention-routing).
+
+Completed and returned the sole GPU lease. The ten stock outputs matched the Linux references. In a replay of 363 positions at layer 5, summary reuse was faster in 8/8 blocks against both controls. Median paired time fell 20.48% against fresh recomputation and 22.33% against native. Vector reuse missed one comparison. Projection and normalization led preparation. Entmax weighting remains unresolved under the timing rule.
+
+Recommend a separate stock versus summary reuse page comparison after all-layer parity checks. No whole-page gain measured, no production or model change and no further execution released. Return to Jack. Chair publication `ea0f9e79389914035303b20ab1c58e8ce166ed1f`.
 
 ## WP-0069 closed | Priority 1 native Linux decode attribution
 
