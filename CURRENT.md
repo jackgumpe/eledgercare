@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0067 | Correct the Linux observer for the outstanding stock series
+## WP-0067 closed | Native Linux stock reference
 
-[Assignment](docs/coordination/WP-0067/assignment.md) · [Limits](docs/coordination/WP-0067/plan.md). Research observer correction and review only until a fresh bounded release. The existing GPU lease is closed.
+Native Ubuntu is the sole target. Windows is historical context. On the RTX 5070 Ti the corrected resident runner returned six identical source-linked readings of the same dense synthetic page. Median **17.709 s** per monitored read, range **17.473–18.012 s**, relative span **3.04%**. Each read produced 363 IDs with normal stop. All 12 layers used Triton for prefill. No claim of accuracy, unobserved latency or improvement over a different runtime.
+
+[Chair disposition](docs/agent-reports/eld-coordinator/WP-0067/003_2026-12-21_verification_eld-coordinator.md) · [All timings](docs/coordination/WP-0067/summary.json) · [First scored reading](docs/research/WP-0067/evidence/output-1.json) · [Source and replay](docs/research/WP-0067/README.md) · [Publication ledger](INDEX.md#wp-0067--correct-the-linux-observer-and-finish-the-stock-baseline). Report `e26fb1d217f4c78b7723965e2a80b3abdf2d98f2`.
+
+WP-0066 failed in the observer before any scored slot started. Opus checked the correction and completed the missed regression independently. Neon reviewed the published series. The service ended, the lock returned and no compute job remained at recheck. All assignments and both leases are closed. No optimization, model change, product implementation, deployment or further live work released. The [research question](docs/research/WP-0065/README.md) remains whether earlier preparation advances the first real consumer and page completion.
 
 ## WP-0066 closed | Linux observer failure before any scored reading
 
