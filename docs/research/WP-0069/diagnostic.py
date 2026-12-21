@@ -119,6 +119,7 @@ def main(fd):
         loaded.update(start_ns=start, load_start_ns=t, ready_ns=now(), load_ms=load_ms,
                       reserved=torch.cuda.max_memory_reserved())
         publish(RECORD / "loaded.json", loaded)
+        Timer(5, targets(model))  # Validate all loaded line anchors before slot zero, no hooks installed.
         first_path = reference = None
         for i in range(7):
             device(release, os.getpid(), False)

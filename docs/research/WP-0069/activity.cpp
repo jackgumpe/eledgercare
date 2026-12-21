@@ -118,7 +118,9 @@ extern "C" int start_trace() {
 extern "C" size_t trace_snapshot(const Row **ptr) {
     std::lock_guard<std::mutex> lock(guard);
     *ptr = rows;
-    return (!started || enabled || fault.load()) ? 0 : used;
+    // A normal flush can retain buffers containing incomplete records.
+    // Never admit a partial snapshot, even when drop counters are zero.
+    return (!started || enabled || fault.load() || outstanding.load() != 0) ? 0 : used;
 }
 
 #ifdef READER_TEST
@@ -132,6 +134,12 @@ int main() {
     collect(reinterpret_cast<CUpti_Activity*>(&k));
     collect(reinterpret_cast<CUpti_Activity*>(&c));
     collect(reinterpret_cast<CUpti_Activity*>(&r));
+    const Row *p = nullptr;
+    started = true;
+    outstanding.store(1);
+    if (trace_snapshot(&p) != 0) return 2;
+    outstanding.store(0);
+    if (trace_snapshot(&p) != 3 || p != rows) return 3;
     return !(used == 3 && rows[0].corr == 15 && rows[0].end == 126 &&
              rows[1].detail == 512 && rows[2].kind == 4 && rows[2].detail == 131);
 }
