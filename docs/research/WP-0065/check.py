@@ -84,6 +84,10 @@ def main():
     require(383 > 480 - 128 and 383 <= 511 - 128, "local overlap disappears")
     # Counterexample to inferring the final candidate mask from the block index alone.
     require(routing(480, {2})[2] != routing(481, {3})[2], "changed page")
+    require(routing(159, {1, 2})[2] == {0} and routing(160, {1, 2})[2] == {1},
+            "fixed image set, changed members with equal counts")
+    require(routing(199, {1, 2})[2] == {1, 2} and routing(200, {3})[2] == {0, 1, 2},
+            "page transition inside one width")
     counts = (1, 274, 276)
     require(step((2, 280), True, counts) == (2, 276), "clamped marker reset")
     for markers in product((False, True), repeat=6):

@@ -62,3 +62,9 @@ For any later paired page experiment, let Nₚ be the number of assigned pairs, 
 ## Reproduction and scope
 
 Run `python3 -I -B docs/research/WP-0065/check.py` from the repository with Python 3.12 and Git. [Pins and source attribution](../../coordination/WP-0065/inputs.json) · [Reservation](../../coordination/WP-0065/assignment.md). The chair inspected Jack's December 21 external prepare-ahead, six-core and block-reuse notes. The counting and dependency witnesses above are offline checks. No timing, live kernel behavior, token exactness or hardware qualification is claimed. Keep native expert execution and the prior rotary hold.
+
+### Consequence of independent criticism
+
+[Fable's original memo](../../agent-reports/eld-fixture-fable/WP-0065/001_2026-12-21_research_eld-fixture-fable.md) points out a decisive distinction. With the same frozen image membership, a remote fallback can switch from {0} at 159 to {1} at 160. At width seven a marker can switch {1,2} to {0,1,2} when the next page's only image block is 3, outside the remote domain. These constructed masks defeat a cache of **candidates** keyed solely by image membership. They leave the preceding proof for **summaries** intact because the proposed full refresh retains independent live masking on every query. We keep the conservative full-width comparator. A compact append would introduce new reduction and shape questions.
+
+We adopt only the set counterexamples and the shared-state caution. A forward assigns the marker counter, incrementing only on a marker. The first response token in the historical record is itself a marker, so an open row is not inevitable at decode entry. Changing pages need not change the candidate count, and identical counts can hide different members. Compare the actual ordered mask and validity bits. The memo's example biases lack the underlying scores and are excluded. The structural examples make no claim about which pages a real Linux read will visit.
