@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0068 open | Team architecture priorities
+## WP-0068 closed | Agreed native Linux architecture priorities
 
-[Both lists](docs/coordination/WP-0068/brief.md) · [Assignment](docs/coordination/WP-0068/assignment.md) · [Reservations](INDEX.md#wp-0068--joint-architecture-priorities-for-native-linux). Independent openings, then challenge and vote on one Linux research order. Chair's sealed opening SHA-256 `448790050be6005bcd1f2f4602b4074f3fc0a170ec2b2484fd1cea39f119a86e`. The chair will publish it with the returned openings. This is an offline discussion. No live inference, implementation or performance release.
+[Priority index](docs/research/WP-0068/README.md) · [Five positions and votes](docs/agent-reports/eld-coordinator/WP-0068/009_2026-12-21_verification_eld-coordinator.md) · [Both lists](docs/coordination/WP-0068/brief.md) · [Saved evidence](docs/coordination/WP-0068/checks.md) · [Publication ledger](INDEX.md#wp-0068--joint-architecture-priorities-for-native-linux).
+
+Fable, Opus, Neon, Carbon and the chair agree on `627200888f4f3e6f5cb86ac69c84fe5ba1a2603c`. First locate the delay after the first selected token on the resident stock Linux worker. If the evidence leaves a tie, compare completed router summaries with fresh work and fixed setup alone, then isolate history copies, then expert dispatch. Move the measured bottleneck first. Consider a helper only for remaining independent work. Use Windows for historical comparisons and regression cases.
+
+This was a discussion and offline record check. No speedup, accuracy change, implementation, new live comparison or successor is released. Return to Jack. Chair verification `a66d0ee23bbdd9903b61396719ea49baf34c2e40`.
 
 ## WP-0067 closed | Native Linux stock reference
 

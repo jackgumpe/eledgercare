@@ -2116,3 +2116,19 @@ Jack requested a lightweight debate of the Linux shortlist, the Windows experime
 | eld-math-reviewer · Gemini 4 Neon xhigh | research/wp-0068-evidence · eledgercare-worktrees/w068-gemini | `docs/agent-reports/eld-math-reviewer/WP-0068/003_2026-12-21_research_eld-math-reviewer.md` and `docs/agent-reports/eld-math-reviewer/WP-0068/007_2026-12-21_review_eld-math-reviewer.md` | Evidence. Challenge the ranking with counterexamples, what the measurements can separate and what could invalidate a win. Independent opening, then cross-review of the chair's recommendation. Return to chair. |
 | eld-rd-carbon · Gemini 4 Carbon high | research/wp-0068-transfer · eledgercare-worktrees/w068-carbon | `docs/agent-reports/eld-rd-carbon/WP-0068/004_2026-12-21_research_eld-rd-carbon.md` and `docs/agent-reports/eld-rd-carbon/WP-0068/008_2026-12-21_review_eld-rd-carbon.md` | Windows research perspective. Split the earlier engineering into transferable parts, harmful combinations and tests. Your role authored earlier work. No self-acceptance. Independent opening, then cross-review of the chair's recommendation. Return to chair. |
 | eld-coordinator · OpenAI gpt-6.3-astra max, session 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0068/009_2026-12-21_verification_eld-coordinator.md` | Own ledger, docs/coordination/WP-0068/, docs/research/WP-0068/, synthesis and disposition to Jack. No technical release. |
+
+**WP-0068 closed.** [Agreed native Linux architecture priorities](docs/research/WP-0068/README.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0068/009_2026-12-21_verification_eld-coordinator.md) · [Reproduction](docs/coordination/WP-0068/checks.md) · [Author receipts](docs/coordination/WP-0068/receipts.json). All five roles explicitly agreed on one priority order and its conditional changes. No implementation or GPU run is released.
+
+The opening base is `d50abe5e3ae4c245f9b7e84b6ab919771bcb784b`. The cross-review base and unchanged priority index are at `627200888f4f3e6f5cb86ac69c84fe5ba1a2603c`. Votes integrated at `1ebb6a21dae1d288270247ede75fb2a1bb6f1ad1`. Receipts published at `4ebd77a447be9c2c3148e660cd4ae535906b3ed2`.
+
+| Report | Disposition | Publication |
+| --- | --- | --- |
+| [001 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0068/001_2026-12-21_research_eld-fixture-fable.md) | Opening | `07ef2874821e9344640ab4db8ca61ec67d8bac27` |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0068/002_2026-12-21_research_eld-owner-probe.md) | Opening | `893add032a5655a54acce44ec438f2c724fdc58c` |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0068/003_2026-12-21_research_eld-math-reviewer.md) | Opening | `df5efa610c9c91fa847a18100a53c4dfe4e944b0` |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0068/004_2026-12-21_research_eld-rd-carbon.md) | Opening | `ea749c4f6136ff236a23ee0896f54a2f30e47b32` |
+| [005 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0068/005_2026-12-21_review_eld-fixture-fable.md) | Agreed | `b7fc15fb26f44cb75be6e68a6b0bcf543e140853` |
+| [006 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0068/006_2026-12-21_review_eld-owner-probe.md) | Agreed | `de199bf57d559563bda9373bc57e2393e1b7c7ea` |
+| [007 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0068/007_2026-12-21_review_eld-math-reviewer.md) | Agreed | `f59b9dac0a1c05ffd706345e89a663590da95593` |
+| [008 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0068/008_2026-12-21_review_eld-rd-carbon.md) | Agreed | `27cad4e67b58e0f5d9ea1ed34092161b11896e73` |
+| [009 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0068/009_2026-12-21_verification_eld-coordinator.md) | Agreed and closed | `a66d0ee23bbdd9903b61396719ea49baf34c2e40` |
