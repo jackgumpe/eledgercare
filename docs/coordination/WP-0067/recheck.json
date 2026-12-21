@@ -1,0 +1,46 @@
+{
+  "installed_sha256": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+  "preflight_sha256": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+  "frozen": "cc3c1bed4fd7b0869b0cfd509edfd1f2ac34df15",
+  "earlier_failure": {
+    "source": "0f8f1b5dbeb4b3fcbf42c757933b0dba6d93de9f",
+    "reason": "Earlier audit.py prepended its local module directory. Detected old observer before execution (AttributeError on initialize_pairing). Rebound unique module names and checked worker path identities."
+  },
+  "check": [
+    {
+      "bad_records": 22,
+      "mixed_kernel": 1,
+      "clocks": 3,
+      "series": 5,
+      "paths": 2,
+      "callback_frames": true,
+      "tripwire": true,
+      "device_calls": 0
+    },
+    {
+      "original_failures": 2,
+      "accepted_paths": 3,
+      "rejected_faults": 14,
+      "actual_no_grad": false
+    }
+  ],
+  "decorator": [
+    {
+      "bad_records": 22,
+      "mixed_kernel": 1,
+      "clocks": 3,
+      "series": 5,
+      "paths": 2,
+      "callback_frames": true,
+      "tripwire": true,
+      "device_calls": 0
+    },
+    {
+      "original_failures": 3,
+      "accepted_paths": 4,
+      "rejected_faults": 21,
+      "actual_no_grad": true
+    }
+  ],
+  "CPU": "System CPython 3.12.3 standard library, then CPython 3.12.10 with torch.no_grad and CUDA_VISIBLE_DEVICES empty. CUDA stayed uninitialized."
+}
