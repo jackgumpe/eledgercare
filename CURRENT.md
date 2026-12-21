@@ -4,6 +4,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## WP-0065 | Native Linux baseline preparation
+
+Jack chose native Linux for ongoing work. Windows supplies historical clues only. The new reference will be unchanged local Linux OCR. [Offline protocol and review assignments](docs/coordination/WP-0065/assignment.md) · [Report ledger](INDEX.md#wp-0065--native-linux-single-page-baseline-and-cache-decision). No installation, device run, treatment or production change is released by this reservation.
+
 ## WP-0064 closed | Keep native expert execution
 
 Opus and Neon accepted the research hold at `bdf516f71ff1e711ab82329ba5d61b266064afd8`. [Final paper](docs/research/WP-0064/moe.pdf) · [Editable source](docs/research/WP-0064/moe.typ) · [Reproduction](docs/research/WP-0064/README.md) · [Publication ledger](INDEX.md#wp-0064-closed--independently-reviewed-research-hold) · [Chair report](docs/agent-reports/eld-coordinator/WP-0064/004_2026-12-17_verification_eld-coordinator.md).

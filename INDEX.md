@@ -2061,3 +2061,14 @@ Keep native A. Device selection is algebraically possible with another address c
 | [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0064/006_2026-12-17_review_eld-math-reviewer.md) | Mathematical review accepted the hold | `3b39baaaf5676bb8227de4ff433515bd16999f6c` |
 
 At 2026-12-17T10:39:54Z the four remote refs matched, and a second clone verified objects, ancestry, connectivity and identical contents through report 004. Author reports were published unchanged by eld-coordinator. The final ledger update stands outside those report commits.
+
+## WP-0065 | Native Linux single-page baseline and cache decision
+
+Jack directed the team to proceed on native Linux, using Windows as a historical reference only. Offline protocol, executable CPU checks and independent review through disposition. No device or installation release here. [Shared kickoff](docs/coordination/WP-0065/assignment.md) · [Inputs](docs/coordination/WP-0065/inputs.json). Repository jackgumpe/eledgercare, integration base `e04ca920ad0536d7ce5eca00b447a78b91a68cb7`. The exact detached acceptance is verified. Paths below are relative to `/home/eledgercare/dev/`. Frozen worktree starting revisions and actual sessions are recorded at dispatch. One chair publishes unchanged author returns.
+
+| Owner and requested route | Branch and worktree | Reserved report | Scope and next reader |
+| --- | --- | --- | --- |
+| eld-fixture-fable · Claude Fable 5.2 high | research/wp-0065-cache · eledgercare-worktrees/w065-fable | `docs/agent-reports/eld-fixture-fable/WP-0065/001_2026-12-21_research_eld-fixture-fable.md` | One counterexample or proof on table reuse, starting at the reservation child. Opus and Neon check selected claims. |
+| eld-owner-probe · Claude Opus 5.5 high | review/wp-0065-runtime · eledgercare-worktrees/w065-claude | `docs/agent-reports/eld-owner-probe/WP-0065/002_2026-12-21_review_eld-owner-probe.md` | Independent Linux source and protocol review from exact chair candidate. Return to chair. |
+| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0065-math · eledgercare-worktrees/w065-gemini | `docs/agent-reports/eld-math-reviewer/WP-0065/003_2026-12-21_review_eld-math-reviewer.md` | Independent reconstruction, tests and decision review from exact chair candidate. Return to chair. |
+| eld-coordinator · OpenAI gpt-6.3-astra max, 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0065/004_2026-12-21_verification_eld-coordinator.md` | Coordination, Linux design, CPU checks, evidence, publication and disposition to Jack. No product implementation. |
