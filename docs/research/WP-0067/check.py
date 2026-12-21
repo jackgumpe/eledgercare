@@ -13,7 +13,19 @@ HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "WP-0066"
 sys.path[:0] = [str(HERE), str(OLD)]
 from audit import require
-from observe import Witness, observer
+from paired_observer import Witness, observer
+import control_lease
+
+
+def entry_check():
+    spec = importlib.util.spec_from_file_location("current_stock", HERE / "stock.py")
+    current = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(current)
+    require(current.Witness is Witness and Path(inspect.getfile(Witness)).resolve() == HERE / "paired_observer.py",
+            "observer identity")
+    require(current.release_check is control_lease.release_check and control_lease.HERE == HERE
+            and current.PRIVATE.name == "WP-0067" and current.COORD.name == "WP-0066"
+            and control_lease.COORD.name == "WP-0067", "runner identity")
 
 
 def wrapped(fn):
@@ -67,6 +79,7 @@ def exercise(cls, decorator, fault=None):
 
 
 def main():
+    entry_check()
     subprocess.run([sys.executable, "-I", "-B", OLD / "check.py"], check=True)
     spec = importlib.util.spec_from_file_location("old_observer", OLD / "observe.py")
     old = importlib.util.module_from_spec(spec)

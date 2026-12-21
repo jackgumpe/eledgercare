@@ -8,9 +8,9 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "WP-0066")]
 from audit import COORD, GIB, SOURCES, native_page, publish, read, validate
 from prepare import (check_model, prepare, protocol, render, require, sha, snapshot, verify_runtime)
-from observe import weights, Witness, module_check
+from paired_observer import weights, Witness, module_check
 from local_ocr.worker import RealTorchRuntime
-from lease import PRIVATE, RECORD, LOCK, RUN, device, volume, release_check
+from control_lease import PRIVATE, RECORD, LOCK, RUN, device, volume, release_check
 
 MODEL = PRIVATE.parents[1] / "models/Unlimited_OCR_2_04809669"
 NOTICE = PRIVATE.parents[1] / ("models/notices/Unlimited-OCR-2_" + protocol.MODEL_REVISION)
