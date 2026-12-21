@@ -1,6 +1,6 @@
 # Current routing
 
-Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, local Codex session `01a2831b-a84d-7eb3-95c0-b1303cc5423a` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective on verified publication of the [December 17 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-17). Jack confirmed outgoing session `01a20a53-eec1-72c1-864c-9f8be8f4aff5` is parked. WP-0063 and WP-0064 are closed. No successor is released.
+Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, Ubuntu Codex session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective upon verified publication of the [December 21 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-21). Jack confirmed Windows writer `01a2831b-a84d-7eb3-95c0-b1303cc5423a` is parked and designated the WP-0064 closeout `382378700d82cb81fe887a3138fc31a0cd09c59e` as the handoff. WP-0063 and WP-0064 remain closed. The transfer releases no new work.
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
