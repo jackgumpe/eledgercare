@@ -6,7 +6,7 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 ## WP-0066 | Isolated Linux stock baseline
 
-[Jack’s authorization and assignments](docs/coordination/WP-0066/assignment.md) · [Resource limits](docs/coordination/WP-0066/plan.md) · [Reservations](INDEX.md#wp-0066--native-linux-stock-qualification). Isolated preparation and hardware inventory open. Model execution waits for reviewed sources and a bounded sole lease. No product or optimization changes.
+[Jack’s authorization and assignments](docs/coordination/WP-0066/assignment.md) · [Resource limits](docs/coordination/WP-0066/plan.md) · [Reservations](INDEX.md#wp-0066--native-linux-stock-qualification). [Opus source review](docs/agent-reports/eld-owner-probe/WP-0066/001_2026-12-21_review_eld-owner-probe.md) accepted with a supervision condition. Isolated Linux wheel staging is in progress. Model execution waits for full preflight and a bounded sole lease. No product or optimization changes.
 
 ## WP-0065 closed | Native Linux baseline preparation
 
