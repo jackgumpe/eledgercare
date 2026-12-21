@@ -4,6 +4,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## WP-0069 open | Measure native Linux decoding delays
+
+Jack authorized Priority 1. [Assignment](docs/coordination/WP-0069/assignment.md) · [Plan](docs/coordination/WP-0069/plan.md) · [Reservations](INDEX.md#wp-0069--priority-1-native-linux-decode-attribution). Research diagnostics and offline checks first. Independent source review and a separate sole lease precede one bounded stock comparison. No optimization release.
+
 ## WP-0068 closed | Agreed native Linux architecture priorities
 
 [Priority index](docs/research/WP-0068/README.md) · [Five positions and votes](docs/agent-reports/eld-coordinator/WP-0068/009_2026-12-21_verification_eld-coordinator.md) · [Both lists](docs/coordination/WP-0068/brief.md) · [Saved evidence](docs/coordination/WP-0068/checks.md) · [Publication ledger](INDEX.md#wp-0068--joint-architecture-priorities-for-native-linux).

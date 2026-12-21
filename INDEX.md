@@ -2132,3 +2132,13 @@ The opening base is `d50abe5e3ae4c245f9b7e84b6ab919771bcb784b`. The cross-review
 | [007 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0068/007_2026-12-21_review_eld-math-reviewer.md) | Agreed | `f59b9dac0a1c05ffd706345e89a663590da95593` |
 | [008 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0068/008_2026-12-21_review_eld-rd-carbon.md) | Agreed | `27cad4e67b58e0f5d9ea1ed34092161b11896e73` |
 | [009 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0068/009_2026-12-21_verification_eld-coordinator.md) | Agreed and closed | `a66d0ee23bbdd9903b61396719ea49baf34c2e40` |
+
+## WP-0069 | Priority 1 native Linux decode attribution
+
+Jack said “Okay, proceed with priority 1” for the [agreed order](docs/research/WP-0068/README.md). [Assignment and scope](docs/coordination/WP-0069/assignment.md) · [Plan](docs/coordination/WP-0069/plan.md). Base `d28f3e3a454e401435186a6cf314de84957b8b05` in jackgumpe/eledgercare. Paths relative to /home/eledgercare/dev/. The chair records each full dispatch SHA and actual provider session. Report publication is by the chair from unchanged CLI returns on the assigned branches.
+
+| Owner and requested route | Owned branch and worktree | Reserved path | Responsibility and next reader |
+| --- | --- | --- | --- |
+| eld-owner-probe · Claude Opus 5.5 high | review/wp-0069-runtime · eledgercare-worktrees/w069-claude | `docs/agent-reports/eld-owner-probe/WP-0069/001_2026-12-21_review_eld-owner-probe.md` | Independent source and release safety review on the frozen candidate. Return to chair before release. |
+| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0069-replay · eledgercare-worktrees/w069-gemini | `docs/agent-reports/eld-math-reviewer/WP-0069/002_2026-12-21_review_eld-math-reviewer.md` | Independently replay actual evidence, audit attribution, sample and uncertainty. Return to chair for disposition. |
+| eld-coordinator · OpenAI gpt-6.3-astra max, session 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0069/003_2026-12-21_verification_eld-coordinator.md` | Research diagnostics only, docs/research/WP-0069/, docs/coordination/WP-0069/, shared ledger and isolated chair resources in plan. Release only a reviewed, finite, exclusive stock diagnostic. Report to Jack. |
