@@ -1,0 +1,70 @@
+Traceback (most recent call last):
+  File "stock.py", line 139, in <module>
+    main(int(sys.argv[1]))
+  File "stock.py", line 117, in main
+    path, digest = read_page(rt, model, tokenizer, i, pre)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "stock.py", line 57, in read_page
+    raw, count, infer_ms, memory = rt.run_infer_multi(model, tokenizer, [image], kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "worker.py", line 170, in run_infer_multi
+    text, out_token_count = model.infer_multi(tokenizer, prompt=PROMPT, image_files=list(images), **call_kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "modeling_unlimitedocr.py", line 1118, in infer_multi
+    res = self.infer(tokenizer, prompt=prompt.replace('<image>', '') if prompt.count('<image>') == 1 else prompt,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "modeling_unlimitedocr.py", line 1087, in infer
+    res = self._uocr_generate(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "modeling_unlimitedocr.py", line 1191, in _uocr_generate
+    out = self.model(input_ids=torch.tensor([[nxt]], device=device), past_key_values=cache,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "modeling_unlimitedocr.py", line 794, in forward
+    return super(UnlimitedOCRModel, self).forward(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "_sparse_base_impl.py", line 4020, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "_sparse_base_impl.py", line 3698, in forward
+    attn_outputs = self.self_attn(
+                   ^^^^^^^^^^^^^^^
+  File "module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "modeling_deepseekv2.py", line 241, in _patched_forward
+    return _dash_decode_forward(self, hidden_states, position_ids, past_kv)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "modeling_deepseekv2.py", line 520, in _dash_decode_forward
+    sc = _block_scores_infer(router, idx_q, idx_k, position_ids, nblk)   # [B,Lq,nblk]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "modeling_deepseekv2.py", line 380, in _block_scores_infer
+    @torch.no_grad()
+    
+  File "observe.py", line 103, in _on_start
+    require(caller["self"].layer_idx == i and caller["S"] == length, "key count")
+            ~~~~~~^^^^^^^^
+KeyError: 'self'
