@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0069 open | Measure native Linux decoding delays
+## WP-0069 closed | Priority 1 native Linux decode attribution
 
-Jack authorized Priority 1. [Assignment](docs/coordination/WP-0069/assignment.md) · [Plan](docs/coordination/WP-0069/plan.md) · [Reservations](INDEX.md#wp-0069--priority-1-native-linux-decode-attribution). Research diagnostics and offline checks first. Independent source review and a separate sole lease precede one bounded stock comparison. No optimization release.
+[Measured findings](docs/research/WP-0069/findings.md) · [Independent checks and caveats](docs/coordination/WP-0069/reconciliation.md) · [Chair disposition](docs/agent-reports/eld-coordinator/WP-0069/003_2026-12-21_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0069--priority-1-native-linux-decode-attribution).
+
+The resident stock Linux diagnostic finished and returned its sole GPU lease. All six dense outputs matched WP-0067. Across the eight host-timed steps, sparse-attention routing and masks occupied 50.32% of elapsed time. Index preparation and block selection together accounted for 31.53% of total time. The GPU trace increased the window time by 52.16% and the slowdown extended past collection. No whole-page savings or individual cause established.
+
+The next recommended comparison separates the two leading regions with balanced host-only timing. No fresh run, optimization, model change or production work released. Return to Jack. Report `b7f084046502c19f9b918d313efd9a0f7f8f3c32`.
 
 ## WP-0068 closed | Agreed native Linux architecture priorities
 

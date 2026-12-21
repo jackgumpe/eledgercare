@@ -2150,3 +2150,15 @@ WP-0069 /001 published at `af510e1b03cc085425f2a8fed6ff5bc00d63ba3a`. Opus reque
 WP-0069 /004 accepted at `d1178905cdfcb6a69b886788085fc8f035445d61` on corrected source `0abd292566f5acc3c4c6c4730eb3b0b1cf8412e7`. The one-use release `b6a8650604a751362fdf2ebd33014ff3ff3dc74f` completed and returned. Frozen evidence `9c81388b487016a45bddcc6d08a6322ff9db8073` is with the outcome reviewer. The activity window stretched relative to the matched host window. The chair will count launches in the existing records separately from timing overlap.
 
 **WP-0069 /005 reserved** for eld-owner-probe, fresh Claude Opus 5.5 high requested, review/wp-0069-runtime in /home/eledgercare/dev/eledgercare-worktrees/w069-claude. Report `docs/agent-reports/eld-owner-probe/WP-0069/005_2026-12-21_review_eld-owner-probe.md`. Same review-only conditions. Independently test the chair’s additional offline launch counts and resulting interpretation against the frozen returns. Use the exact supplied revision and CPU-only replay and launches.py. No additional GPU release or change to primary replay. Return to chair.
+
+**WP-0069 closed.** [Findings](docs/research/WP-0069/findings.md) · [Chair disposition](docs/agent-reports/eld-coordinator/WP-0069/003_2026-12-21_verification_eld-coordinator.md) · [Reconciliation](docs/coordination/WP-0069/reconciliation.md) · [Activity replay](docs/coordination/WP-0069/summary.json). All seven scheduled slots passed including the excluded warm-up. No outstanding lease. The priority evidence identifies a concentration in the sparse-attention index and mask. The trace changes timing. No gain claim, optimization or successor released.
+
+| Report | Disposition | Publication |
+| --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0069/001_2026-12-21_review_eld-owner-probe.md) | First candidate held for B1 | `af510e1b03cc085425f2a8fed6ff5bc00d63ba3a` |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0069/004_2026-12-21_review_eld-owner-probe.md) | B1 closed, corrected source accepted | `d1178905cdfcb6a69b886788085fc8f035445d61` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0069/002_2026-12-21_review_eld-math-reviewer.md) | Diagnostic accepted | `d5c835b43f9a065ff8a1a0c645dd27154ecfd6ac` |
+| [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0069/005_2026-12-21_review_eld-owner-probe.md) | Offline launch count and interpretation accepted | `d08c458761364a4c7f035b99940a69f6f9c028b4` |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0069/003_2026-12-21_verification_eld-coordinator.md) | Closed after independent review | `b7f084046502c19f9b918d313efd9a0f7f8f3c32` |
+
+Corrected source `0abd292566f5acc3c4c6c4730eb3b0b1cf8412e7`, one-use release `b6a8650604a751362fdf2ebd33014ff3ff3dc74f`, evidence `9c81388b487016a45bddcc6d08a6322ff9db8073`, supplemental analysis `3372d5756d3edbcf63ac8380dccd4a8be0822146`, reconciliation and receipts `be5199d009270051609143d6235edfc2ee635de4`.
