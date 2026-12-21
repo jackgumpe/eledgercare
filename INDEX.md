@@ -2074,3 +2074,13 @@ Jack directed the team to proceed on native Linux, using Windows as a historical
 | eld-coordinator · OpenAI gpt-6.3-astra max, 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0065/004_2026-12-21_verification_eld-coordinator.md` | Coordination, Linux design, CPU checks, evidence, publication and disposition to Jack. No product implementation. |
 
 Closed after independent review of `b47897bc74c2949b613920b83778f19ddd9276b9`. [Verified session and publication record](docs/coordination/WP-0065/receipt.json). /001 `decc763ced9ed97c64b93f98b73f4d053669b90f`, /002 `6f39e4e83c2528e18d1ebca48203117284cd8e07`, /003 `be43f97e6c802c2c42585d893ee6e99fecd7a5f7`, /004 `c7b3a177d0562c9d6058e53c4a1369760bd2d0f8`. Accepted for stock preparation only.
+
+## WP-0066 | Native Linux stock qualification
+
+Jack authorized one isolated Linux runtime, device checks and a finite baseline on synthetic input under a sole lease. Windows is a historical reference only. Full integration base `daee054b5c138bf10dd542a26618dc6be9fe6c91`, jackgumpe/eledgercare. [Scope, order and pins](docs/coordination/WP-0066/assignment.md) · [Attempt limits](docs/coordination/WP-0066/plan.md). All worktrees relative to /home/eledgercare/dev/. Exact frozen revisions on dispatch. Fresh sessions. Chair publishes submitted bytes unchanged.
+
+| Owner and requested route | Branch and worktree | Exact report path | Scope and next owner |
+| --- | --- | --- | --- |
+| eld-owner-probe · Claude Opus 5.5 high | review/wp-0066-runtime · eledgercare-worktrees/w066-claude | `docs/agent-reports/eld-owner-probe/WP-0066/001_2026-12-21_review_eld-owner-probe.md` | Inspect actual Linux preparation, guards, worker and execution assumptions at the frozen candidate. Report to the chair before live release. |
+| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0066-replay · eledgercare-worktrees/w066-gemini | `docs/agent-reports/eld-math-reviewer/WP-0066/002_2026-12-21_review_eld-math-reviewer.md` | Independent outcome and attempt reconstruction from the frozen record, including an incomplete or failed run. Return to chair. |
+| eld-coordinator · OpenAI gpt-6.3-astra max, 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0066/003_2026-12-21_verification_eld-coordinator.md` | Own shared routing, docs/coordination/WP-0066/, docs/research/WP-0066/, isolated dependency setup, CPU qualification, sole lease, finite launch, receipts and disposition to Jack. No production code. |
