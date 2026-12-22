@@ -2210,3 +2210,13 @@ Jack requested an explanation of the incremental result. Base `fcb77fd51292fa925
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0073/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Diagnostic returned to Jack | `dcbb40fff3456ef671bb56e6806eeb4e401807fd` |
 
 Frozen source `68c1148e3bf3179a5005b5c4c314b57dbfc82373`, release `f1a8da8a7a5a6c358402afb05c4046225bfe2747`, evidence `5c59471003380196947123304411a8eb631504e8`, findings and receipts `90bf28e67be640f773796e65e62b002cfc49cbc1`. [Source receipt](docs/coordination/WP-0073/source-review.json) · [Outcome receipt](docs/coordination/WP-0073/outcome-review.json).
+
+## WP-0074 | Priority 2B Linux summary validation and decode timing
+
+Jack approved the varied-document validation and bottleneck reassessment. Base `da8ef6513ac26c438bd1aee863cced6fa7893bfd` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0074/assignment.md) · [Plan](docs/coordination/WP-0074/plan.md). Offline work first. Resident inference requires independent source review and a new sole lease.
+
+| Report | Owner, requested route and worktree | Disposition | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0074/001_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0074-runtime · w074-claude | Reserved for source review then chair | Pending |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0074/002_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0074-replay · w074-gemini | Reserved for independent outcome review then chair | Pending |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0074/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Reserved for chair disposition then Jack | Pending |
