@@ -2174,3 +2174,13 @@ Jack authorized the refocused Priority 2 study at base `3f2d50f8d577dd7df4c933c3
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0070/003_2026-12-21_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Closed and returned to Jack | `ea0f9e79389914035303b20ab1c58e8ce166ed1f` |
 
 Source `0371ee8e306f1ef8dd675a21d7858475fa8c459e`, release `a801cdca26cb34cccc9e76c838b1b6b2e6b9f748`, stock and layer evidence `b0e7cd46166062ad6e9532697d4bdbe8ce1d3458`, reconciled findings and receipts `04eb479b341b2302a4bc5e2388842f2c8f9fdb42`. [Source review receipt](docs/coordination/WP-0070/source-review.json) · [Outcome review receipt](docs/coordination/WP-0070/outcome-review.json).
+
+## WP-0071 | Native Linux page test of completed summary reuse
+
+Jack said “let's continue with the advanced summary reuse” after the [WP-0070 decision](docs/research/WP-0070/findings.md). [Assignment](docs/coordination/WP-0071/assignment.md) · [Finite plan](docs/coordination/WP-0071/plan.md). Base `b0a4b38e2dc6da92b303e154db64b636575fdd35` in jackgumpe/eledgercare. Worktrees relative to /home/eledgercare/dev/. The chair publishes the reviewers' original bytes on their owned branches and records the actual sessions.
+
+| Owner and requested route | Branch and worktree | Reserved report | Responsibility |
+| --- | --- | --- | --- |
+| eld-owner-probe · Claude Opus 5.5 high | review/wp-0071-runtime · eledgercare-worktrees/w071-claude | `docs/agent-reports/eld-owner-probe/WP-0071/001_2026-12-22_review_eld-owner-probe.md` | Independent review of source, isolation, math and release conditions before launch. Return to chair. |
+| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0071-replay · eledgercare-worktrees/w071-gemini | `docs/agent-reports/eld-math-reviewer/WP-0071/002_2026-12-22_review_eld-math-reviewer.md` | Independent numerical, evidence and timing reconstruction. Return to chair. |
+| eld-coordinator · OpenAI gpt-6.3-astra max, session 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0071/003_2026-12-22_verification_eld-coordinator.md` | Research source, experiment, supervision, analysis, ledgers and disposition for Jack. |
