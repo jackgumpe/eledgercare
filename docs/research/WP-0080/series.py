@@ -1,5 +1,6 @@
 """One order page, with two excluded diagnostics and two matched warm requests."""
 from statistics import median
+from importlib import import_module
 from pathlib import Path
 import sys
 HERE = Path(__file__).resolve().parent
@@ -12,12 +13,18 @@ CASES = ("order",)
 FILES = {k:PREVIOUS[k] for k in ("warm","order")}
 PLAN = PREVIOUS_PLAN.parent/"WP-0080"
 
+# Reuse exactly the previous timing rule and router helpers. The existing
+# isolate module imports its replay symbols even though we do no replay here.
+sys.path.append(str(HERE.parent))
+prior = import_module("WP-0078.series")
+LOCAL, verify_local = prior.LOCAL, prior.verify_local
+check_fixtures, check_cutoff, decide = prior.check_fixtures, prior.check_cutoff, prior.decide
+width, widths, refresh = prior.width, prior.widths, prior.refresh
 DEPTH = 12
 LENGTH = {"order":222}
 STOCK = {"order":3}
 VISITS = {k:DEPTH*n for k,n in LENGTH.items()}
 STAGES = ("scores", "threshold", "weight", "decisions", "attention")
-LOCAL = ()  # Compatibility with the WP-0078 weighting module. No local replay.
 REQUEST = ("AB","BA","BA","AB") * 2
 SCHEDULE = [["warm","W"]] + [[c,a] for c in CASES for a in "GHab"+"".join(REQUEST)]
 GATES = {i for i,(_,arm) in enumerate(SCHEDULE) if arm in "GH"}
@@ -26,25 +33,6 @@ TREATED = set(range(1,len(SCHEDULE)))
 
 def slots(case, arms):
     return [i for i, (c, a) in enumerate(SCHEDULE) if c == case and a in arms]
-
-
-def width(position):
-    return min(16,position//32+1)
-
-
-def widths(case):
-    start = len(prompt(case))
-    return [width(start+s) for s in range(LENGTH[case]) for _ in range(DEPTH)]
-
-
-def refresh(p, n):
-    return [p] + [q for q in range(p+1, p+n) if q%32 == 0]
-
-
-def check_cutoff(result):
-    require(result["positions"]==[639,640,641] and result["widths"]==[20,21,21]
-            and result["eligible"]==[16,17,17] and result["builds"]==2
-            and result["mask_cases"]==15 and result["stale_masked"]==1, "cutoff fixture")
 
 
 def check_trace(trace,slot,ids):
@@ -91,46 +79,6 @@ def check_trace(trace,slot,ids):
     require(trace["skip"] is True and N==LENGTH[case] and P==279
             and [j for j,x in enumerate(ids) if x==PAGE]==[0], "arm or markers")
 
-
-def check_fixtures(result):
-    require(result["routes"]==200 and result["rows"]==15 and result["zero_orders"]==2
-            and 0<=result["zero_sort_changes"]<=2, "fixture coverage")
-
-
-def decide(orders, durations):
-    """All comparisons use ns. Even-sample medians are exact binary halves or quarters here."""
-    require(orders == REQUEST and len(durations)==2*len(orders)
-            and all(type(t) is int and 0<t<=360*10**9 for t in durations), "timing population")
-    pairs, blocks = [], []
-    for i,order in enumerate(orders):
-        a,b = durations[2*i:2*i+2]
-        if order=="BA":
-            a,b = b,a
-        pairs.append(dict(order=order, A=a, B=b, d=a-b, pct=100*(a-b)/a))
-        if i%2:
-            group = {p["order"]:p["d"] for p in pairs[-2:]}
-            x,y = group["AB"],group["BA"]
-            blocks.append(dict(AB=x, BA=y, q=(x+y)/2, r=(x-y)/2))
-    q = [b["q"] for b in blocks]
-    m = median(q)
-    v = median(abs(x-m) for x in q)
-    o = median(abs(b["r"]) for b in blocks)
-    need = 7
-    by_order = {k:[p["d"] for p in pairs if p["order"]==k] for k in ("AB","BA")}
-    def screen(sign):
-        counts = {k:sum(sign*d>0 for d in vals) for k,vals in by_order.items()}
-        win = sum(counts.values())>=need and min(counts.values())>=len(q)-1
-        positive = all(sign*x>0 for x in q)
-        margin = sign*m>2*max(v,o)
-        return dict(counts=counts, wins=win, blocks=positive, margin=margin,
-                    passed=win and positive and margin)
-    faster, slower = screen(1), screen(-1)
-    return dict(advance=faster["passed"], slowdown=slower["passed"],
-                faster=faster, slower=slower, m=m, V=v, O=o, hurdle=2*max(v,o),
-                pairs=pairs, blocks=blocks,
-                totals={k:sum(p[k] for p in pairs) for k in ("A","B","d")},
-                median={k:median(p[k] for p in pairs) for k in ("A","B","d","pct")},
-                order_medians={k:median(vals) for k,vals in by_order.items()})
 
 def contrast(rows):
     require(len(rows)==16 and [p["mode"] for p in rows]==list("".join(REQUEST)),
