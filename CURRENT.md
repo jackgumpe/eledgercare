@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0073 open | Cost of incremental summary updates
+## WP-0073 closed | Cost of incremental summary updates
 
-[Ledger](INDEX.md#wp-0073--cost-of-incremental-summary-updates) · [Assignment](docs/coordination/WP-0073/assignment.md) · [Plan](docs/coordination/WP-0073/plan.md). Diagnose the earlier result with saved records and synthetic summary calls only. Keep WP-0071 as reference. Device work requires a separate release. No model or product changes.
+[Findings](docs/research/WP-0073/findings.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0073/002_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0073/003_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0073--cost-of-incremental-summary-updates).
+
+At the same 156 calls, narrowing unpadded reductions saved a paired median 2.27% in the synthetic Linux test. Grouping the same 240 blocks in 12 calls saved 91.99% but required future keys. Avoiding padding and recomputation saved 6.091 ms on average against the pre-sliced control. Incremental state management cost 6.525 ms against that control. The earlier whole-page difference remains unattributed.
+
+Keep WP-0071 as the research reference. Recommend validating it on varied synthetic pages before further changes. The sole lease was returned. No new OCR run, successor or production release. Chair publication `dcbb40fff3456ef671bb56e6806eeb4e401807fd`.
 
 ## WP-0072 closed | Native Linux incremental block summaries
 

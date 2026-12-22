@@ -2201,10 +2201,12 @@ Source `cb688915a805e26007b0abb760ec836e793fe108`, release `067e82f3c7b21fa669b8
 
 ## WP-0073 | Cost of incremental summary updates
 
-Jack requested an explanation of the incremental result. Base `fcb77fd51292fa925987802598529d60443a3c90` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0073/assignment.md) · [Plan](docs/coordination/WP-0073/plan.md). Offline work first. Synthetic device timing requires independent source review and a new sole lease.
+Jack requested an explanation of the incremental result. Base `fcb77fd51292fa925987802598529d60443a3c90` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0073/assignment.md) · [Plan](docs/coordination/WP-0073/plan.md). [Results](docs/research/WP-0073/findings.md) · [Inventory](docs/coordination/WP-0073/checks.json). Reservation `c55b0bab62da6a0caec04ec526ef7f307e28f845`. Closed with independent review and sole lease returned. Keep WP-0071 as the research reference.
 
 | Report | Owner, requested route and worktree | Disposition | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0073/001_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0073-runtime · w073-claude | Reserved for source review then chair | Pending |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0073/002_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0073-replay · w073-gemini | Reserved for independent outcome review then chair | Pending |
-| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0073/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Reserved for chair disposition then Jack | Pending |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0073/001_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0073-runtime · w073-claude | Source accepted, release conditions met | `62b46c02cfc1966ca0746a725dc8b53cc9b78bd8` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0073/002_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0073-replay · w073-gemini | Independent result review | `cfa1f81ed5dcfaaf78ead3ba5c154452e4b75ab4` |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0073/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Diagnostic returned to Jack | `dcbb40fff3456ef671bb56e6806eeb4e401807fd` |
+
+Frozen source `68c1148e3bf3179a5005b5c4c314b57dbfc82373`, release `f1a8da8a7a5a6c358402afb05c4046225bfe2747`, evidence `5c59471003380196947123304411a8eb631504e8`, findings and receipts `90bf28e67be640f773796e65e62b002cfc49cbc1`. [Source receipt](docs/coordination/WP-0073/source-review.json) · [Outcome receipt](docs/coordination/WP-0073/outcome-review.json).
