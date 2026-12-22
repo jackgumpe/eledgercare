@@ -1,0 +1,9 @@
+# Chair opening before reading the team's submissions
+
+**Check the comparator before picking a kernel.** The original four-group comparison still supports examining selection before history at these lengths. A decision between preparing the router's inputs and selecting its outputs is sensitive to the boundaries.
+
+A preliminary sum of the stored WP-0074 time components gives a three-page selection lead of only 0.34 and 4.47 ms per 16-hit sample if preparation includes the indexer's positional setup, projection, normalization and rotation. On short prose the sign reverses. This is an exploratory change of question. The original projection-only comparison was valid for its stated question. Neither comparison isolates the cost we could actually remove. Reconstruct both from the raw events.
+
+My first experiment would compare matched outer regions with fewer callbacks on the same three-page request. Use token clocks alone, then matched outer markers, then the same plus inner weighting boundaries. Rotate the orders. Require parity and stop on a small or unstable gap. Keep both original and widened definitions visible. Do not infer time recoverable from an operation count.
+
+In the meantime check one possible redundancy offline. The top-M operation already orders the scores. Subtracting a common maximum and halving preserves that order for bounded finite rows in exact arithmetic. Entmax sorts those values again and consumes no indices from that sort. Preserve the original top-M indices, ties, masks, all M contributions to the threshold and the later K cutoff. Test signed zeros, empty eligibility, equal scores across cutoffs, nonfinite handling and the difference between support and validity. An identity in real arithmetic alone cannot authorize a floating-point shortcut. Leave the model intact.
