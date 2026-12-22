@@ -2300,3 +2300,14 @@ Jack requested a joint decision on priorities 3 and 4 after the Entmax validatio
 | [009 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0079/009_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair disposition | `cd67a99f1b43536d1010f96250a9914ce75da6ab` |
 
 Reservation `8eb38467a0f574e21244eeda8ee6b8e80deeb77b`. [Reviewed proposal](docs/research/WP-0079/proposal.md) `4a6f7a69a7344ce077a261c1c9fe7c9ad5517f26`. [Offline evidence](docs/coordination/WP-0079/offline.txt) `3cd5d49f9bec12cead0a6a966fe3f412e96a08cd`. [Findings](docs/research/WP-0079/findings.md) and [receipts](docs/coordination/WP-0079/receipts.json) `4a8946b583c0ddfc208acafeddcee520badc745c`. Closed after four independent openings and four reviews. The full team recommends testing a six-ID schedule first at the lengths measured. The choice after a miss remains open. No new live comparison or product change released.
+
+## WP-0080 | Six selected experts on native Linux
+
+Jack asked to continue with the [team decision](docs/research/WP-0079/findings.md) and keep alternative explanations open. Base `5fb0bd2390f81fe938babf6725a8d6d9b8c9a016` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0080/assignment.md) · [Plan](docs/coordination/WP-0080/plan.md). One guarded Linux comparison on synthetic data. No product or checkpoint change.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0080/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0080-design · w080-astra | Experimental design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0080/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0080-runtime · w080-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0080/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0080-replay · w080-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0080/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |

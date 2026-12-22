@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0080 open | Six selected experts on native Linux
+
+[Assignment](docs/coordination/WP-0080/assignment.md) · [Plan](docs/coordination/WP-0080/plan.md) · [Ledger](INDEX.md#wp-0080--six-selected-experts-on-native-linux). Compare the native 64-count dispatch and the six-ID schedule on the synthetic materials order. One finite Linux run only after independent source review, checks and a separate exact release. Preserve inconclusive outcomes and investigate timing by phase. No automatic successor.
+
 ## WP-0079 closed | Linux history copies and expert dispatch
 
 [Team decision](docs/research/WP-0079/findings.md) · [Proposal](docs/research/WP-0079/proposal.md) · [Offline evidence](docs/coordination/WP-0079/offline.txt) · [Review receipts](docs/coordination/WP-0079/receipts.json) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0079/009_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0079--linux-history-copies-and-expert-dispatch).
