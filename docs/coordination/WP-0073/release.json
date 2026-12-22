@@ -1,0 +1,70 @@
+{
+  "coordinator": "01a2949b-a5d9-74d2-83ab-f96f5c2eabec",
+  "source": "68c1148e3bf3179a5005b5c4c314b57dbfc82373",
+  "review": "62b46c02cfc1966ca0746a725dc8b53cc9b78bd8",
+  "integrated": "c01ac0de19a27bde95b99f896575fbe912b7992e",
+  "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+  "gpu": {
+    "uuid_sha256": "ccab100072cab21d7073965b5366a767a1eebcce82ae1f5c8064d28c269d098f",
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "580.196.07",
+    "capability": "12.0",
+    "total_mib": 16303
+  },
+  "observed": {
+    "free_mib": 14883,
+    "compute": 0,
+    "graphics_only": 5,
+    "free_disk_bytes": 17544392704
+  },
+  "from": 1797903725,
+  "until": 1797904085,
+  "series": "/home/eledgercare/eLedgerCare-Speed/WP-0073/series",
+  "slots": 25,
+  "role": "WP-0073 synthetic summary fixture on native Linux only. No model or OCR. No retries.",
+  "schedule": [
+    "APCSBG",
+    "APGCBS",
+    "PCASGB",
+    "CSPBAG",
+    "SBCGPA",
+    "BGSACP",
+    "GABPSC",
+    "GABPSC",
+    "BGSACP",
+    "SBCGPA",
+    "CSPBAG",
+    "PCASGB",
+    "APGCBS",
+    "APGCBS",
+    "PCASGB",
+    "CSPBAG",
+    "SBCGPA",
+    "BGSACP",
+    "GABPSC",
+    "GABPSC",
+    "BGSACP",
+    "SBCGPA",
+    "CSPBAG",
+    "PCASGB",
+    "APGCBS"
+  ],
+  "fixture": {
+    "heads": "f4dd298855451af005dc698d64ab38edf39e3c24de5a427d7025598f768f2404",
+    "keys": "77646b0514b56fe8233785c68bf0ba5b411716a7dfe730b8cb6abecea98a7d23",
+    "seed": 7301
+  },
+  "guards": "One 240 s maximum worker. One excluded verification and 24 timed rounds, six arms each. 2 GiB Torch limit. Detached eld-wp0073-native-01.service in user systemd. RuntimeMaxSec 250. TimeoutStopSec 8. KillMode control-group. Temporary sleep inhibitor. Verify return even on failure.",
+  "authority": "Chair interprets Jack\u2019s question about the failed speedup as a bounded diagnosis. One synthetic series only. End on lease return or expiry. No other execution or integration.",
+  "operations": {
+    "applies_to": "Review 001 conditions. Cap service at 250 seconds plus 8 seconds for stopping. The admission check requires more than 270 seconds remaining. The normal execution limit stays 240 seconds. This tightens the 420 second maximum.",
+    "shell": "Bash, clean product root /home/eledgercare/dev/eledgercare, umask 077 and PYTHONDONTWRITEBYTECODE=1. Use the following bindings.",
+    "bindings": "repo=/home/eledgercare/dev/eledgercare\nnew=01a2949b-a5d9-74d2-83ab-f96f5c2eabec\narch73=docs/research/WP-0073\nresearch73=\"$arch73\"\nprivate=\"$HOME/eLedgerCare-Speed/WP-0073\"\nv66=$HOME/eLedgerCare-Speed/WP-0066/venv\nservice=eld-wp0073-native-01.service",
+    "unit": "systemd-run --user --collect --unit=\"$service\" --property=RuntimeMaxSec=250 --property=TimeoutStopSec=8 --property=KillMode=control-group --property=UMask=0077 --property=StandardOutput=append:\"$private/chair/supervisor.log\" --property=StandardError=inherit --working-directory=\"$repo\" --setenv=CODEX_THREAD_ID=\"$new\" /usr/bin/systemd-inhibit --what=sleep --mode=block --who=eLedgerCare-WP0073 --why='Maintain bounded summary test supervision until lease return' /usr/bin/python3 -I -B \"$repo/$research73/lease.py\"",
+    "observe_pids": "python3 -I -B - \"$private\" \"$service\" <<'PY'\nfrom pathlib import Path\nimport json,sys,subprocess as sp,time\np=Path(sys.argv[1])\nsvc=sys.argv[2]\ndef ctl(prop):\n return sp.check_output(['systemctl','--user','show',svc,'-p',prop,'--value'],text=True).strip()\nassert ctl('ActiveState')=='active'\ni=ctl('InvocationID')\nmain=int(ctl('MainPID'))\nfor _ in range(25):\n opening=p/'series/record/opening.json'\n if opening.exists():\n  pid=json.loads(opening.read_bytes())[\"supervisor\"]\n  ids=list(map(int,Path(f'/proc/{pid}/task/{pid}/children').read_text().split()))\n  if ids and any(b'worker.py' in Path(f'/proc/{x}/cmdline').read_bytes() for x in ids):break\n time.sleep(.1)\nelse:raise RuntimeError(\"no observed worker\")\nassert 'lease.py' in Path(f'/proc/{pid}/cmdline').read_text()\nd=dict(main=pid,unit_main=main,children=ids,invocation=i)\nwith (p/'chair/seen.json').open('x') as f:json.dump(d,f)\nprint(d)\nPY",
+    "cpu_capture": "set -- pre73\ntag=\"$1\"\nenvdir=\"$private/chair/$tag\"\nmkdir \"$envdir\"\n(\n export CUDA_VISIBLE_DEVICES=\"\" HOME=\"$envdir\" TMPDIR=\"$envdir\" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\n cmp \"$v66/../deps/linux/pylock.toml\" docs/research/WP-0066/pylock.toml\n \"$v66/bin/python\" -I -B \"$v66/../chair/record.py\" > \"$envdir/installed.json\"\n cmp docs/coordination/WP-0066/installed.json \"$envdir/installed.json\"\n echo \"Installation $tag matches\"\n if [ \"$tag\" = \"pre73\" ]; then\n   \"$v66/bin/python\" -I -B \"$arch73/check.py\" > \"$envdir/check.log\"\n   cat \"$envdir/check.log\"\n   \"$v66/bin/python\" -I -B \"$arch73/check.py\" --torch-cpu > \"$envdir/tensors.log\"\n   wc -c \"$envdir/tensors.log\"\n fi\n)\ndate -u",
+    "cpu_record": "Copy $private/chair/pre73/tensors.log verbatim to docs/research/WP-0073/evidence/cpu.json after successful return and installation recheck.",
+    "return_check": "python3 -I -B - \"$private\" \"$service\" <<'PY'\nfrom pathlib import Path\nimport hashlib, json, sys, os, fcntl, subprocess as sp, datetime as dt\nprivate = Path(sys.argv[1])\nservice = sys.argv[2]\nrecord = private/\"series/record\"\nread = lambda path: json.loads(path.read_bytes())\ncmd = lambda *args: sp.check_output(args,text=True,timeout=10).strip()\nassert cmd(\"systemctl\",\"--user\",\"show\",service,\"-p\",\"ActiveState\",\"--value\")==\"inactive\"\nopening=read(record/'opening.json')\nterm=read(record/'terminal.json')\nobs=read(record/'observations.json')\npids=read(private/'chair/seen.json')\nassert pids[\"main\"]==opening[\"supervisor\"] and pids['children']\nassert all(not Path('/proc',str(pid)).exists() for pid in [pids['main'],pids['unit_main'],*pids['children']])\nassert term[\"released\"] and term[\"gpu\"][\"compute\"]==0\nwith (private.parent/'eledgercare-gpu.lock').open('r+b') as f:\n fcntl.flock(f,fcntl.LOCK_EX | fcntl.LOCK_NB)\n assert not cmd(\"nvidia-smi\",\"--query-compute-apps=pid\",\"--format=csv,noheader,nounits\")\n fcntl.flock(f,fcntl.LOCK_UN)\nlog=private/\"series/log\"\nreceipt=dict(checked=dt.datetime.now(dt.timezone.utc).isoformat(),release_commit=cmd(\"git\",\"rev-parse\",\"HEAD\"),service=service,invocation=pids['invocation'],supervisor_and_worker_absent=True,service_inactive=True,compute_jobs_at_recheck=0,file_lock_reacquired_and_returned=True,status=term['status'],log_sha256=hashlib.sha256(log.read_bytes()).hexdigest(),log_size=log.stat().st_size,samples=len(obs),peak_owned_mib=max(s['owned_mib'] for s in obs),min_free_disk_bytes=min(s['free'] for s in obs),peak_directory_sample_bytes=max(s['bytes'] for s in obs),attempted=term[\"attempted\"],valid=term[\"valid\"],not_started=term[\"not_started\"])\nwith (private/'chair/return.json').open('x') as f:\n  json.dump(receipt,f,indent=2)\n  f.write('\\n')\nprint(receipt)\nPY",
+    "return_record": "Copy $private/chair/return.json verbatim to docs/research/WP-0073/evidence/return.json. The return check runs on the release commit."
+  }
+}
