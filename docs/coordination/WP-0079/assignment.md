@@ -1,0 +1,18 @@
+# Which Linux investigation should go first after Entmax?
+
+Jack requested a team decision on history management and expert dispatch. Read START_HERE, AGENTS, CURRENT routing, your exact WP-0079 rows in INDEX, the report guide and template and the [brief](brief.md). Use only jackgumpe/eledgercare at packet base `41017ec05faed29cee993fcd5ab3fa50bbeded82`. INDEX binds each role, requested route, worktree, owned branch and report path. Each w079-* checkout is a dedicated sparse clone under /home/eledgercare/dev/eledgercare-worktrees. Dispatch records the actual clean revision for each round.
+
+## Independent openings
+
+1. **eld-fixture-fable** · Which plausible mechanism could reverse the ordering suggested by the recorded host intervals? History copying at longer prefixes is the strongest competing explanation. Give a counterexample or falsifiable distinction and stop after one bounded memo. This is worth a design review because choosing the wrong mechanism would spend the next hardware experiment on a delay that may simply move to another operation.
+2. **eld-owner-probe** · Trace the actual runtime in each candidate, including first consumers and waits, ownership, reset, tensor layout and boundaries. Name the earliest mismatch or practical blocker.
+3. **eld-math-reviewer** · Reconstruct the relative evidence and a decisive invariant, example or counterexample. Identify the comparison the data do and do not support.
+4. **eld-rd-carbon** · The continuing Astra design contributor holds this historical role. Propose the smallest order-balanced comparison, comparator, falsifier and stopping decision accounting for profiling and setup costs.
+
+Each contributor ranks the questions, gives a viable alternative and one observation that would change their priority. Work independently until all openings are submitted. The chair records an opening before reading any returns. The chair publishes the unchanged reports, checks the evidence offline and freezes a proposal for scrutiny. One exchange with the actual openings and that proposal follows. Address a specific competing argument. Each reviewer may agree, narrow the decision or object. Review the chair's work independently, never certify one's own claims. Opus checks runtime, Neon math and reconstruction, Astra design. A Fable follow-up is limited to a concrete challenge or evidence from the exchange that could change the decision. Record usage where available. The chair reconciles once against evidence, preserves any disagreement and refers unresolved consequential questions to Jack. No vote by silence.
+
+## Custody and scope
+
+Contributors may inspect assigned sources and saved synthetic evidence with read-only Git and CPython 3.12 standard library. Use only the exact offline commands in dispatch. Astra writes only the assigned report in its own checkout. Other contributors return only their reports inline through the existing Claude Code and Antigravity routes. Include author, UTC, path, actual disclosures, branch, full inspected revision, independence, checks performed versus supplied, limitations and next owner. The chair publishes each submission verbatim, verifies remote objects and records actual sessions, available usage, hashes and pins.
+
+The coordinator in CURRENT owns the ledgers, docs/{coordination,research}/WP-0079/, the chair report, private ~/eLedgerCare-Speed/WP-0079/ and publication in /home/eledgercare/dev/eledgercare. Freeze check scripts before running. No installation, external research, model or hardware access, new timings, Windows execution, production edits, optimization code, customer or sealed data, other delegation or provider changes. This comparison ends with recommendations to Jack.

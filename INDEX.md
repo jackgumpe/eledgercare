@@ -2282,3 +2282,19 @@ Jack authorized finishing the Entmax validation following WP-0077. Base `6e66425
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0078/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `aa005450bbbf050da9e6d7a68e83dc422ceaae22` |
 
 Reservation `484a7cdc650953ad0416f10e1defa72196b058a6`. Frozen source `9dd0cae07f89bdd0eae7ecaf5c236c7da0f79ca4`. Release `0dbfb31c081e84633a5eb941875dd41a7e61c6d0`. Evidence `7df5bdcc2e63f254c7c2c716434529666ccae785`. [Findings](docs/research/WP-0078/findings.md) `c5cd3ae15e1966470037efff73572bf7653e80a4`. Both isolated comparisons passed. Complete requests passed on the order and were unresolved on short prose. Lease returned. No successor released.
+
+## WP-0079 | Linux history copies and expert dispatch
+
+Jack requested a joint decision on priorities 3 and 4 after the Entmax validation. Base `41017ec05faed29cee993fcd5ab3fa50bbeded82` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0079/assignment.md) · [Brief](docs/coordination/WP-0079/brief.md). Source examination, offline checks and research order only. No new OCR or GPU work.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0079/001_2026-12-22_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0079-interactions · w079-fable | Independent opening | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0079/002_2026-12-22_research_eld-owner-probe.md) | Claude Opus 5.5 high · research/wp-0079-runtime · w079-claude | Independent opening | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0079/003_2026-12-22_research_eld-math-reviewer.md) | Gemini 4 Neon xhigh · research/wp-0079-evidence · w079-gemini | Independent opening | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0079/004_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · research/wp-0079-design · w079-astra | Independent opening | Reserved |
+| [005 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0079/005_2026-12-22_review_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0079-interactions · w079-fable | Cross-review and decision | Reserved |
+| [006 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0079/006_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · research/wp-0079-runtime · w079-claude | Cross-review and decision | Reserved |
+| [007 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0079/007_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · research/wp-0079-evidence · w079-gemini | Cross-review and decision | Reserved |
+| [008 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0079/008_2026-12-22_review_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · research/wp-0079-design · w079-astra | Cross-review and decision | Reserved |
+| [009 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0079/009_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair disposition | Reserved |
