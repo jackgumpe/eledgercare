@@ -6,9 +6,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]+[str(HERE.parent/f"WP-{i:04}") for i in (70,67,66,78,74)]
 from audit import COORD, GIB, encode, read, require, sha
-from inputs import validate, expected_rgb
 from series import (SCHEDULE, REQUEST, slots, check_trace, check_cutoff,
                     check_fixtures, contrast, STOCK, PLAN, FILES)
+# Import the local series before the older input helper changes the search path.
+from inputs import validate, expected_rgb
 
 REFERENCE = HERE.parent / "WP-0067/evidence"
 
