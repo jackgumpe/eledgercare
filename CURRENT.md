@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0080 open | Six selected experts on native Linux
+## WP-0080 closed | Six selected experts on native Linux
 
-[Assignment](docs/coordination/WP-0080/assignment.md) · [Plan](docs/coordination/WP-0080/plan.md) · [Ledger](INDEX.md#wp-0080--six-selected-experts-on-native-linux). Compare the native 64-count dispatch and the six-ID schedule on the synthetic materials order. One finite Linux run only after independent source review, checks and a separate exact release. Preserve inconclusive outcomes and investigate timing by phase. No automatic successor.
+[Findings](docs/research/WP-0080/findings.md) · [Protocol](docs/research/WP-0080/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0080/001_2026-12-22_research_eld-rd-carbon.md) · [Runtime review](docs/agent-reports/eld-owner-probe/WP-0080/002_2026-12-22_review_eld-owner-probe.md) · [Reconstruction](docs/agent-reports/eld-math-reviewer/WP-0080/003_2026-12-22_review_eld-math-reviewer.md) · [Verification](docs/agent-reports/eld-coordinator/WP-0080/004_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0080--six-selected-experts-on-native-linux).
+
+The six-ID schedule passed on the synthetic materials order with seven of eight faster pairs and a median paired saving of 120.210 ms (1.204%). All 20 order outputs matched archived stock. Both diagnostics agreed on 2,442 routed layer visits, 14,652 expert calls and 2,664 attention visits. Decode corroborated the direction and also explained where pair 6 lost time. Order effects limit generalization. Keep this as a research candidate. The three-page window is the recommended replication. Lease returned. No successor or production change released. Chair publication `b56429f05dfe551c2917915aaeb6f498b76c98dd`.
 
 ## WP-0079 closed | Linux history copies and expert dispatch
 
