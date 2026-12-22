@@ -4,6 +4,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## WP-0073 open | Cost of incremental summary updates
+
+[Ledger](INDEX.md#wp-0073--cost-of-incremental-summary-updates) · [Assignment](docs/coordination/WP-0073/assignment.md) · [Plan](docs/coordination/WP-0073/plan.md). Diagnose the earlier result with saved records and synthetic summary calls only. Keep WP-0071 as reference. Device work requires a separate release. No model or product changes.
+
 ## WP-0072 closed | Native Linux incremental block summaries
 
 [Findings](docs/research/WP-0072/findings.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0072/002_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0072/003_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0072--native-linux-incremental-block-summaries).

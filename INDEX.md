@@ -2198,3 +2198,13 @@ Jack authorized the incremental algorithm at base `beaf2261cb8c92696faadfd1ee8c4
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0072/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Research disposition returned to Jack | `78d8e39af1d6cbd766a0db7b8bb2791e0e4f35ef` |
 
 Source `cb688915a805e26007b0abb760ec836e793fe108`, release `067e82f3c7b21fa669b839a8cfe5dd9ef3f4ef31`, evidence `2ce7693d9ce1d151d00f74c62d3dfdef87476231`, findings and receipts `cbba52f9724edad6e63669409f44848047db65d8`. [Source review receipt](docs/coordination/WP-0072/source-review.json) · [Outcome review receipt](docs/coordination/WP-0072/outcome-review.json).
+
+## WP-0073 | Cost of incremental summary updates
+
+Jack requested an explanation of the incremental result. Base `fcb77fd51292fa925987802598529d60443a3c90` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0073/assignment.md) · [Plan](docs/coordination/WP-0073/plan.md). Offline work first. Synthetic device timing requires independent source review and a new sole lease.
+
+| Report | Owner, requested route and worktree | Disposition | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0073/001_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0073-runtime · w073-claude | Reserved for source review then chair | Pending |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0073/002_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0073-replay · w073-gemini | Reserved for independent outcome review then chair | Pending |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0073/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Reserved for chair disposition then Jack | Pending |
