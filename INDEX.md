@@ -2248,7 +2248,11 @@ Jack authorized the WP-0075 first experiment and replaced the research design co
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0076/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0076-design · w076-astra | Experimental design | Reserved |
-| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0076/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0076-runtime · w076-claude | Independent source and runtime review | Reserved |
-| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0076/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0076-replay · w076-gemini | Independent evidence reconstruction | Reserved |
-| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0076/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0076/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0076-design · w076-astra | Experimental design | `af8f6a4a49dff0374af9f53f2e0dd197345799a1` |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0076/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0076-runtime · w076-claude | Independent source and runtime review | `192210379437aa5a0a3636fcc23ca4bd5feafaf9` |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0076/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0076-replay · w076-gemini | Independent evidence reconstruction | `4587ae34131b08730269de208e5108d5d8899efe` |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0076/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `1a728e175e5d95f08f9561d495996178dd2e0f07` |
+
+Closed after all 18 timings and independent reconstruction. No stable leader. No lease or further execution outstanding. [Findings](docs/research/WP-0076/findings.md) · [Astra session](docs/coordination/WP-0076/design-session.json) · [Source review receipt](docs/coordination/WP-0076/source-review.json) · [Evidence review receipt](docs/coordination/WP-0076/outcome-review.json) · [Inventory](docs/coordination/WP-0076/checks.json).
+
+Reservation `c1768405c3802f4af91487f2489f55cc87e43378`. Frozen source `b6e361d9f6f512924fe8073b77d20ec3b943fd29`. Release `f3851465a0a70f4dc51c2aeaeab9005562331a0c`. Evidence `2d175a2c724aac0ad4ad08383ca0cf1ce798379d`. Findings `373537315e5271acaaf01e55fcee7a718e40ed80`.

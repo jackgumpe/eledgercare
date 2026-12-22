@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0076 open | Linux router timing with fewer callbacks
+## WP-0076 closed | Linux router timing with fewer callbacks
 
-[Assignment](docs/coordination/WP-0076/assignment.md) · [Plan](docs/coordination/WP-0076/plan.md) · [Ledger](INDEX.md#wp-0076--linux-router-timing-with-fewer-callbacks). Compare the same cached three-page request under three clock settings in six balanced blocks. No inference until exact independent source review, qualification and a separate sole lease.
+[Findings](docs/research/WP-0076/findings.md) · [Astra design](docs/agent-reports/eld-rd-carbon/WP-0076/001_2026-12-22_research_eld-rd-carbon.md) · [Source review](docs/agent-reports/eld-owner-probe/WP-0076/002_2026-12-22_review_eld-owner-probe.md) · [Outcome review](docs/agent-reports/eld-math-reviewer/WP-0076/003_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0076/004_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0076--linux-router-timing-with-fewer-callbacks).
+
+All 18 timed requests reproduced stock output. The separate diagnostic pair matched at 2,520 layer visits. Full preparation took longer than block selection in 11 of 12 measured comparisons, but neither direction satisfied the frozen stability rule. With only outer clocks, preparation took a median 3.254 ms longer across 16 sampled hits.
+
+Keep WP-0071 full refresh. The cost of the second Entmax sort remains open. The GPU lease was returned. No optimization or further execution released. Chair publication `1a728e175e5d95f08f9561d495996178dd2e0f07`.
 
 ## WP-0075 closed | Linux block selection and Entmax examination
 
