@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0075 open | Linux block selection and Entmax examination
+## WP-0075 closed | Linux block selection and Entmax examination
 
-[Assignment](docs/coordination/WP-0075/assignment.md) · [Brief](docs/coordination/WP-0075/brief.md) · [Reservations](INDEX.md#wp-0075--linux-block-selection-and-entmax-examination). Four independent openings, chair analysis and cross-review of the proposed research order. Read-only source examination and offline checks. No new inference, GPU lease, optimization or product change.
+[Team findings](docs/research/WP-0075/findings.md) · [Reviewed proposal](docs/research/WP-0075/proposal.md) · [Receipts](docs/coordination/WP-0075/receipts.json) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0075/009_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0075--linux-block-selection-and-entmax-examination).
+
+All four reviewers support a light, balanced comparison on the same three-page input with WP-0071 full refresh. Fable and Carbon agreed with the order. Opus and Neon called for narrower conclusions and changes to the later protocol. Selection and complete query/key preparation were within 4.47 ms per 16-hit sample across all six profiles. No stable ordering between those stages was established.
+
+Keep the second sort in Entmax as an isolated research candidate. Preserve the full weighting window. Before any measurement, distinguish changes in the within-request gap from drift across requests. No new GPU work, implementation or successor released. Chair publication `aaed67416ea08e1133b4bb99de2036a8e658dc24`.
 
 ## WP-0074 closed | Priority 2B Linux summary validation and decode timing
 
