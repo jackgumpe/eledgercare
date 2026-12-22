@@ -1,0 +1,205 @@
+"""One bounded, supervised native Linux launch. No side effects when imported."""
+import fcntl
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess as sp
+import sys
+import time
+from time import monotonic_ns as now
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "WP-0066")]
+from audit import COORD as PREFLIGHT_DIR, GIB, ROOT, publish, read, require, sha
+COORD = ROOT / "docs/coordination/WP-0076"
+
+PRIVATE = Path("/home/eledgercare/eLedgerCare-Speed/WP-0076")
+LOCK = PRIVATE.parent / "eledgercare-gpu.lock"
+VENV = PRIVATE.with_name("WP-0066") / "venv"
+RUN = PRIVATE / "series"
+RECORD = RUN / "record"
+SECOND = 10**9
+
+
+def release_check():
+    def git(*args):
+        return sp.check_output(["git", "--no-optional-locks", "-C", ROOT, *args], text=True,
+                               timeout=10).strip()
+    release = read(COORD / "release.json")
+    require(release["coordinator"] == "01a2949b-a5d9-74d2-83ab-f96f5c2eabec"
+            and release["slots"] == 21 and release["series"] == str(RUN)
+            and release["preflight"] == sha((PREFLIGHT_DIR / "preflight.json").read_bytes()),
+            "release binding")
+    from series import SCHEDULE
+    require(release["rasters"] == sha((COORD / "rasters.json").read_bytes()), "inputs")
+    require(release["schedule"] == list(SCHEDULE) and len(SCHEDULE) == release["slots"]
+            and release["installed"] == sha((PREFLIGHT_DIR / "installed.json").read_bytes()), "schedule")
+    receipt = read(COORD / "source-review.json")
+    require(receipt["publication"] == release["review"] and receipt["start_revision"] == release["source"]
+            and receipt["owner"] == "eld-owner-probe" and receipt["exit"] == 0 and receipt["worktree_clean"]
+            and sha((ROOT / receipt["report"]).read_bytes()) == receipt["return_sha256"], "review pin")
+    require(git("branch", "--show-current") == "coordination/bootstrap"
+            and git("status", "--porcelain", "-uall") == "" and
+            git("rev-parse", "HEAD^") == release["integrated"]
+            and git("diff", "--name-only", "HEAD^", "HEAD") == "docs/coordination/WP-0076/release.json",
+            "release revision")
+    for rev in (release["review"], release["source"]):
+        git("merge-base", "--is-ancestor", rev, "HEAD")
+    require(not git("diff", "--name-only", release["source"], "HEAD", "--", "docs/research",
+                    "workers/local_ocr", "docs/evaluation", "docs/coordination/WP-0065", "docs/coordination/WP-0066",
+                    "docs/coordination/WP-0067", "docs/coordination/WP-0069", "docs/coordination/WP-0070", "docs/coordination/WP-0023/fixtures", "docs/coordination/WP-0076/rasters.json", "docs/coordination/WP-0076/plan.md",
+                    "docs/coordination/WP-0076/assignment.md", "research/astra/sources", "AGENTS.md"),
+            "source changed after review")
+    require(release["from"] <= time.time() < release["until"]-2600
+            and release["until"]-release["from"] <= 3600, "lease window")
+    return release
+
+
+def device(release, pid, admission):
+    def query(field, spec):
+        return sp.check_output(["/usr/bin/nvidia-smi", "--query-"+field+"="+spec,
+                                "--format=csv,noheader,nounits"], text=True, timeout=8).strip().splitlines()
+    line, = query("gpu", "uuid,name,driver_version,compute_cap,memory.total,memory.free")
+    uid, name, driver, cap, total, free = line.split(", ")
+    require(dict(uuid_sha256=sha(uid.encode()), name=name, driver=driver, capability=cap,
+                 total_mib=int(total)) == release["gpu"], "device change")
+    jobs = query("compute-apps", "gpu_uuid,pid,used_gpu_memory")
+    require(len(jobs) <= 1, "multiple contexts")
+    owned = 0
+    for job in jobs:
+        gpu, owner, used = job.split(", ")
+        require(gpu == uid and pid is not None and int(owner) == pid, "foreign compute")
+        owned += int(used)
+    if admission:
+        require(int(free) >= 10240, "GPU memory floor")
+    return uid, dict(mono=now(), free_mib=int(free), owned_mib=owned, compute=len(jobs))
+
+
+def volume():
+    free = shutil.disk_usage(PRIVATE).free
+    size = sum(p.lstat().st_size for p in RUN.rglob("*") if not p.is_symlink())
+    require(free >= 15*GIB and size <= 256*2**20, "disk guard")
+    return dict(free=free, bytes=size)
+
+
+def environment(uid):
+    env = dict(PATH=f"{VENV}/bin:/usr/bin:/bin", LANG="C.UTF-8", LC_ALL="C.UTF-8",
+               HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1",
+               HF_HUB_DISABLE_XET="1", PIP_NO_INDEX="1", CUDA_VISIBLE_DEVICES=uid,
+               CUDA_DEVICE_ORDER="PCI_BUS_ID", TOKENIZERS_PARALLELISM="false")
+    for key in ("HOME", "XDG_CACHE_HOME", "HF_HOME", "HF_MODULES_CACHE", "TORCH_HOME",
+                "TRITON_CACHE_DIR", "CUDA_CACHE_PATH", "TMPDIR"):
+        path = RUN / key.lower()
+        path.mkdir()
+        env[key] = str(path)
+    return env
+
+
+def indices(kind):
+    return [i for i in range(21) if (RECORD / f"{kind}-{i}.json").exists()]
+
+
+def deadline(begin, mono, last_start):
+    require(mono - begin <= 2400*SECOND, "suite timeout")
+    if last_start is not None:
+        require(mono - last_start <= 360*SECOND, "slot or verification timeout")
+    else:
+        require(mono - begin <= 600*SECOND, "startup timeout")
+
+
+def completion_deadline(begin, mono, slots, load=read):
+    start = load(RECORD / f"start-{slots-1}.json")
+    require(start["slot"] == slots-1 and begin <= start["mono"] <= mono, "final slot")
+    deadline(begin, mono, start["mono"])
+
+
+def stop(proc):
+    if proc.poll() is None:
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+            proc.wait(timeout=8)
+        except sp.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait(timeout=12)
+        except ProcessLookupError:
+            proc.wait(timeout=8)
+
+
+def supervise(release, lock_fd):
+    RUN.mkdir(mode=0o700)
+    RECORD.mkdir()
+    proc = None
+    begin = now()
+    status = "interrupted"
+    records = []
+    try:
+        uid, inventory = device(release, None, True)
+        publish(RECORD / "opening.json", dict(supervisor=os.getpid(), mono=begin, utc=time.time(),
+                gpu=inventory, disk=volume(), release_sha256=sha((COORD / "release.json").read_bytes())))
+        env = environment(uid)
+        with (RUN / "log").open("xb") as log:
+            proc = sp.Popen([VENV / "bin/python", "-I", "-B", HERE / "page_worker.py", str(lock_fd)],
+                            cwd=RUN, env=env, start_new_session=True, stdin=sp.DEVNULL,
+                            stdout=log, stderr=sp.STDOUT, pass_fds=(lock_fd,))
+            while proc.poll() is None:
+                _, sample = device(release, proc.pid, False)
+                records.append(dict(sample, **volume()))
+                attempts = indices("start")
+                stamp = read(RECORD / f"start-{attempts[-1]}.json")["mono"] if attempts else None
+                deadline(begin, now(), stamp)
+                require(time.time() < release["until"]-60, "wall expiry")
+                require(log.tell() <= 64*2**20, "log size")
+                try:
+                    proc.wait(timeout=2)
+                except sp.TimeoutExpired:
+                    pass
+            if proc.returncode:
+                status = "worker failure"
+            else:
+                require(indices("valid") == list(range(21)) and (RECORD / "verified.json").exists(),
+                        "missing verification")
+                require((RECORD / "cutoff.json").exists(), "missing cutoff")
+                completion_deadline(begin, now(), release["slots"])
+                require(read(RECORD / "loaded.json")["ready_ns"]-begin <= 600*SECOND, "startup time")
+                require(any(s["owned_mib"] > 0 for s in records), "no live GPU observation")
+                volume()
+                status = "complete"
+    except BaseException as e:
+        status = str(e) if type(e) == RuntimeError else type(e).__name__
+        raise
+    finally:
+        if proc is not None:
+            try:
+                stop(proc)
+            except Exception:
+                status = "worker exit unconfirmed"
+        attempts = indices("start")
+        closed = None
+        try:
+            _, closed = device(release, None, False)
+        except Exception:
+            status = "device return unconfirmed"
+        if now() - begin > 2400*SECOND or time.time() >= release["until"]:
+            status = "return after deadline"
+        publish(RECORD / "observations.json", records)
+        publish(RECORD / "terminal.json", dict(status=status, observations=len(records),
+                returncode=proc.returncode if proc else None, mono=now(), utc=time.time(),
+                attempted=attempts, valid=indices("valid"), not_started=list(range(len(attempts), 21)),
+                released=closed is not None and (proc is None or proc.returncode is not None), gpu=closed))
+    return status
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    require(os.environ.get("CODEX_THREAD_ID") == "01a2949b-a5d9-74d2-83ab-f96f5c2eabec", "owner")
+    require(PRIVATE.resolve() == PRIVATE and PRIVATE.stat().st_mode & 0o077 == 0, "private root")
+    release = release_check()
+    device(release, None, True)
+    lock_fd = os.open(LOCK, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        outcome = supervise(release, lock_fd)
+    finally:
+        os.close(lock_fd)
+    print(outcome)
+    sys.exit(0 if outcome == "complete" else 1)
