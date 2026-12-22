@@ -2213,11 +2213,13 @@ Frozen source `68c1148e3bf3179a5005b5c4c314b57dbfc82373`, release `f1a8da8a7a5a6
 
 ## WP-0074 | Priority 2B Linux summary validation and decode timing
 
-Jack approved the varied-document validation and bottleneck reassessment. Base `da8ef6513ac26c438bd1aee863cced6fa7893bfd` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0074/assignment.md) · [Plan](docs/coordination/WP-0074/plan.md). Offline work first. Resident inference requires independent source review and a new sole lease.
+Jack approved the varied-document validation and bottleneck reassessment. Base `da8ef6513ac26c438bd1aee863cced6fa7893bfd` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0074/assignment.md) · [Plan](docs/coordination/WP-0074/plan.md). [Findings](docs/research/WP-0074/findings.md) · [Inventory](docs/coordination/WP-0074/checks.json). Reservation `dcb35bea7a97b773342a30dc4837f3147b66f134`. Closed after correction, independent review and verified lease return. No successor release.
 
 | Report | Owner, requested route and worktree | Disposition | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0074/001_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0074-runtime · w074-claude | Reserved for source review then chair | Pending |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0074/002_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0074-replay · w074-gemini | Reserved for independent outcome review then chair | Pending |
-| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0074/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Reserved for chair disposition then Jack | Pending |
-| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0074/004_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0074-runtime · w074-claude | Reserved to review completion clock correction for chair | Pending |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0074/001_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0074-runtime · w074-claude | Changes requested before GPU admission | `8dd5cacdf145d3293e4d47a2aa38c574fc555c9d` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0074/002_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0074-replay · w074-gemini | Independent outcome disposition | `206979b79061130c94c136fc2a61abd82507fe8b` |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0074/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Research disposition returned to Jack | `635789278df5ee708fe3001de46cc6171b2d8c0a` |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0074/004_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0074-runtime · w074-claude | Deadline correction accepted before release | `4960ec57cbdb5e2673c96033cd7e9cc0a9b67cbf` |
+
+Initial source `671921b7b6ade175bfa3e155050bbfe925dd62a3`. Corrected source `2e8fb16c7afe6b18098795f01a5faf366394b68b`, release `dc9853be827131f8e9b5650372fcc93ba8de265a`, evidence `a092333063b0fa17f1c20f5612946ffcdabd52b0`, findings and receipts `0cbdc526b003bd87c4e9d524e3236246c9f9e445`. [Source receipt](docs/coordination/WP-0074/source-review.json) · [Correction receipt](docs/coordination/WP-0074/correction-review.json) · [Outcome receipt](docs/coordination/WP-0074/outcome-review.json).

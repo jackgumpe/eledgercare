@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0074 open | Priority 2B Linux summary validation and decode timing
+## WP-0074 closed | Priority 2B Linux summary validation and decode timing
 
-[Ledger](INDEX.md#wp-0074--priority-2b-linux-summary-validation-and-decode-timing) · [Assignment](docs/coordination/WP-0074/assignment.md) · [Plan](docs/coordination/WP-0074/plan.md). Test the WP-0071 cache against stock on three synthetic inputs and reassess the remaining decode costs. Offline work first, then source review and a separate sole GPU release. No product or model changes.
+[Findings](docs/research/WP-0074/findings.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0074/002_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0074/003_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0074--priority-2b-linux-summary-validation-and-decode-timing).
+
+WP-0071 won all 18 timed comparisons and matched stock across 6,384 paired diagnostic visits. Median paired savings were 5.06% on short prose, 7.23% on a different materials order and 6.63% on a three-page request. The cache followed two page transitions and preserved the blank page and stock reading errors.
+
+Block selection led the four requested groups at sampled hits. The three-page ranking remained sensitive to profiling. Recommend a lighter selection and weighting comparison on that window before history work. Sole lease returned, no successor or production release. Chair publication `635789278df5ee708fe3001de46cc6171b2d8c0a`.
 
 ## WP-0073 closed | Cost of incremental summary updates
 
