@@ -213,8 +213,8 @@ def cpu(found):
                         ds._dash_decode_forward(router,queries[step:step+1,i:i+1],keys[i:i+1,:p+1],
                                                 pos,width,mask,values[:,:,:p+1])
         receipt = gate.finish(ids)
-        for name,values in (("inputs",gate.rows),("priors",gate.expected)):
-            data = torch.stack(values).contiguous().view(torch.uint8).numpy().tobytes()
+        for name,captured in (("inputs",gate.rows),("priors",gate.expected)):
+            data = torch.stack(captured).contiguous().view(torch.uint8).numpy().tobytes()
             require(sha(data)==receipt["capture"][name],"capture")
         require(ds._dash_decode_forward is native[0] and not watch.targets, "restored")
         if request:
