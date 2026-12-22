@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0072 open | Native Linux incremental block summaries
+## WP-0072 closed | Native Linux incremental block summaries
 
-Jack approved investigating a single calculation per completed block. [Assignment](docs/coordination/WP-0072/assignment.md) · [Finite comparison](docs/coordination/WP-0072/plan.md) · [Reservations](INDEX.md#wp-0072--native-linux-incremental-block-summaries). Compare to WP-0071 with exact stock checks before measured reads. Independent review and new lease required. Research only.
+[Findings](docs/research/WP-0072/findings.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0072/002_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0072/003_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0072--native-linux-incremental-block-summaries).
+
+Both methods matched the checked stock values on the diagnostic page. Incremental fill reduced the block slots processed from 2,340 to 240 per page. Both methods still made 156 updates. Incremental fill took longer in all four page pairs by a median paired 45.419 ms (0.27%) and won three of eight isolated update pairs. Neither advance criterion passed.
+
+Retain the WP-0071 full refresh as the research reference. Recommend testing WP-0071 against stock on varied synthetic pages and real page transitions. No further execution or production release. Sole lease returned. Chair publication `78d8e39af1d6cbd766a0db7b8bb2791e0e4f35ef`.
 
 ## WP-0071 closed | Native Linux page test of completed summary reuse
 
