@@ -2256,3 +2256,14 @@ Jack authorized the WP-0075 first experiment and replaced the research design co
 Closed after all 18 timings and independent reconstruction. No stable leader. No lease or further execution outstanding. [Findings](docs/research/WP-0076/findings.md) · [Astra session](docs/coordination/WP-0076/design-session.json) · [Source review receipt](docs/coordination/WP-0076/source-review.json) · [Evidence review receipt](docs/coordination/WP-0076/outcome-review.json) · [Inventory](docs/coordination/WP-0076/checks.json).
 
 Reservation `c1768405c3802f4af91487f2489f55cc87e43378`. Frozen source `b6e361d9f6f512924fe8073b77d20ec3b943fd29`. Release `f3851465a0a70f4dc51c2aeaeab9005562331a0c`. Evidence `2d175a2c724aac0ad4ad08383ca0cf1ce798379d`. Findings `373537315e5271acaaf01e55fcee7a718e40ed80`.
+
+## WP-0077 | Isolating the second Entmax sort on Linux
+
+Jack authorized the single-change isolation study following WP-0076. Base `8f3b28898967a3b78984a75d35055413a27eb634` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0077/assignment.md) · [Plan](docs/coordination/WP-0077/plan.md). No production or checkpoint change.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0077/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0077-design · w077-astra | Experimental design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0077/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0077-runtime · w077-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0077/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0077-replay · w077-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0077/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |

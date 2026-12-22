@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0077 open | Isolating the second Entmax sort on Linux
+
+[Assignment](docs/coordination/WP-0077/assignment.md) · [Plan](docs/coordination/WP-0077/plan.md) · [Ledger](INDEX.md#wp-0077--isolating-the-second-entmax-sort-on-linux). Compare one private decode change with unchanged WP-0071 reuse. Require source review, separate sole lease, GPU parity and isolated evidence before conditional whole-request comparisons.
+
 ## WP-0076 closed | Linux router timing with fewer callbacks
 
 [Findings](docs/research/WP-0076/findings.md) · [Astra design](docs/agent-reports/eld-rd-carbon/WP-0076/001_2026-12-22_research_eld-rd-carbon.md) · [Source review](docs/agent-reports/eld-owner-probe/WP-0076/002_2026-12-22_review_eld-owner-probe.md) · [Outcome review](docs/agent-reports/eld-math-reviewer/WP-0076/003_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0076/004_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0076--linux-router-timing-with-fewer-callbacks).
