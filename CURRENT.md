@@ -4,9 +4,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
-## WP-0071 open | Native Linux page test of completed summary reuse
+## WP-0071 closed | Native Linux page test of completed summary reuse
 
-Jack approved the recommended 12-layer summary reuse comparison. [Assignment](docs/coordination/WP-0071/assignment.md) · [Finite plan](docs/coordination/WP-0071/plan.md) · [Reservations](INDEX.md#wp-0071--native-linux-page-test-of-completed-summary-reuse). Research only. Require reviewed source, a new sole lease and exact internal parity before timing. No production or weight changes.
+[Measured findings](docs/research/WP-0071/findings.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0071/002_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0071/003_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0071--native-linux-page-test-of-completed-summary-reuse).
+
+All 4,356 diagnostic layer visits matched the checked values. Completed summary reuse saved a median paired 1.403 s per page (7.49%) over four pairs on one repeated synthetic page. All four page and after-first intervals improved. Each treated request made 156 decode table builds and 4,200 hits. The measured peak Torch memory was unchanged.
+
+Recommend testing a short page, a different dense page and a multipage example with real page switches. Retain a separate case for more than sixteen eligible blocks. The temporary substitution ended with each request. The sole GPU lease has been returned. No further run or production change released. Return to Jack. Chair publication `5edbbaaa9dae7bafc162febf7baaa91126991f05`.
 
 ## WP-0070 closed | Native Linux attention routing
 
