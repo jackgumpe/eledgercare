@@ -2269,3 +2269,14 @@ Jack authorized the single-change isolation study following WP-0076. Base `8f3b2
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0077/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `70f81164e99e6dd89eaf41790e4d0278a82d7e6b` |
 
 Reservation `52bae3ac10b22327f7150f8a8c603eb9adfc5997`. Frozen source `8b2e3ccdfa93362bcc4cad9a63f6aa822b059b4b`. Release `8b9106ef072f011cfc082c425aa99b2f6d64e330`. Evidence `9eab87c565db3cd2f32dc4b71705b762cc6bf1ec`. [Findings](docs/research/WP-0077/findings.md) `18b4d84a9987f39bee9f6db2b2b81b62304c5931`. Both timing decisions passed on the three-page input. Lease returned. No successor released.
+
+## WP-0078 | Linux Entmax validation on two single pages
+
+Jack authorized finishing the Entmax validation following WP-0077. Base `6e6642525e895e5ef75e91a1790673895896dc00` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0078/assignment.md) · [Plan](docs/coordination/WP-0078/plan.md). No production or checkpoint change.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0078/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0078-design · w078-astra | Experimental design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0078/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0078-runtime · w078-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0078/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0078-replay · w078-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0078/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |

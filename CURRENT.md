@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0078 open | Linux Entmax validation on two single pages
+
+[Assignment](docs/coordination/WP-0078/assignment.md) · [Plan](docs/coordination/WP-0078/plan.md) · [Ledger](INDEX.md#wp-0078--linux-entmax-validation-on-two-single-pages). Replicate the ordered Entmax comparison on short prose and a materials order, each under the existing WP-0077 decision rules. Source review and a separate sole GPU release precede any live comparison.
+
 ## WP-0077 closed | Isolating the second Entmax sort on Linux
 
 [Findings](docs/research/WP-0077/findings.md) · [Protocol](docs/research/WP-0077/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0077/001_2026-12-22_research_eld-rd-carbon.md) · [Source review](docs/agent-reports/eld-owner-probe/WP-0077/002_2026-12-22_review_eld-owner-probe.md) · [Outcome review](docs/agent-reports/eld-math-reviewer/WP-0077/003_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0077/004_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0077--isolating-the-second-entmax-sort-on-linux).
