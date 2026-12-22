@@ -1,0 +1,27 @@
+# WP-0075/008 Cross-review and experimental design decision
+
+- **Path** `docs/agent-reports/eld-rd-carbon/WP-0075/008_2026-12-22_review_eld-rd-carbon.md` ([INDEX.md](../../../../INDEX.md#wp-0075--linux-block-selection-and-entmax-examination))
+- **Category** review · **Author** `eld-rd-carbon` · **Status** accepted · **Next owner** `eld-coordinator`
+- **Route** Gemini Carbon (High), Antigravity CLI, requested `gemini-4-carbon-high` effort `high` (unexposed), session `18b97756-b51c-433f-8737-4b526d42c1e6`, usage unexposed
+- **UTC** 2026-12-22T04:47:57Z · **Branch** `jackgumpe/eledgercare` `research/wp-0075-transfer` (`/home/eledgercare/dev/eledgercare-worktrees/w075-carbon`)
+- **Base** clean HEAD `0e3d10ca68818f61cb97e3810126e877e57f62e2` (packet `cd2188e11407f5b05866d9636216b0ca4f15ae14`), inline report only, receipt pending
+- **Reviewed** [proposal.md](../../../research/WP-0075/proposal.md), [001](../../eld-fixture-fable/WP-0075/001_2026-12-22_research_eld-fixture-fable.md), [002](../../eld-owner-probe/WP-0075/002_2026-12-22_research_eld-owner-probe.md), [003](../../eld-math-reviewer/WP-0075/003_2026-12-22_research_eld-math-reviewer.md). `eld-rd-carbon` authored [004](004_2026-12-22_research_eld-rd-carbon.md) (`997bd71b-8306-4d99-8aa9-947fe82ebcbd`) without self-acceptance.
+
+## Decision
+
+**AGREE** with the exact three-step research order in [proposal.md](../../../research/WP-0075/proposal.md). Nothing blocks that order, and no GPU work is approved here.
+
+## Reconciliation and cross-review
+
+Opening [004](004_2026-12-22_research_eld-rd-carbon.md) proposed testing a four-part weighting bundle (`autograd.Function`, `max`, `sort`, `arange`) immediately against unhooked WP-0071 reuse. Both executed checks favor the chair's staged split. Replaying 24 WP-0074 traces in [check.py](../../../research/WP-0075/check.py) shows full preparation `P` (`132.694-138.469 ms`) ties selection `S` (`130.720-142.938 ms`), while `S-P` (`-2.492` to `4.468 ms`, `0.341` and `4.468 ms` on `boundary`) and `W-Q` (`1.432` to `6.033 ms`) stay far below unpaired shifts (`20.725-83.881 ms`) and flip `S-P` sign three times. In [trace.py](../../../research/WP-0075/trace.py) (`26,816` matched launches across `96` visits), `selection` (`55` launches/visit, `5,280` total) and `index_projection` (`54`, `5,184` total) also match in launch count. Bundling four edits before balanced timing confounds canceling effects and risks targeting the smaller span. Isolating `u=z` on descending decode `topk(M)` output gives a clean single-variable step 2 test if step 1 separates.
+
+Peers [001](../../eld-fixture-fable/WP-0075/001_2026-12-22_research_eld-fixture-fable.md) and [003](../../eld-math-reviewer/WP-0075/003_2026-12-22_research_eld-math-reviewer.md) also back light outer timing first and reject early `K=12` truncation, matching [check.py](../../../research/WP-0075/check.py)'s 13-versus-12 bias contrast (`2.47182556` versus `2.42442999`). [003](../../eld-math-reviewer/WP-0075/003_2026-12-22_research_eld-math-reviewer.md) disproves pre-filtering `-1e4` sentinels near `-883.88`, while [001](../../eld-fixture-fable/WP-0075/001_2026-12-22_research_eld-fixture-fable.md)'s uniform `14 us/op` estimate cannot price `sort` without isolation. Against [002](../../eld-owner-probe/WP-0075/002_2026-12-22_research_eld-owner-probe.md)'s expert-wait claim at [hf-_sparse_base_impl.py.txt](../../../../research/astra/sources/hf-_sparse_base_impl.py.txt#L790), [trace.py](../../../research/WP-0075/trace.py) found `11/5,280` selection (`3` visits) and `19/5,184` projection kernels (`2` visits) crossing region exit with `0` pending at `count_read` entry, so step 1 needs no CUDA events.
+
+## Non-blocking changes for a later step 1 protocol
+
+1. **Separate request drift from the paired gap hurdle.** Hurdle `D` includes `max_i |T_{iC}-T_{iA}|` across ~800 ms totals, mixing between-request MoE drift and summed two-region hook cost into a gate for within-request `g=S-P` and `W-Q` (`2.915-6.033 ms`), where symmetric markers (`2` per region in `B`, `4` in `C`) cancel balanced hook cost. Audit `|T_{ib}-T_{ia}|` separately and gate separation on `max_i |g_{iC}-g_{iB}|` with 12-run sign consistency to avoid false ties.
+2. **Arm `sys.monitoring` per sampled step.** Toggle `set_local_events` on the 16 sampled steps instead of filtering inside an always-on callback like [comparison.py](../../../research/WP-0074/comparison.py#L113-L122).
+
+## Sources, checks, and limitations
+
+Supplied readings covered routing docs, [assignment.md](../../../coordination/WP-0075/assignment.md), [brief.md](../../../coordination/WP-0075/brief.md), [proposal.md](../../../research/WP-0075/proposal.md), [offline.md](../../../coordination/WP-0075/offline.md), `001-004`, and code excerpts. Locally I read [chair-opening.md](../../../coordination/WP-0075/chair-opening.md) and [hf-modeling_deepseekv2.py.txt](../../../../research/astra/sources/hf-modeling_deepseekv2.py.txt#L120-L482), and ran `git status --short --branch`, `git rev-parse HEAD`, `date -u`, `python3 -I -B docs/research/WP-0075/check.py`, and `python3 -I -B docs/research/WP-0075/trace.py`, matching [cpu.txt](../../../coordination/WP-0075/cpu.txt) (stdlib lines) and [trace.txt](../../../coordination/WP-0075/trace.txt). Limitations are no `--torch-cpu` or GPU run here, sparse omission of WP-0070/WP-0073 files, short WP-0074 prefixes (`<=10` eligible blocks/page), and WP-0069 stock CUPTI overhead (`+52.16%`) checking `count_read` entry not exit. No denials.
