@@ -23,7 +23,10 @@ from inputs import prompt, candidates, sha, expected_rgb
 from itertools import permutations
 from dispatch import candidates as candidates_moe, six, selected, schedule
 from probe import Comparison, TOOL as PROBE_TOOL
+# Historical input helpers put their own directory first.
+sys.path.insert(0,str(HERE))
 import report
+require(Path(report.__file__).parent == HERE, "report binding")
 
 
 def reject(f,*args):

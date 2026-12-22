@@ -8,6 +8,7 @@ sys.path[:0] = [str(HERE)]+[str(HERE.parent/f"WP-{i:04}") for i in (70,67,66,78,
 from audit import GIB, PAGE, read, require
 from inputs import prompt, FILES as PREVIOUS, PLAN as PREVIOUS_PLAN
 from inputs import render
+sys.path.insert(0,str(HERE))
 
 CASES = ("order",)
 FILES = {k:PREVIOUS[k] for k in ("warm","order")}
