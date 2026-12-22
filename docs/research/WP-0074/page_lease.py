@@ -102,6 +102,12 @@ def deadline(begin, mono, last_start):
         require(mono - begin <= 600*SECOND, "startup timeout")
 
 
+def completion_deadline(begin, mono, slots, load=read):
+    start = load(RECORD / f"start-{slots-1}.json")
+    require(start["slot"] == slots-1 and begin <= start["mono"] <= mono, "final slot")
+    deadline(begin, mono, start["mono"])
+
+
 def stop(proc):
     if proc.poll() is None:
         try:
@@ -148,7 +154,7 @@ def supervise(release, lock_fd):
                 require(indices("valid") == list(range(49)) and (RECORD / "verified.json").exists(),
                         "missing verification")
                 require((RECORD / "cutoff.json").exists(), "missing cutoff")
-                deadline(begin, now(), read(RECORD/"start-10.json")["mono"])
+                completion_deadline(begin, now(), release["slots"])
                 require(read(RECORD / "loaded.json")["ready_ns"]-begin <= 600*SECOND, "startup time")
                 require(any(s["owned_mib"] > 0 for s in records), "no live GPU observation")
                 volume()

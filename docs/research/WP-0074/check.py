@@ -111,7 +111,17 @@ def synthetic():
         reject(check_trace,dict(checked,gate=dict(gate,compared=False)),h,ids)
         reject(Parity(case).begin,h)
     reject(page_lease.deadline,0,361*10**9,0)
-    print("PASS. Inputs, 49 slots, masks, anchors, paired gates, clocks and negative fixtures.")
+    # The old 11th slot is over 360 seconds old when the final request finishes.
+    seconds = 10**9
+    def stamp(path):
+        i = int(path.stem.split("-")[-1])
+        return dict(slot=i, mono=i*12*seconds)
+    complete = page_lease.completion_deadline
+    complete(0, 600*seconds, len(SCHEDULE), stamp)
+    reject(complete, 0, (48*12+361)*seconds, len(SCHEDULE), stamp)
+    reject(complete, 0, 600*seconds, len(SCHEDULE), lambda _: dict(slot=10, mono=599*seconds))
+    reject(complete, 0, 2401*seconds, len(SCHEDULE), lambda _: dict(slot=48, mono=2399*seconds))
+    print("PASS. Final request deadline, inputs, 49 slots, masks, anchors, paired gates, clocks and negative fixtures.")
 
 
 def cpu(found):
