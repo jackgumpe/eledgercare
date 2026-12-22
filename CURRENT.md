@@ -4,6 +4,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## WP-0075 open | Linux block selection and Entmax examination
+
+[Assignment](docs/coordination/WP-0075/assignment.md) · [Brief](docs/coordination/WP-0075/brief.md) · [Reservations](INDEX.md#wp-0075--linux-block-selection-and-entmax-examination). Four independent openings, chair analysis and cross-review of the proposed research order. Read-only source examination and offline checks. No new inference, GPU lease, optimization or product change.
+
 ## WP-0074 closed | Priority 2B Linux summary validation and decode timing
 
 [Findings](docs/research/WP-0074/findings.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0074/002_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0074/003_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0074--priority-2b-linux-summary-validation-and-decode-timing).

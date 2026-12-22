@@ -1,0 +1,20 @@
+# Which part of Linux block selection deserves the next experiment?
+
+Jack requested a team examination after WP-0074. Read START_HERE, AGENTS, CURRENT routing, your exact WP-0075 reservations at the end of INDEX, the report guide and template and the [brief](brief.md). Repository jackgumpe/eledgercare, integration base `cd2188e11407f5b05866d9636216b0ca4f15ae14`. INDEX binds stable author, route, owned branch, worktree and exact report paths. The chair works in /home/eledgercare/dev/eledgercare. Each w075-* worktree is a dedicated sparse local clone under /home/eledgercare/dev/eledgercare-worktrees. Each dispatch checks and records its full clean revision before execution.
+
+## Independent openings
+
+1. **eld-fixture-fable** · Architecture. Which supposed redundancy in selection, if any, is worth testing first? Give its strongest counterexample or a mechanism that could reverse the choice and one falsifier.
+2. **eld-owner-probe** · Runtime. Trace the native decode path, repeated work, data ownership and the first observable mismatch from any shortcut. Check what the clocks actually bracket.
+3. **eld-math-reviewer** · Mathematics. Reconstruct the weighting and candidate invariants. Give a small numerical challenge or counterexample. Check the strength of timing comparisons.
+4. **eld-rd-carbon** · Experimental design. Challenge the choice of comparator, attribution and profiling costs. Give the smallest balanced measurement and stop rule. Windows is context only.
+
+We need a choice among plausible mechanisms before spending another GPU slot. Fable has one bounded design question above. The strongest alternative is to resolve instrumentation and query/key costs before touching weighting. A follow-up requires a specific challenge from new evidence that could change the decision. Stop at the recommendation and record usage where available.
+
+## Review and custody
+
+Each opening identifies a preferred first test, a plausible alternative, a risk, an observation that would change the choice and a stopping point. The chair records an independent opening before reading submissions. The chair publishes them unchanged and freezes the supporting offline work, then a proposal for one exchange. All reviewers inspect the actual proposal, relevant source and evidence and run its ordinary offline check. Opus reviews runtime assumptions and Neon reconstructs the math and evidence. Carbon tests the inference and measurement design. Fable tests the decision against the new objection where warranted. Address a competing argument and explicitly accept, narrow or object to the same ordered decision. Authors cannot validate their own claims. Reconcile objections once against evidence. Refer any remaining material disagreement to Jack. Silence never counts as assent. The chair records the disposition for Jack.
+
+CLI sessions use Claude Code or Antigravity with the model and effort requested in INDEX. Session, version, observed model and usage where exposed, dispatch revisions, hashes and publication pins go into receipts. Chair session and identity are recorded in CURRENT. No other delegation or provider changes. Contributors return only their reserved Markdown report inline. Include stable ID, path, category, UTC, actual disclosures, branch, exact base, authorship, checks performed vs supplied, limitations and next owner. Chair publishes unmodified returns on their assigned branches, verifies remote objects and integrates. Chair alone owns INDEX, CURRENT, docs/{coordination,research}/WP-0075/, own report and private dispatch records in ~/eLedgerCare-Speed/WP-0075/.
+
+Use only the assigned checkout and exposed synthetic evidence. Read-only Git and Python 3.12 standard library are sufficient. Chair may also run isolated tensor arithmetic from the pinned function bodies on CPU with CUDA hidden in the existing WP-0066 environment. Commit checks first, then run on the frozen revision. No installation, external research, model loading, new inference, timing run, hardware query, GPU lease, sealed or customer data, Windows execution, optimization patch, training or production change. No successor is released here.
