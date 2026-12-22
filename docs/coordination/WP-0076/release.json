@@ -1,0 +1,126 @@
+{
+  "coordinator": "01a2949b-a5d9-74d2-83ab-f96f5c2eabec",
+  "source": "b6e361d9f6f512924fe8073b77d20ec3b943fd29",
+  "review": "192210379437aa5a0a3636fcc23ca4bd5feafaf9",
+  "integrated": "9322bbb3871fb4a50ae0cf8f57f015cfd3c74cdf",
+  "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+  "preflight": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+  "rasters": "de8aef39757bd50cb8d38e0099c3e69237de5fd94917595c8ba26c74bd33f8c2",
+  "gpu": {
+    "uuid_sha256": "ccab100072cab21d7073965b5366a767a1eebcce82ae1f5c8064d28c269d098f",
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "580.196.07",
+    "capability": "12.0",
+    "total_mib": 16303
+  },
+  "observed": {
+    "free_mib": 14978,
+    "compute": 0,
+    "graphics_only": 5,
+    "free_disk_bytes": 17004879872
+  },
+  "from": 1797937629,
+  "until": 1797941229,
+  "series": "/home/eledgercare/eLedgerCare-Speed/WP-0076/series",
+  "slots": 21,
+  "role": "WP-0076 one warm-up, two diagnostics, 18 timed WP-0071 full refresh calls. No retries.",
+  "schedule": [
+    [
+      "warm",
+      "W"
+    ],
+    [
+      "boundary",
+      "G"
+    ],
+    [
+      "boundary",
+      "H"
+    ],
+    [
+      "boundary",
+      "A"
+    ],
+    [
+      "boundary",
+      "B"
+    ],
+    [
+      "boundary",
+      "C"
+    ],
+    [
+      "boundary",
+      "C"
+    ],
+    [
+      "boundary",
+      "B"
+    ],
+    [
+      "boundary",
+      "A"
+    ],
+    [
+      "boundary",
+      "B"
+    ],
+    [
+      "boundary",
+      "C"
+    ],
+    [
+      "boundary",
+      "A"
+    ],
+    [
+      "boundary",
+      "A"
+    ],
+    [
+      "boundary",
+      "C"
+    ],
+    [
+      "boundary",
+      "B"
+    ],
+    [
+      "boundary",
+      "C"
+    ],
+    [
+      "boundary",
+      "A"
+    ],
+    [
+      "boundary",
+      "B"
+    ],
+    [
+      "boundary",
+      "B"
+    ],
+    [
+      "boundary",
+      "A"
+    ],
+    [
+      "boundary",
+      "C"
+    ]
+  ],
+  "guards": "One 2400 s maximum series. Gate every input before timing. 12 GiB reserved Torch limit, 15 GiB free filesystem floor, 256 MiB private run limit. Detached user systemd unit, RuntimeMaxSec 2500, TimeoutStopSec 8, KillMode control-group, temporary sleep inhibitor. Check return even on failure.",
+  "authority": "Jack approved the WP-0075 first experiment on native Linux. Use the same full refresh with token clocks, outer clocks and matched nested clocks. No optimization. End on lease return or expiry. No product change.",
+  "operations": {
+    "shell": "Bash, clean product root /home/eledgercare/dev/eledgercare, umask 077 and PYTHONDONTWRITEBYTECODE=1.",
+    "bindings": "repo=/home/eledgercare/dev/eledgercare\nnew=01a2949b-a5d9-74d2-83ab-f96f5c2eabec\narch76=docs/research/WP-0076\nresearch76=\"$arch76\"\npath76=docs/coordination/WP-0076\nprivate=\"$HOME/eLedgerCare-Speed/WP-0076\"\nv66=$HOME/eLedgerCare-Speed/WP-0066/venv\nservice=eld-wp0076-native-01.service\nmodeldir=\"$HOME/models/Unlimited_OCR_2_04809669\"\nnoticedir=\"$HOME/models/notices/Unlimited-OCR-2_0480966938291445591f69f08a13b041c073a96a\"",
+    "unit": "systemd-run --user --collect --unit=\"$service\" --property=RuntimeMaxSec=2500 --property=TimeoutStopSec=8 --property=KillMode=control-group --property=UMask=0077 --property=StandardOutput=append:\"$private/chair/supervisor.log\" --property=StandardError=inherit --working-directory=\"$repo\" --setenv=CODEX_THREAD_ID=\"$new\" /usr/bin/systemd-inhibit --what=sleep --mode=block --who=eLedgerCare-WP0076 --why='Maintain bounded WP-0076 supervision until lease return' /usr/bin/python3 -I -B \"$repo/$research76/page_lease.py\"",
+    "observe_pids": "python3 -I -B - \"$private\" \"$service\" <<'PY'\nfrom pathlib import Path\nimport json,sys,subprocess as sp,time\np=Path(sys.argv[1])\nsvc=sys.argv[2]\ndef ctl(prop):\n return sp.check_output(['systemctl','--user','show',svc,'-p',prop,'--value'],text=True).strip()\nassert ctl('ActiveState')=='active'\ni=ctl('InvocationID')\nmain=int(ctl('MainPID'))\nfor _ in range(25):\n opening=p/'series/record/opening.json'\n if opening.exists():\n  pid=json.loads(opening.read_bytes())[\"supervisor\"]\n  ids=list(map(int,Path(f'/proc/{pid}/task/{pid}/children').read_text().split()))\n  if ids and any(b'page_worker.py' in Path(f'/proc/{x}/cmdline').read_bytes() for x in ids):break\n time.sleep(.1)\nelse:raise RuntimeError(\"no observed worker\")\nassert 'page_lease.py' in Path(f'/proc/{pid}/cmdline').read_text()\nd=dict(main=pid,unit_main=main,children=ids,invocation=i)\nwith (p/'chair/seen.json').open('x') as f:json.dump(d,f)\nprint(d)\nPY",
+    "cpu_capture": "set -- pre76a\ntag=\"$1\"\nenvdir=\"$private/chair/$tag\"\nmkdir \"$envdir\"\n(\n export CUDA_VISIBLE_DEVICES=\"\" HOME=\"$envdir\" TMPDIR=\"$envdir\" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\n cmp \"$v66/../deps/linux/pylock.toml\" docs/research/WP-0066/pylock.toml\n \"$v66/bin/python\" -I -B \"$v66/../chair/record.py\" > \"$envdir/installed.json\"\n cmp docs/coordination/WP-0066/installed.json \"$envdir/installed.json\"\n echo \"Installation $tag matches\"\n \"$v66/bin/python\" -I -B docs/research/WP-0066/prepare.py \"$modeldir\" \"$noticedir\" > \"$envdir/preflight.json\"\n cmp docs/coordination/WP-0066/preflight.json \"$envdir/preflight.json\"\n echo \"Models and rasters $tag match\"\n \"$v66/bin/python\" -I -B \"$arch76/inputs.py\" > \"$envdir/rasters.json\"\n cmp \"$path76/rasters.json\" \"$envdir/rasters.json\"\n echo \"All selected rasters $tag match\"\n if [ \"$tag\" = \"pre76a\" ]; then\n   \"$v66/bin/python\" -I -B docs/research/WP-0067/check.py --torch-cpu > \"$envdir/decorators.log\"\n   cat \"$envdir/decorators.log\"\n   \"$v66/bin/python\" -I -B \"$arch76/check.py\" > \"$envdir/check.log\"\n   cat \"$envdir/check.log\"\n   \"$v66/bin/python\" -I -B \"$arch76/check.py\" --torch-cpu > \"$envdir/tensors.log\"\n   cat \"$envdir/tensors.log\"\n fi\n)\ndate -u",
+    "return_check": "python3 -I -B - \"$private\" \"$service\" <<'PY'\nfrom pathlib import Path\nimport hashlib, json, sys, os, fcntl, subprocess as sp, datetime as dt\nprivate = Path(sys.argv[1])\nservice = sys.argv[2]\nrecord = private/\"series/record\"\nread = lambda path: json.loads(path.read_bytes())\ncmd = lambda *args: sp.check_output(args,text=True,timeout=10).strip()\nassert cmd(\"systemctl\",\"--user\",\"show\",service,\"-p\",\"ActiveState\",\"--value\")==\"inactive\"\nopening=read(record/'opening.json')\nterm=read(record/'terminal.json')\nobs=read(record/'observations.json')\npids=read(private/'chair/seen.json')\nassert pids[\"main\"]==opening[\"supervisor\"] and pids['children']\nassert all(not Path('/proc',str(pid)).exists() for pid in [pids['main'],pids['unit_main'],*pids['children']])\nassert term[\"released\"] and term[\"gpu\"][\"compute\"]==0\nwith (private.parent/'eledgercare-gpu.lock').open('r+b') as f:\n fcntl.flock(f,fcntl.LOCK_EX | fcntl.LOCK_NB)\n assert not cmd(\"nvidia-smi\",\"--query-compute-apps=pid\",\"--format=csv,noheader,nounits\")\n fcntl.flock(f,fcntl.LOCK_UN)\nlog=private/\"series/log\"\nreceipt=dict(checked=dt.datetime.now(dt.timezone.utc).isoformat(),release_commit=cmd(\"git\",\"rev-parse\",\"HEAD\"),service=service,invocation=pids['invocation'],supervisor_and_worker_absent=True,service_inactive=True,compute_jobs_at_recheck=0,file_lock_reacquired_and_returned=True,status=term['status'],log_sha256=hashlib.sha256(log.read_bytes()).hexdigest(),log_size=log.stat().st_size,samples=len(obs),peak_owned_mib=max(s['owned_mib'] for s in obs),min_free_disk_bytes=min(s['free'] for s in obs),peak_directory_sample_bytes=max(s['bytes'] for s in obs),attempted=term[\"attempted\"],valid=term[\"valid\"],not_started=term[\"not_started\"])\nwith (private/'chair/return.json').open('x') as f:\n  json.dump(receipt,f,indent=2)\n  f.write('\\n')\nprint(receipt)\nPY",
+    "return_record": "Copy $private/chair/return.json verbatim to evidence/return.json. The return check runs on the release commit."
+  },
+  "design": "af8f6a4a49dff0374af9f53f2e0dd197345799a1",
+  "baseline": "4ffd9cbfa783ebb5c32845309fe58f9417f2ac6a993d1d3b676ae21a5713e32c"
+}
