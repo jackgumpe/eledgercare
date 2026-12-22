@@ -2276,7 +2276,9 @@ Jack authorized finishing the Entmax validation following WP-0077. Base `6e66425
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0078/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0078-design · w078-astra | Experimental design | Reserved |
-| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0078/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0078-runtime · w078-claude | Independent source and runtime review | Reserved |
-| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0078/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0078-replay · w078-gemini | Independent evidence reconstruction | Reserved |
-| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0078/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0078/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0078-design · w078-astra | Experimental design | `02b8594f5b00a13b869203ab4abdea77d8981d17` |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0078/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0078-runtime · w078-claude | Independent source and runtime review | `7491b70b0e0be546a3e21a52cb3e877e997595ae` |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0078/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0078-replay · w078-gemini | Independent evidence reconstruction | `8eec9d6beb296994c64aa73571e65436023660ea` |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0078/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `aa005450bbbf050da9e6d7a68e83dc422ceaae22` |
+
+Reservation `484a7cdc650953ad0416f10e1defa72196b058a6`. Frozen source `9dd0cae07f89bdd0eae7ecaf5c236c7da0f79ca4`. Release `0dbfb31c081e84633a5eb941875dd41a7e61c6d0`. Evidence `7df5bdcc2e63f254c7c2c716434529666ccae785`. [Findings](docs/research/WP-0078/findings.md) `c5cd3ae15e1966470037efff73572bf7653e80a4`. Both isolated comparisons passed. Complete requests passed on the order and were unresolved on short prose. Lease returned. No successor released.

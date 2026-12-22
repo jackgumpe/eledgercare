@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0078 open | Linux Entmax validation on two single pages
+## WP-0078 closed | Linux Entmax validation on two single pages
 
-[Assignment](docs/coordination/WP-0078/assignment.md) · [Plan](docs/coordination/WP-0078/plan.md) · [Ledger](INDEX.md#wp-0078--linux-entmax-validation-on-two-single-pages). Replicate the ordered Entmax comparison on short prose and a materials order, each under the existing WP-0077 decision rules. Source review and a separate sole GPU release precede any live comparison.
+[Findings](docs/research/WP-0078/findings.md) · [Protocol](docs/research/WP-0078/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0078/001_2026-12-22_research_eld-rd-carbon.md) · [Source review](docs/agent-reports/eld-owner-probe/WP-0078/002_2026-12-22_review_eld-owner-probe.md) · [Outcome review](docs/agent-reports/eld-math-reviewer/WP-0078/003_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0078/004_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0078--linux-entmax-validation-on-two-single-pages).
+
+Skipping the redundant threshold sort won all 12 isolated pairs on each synthetic page, saving a median 13.97% on short prose and 13.55% on the materials order. The order passed the complete-request rule in eight of eight pairs (126.896 ms, 1.26%). Short prose won six of eight, with a positive median of 56.431 ms (1.18%) and too much variation for a decision. All 3,864 paired diagnostic visits and 36 non-warm outputs matched. Opus admitted the source and Neon accepted the independent reconstruction.\n\nKeep the ordered caller as a research candidate. The two single pages complete the planned validation. The sole lease has ended. No further work or production change released. Chair publication `aa005450bbbf050da9e6d7a68e83dc422ceaae22`.
 
 ## WP-0077 closed | Isolating the second Entmax sort on Linux
 
