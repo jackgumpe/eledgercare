@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0077 open | Isolating the second Entmax sort on Linux
+## WP-0077 closed | Isolating the second Entmax sort on Linux
 
-[Assignment](docs/coordination/WP-0077/assignment.md) · [Plan](docs/coordination/WP-0077/plan.md) · [Ledger](INDEX.md#wp-0077--isolating-the-second-entmax-sort-on-linux). Compare one private decode change with unchanged WP-0071 reuse. Require source review, separate sole lease, GPU parity and isolated evidence before conditional whole-request comparisons.
+[Findings](docs/research/WP-0077/findings.md) · [Protocol](docs/research/WP-0077/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0077/001_2026-12-22_research_eld-rd-carbon.md) · [Source review](docs/agent-reports/eld-owner-probe/WP-0077/002_2026-12-22_review_eld-owner-probe.md) · [Outcome review](docs/agent-reports/eld-math-reviewer/WP-0077/003_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0077/004_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0077--isolating-the-second-entmax-sort-on-linux).
+
+With WP-0071 full refresh in both arms, removing only the second sort on the ordered decode path saved a median 14.38% in 12 paired weighting replays. It also won all eight complete-request pairs on the three-page synthetic input, saving a median 106.152 ms (1.07%). All 2,520 diagnostic visits matched, and all 18 three-page outputs reproduced archived stock bytes. Opus admitted the candidate. Neon independently reconstructed and accepted both timing decisions.
+
+Retain the change as a research candidate. The shorter one-page inputs exercise smaller weighting windows and would be useful replication targets. The sole GPU lease has ended. No production change or successor released. Chair publication `70f81164e99e6dd89eaf41790e4d0278a82d7e6b`.
 
 ## WP-0076 closed | Linux router timing with fewer callbacks
 
