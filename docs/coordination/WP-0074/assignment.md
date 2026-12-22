@@ -9,3 +9,7 @@ Repository jackgumpe/eledgercare, shared base `da8ef6513ac26c438bd1aee863cced6fa
 * eld-math-reviewer independently reconstructs the schedule, proof, scores, timed pairs, profiles and limitations. Check outcome and next recommendation before chair disposition.
 
 Use the chair worktree under /home/eledgercare/dev and separate reviewer sparse clones under /home/eledgercare/dev/eledgercare-worktrees. Reviewers inspect files and run the assigned offline standard library Python 3.12 checks, without Torch, hardware, editing, external research, installations or delegation. Each returns only an independently authored report inline. Chair publishes it unchanged on the assigned branch with attribution and verifies the remote commit. Source changes require renewed relevant checks. No past evidence may be edited.
+
+## Completion check follow-up
+
+At integrated base `ea8475823ae09b38ef59114c5dd21f61e22756b9` the [first source review](../../agent-reports/eld-owner-probe/WP-0074/001_2026-12-22_review_eld-owner-probe.md) found a stale completion timestamp copied from WP-0071. No lease has opened. The chair corrects only the final-slot lookup and adds a regression test in page_lease.py and check.py under the same assignment. The same independent source role reviews the corrected revision, runs the offline check and returns /004 before chair admission. All other plan, scope and reviewer restrictions stand.
