@@ -2186,3 +2186,13 @@ Jack authorized continuing from WP-0070 at `b0a4b38e2dc6da92b303e154db64b636575f
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0071/003_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Closed and returned to Jack | `5edbbaaa9dae7bafc162febf7baaa91126991f05` |
 
 Source `0bfa4a020a512161616eb85f0bcbe8713c7e8f9e`, release `4003b6bff231735014f4bb96348129bf04c77688`, page evidence `f06d6df01fbc452ebf9ee14c2ba082381d631b3d`, findings and receipts `14fda5010c0389993f13b43fe20bddd66793bcb4`. [Source review receipt](docs/coordination/WP-0071/source-review.json) · [Outcome review receipt](docs/coordination/WP-0071/outcome-review.json).
+
+## WP-0072 | Native Linux incremental block summaries
+
+Jack said “Good then we may continue with your suggestions” to computing each completed block once. [Assignment](docs/coordination/WP-0072/assignment.md) · [Plan](docs/coordination/WP-0072/plan.md). Base `beaf2261cb8c92696faadfd1ee8c41195d92f9d9` in jackgumpe/eledgercare. Worktrees relative to /home/eledgercare/dev/. The chair publishes both reviewers' original bytes with dispatch and publication receipts.
+
+| Owner and requested route | Branch and worktree | Reserved report | Responsibility |
+| --- | --- | --- | --- |
+| eld-owner-probe · Claude Opus 5.5 high | review/wp-0072-runtime · eledgercare-worktrees/w072-claude | `docs/agent-reports/eld-owner-probe/WP-0072/001_2026-12-22_review_eld-owner-probe.md` | Source, numerical, timing and runtime review before release. Return to chair. |
+| eld-math-reviewer · Gemini 4 Neon xhigh | review/wp-0072-replay · eledgercare-worktrees/w072-gemini | `docs/agent-reports/eld-math-reviewer/WP-0072/002_2026-12-22_review_eld-math-reviewer.md` | Independent reconstruction of evidence and mathematics. Return to chair. |
+| eld-coordinator · OpenAI gpt-6.3-astra max, session 01a2949b-a5d9-74d2-83ab-f96f5c2eabec | coordination/bootstrap · eledgercare | `docs/agent-reports/eld-coordinator/WP-0072/003_2026-12-22_verification_eld-coordinator.md` | Own this research experiment, protocol, ledger, supervision, data and disposition for Jack. |

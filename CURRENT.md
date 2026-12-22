@@ -4,6 +4,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## WP-0072 open | Native Linux incremental block summaries
+
+Jack approved investigating a single calculation per completed block. [Assignment](docs/coordination/WP-0072/assignment.md) · [Finite comparison](docs/coordination/WP-0072/plan.md) · [Reservations](INDEX.md#wp-0072--native-linux-incremental-block-summaries). Compare to WP-0071 with exact stock checks before measured reads. Independent review and new lease required. Research only.
+
 ## WP-0071 closed | Native Linux page test of completed summary reuse
 
 [Measured findings](docs/research/WP-0071/findings.md) · [Independent review](docs/agent-reports/eld-math-reviewer/WP-0071/002_2026-12-22_review_eld-math-reviewer.md) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0071/003_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0071--native-linux-page-test-of-completed-summary-reuse).
