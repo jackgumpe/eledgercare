@@ -1,0 +1,24 @@
+# WP-0079 / 008 · Which experiment would settle the first decision?
+
+**NARROW the attribution. Agree with the chair's order and eight-pair comparison.** At ordinary measured lengths test expert scheduling first. At materially longer prefixes first discriminate history growth from scoring, masks and attention with a length-matched control. A rising count read alone cannot select an upstream cause. Charge seed, reset and layout costs and require earlier downstream completion before favoring a buffer.
+
+## Evidence and competing designs
+
+The [chair's revised comparison](../../../research/WP-0079/proposal.md#what-survives-a-fairer-comparison) clears its descriptive shift check on zero of three inputs. Even short prose gives 27.298 ms against 27.575 ms. The loop alone leads expanded history by only 0.032 ms in one three-page reading. Neither gap prices a schedule edit. The 88 count reads enclosed 88 matching transfers. None of the five groups' matched kernels crossed the next read entry, although 99 conversion kernels outlasted their own host spans. The [stock activity window](../../../research/WP-0069/findings.md) was 52.16% longer with tracing. That limits the inference about waits in a lightly observed cached request.
+
+[Fable /001](../../eld-fixture-fable/WP-0079/001_2026-12-22_research_eld-fixture-fable.md) offers a useful longer-prefix diagnostic. Another host profile at ordinary lengths would still leave removable work unknown. [Neon /003](../../eld-math-reviewer/WP-0079/003_2026-12-22_research_eld-math-reviewer.md) would include two inputs and call experts in gate order. Keep the second case for replication. Changing call order or bypassing packing as in [Opus /002](../../eld-owner-probe/WP-0079/002_2026-12-22_research_eld-owner-probe.md) complicates attribution through scheduling and layout. Preserve ascending calls, original slot restoration and exact native reduction.
+
+## Fairness and stop
+
+Four pairs cover each block orientation once. Eight repeat each orientation, giving four block observations for the chair's variation and order checks. I favor that replication on the 222-token materials order over splitting eight pairs across two workloads. Freeze the eight up front. No interim choice after four. Match wrappers, warm-up, full refresh, ordered Entmax, observer and guards. Charge B's host validation, transfer and sort. Verify the single read and all 2,442 mixture visits separately from timing. No extra scalar read in either arm.
+
+Keep the proposed whole-request rule and positive median first-choice-to-stop block saving. **Describe the latter as corroboration only.** Suppose both pair savings in each block are 100 ms overall. The request rule passes with zero dispersion and order sensitivity. Decode block savings of $(-10,-10,12,12)$ ms have a positive midpoint median of 1 ms, yet two blocks lost and other phases account for 99 ms on average. Report paired pre-choice, decode and tail differences with their exact sum. A passing median cannot locate a wait or assign the full gain to decode.
+
+Any mismatch, missing attempt, timeout or guard failure ends the comparison without ranking or retry. A valid request miss moves router history ahead of more scheduling changes. A request pass with nonpositive decode median leaves the mechanism unresolved. Stop after this input. No timing or implementation release follows.
+
+## Verification and custody
+
+- **Review · eld-rd-carbon · 2026-12-22T18:47:56Z · ready-for-review.** OpenAI native Codex session `01a29d68-7959-7411-94af-ce2cf24a337a`, requested `gpt-6.3-astra` at `max`. Backend, effort and usage unexposed locally. Read chair opening, /001–004 and proposal. I authored /004 and earlier timing designs. This reviews the chair's synthesis and other openings only. No self-acceptance.
+- **Clean reviewed revision** `4a6f7a69a7344ce077a261c1c9fe7c9ad5517f26`, packet base `41017ec05faed29cee993fcd5ab3fa50bbeded82` · jackgumpe/eledgercare · `research/wp-0079-design` · `/home/eledgercare/dev/eledgercare-worktrees/w079-astra`. Checked `git status --short --branch` and `git rev-parse HEAD`.
+- Inspected [check.py](../../../research/WP-0079/check.py), [trace.py](../../../research/WP-0079/trace.py), WP-0074 evidence `a092333063b0fa17f1c20f5612946ffcdabd52b0` and WP-0069 trace 6. CPython 3.12.3 · `python3 -I -B docs/research/WP-0079/check.py` and `python3 -I -B docs/research/WP-0079/trace.py` exited 0. Combined output matched [offline.txt](../../../coordination/WP-0079/offline.txt) byte for byte by `cmp`, including 720 permutations and 26,816 launch matches. No new timings, device, model or external access.
+- Sole [reserved](../../../../INDEX.md#wp-0079--linux-history-copies-and-expert-dispatch) addition `docs/agent-reports/eld-rd-carbon/WP-0079/008_2026-12-22_review_eld-rd-carbon.md`. No staging, commit or push. Next owner eld-coordinator for unchanged publication and disposition. Remote receipt pending.
