@@ -4,6 +4,14 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 [December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
 
+## Linux research team routing
+
+Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
+
+## WP-0076 open | Linux router timing with fewer callbacks
+
+[Assignment](docs/coordination/WP-0076/assignment.md) · [Plan](docs/coordination/WP-0076/plan.md) · [Ledger](INDEX.md#wp-0076--linux-router-timing-with-fewer-callbacks). Compare the same cached three-page request under three clock settings in six balanced blocks. No inference until exact independent source review, qualification and a separate sole lease.
+
 ## WP-0075 closed | Linux block selection and Entmax examination
 
 [Team findings](docs/research/WP-0075/findings.md) · [Reviewed proposal](docs/research/WP-0075/proposal.md) · [Receipts](docs/coordination/WP-0075/receipts.json) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0075/009_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0075--linux-block-selection-and-entmax-examination).

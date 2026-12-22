@@ -122,3 +122,7 @@ For the pilot, budget one research memo. Open a follow-up when the coordinator i
 Local Codex owns reservation, release and disposition. Opus reviews the source and runtime assumptions. Gemini independently reconstructs the mathematics and tests. Attribute every proposed design to its author and assign an uninvolved reviewer to any claim selected for acceptance. Cloud Codex may draft research and synthesize reviews under the existing advisory arrangement.
 
 After the first completed Fable assignment, the coordinator records whether it changed a design, resolved a proof obligation, exposed a counterexample, avoided an experiment, or added no decision-relevant evidence. Use that return and the observed usage to retain, revise or retire the pilot. Preserve the historical WP-0060 fixture assignment and its recorded outcome.
+
+## Linux research team update on 2026-12-22 UTC
+
+Jack replaced the Carbon research contributor with a distinct native Codex agent using `gpt-6.3-astra` at `max` effort for the Linux research team. Keep `eld-rd-carbon` as the stable assignment and report ID for continuity. Report the provider and model separately. This supersedes the earlier xhigh default and Carbon routing for this role only. Record the actual new session and requested settings. Preserve all earlier authorship and independence restrictions. The coordinator, Opus runtime reviewer, Neon mathematics reviewer and on-demand Fable architect retain their roles. No provider settings or unrelated product roles change.

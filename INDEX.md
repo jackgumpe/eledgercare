@@ -2241,3 +2241,14 @@ Jack asked the team to examine the recommended next target. Base `cd2188e11407f5
 | [009 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0075/009_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair disposition | `aaed67416ea08e1133b4bb99de2036a8e658dc24` |
 
 Reservation `6430b450c055c53b38a5c8183519c29321bcfb2b`. [Reviewed proposal](docs/research/WP-0075/proposal.md) `0e3d10ca68818f61cb97e3810126e877e57f62e2`. [Findings](docs/research/WP-0075/findings.md) and [receipts](docs/coordination/WP-0075/receipts.json) `dac68057d334425f71ccbab885b021ed92efbc4f`. [Checks](docs/coordination/WP-0075/offline.md). Closed with agreement on the first measurement and qualifications on the later protocol. No execution released.
+
+## WP-0076 | Linux router timing with fewer callbacks
+
+Jack authorized the WP-0075 first experiment and replaced the research design contributor's model with GPT-6.3 Astra at max effort. Base `46afa6fd674fdb9e2beeaca4809e024e2d1ab7e2` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0076/assignment.md) · [Plan](docs/coordination/WP-0076/plan.md). No optimization or production release.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0076/001_2026-12-22_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0076-design · w076-astra | Experimental design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0076/002_2026-12-22_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0076-runtime · w076-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0076/003_2026-12-22_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0076-replay · w076-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0076/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
