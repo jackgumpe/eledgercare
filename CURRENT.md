@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0079 open | Linux history copies and expert dispatch
+## WP-0079 closed | Linux history copies and expert dispatch
 
-[Team assignment](docs/coordination/WP-0079/assignment.md) · [Brief](docs/coordination/WP-0079/brief.md) · [Ledger](INDEX.md#wp-0079--linux-history-copies-and-expert-dispatch). Convene the Linux research team for independent openings and one exchange on priorities 3 and 4. Source and saved evidence only. No new timing, OCR or device work.
+[Team decision](docs/research/WP-0079/findings.md) · [Proposal](docs/research/WP-0079/proposal.md) · [Offline evidence](docs/coordination/WP-0079/offline.txt) · [Review receipts](docs/coordination/WP-0079/receipts.json) · [Chair verification](docs/agent-reports/eld-coordinator/WP-0079/009_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0079--linux-history-copies-and-expert-dispatch).
+
+All five participants recommend testing the six selected expert IDs before history copies at measured lengths. Check layout and exact results first. The proposed comparison uses eight pairs on the materials order, keeping packing, call order, combination, summary reuse and ordered Entmax fixed. No speedup has been measured. The team left the next choice after a miss open. Investigate history, conversions and attention separately on much longer prefixes. No implementation, GPU lease or successor released. Chair publication `cd67a99f1b43536d1010f96250a9914ce75da6ab`.
 
 ## WP-0078 closed | Linux Entmax validation on two single pages
 
