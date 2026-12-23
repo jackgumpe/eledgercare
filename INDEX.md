@@ -2359,7 +2359,9 @@ Jack asked to proceed with the [priority-five screen](docs/research/WP-0083/find
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0084/001_2026-12-23_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0084-design · w084-astra | Helper alternatives and independent counterexamples | Reserved |
-| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0084/002_2026-12-23_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0084-runtime · w084-claude | Independent source and runtime review | Reserved |
-| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0084/003_2026-12-23_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0084-replay · w084-gemini | Independent evidence reconstruction | Reserved |
-| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0084/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0084/001_2026-12-23_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0084-design · w084-astra | Helper alternatives and independent counterexamples | `520557ac5ca28e2936a687018115325f26c071c1` |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0084/002_2026-12-23_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0084-runtime · w084-claude | Independent source and runtime review | `3c32323f415a67d9ba08f85cb3e7fed015595dae` |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0084/003_2026-12-23_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0084-replay · w084-gemini | Independent evidence reconstruction | `c2fc5bb0f01565813cd8c5cb405449adf73eeec5` |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0084/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `420f66b143f5c8ddbddc23cde3c0bcd5ec0def49` |
+
+[Frozen diagnostic](docs/research/WP-0084/README.md) `c8bd6500905308e3c66aa42cee024a2738f68809` and [CPU records](docs/research/WP-0084/timing.jsonl) `dad66336656ce2b9a2f557f982eaf8ae8a06b979`. Closed with independent source and evidence review. [Findings](docs/research/WP-0084/findings.md) `546829ff5d52864ffdf43cb1fe638a3e98339252`. No separate helper, live guard change or GPU lease. The [scale checkpoint](docs/research/WP-0081/scale-checkpoint.md) is next.
