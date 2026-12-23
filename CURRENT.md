@@ -8,13 +8,15 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0081 open | Linux three-page expert dispatch replication
+## WP-0081 closed | Linux three-page expert dispatch replication
 
-[Assignment](docs/coordination/WP-0081/assignment.md) · [Plan](docs/coordination/WP-0081/plan.md) · [Ledger](INDEX.md#wp-0081--linux-three-page-expert-dispatch-replication). Repeat the native count versus six-ID comparison on the synthetic inspection window. Only one finite series after review and separate release. The larger workload checkpoint below is separate.
+[Findings](docs/research/WP-0081/findings.md) · [Protocol](docs/research/WP-0081/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0081/001_2026-12-23_research_eld-rd-carbon.md) · [Runtime review](docs/agent-reports/eld-owner-probe/WP-0081/002_2026-12-23_review_eld-owner-probe.md) · [Reconstruction](docs/agent-reports/eld-math-reviewer/WP-0081/003_2026-12-23_review_eld-math-reviewer.md) · [Verification](docs/agent-reports/eld-coordinator/WP-0081/004_2026-12-23_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0081--linux-three-page-expert-dispatch-replication).
+
+The six-ID schedule won seven of eight pairs with a median saving of 176.398 ms (1.735%). A 1,952.817 ms loss in pair four made the eight requests 329.131 ms slower in total. One block mean was negative and the margin failed. Neither speedup nor slowdown qualified. All 20 inspection outputs matched archived stock. A 64-step interval on page two accounted for 91.1% of the decode loss in the losing pair. Its cause remains open. Keep native dispatch as the reference for this window. Lease returned. No successor or production change released. Chair publication `ea500f1676f7e0a721121addcedaed7ea20504b1`.
 
 ## After priority five | Test whether gains survive larger workloads
 
-Jack requested a scale checkpoint when [priority five, the CPU helper](docs/research/WP-0068/README.md#recommended-order), receives its disposition, even if it is dropped. Compare stock Linux, the retained changes together and their individual contributions. Cover long documents, sustained generation and larger or denser pages. Track resource limits, correctness and full elapsed time. Keep multi-request processing distinct from continuous context. This checkpoint belongs in the research plan. No larger run or change to product limits is released by WP-0081.
+Jack requested the [scale checkpoint](docs/research/WP-0081/scale-checkpoint.md) as the next evaluation when [priority five, the CPU helper](docs/research/WP-0068/README.md#recommended-order), receives its disposition, even if the helper is dropped. Compare unmodified Linux with all retained changes and with individual changes removed. Test dense output, physically larger pages and complete long documents. Proposed targets include 840 and 2,100 emitted tokens and 12- and 48-page documents. Charge every reset and failure. Report total time and typical savings, exact output, accuracy against known truth and peak resources. The current three-page limit separates document throughput from continuous context, which needs its own qualification beyond that limit. Preserve this checkpoint in routing until evaluated. No larger run or change to product limits is released by WP-0081.
 
 ## WP-0080 closed | Six selected experts on native Linux
 
