@@ -2365,3 +2365,14 @@ Jack asked to proceed with the [priority-five screen](docs/research/WP-0083/find
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0084/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `420f66b143f5c8ddbddc23cde3c0bcd5ec0def49` |
 
 [Frozen diagnostic](docs/research/WP-0084/README.md) `c8bd6500905308e3c66aa42cee024a2738f68809` and [CPU records](docs/research/WP-0084/timing.jsonl) `dad66336656ce2b9a2f557f982eaf8ae8a06b979`. Closed with independent source and evidence review. [Findings](docs/research/WP-0084/findings.md) `546829ff5d52864ffdf43cb1fe638a3e98339252`. No separate helper, live guard change or GPU lease. The [scale checkpoint](docs/research/WP-0081/scale-checkpoint.md) is next.
+
+## WP-0085 | Linux twelve-page scale checkpoint
+
+Jack asked for a [larger document and page checkpoint](docs/research/WP-0081/scale-checkpoint.md) after priority five. First compare the combined retained changes against stock across 12 pages, density and canvas size. Base `2c720589b602dd795bec45a83ad2675f15d1d960` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0085/assignment.md) · [Plan](docs/coordination/WP-0085/plan.md). One finite resident series under an exact separate release.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0085/001_2026-12-23_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0085-design · w085-astra | Scale design and counterexamples | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0085/002_2026-12-23_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0085-runtime · w085-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0085/003_2026-12-23_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0085-replay · w085-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0085/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
