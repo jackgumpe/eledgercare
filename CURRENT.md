@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0082 open | Linux reversed-order dispatch check
+## WP-0082 closed | Linux reversed-order dispatch check
 
-[Assignment](docs/coordination/WP-0082/assignment.md) · [Plan](docs/coordination/WP-0082/plan.md) · [Ledger](INDEX.md#wp-0082--linux-reversed-order-dispatch-check). Check the page-two delay in a new series with reversed timing order. One bounded native comparison only after separate review and admission. Keep the scale checkpoint after priority five.
+[Findings](docs/research/WP-0082/findings.md) · [Protocol](docs/research/WP-0082/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0082/001_2026-12-23_research_eld-rd-carbon.md) · [Opus 5.6 review](docs/agent-reports/eld-owner-probe/WP-0082/002_2026-12-23_review_eld-owner-probe.md) · [Reconstruction](docs/agent-reports/eld-math-reviewer/WP-0082/003_2026-12-23_review_eld-math-reviewer.md) · [Verification](docs/agent-reports/eld-coordinator/WP-0082/004_2026-12-23_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0082--linux-reversed-order-dispatch-check).
+
+The six-ID variant won seven of eight pairs. Its median paired saving was 222.564 ms (2.050%) and the total saving was 1.801 s. One negative two-pair block kept the result unresolved. The earlier concentrated delay did not recur under the fixed test. Pair six lost 420.503 ms with a broader decode slowdown. Keep native dispatch as the three-page reference. Lease returned. No successor or application change released. Chair publication `5c7c464d93b8d72b4b2dea9177db25618597b078`.
 
 ## WP-0081 closed | Linux three-page expert dispatch replication
 
