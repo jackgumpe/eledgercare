@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0083 open | Linux history copies and conversion costs
+## WP-0083 closed | Linux history copies and conversion costs
 
-[Assignment](docs/coordination/WP-0083/assignment.md) · [Plan](docs/coordination/WP-0083/plan.md) · [Ledger](INDEX.md#wp-0083--linux-history-copies-and-conversion-costs). Locate repeated history work on the existing order and inspection inputs. Native dispatch, full-refresh summaries and ordered Entmax. Independent review and a separate observed lease before any live diagnosis. Keep [large workloads](docs/research/WP-0081/scale-checkpoint.md) after priority five.
+[Findings](docs/research/WP-0083/findings.md) · [Ledger](INDEX.md#wp-0083--linux-history-copies-and-conversion-costs) · [Design](docs/agent-reports/eld-rd-carbon/WP-0083/001_2026-12-23_research_eld-rd-carbon.md) · [Source review](docs/agent-reports/eld-owner-probe/WP-0083/002_2026-12-23_review_eld-owner-probe.md) · [Evidence review](docs/agent-reports/eld-math-reviewer/WP-0083/003_2026-12-23_review_eld-math-reviewer.md) · [Verification](docs/agent-reports/eld-coordinator/WP-0083/004_2026-12-23_verification_eld-coordinator.md). Chair publication `ef165f285acfcf3c0fe988c596b5bea3485ab050`.
+
+The native Linux diagnostic completed 21/21 slots. Main appends, router appends and FP32 conversions together occupied 1.66% of sampled host time on each input. Main led all 24 detailed windows, with no center clearing the timing control. None of 480 history kernels remained in flight at the next count read in one perturbed trace. Keep native storage. I recommend screening the priority-five CPU helper next and using a lighter observation control if history is revisited. Keep the [larger document and page comparison](docs/research/WP-0081/scale-checkpoint.md) after priority five. The GPU lease ended. No successor or product change released.
 
 ## WP-0082 closed | Linux reversed-order dispatch check
 
