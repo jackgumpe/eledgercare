@@ -1,0 +1,47 @@
+# WP-0085 / 004 · Verification of the first twelve-page comparison
+
+- **Verification** `docs/agent-reports/eld-coordinator/WP-0085/004_2026-12-23_verification_eld-coordinator.md` · [reservation](../../../../INDEX.md#wp-0085--linux-twelve-page-scale-checkpoint) `9ef270c81303d745410cc55512505d2ef6a13abb` amended at `70ef583c063e856e7385dd0c0f33ee2c41ffb491`
+- **Author and publisher** eld-coordinator · Ubuntu Codex session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` · recorded OpenAI gpt-6.3-astra max, usage unmetered here · 2026-12-23T21:22:52Z
+- **Repository** jackgumpe/eledgercare · `coordination/bootstrap` · `/home/eledgercare/dev/eledgercare` · base `2c720589b602dd795bec45a83ad2675f15d1d960` after [WP-0084 / 004](../WP-0084/004_2026-12-23_verification_eld-coordinator.md)
+- **Deliverable** [findings](../../../research/WP-0085/findings.md) `2523a77f88f344fb1144ef5e7e9a7c0790ff9b00` · **status** changes-requested for qualification, measurement closed · next owner eld-coordinator
+
+## Scope and disposition
+
+Jack requested a [larger document and page check](../../../research/WP-0081/scale-checkpoint.md) after priority five. I implemented the [first comparison](../../../research/WP-0085/README.md) and operated its sole release. The question was whether the retained combination could save complete document time and time in each linked window, with correct native output, independent source coverage, both dense targets met and every attempt accounted for.
+
+**Adopt /003 in full on qualification.** The paired median saving was 13.526 s (8.39%) with eight strict wins and positive timing decisions throughout. All 64 measured requests matched the stock reference for each window. Both arms failed the frozen ordered-number check on every page. The original parser kept title geometry, adding 96 words to 1,183 source words. The first output shows four coordinates preceding service number 112. A separate title-aware reading recovered all 72 numbers and literal text on all 12 pages for every repetition. Keep this as an explanation only. The primary record stands and this packet grants no timing award.
+
+## Independent checks and revisions
+
+| Report | Author, session and publication | Contribution |
+| --- | --- | --- |
+| [001](../../eld-rd-carbon/WP-0085/001_2026-12-23_research_eld-rd-carbon.md) · [receipt](../../../coordination/WP-0085/design-session.json) | eld-rd-carbon · continuing native Codex `01a29d68-7959-7411-94af-ce2cf24a337a` · `4346f3406638b9f618e7a0a4d0cc1c8c1c8c2210` | Requested GPT-6.3 Astra max, applied model and effort unmetered. Document and window counterexample, resets and source truth. |
+| [002](../../eld-owner-probe/WP-0085/002_2026-12-23_review_eld-owner-probe.md) · [receipt](../../../coordination/WP-0085/initial-review.json) | eld-owner-probe · Claude Code 2.1.357 `a6d40814-9fd1-490c-b03b-d9e0470a327d` · `b0dbf1e1aa1d3346095af9e55246cf277f8da8e9` | Accepted initial source `4a1b6945ecdb5664729dc223620722a741d8d039`. Identified a possible false stop if a temporary file disappears during a disk sample. |
+| [005](../../eld-owner-probe/WP-0085/005_2026-12-23_review_eld-owner-probe.md) · [receipt](../../../coordination/WP-0085/source-review.json) | eld-owner-probe · Claude Code 2.1.357 `5bd49c47-3138-41c0-9eac-2ad7ba553fde` · `be54cc3b85774196ca176cfec2294782d1210752` | Accepted exact amended source `1ee2a34afc7318f2d2c2a85951037edde529467e` before launch. Both Opus reviews metered claude-opus-5-6 with xhigh requested, applied effort unmetered. |
+| [003](../../eld-math-reviewer/WP-0085/003_2026-12-23_review_eld-math-reviewer.md) · [receipt](../../../coordination/WP-0085/outcome-review.json) | eld-math-reviewer · Antigravity CLI 1.6.3 `7e211cbe-064e-4fb1-a816-ca193aae8d60` · `19f162883bba02327531a57d1f8ca15245f753ea` | Requested gemini-4-neon-xhigh at xhigh, backend and applied effort unmetered. Independently reconstructed both outcomes at `8695c4f63d899186a003dfa831eacbd4ec0c2937`. Withhold the primary pass. |
+
+I accepted the observed timings with /003's limits. The 0.44–0.47 s cited for larger pages in /003 most closely describes stock time to first choice, which includes prefill. Across both arms and densities I computed the change in median render plus input alone as 0.375–0.411 s. The [phase table](../../../research/WP-0085/findings.md#where-the-time-went) separates those intervals. This distinction changes no decision.
+
+## Verification and effects
+
+1. I froze the PDF, text and renders at `23005a0466a034db5d331a8d99fb2b99ff2b8f4d`. Before any launch I limited the monitor exception to a missing temporary `.pending` directly in the run directory and added tests for ordinary and unexpected missing files. Both source reviews preceded live work. The amended revision changed only page_lease.py and check.py from the original executable set.
+2. [Release](../../../coordination/WP-0085/release.json) `daa61f1d2323d7664387d40008c9d1170da237dd` contains the exact shell, bindings, CPU checks, launch, ownership and return commands in `operations`. In the WP-0066 environment I used CPython 3.12.10, Torch 2.13.0+cu130, CUDA 13.0 and checkpoint `0480966938291445591f69f08a13b041c073a96a`. I ran the CPU capture on each candidate with devices hidden, including `check.py`, `check.py --render` and `docs/research/WP-0067/check.py --torch-cpu` under the pinned interpreter with `-I -B`. The CPU cases, PDF text, glyph bounds and all 13 raster hashes passed. Preflight, installed versions and selected renders matched again under `post85` after the run.
+3. Observed 14,869 MiB free on the qualified RTX 5070 Ti, seven graphics clients, zero compute and 16,098,906,112 free disk bytes before release. I ran the released `systemd-run --user` unit once with temporary sleep inhibition and verified its group, process ownership and inhibitor using the pinned operations, `systemctl --user show` and `systemd-inhibit --list --no-pager`. One resident series completed from approximately 20:33:26 to 21:15:08 UTC in 2,502.410 s under 4,800 s. All 65 slots including the excluded warm-up succeeded. No retry or missing attempt. The [return](../../../research/WP-0085/evidence/return.json) records 1,223 samples, peak owned 7,418 MiB, minimum sampled free disk 16,076,607,488 bytes, maximum sampled directory size 5,544,383 bytes and 183,448 log bytes. Worker and supervisor gone, unit inactive, lock reacquired and returned, zero compute and no remaining packet inhibitor.
+4. I published the [431-file inventory](../../../coordination/WP-0085/checks.json), raw evidence and [primary summary](../../../coordination/WP-0085/summary.json) at `91fd9b1e7e71cebfac756a2ee6601da7119b51e1`. During monitoring I inspected the first stock return in private scratch. After preserving the primary evidence I froze the separate [title audit](../../../research/WP-0085/title_audit.py) at `74c9294385ebe266d621819c92f63a0a26adfa23` and published its [result](../../../coordination/WP-0085/title-audit.json) at `8695c4f63d899186a003dfa831eacbd4ec0c2937`. No source or decision changed during the run. The audit consumes unchanged outputs only.
+5. These offline commands passed from the repository root. The private arithmetic check recomputed the inventory, token and reset checks, 16 document partitions, 40 paired contrasts and reverse-order word distances. My first version split `LEVEL1` into two words and failed its word-count assertion. I retained that version as `first-check.py`, matched the frozen alphanumeric convention in the private verifier and reran it. No capture or published scoring correction resulted.
+
+```bash
+python3 -I -B docs/research/WP-0085/check.py
+python3 -I -B docs/research/WP-0085/report.py | cmp - docs/coordination/WP-0085/summary.json
+python3 -I -B docs/research/WP-0085/title_audit.py | cmp - docs/coordination/WP-0085/title-audit.json
+python3 -I -B "$HOME/eLedgerCare-Speed/WP-0085/chair/independent.py"
+```
+
+## Inventory and handoff
+
+- Root INDEX.md and CURRENT.md carry routing, reservations and subsequent closure. The four submitted reports above were published unchanged with their authors, return digests, exact parents and owned branches verified against origin. This author verification follows the deliverable. Its own remote verification belongs in the ledger after publication.
+- `docs/coordination/WP-0085/` contains assignment.md, plan.md, rasters.json, design-session.json, initial-review.json, source-review.json, release.json, checks.json, summary.json, title-audit.json and outcome-review.json.
+- `docs/research/WP-0085/` contains README.md, fixture.py, service-log.pdf, truth.json, inputs.py, series.py, chronology.py, grading.py, page_lease.py, page_worker.py, check.py, report.py, title_audit.py, findings.md and `evidence/` with each path and digest in checks.json.
+- The three isolated checkouts under `/dev/shm/eld-wp0085-01a2949b/` are w085-astra, w085-claude and w085-gemini. Private records remain under `~/eLedgerCare-Speed/WP-0085/` in chair, astra, claude, gemini and series. No installation, product, provider setting, deployment or production limit change.
+
+For a qualifying successor the coordinator should first freeze and independently test the title rule with deliberate false positives and omissions, then use fresh evidence. One synthetic family, four separate three-page prompts and one combined contrast leave individual effects, a 2,100-ID request, 48 pages and continuous contexts above three pages unmeasured. No further lease issued.
