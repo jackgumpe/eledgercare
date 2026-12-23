@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0085 open | Linux twelve-page scale checkpoint
+## WP-0085 closed | Linux twelve-page scale checkpoint
 
-[Assignment](docs/coordination/WP-0085/assignment.md) · [Plan](docs/coordination/WP-0085/plan.md) · [Ledger](INDEX.md#wp-0085--linux-twelve-page-scale-checkpoint). Test the [post-priority-five checkpoint](docs/research/WP-0081/scale-checkpoint.md) first on one twelve-page synthetic document with four contiguous three-page requests. Compare stock with summary reuse and ordered Entmax. Independent review and separate exact lease before execution.
+[Findings](docs/research/WP-0085/findings.md) · [Assignment](docs/coordination/WP-0085/assignment.md) · [Ledger](INDEX.md#wp-0085--linux-twelve-page-scale-checkpoint) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0085/001_2026-12-23_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0085/002_2026-12-23_review_eld-owner-probe.md) and [recheck /005](docs/agent-reports/eld-owner-probe/WP-0085/005_2026-12-23_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0085/003_2026-12-23_review_eld-math-reviewer.md) · [Verification /004](docs/agent-reports/eld-coordinator/WP-0085/004_2026-12-23_verification_eld-coordinator.md) at `5d47a0d8d894f238081570531765624a6aaab799`.
+
+**Timing passed. Formal qualification withheld.** Summary reuse and ordered Entmax saved a median 13.53 seconds (8.39%) on one synthetic 12-page service log. All eight pairs and all four linked windows favored the combination. The 64 timed calls matched stock. Both dense calls exceeded 1,260 emitted IDs, each with a separate three-page prompt. The frozen scorer counted heading coordinates as service numbers on every page. A separate [title audit](docs/coordination/WP-0085/title-audit.json) recovered all visible text and 72 entries without changing the [primary record](docs/coordination/WP-0085/summary.json). Adopt /003 and withhold the award. [GPU returned](docs/research/WP-0085/evidence/return.json).
+
+For the [remaining scale questions](docs/research/WP-0081/scale-checkpoint.md), first freeze and independently check title handling, then compare a fresh family with a short control and longer natural generation. The individual effects, 48 pages and longer continuous contexts remain open. No active lease or product change.
 
 ## WP-0084 closed | Linux CPU helper feasibility
 
