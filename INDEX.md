@@ -2339,3 +2339,14 @@ Jack requested continuation of the [three-page investigation](docs/research/WP-0
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0082/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `5c7c464d93b8d72b4b2dea9177db25618597b078` |
 
 Reservation `a94c4adc914d265dc3aab7e9955782eb4be43ab5`. Reviewed [protocol and source](docs/research/WP-0082/README.md) `e8ad7dcb18bb9582c6ead491dad412e4fdb6b913`. [Sole release](docs/coordination/WP-0082/release.json) `2a3d92b9d2d664861f67108c255c9f6d3f465db5`. [Evidence](docs/coordination/WP-0082/checks.json) `c45bb13693bfddbbaf45d07b01056364bee3fdcd`. [Findings](docs/research/WP-0082/findings.md) `53a0df9a80c421a7956f364c8275bf6a5dda1734`. Closed after independent review. Opus 5.6 metered with xhigh requested. Correctness matched, no concentrated recurrence, one negative timing block. Neither direction passed. Lease returned. The larger-document evaluation remains scheduled after priority five.
+
+## WP-0083 | Linux history copies and conversion costs
+
+Jack directed the team back to [priority three](docs/research/WP-0082/findings.md#next-decision) before the CPU helper. Base `c9b27a7cb0a36c088eb239e7f191540234092fd2` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0083/assignment.md) · [Plan](docs/coordination/WP-0083/plan.md). One diagnostic on existing native Linux workloads, no storage substitution.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0083/001_2026-12-23_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0083-design · w083-astra | History accounting and attribution | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0083/002_2026-12-23_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0083-runtime · w083-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0083/003_2026-12-23_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0083-replay · w083-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0083/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |

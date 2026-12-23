@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0083 open | Linux history copies and conversion costs
+
+[Assignment](docs/coordination/WP-0083/assignment.md) · [Plan](docs/coordination/WP-0083/plan.md) · [Ledger](INDEX.md#wp-0083--linux-history-copies-and-conversion-costs). Locate repeated history work on the existing order and inspection inputs. Native dispatch, full-refresh summaries and ordered Entmax. Independent review and a separate observed lease before any live diagnosis. Keep [large workloads](docs/research/WP-0081/scale-checkpoint.md) after priority five.
+
 ## WP-0082 closed | Linux reversed-order dispatch check
 
 [Findings](docs/research/WP-0082/findings.md) · [Protocol](docs/research/WP-0082/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0082/001_2026-12-23_research_eld-rd-carbon.md) · [Opus 5.6 review](docs/agent-reports/eld-owner-probe/WP-0082/002_2026-12-23_review_eld-owner-probe.md) · [Reconstruction](docs/agent-reports/eld-math-reviewer/WP-0082/003_2026-12-23_review_eld-math-reviewer.md) · [Verification](docs/agent-reports/eld-coordinator/WP-0082/004_2026-12-23_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0082--linux-reversed-order-dispatch-check).
