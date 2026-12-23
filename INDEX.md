@@ -2313,3 +2313,14 @@ Jack asked to continue with the [team decision](docs/research/WP-0079/findings.m
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0080/004_2026-12-22_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `b56429f05dfe551c2917915aaeb6f498b76c98dd` |
 
 Reservation `f205382d97b156beabfe5284d4415c32116dafbd`. Reviewed live source `f5359e49639df3d4327c49295c61e5a3cc4d78bd`. [Sole release](docs/coordination/WP-0080/release.json) `71024c8eea0314179ed12273cfe6663bdb0d7e01`. Offline report import correction `b7af6a5a0efc08a23def7ad275704c99a8521b32`. [Evidence](docs/coordination/WP-0080/checks.json) `741b988c539c4441d9249275f7b1e24904ef4901`. [Findings](docs/research/WP-0080/findings.md) `c5322a12e9255219b158cc74c0aff21a5301c685`. Closed with exact parity and seven of eight faster paired materials orders. The complete-request rule passed, with positive median decode savings. The three-page replication remains a recommendation only. No active lease.
+
+## WP-0081 | Linux three-page expert dispatch replication
+
+Jack requested the [three-page replication](docs/research/WP-0080/findings.md#what-to-test-next) and a future scale check after priority five. Base `c0289c565632998b6f4640795da7619a4cc2258d` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0081/assignment.md) · [Plan](docs/coordination/WP-0081/plan.md). One guarded Linux comparison on synthetic pages 1–3. Plan the larger tests only.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0081/001_2026-12-23_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0081-design · w081-astra | Replication design and scale criteria | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0081/002_2026-12-23_review_eld-owner-probe.md) | Claude Opus 5.5 high · review/wp-0081-runtime · w081-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0081/003_2026-12-23_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0081-replay · w081-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0081/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |

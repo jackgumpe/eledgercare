@@ -8,6 +8,14 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0081 open | Linux three-page expert dispatch replication
+
+[Assignment](docs/coordination/WP-0081/assignment.md) · [Plan](docs/coordination/WP-0081/plan.md) · [Ledger](INDEX.md#wp-0081--linux-three-page-expert-dispatch-replication). Repeat the native count versus six-ID comparison on the synthetic inspection window. Only one finite series after review and separate release. The larger workload checkpoint below is separate.
+
+## After priority five | Test whether gains survive larger workloads
+
+Jack requested a scale checkpoint when [priority five, the CPU helper](docs/research/WP-0068/README.md#recommended-order), receives its disposition, even if it is dropped. Compare stock Linux, the retained changes together and their individual contributions. Cover long documents, sustained generation and larger or denser pages. Track resource limits, correctness and full elapsed time. Keep multi-request processing distinct from continuous context. This checkpoint belongs in the research plan. No larger run or change to product limits is released by WP-0081.
+
 ## WP-0080 closed | Six selected experts on native Linux
 
 [Findings](docs/research/WP-0080/findings.md) · [Protocol](docs/research/WP-0080/README.md) · [Design](docs/agent-reports/eld-rd-carbon/WP-0080/001_2026-12-22_research_eld-rd-carbon.md) · [Runtime review](docs/agent-reports/eld-owner-probe/WP-0080/002_2026-12-22_review_eld-owner-probe.md) · [Reconstruction](docs/agent-reports/eld-math-reviewer/WP-0080/003_2026-12-22_review_eld-math-reviewer.md) · [Verification](docs/agent-reports/eld-coordinator/WP-0080/004_2026-12-22_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0080--six-selected-experts-on-native-linux).
