@@ -6,7 +6,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 ## Linux research team routing
 
-Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. Opus reviews source and runtime, Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
+Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
+
+## WP-0082 open | Linux reversed-order dispatch check
+
+[Assignment](docs/coordination/WP-0082/assignment.md) · [Plan](docs/coordination/WP-0082/plan.md) · [Ledger](INDEX.md#wp-0082--linux-reversed-order-dispatch-check). Check the page-two delay in a new series with reversed timing order. One bounded native comparison only after separate review and admission. Keep the scale checkpoint after priority five.
 
 ## WP-0081 closed | Linux three-page expert dispatch replication
 

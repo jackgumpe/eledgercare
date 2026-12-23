@@ -126,3 +126,7 @@ After the first completed Fable assignment, the coordinator records whether it c
 ## Linux research team update on 2026-12-22 UTC
 
 Jack replaced the Carbon research contributor with a distinct native Codex agent using `gpt-6.3-astra` at `max` effort for the Linux research team. Keep `eld-rd-carbon` as the stable assignment and report ID for continuity. Report the provider and model separately. This supersedes the earlier xhigh default and Carbon routing for this role only. Record the actual new session and requested settings. Preserve all earlier authorship and independence restrictions. The coordinator, Opus runtime reviewer, Neon mathematics reviewer and on-demand Fable architect retain their roles. No provider settings or unrelated product roles change.
+
+## Linux research team update on 2026-12-23 UTC
+
+Jack selected Anthropic **Claude Opus 5.6 at xhigh effort** for future Opus work on the Linux research team. From WP-0082 onward, keep `eld-owner-probe` as the independent source and runtime reviewer. Use the existing Claude Code route with `--model claude-opus-5-6 --effort xhigh` for each new Opus assignment. Record the session, requested settings, actual model reported by the provider and any exposed effort separately. If unavailable or mismatched, report the gap and preserve the assignment for Jack without silently substituting a model. This supersedes the prior 5.5 and high defaults for this team. Preserve historical authorship, reviewer independence, other assignments, provider accounts and global settings.

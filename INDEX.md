@@ -2326,3 +2326,14 @@ Jack requested the [three-page replication](docs/research/WP-0080/findings.md#wh
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0081/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `ea500f1676f7e0a721121addcedaed7ea20504b1` |
 
 Reservation `ca9bfab81ca44c570700f6e471e1176a8a107374`. Reviewed source and [future scale plan](docs/research/WP-0081/scale-checkpoint.md) `3812f2c9543437f7e8ebbc9b384cec51482e3312`. [Sole release](docs/coordination/WP-0081/release.json) `516702b588356f8d73a19ac2ee5095543ebb095c`. [Evidence](docs/coordination/WP-0081/checks.json) `760141349deb0543f5edf9f5a170736265cf9d88`. [Findings](docs/research/WP-0081/findings.md) `ce08a97e431f910987ac63d65d6cbe87d3447c37`. Closed after independent reconstruction. Exact parity on three pages, seven faster pairs and one large decode loss. Neither direction passed the balanced request rule. Lease returned. Larger documents and pages belong at the checkpoint after priority five. No scale run or production change released.
+
+## WP-0082 | Linux reversed-order dispatch check
+
+Jack requested continuation of the [three-page investigation](docs/research/WP-0081/findings.md#next-decision) and selected Opus 5.6 at xhigh for future team work. Base `532f1618197ce7b67f548ad1755a5527a245ee69` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0082/assignment.md) · [Plan](docs/coordination/WP-0082/plan.md). One independent series with reversed timed order. The [scale checkpoint](docs/research/WP-0081/scale-checkpoint.md) follows priority five.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0082/001_2026-12-23_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0082-design · w082-astra | Ordering and recurrence checks | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0082/002_2026-12-23_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0082-runtime · w082-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0082/003_2026-12-23_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0082-replay · w082-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0082/004_2026-12-23_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
