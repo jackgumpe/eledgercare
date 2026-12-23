@@ -8,3 +8,9 @@ Jack requested the [scale checkpoint](../../research/WP-0081/scale-checkpoint.md
 4. eld-math-reviewer, w085-gemini, owns /003. Independently inspect actual committed evidence, verify arithmetic, output and timing claims and run the offline checks and reconstruction. Return disposition to chair.
 
 Contributors use only the assigned checkout, read-only Git and standard-library CPython 3.12. No live inference, device access, account changes, outside research, dependency installation, other delegation or shared edits by contributors. Reviewers return their reports inline for unchanged chair publication. Keep actual authorship, session receipts, changes and branches distinct. No product change, customer data, training, Windows run or change in per-request limits.
+
+## Monitor amendment before release
+
+[Opus /002](../../agent-reports/eld-owner-probe/WP-0085/002_2026-12-23_review_eld-owner-probe.md) accepted the original candidate and identified a risk of a false stop when an atomic publication finishes during disk sampling. Before any launch the chair will amend the sampler only for a disappeared temporary record and test both that case and a missing ordinary file. The exact updated revision must pass recheck. All timing, storage limits, source truth and release rules remain unchanged.
+
+Reservation /005 on the same review branch and worktree binds eld-owner-probe at claude-opus-5-6 xhigh to this review after the original review was integrated at `a7fdaf0717f4f79565088de6164a6455a6c92ee2`. Check the complete frozen revision against /002, execute the offline checks and return a fresh disposition to the chair for unchanged publication. Same operating constraints as /002. Review /003 remains on the actual evidence.
