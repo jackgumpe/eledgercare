@@ -1,0 +1,39 @@
+# Do the Linux gains survive much larger documents and pages?
+
+Make this the next evaluation after a decision on [priority five, the CPU helper](../WP-0068/README.md#recommended-order), including a decision to drop it. Jack wants to know whether the retained work still saves time at scale. Compare the frozen combination with unmodified native Linux on identical inputs. Separately test which changes still contribute. No implementation or execution at scale in WP-0081.
+
+## Why three pages can be a short test
+
+The [order](../WP-0074/evidence/output-3.json) generates 222 IDs. The [inspection window](../WP-0074/evidence/output-5.json) generates 210, with one marker for the blank last page. For $L$ pages in the [qualified profile](../WP-0077/inputs.py) the input length is $P=5+274L$ tokens. If $N$ IDs are emitted before stop, the last decoded position is $P+N-1$ (zero based). Three pages reach position 1,036 with only 210 single-row steps. A three-page window generating 2,100 IDs would reach 2,926 and run ten times as many steps. Enlarging a raster alone can leave $P$ unchanged.
+
+For the current 11 mixture layers, the six-ID change can affect $11N$ decode schedules. History length grows on every step. Summing $P+j+1$ visible prefix positions for $j=0,\ldots,N-1$ gives $NP+N(N+1)/2$ position visits per layer for an operation that reads the entire prefix once per step. The sum counts opportunities for work. It predicts neither physical memory traffic nor elapsed time. The relative advantage of saving fixed work per step could shrink as attention or copying grows. Time early and late decode intervals using common choice timestamps, without adding a per-layer barrier.
+
+## Proposed workload matrix
+
+Follow [Astra's distinction between sustained output, context and pixels](../../agent-reports/eld-rd-carbon/WP-0081/001_2026-12-23_research_eld-rd-carbon.md). Use new synthetic fixtures with known text, page order and layout. Choose and freeze sources, renders, output targets, arm order, guards, time budget, eligible hardware and exclusions before candidate timing. Include at least two content families, such as prose inspections and tabular orders. Repeat the short controls with the same binaries. These sizes are targets for protocol review.
+
+| Question | Matched inputs | Observation that matters |
+| --- | --- | --- |
+| Does longer input change the result? | Keep two text pages fixed, then add a blank third. Both use the 1,024-token repetition window. | Compare 553 and 827 prompt tokens. Check the common first-page output and full elapsed time. Extra rendering, marker and budget still differ. |
+| Does it last through much longer generation? | At three pages and fixed raster size, vary text density to target roughly 840 and 2,100 emitted IDs, then approach the longest safely qualified natural output. | Report actual $N$, stop, coverage, per-quarter decode cost and peak memory. No forced tokens or counting a truncated result as success. |
+| Do larger pages erase the saving? | At 300 dpi compare the 2,550 × 3,301 reference size with about 3,300 × 5,100 pixels. Preserve text and layout on an enlarged canvas, then fill the extra space in a separate dense case. | Record actual dimensions, render and preprocessing time, resizing or crops, visual tokens, legibility and emitted length. Include the large dense intersection. |
+| Does a long document finish faster? | Process 12 and 48 varied pages in order, including large dense pages. Use contiguous three-page requests in a resident worker. | Charge all four or sixteen requests, resets, page mapping, joins, writes and drain. Track late slowdowns, omissions, duplicated pages and memory growth. |
+| Can one continuous context go farther? | If separately qualified, use the same longer document in a single research call at progressively larger supported page counts. | A reset restarts $P$ and history. Sixteen calls cannot establish continuous 48-page behavior. Record any unsupported length as untested. |
+
+The [current protocol](../../../workers/local_ocr/local_ocr/protocol.py) caps calls at three pages, 6,000 pixels per axis, 8,000 new tokens per page in the request budget and 16 MiB raw output. A separate research protocol must verify model context including reserved output, page alignment, memory, deadlines and stop behavior before going beyond that profile. Keep production limits unchanged. Qualify total document deadlines separately from per-request deadlines. Preserve failures at the first limiting size.
+
+## How to decide
+
+For each frozen fixture and scale, time stock $S$, the final retained combination $F$, and $F_{-i}$ with only change $i$ removed when its dependencies allow. Record exact revisions and working combinations first. If two changes cannot be separated, measure them jointly and mark the individual effects unknown. Hold checkpoint, precision, observer, worker lifetime, warm-up policy and device fixed. Run matched pairs with $A=S$ or $F_{-i}$ and $B=F$ separately. Use one complete document as the unit, timed from before render through durable output and final synchronization. Record setup, prefill through first choice, first choice through stop, tail and between-call costs without double counting. Also report time per source page and per emitted ID, peak host and GPU memory, free disk and completion counts. Keep cold model load separate.
+
+For each pair let $d=T_A-T_B$ in nanoseconds and $g=100d/T_A$ in percent. Apply the [same balanced eight-pair decision](README.md#gates-and-measurements) independently per fixture and contrast, with its strict wins, four positive blocks, dispersion threshold and mirrored slowdown. Report the median paired percentage at each size alongside the matching short control and the difference in percentage points. A positive decision at scale means the direction survives. It does not guarantee an unchanged percentage. Require a positive median decode block saving too for dispatch-specific claims. Analyze the full combination independently of any one phase. Do not pool windows as independent documents.
+
+Example with made-up times, stock 100 s and the combination 90 s save 10%. Adding 100 s of unchanged rendering to both leaves a 5% saving. If two respective omissions take 94 and 99 s, their conditional effects are 4 and 9 s. Adding them would overstate the actual 10 s saving. Either a lost margin or a slowdown on a long, dense fixture limits the claim, even if the short test passes.
+
+Require exact native output, token sequence, stop, source mapping and page completeness versus paired stock on every attempt. Check truth separately, including page omissions and transcription errors shared by stock. Account for every planned attempt, failure, timeout, fallback and missing result. Stop affected comparisons on any mismatch or safety failure. No speed award for a partial document, no survivor-only summary. A missing cell or unmet output target leaves that range open. Only claim retention across the tested range if every required stock comparison passes. Report weaker or conditional component results explicitly.
+
+Start with one matched light and dense three-page family at fixed dimensions. That discriminates sustained generation from a longer prompt at the smallest increase in scope. Then cross density with raster size and test complete long documents before any generalization. Independent reviewers must check the exact future protocol, source, evidence and resource release.
+
+## Provenance
+
+Chair synthesis of Jack's checkpoint request and [WP-0081 design](../../coordination/WP-0081/assignment.md). Historical sources at `c0289c565632998b6f4640795da7619a4cc2258d` include the [dispatch proof](../WP-0079/proposal.md#what-can-a-single-token-route-preserve), [timing qualifications](../WP-0079/findings.md#what-would-a-miss-mean) and [short comparator](../WP-0080/README.md#gates-and-measurements). No scale effects have been measured here.
