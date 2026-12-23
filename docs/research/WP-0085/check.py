@@ -103,6 +103,26 @@ def inputs():
     print("12 independent pages,",score["words"],"reference words")
 
 
+def sampler():
+    # Use synthetic paths, without touching the private directory.
+    class Missing:
+        parent = page_lease.RECORD
+        suffix = ".pending"
+
+        def lstat(self):
+            raise FileNotFoundError
+
+    p = Missing()
+    require(page_lease.sampled_size(p)==0,"published while sampling")
+    require(page_lease.sampled_size(fixture.DOC)==len(fixture.DOC.read_bytes()),"real file")
+    for p.parent,p.suffix in ((page_lease.RECORD,".json"),(page_lease.RUN,".pending")):
+        try:
+            page_lease.sampled_size(p)
+        except FileNotFoundError:
+            continue
+        raise AssertionError("ordinary loss ignored")
+
+
 def timings():
     require(len(s.SCHEDULE)==65 and s.REQUEST==("AB","BA","BA","AB")*2,"schedule")
     def run(a,b):
@@ -144,6 +164,7 @@ if __name__=="__main__":
     bodies()
     traces()
     inputs()
+    sampler()
     timings()
     print("64 timed slot fixtures, both arms, clock loss, duplicates and deadline tests passed")
     if sys.argv[1:]==["--render"]:

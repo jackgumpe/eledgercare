@@ -89,9 +89,19 @@ def check_disk(free, size, admission):
     require(free >= DISK_FLOOR + (HEADROOM if admission else 0) and size <= RUN_LIMIT, "disk guard")
 
 
+def sampled_size(path):
+    try:
+        return path.lstat().st_size
+    except FileNotFoundError:
+        # A pending receipt is unlinked after linking the durable name.
+        if path.parent==RECORD and path.suffix==".pending":
+            return 0
+        raise
+
+
 def volume(admission=False):
     free = shutil.disk_usage(PRIVATE).free
-    size = sum(p.lstat().st_size for p in RUN.rglob("*") if not p.is_symlink())
+    size = sum(sampled_size(p) for p in RUN.rglob("*") if not p.is_symlink())
     check_disk(free, size, admission)
     return dict(free=free, bytes=size)
 
