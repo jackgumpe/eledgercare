@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0084 open | Linux CPU helper feasibility
+
+[Assignment](docs/coordination/WP-0084/assignment.md) · [Plan](docs/coordination/WP-0084/plan.md) · [Ledger](INDEX.md#wp-0084--linux-cpu-helper-feasibility). Screen independent inputs on the retained Linux path. Compare repetition-guard preparation using the issuing thread or one private helper. CPU replay only. The [scale checkpoint](docs/research/WP-0081/scale-checkpoint.md) follows this decision.
+
 ## WP-0083 closed | Linux history copies and conversion costs
 
 [Findings](docs/research/WP-0083/findings.md) · [Ledger](INDEX.md#wp-0083--linux-history-copies-and-conversion-costs) · [Design](docs/agent-reports/eld-rd-carbon/WP-0083/001_2026-12-23_research_eld-rd-carbon.md) · [Source review](docs/agent-reports/eld-owner-probe/WP-0083/002_2026-12-23_review_eld-owner-probe.md) · [Evidence review](docs/agent-reports/eld-math-reviewer/WP-0083/003_2026-12-23_review_eld-math-reviewer.md) · [Verification](docs/agent-reports/eld-coordinator/WP-0083/004_2026-12-23_verification_eld-coordinator.md). Chair publication `ef165f285acfcf3c0fe988c596b5bea3485ab050`.
