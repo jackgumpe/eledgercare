@@ -134,10 +134,11 @@ def rules():
         reject(check_trace,dict(trace,dispatch=dict(trace["dispatch"],**{k:v})),2,tokens)
     timed = dict(trace,slot=6,arm="A",dispatch=dict(trace["dispatch"],arm="A"),
                  expert_gate=None,gate=None)
-    check_trace(timed,5,tokens)
+    check_trace(timed,6,tokens)
+    reject(check_trace,timed,5,tokens)
     for k,v in (("skip",False),("gate",trace["gate"]),("reset",False),
                 ("expert_gate",trace["expert_gate"]),("choices",trace["choices"][1:])):
-        reject(check_trace,dict(timed,**{k:v}),5,tokens)
+        reject(check_trace,dict(timed,**{k:v}),6,tokens)
 
 
 def window_checks():
