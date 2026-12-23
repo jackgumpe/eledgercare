@@ -1,0 +1,37 @@
+# WP-0083 / 001 · Which history operation warrants isolation?
+
+Does repeatedly materializing old rows leave a measurable cost before the next consumer on the existing Linux worker? **Separate the two appends and the two main casts as three timing regions.** [Neon's comparison](../../../research/WP-0079/findings.md#when-to-move-history-ahead) predicts the casts write the most bytes. An earlier [stock trace](../../../research/WP-0079/proposal.md#can-the-count-read-be-paying-for-earlier-work) saw 99 of 192 cast kernels outlive the host region but zero outstanding at the next count entry. Neither observation establishes a removable wait.
+
+## What the native path would materialize
+
+For prompt length P and N emitted IDs, decode step j from 0 through N−1 feeds ID j at position p = P+j and predicts the next choice, ending with stop. Exclude prefill. Across n steps the old rows per layer sum to T = Σp, with n new rows. For a whole request T = N(2P+N−1)/2 by summing the arithmetic progression.
+
+Assume batch one, [12 layers, ten main heads of width 128](../../../../research/astra/sources/hf-config.json.txt), fresh concatenation in [both updates](../../../../research/astra/sources/hf-modeling_deepseekv2.py.txt#L509-L520) and [two materialized casts](../../../../research/astra/sources/hf-modeling_deepseekv2.py.txt#L475-L481). Per layer and row, main BF16 key plus value read and write 2×10×128×2 = 5,120 bytes each way. Router FP32 key reads and writes 128×4 = 512. Casts read 5,120 and write 10,240. Multiply each rate by 12T for old and 12n for new. Thus logical reads total 10,752 and writes 15,872 bytes per row per layer. These figures exclude device traffic estimates, peak storage, projections and attention.
+
+| [Stock order](../../../research/WP-0074/evidence/output-3.json) or [inspection](../../../research/WP-0074/evidence/output-5.json) | Rows per layer | Main bytes written | Router bytes written | Cast bytes written |
+| --- | ---: | ---: | ---: | ---: |
+| Order old | 86,469 | 5,312,655,360 | 531,265,536 | 10,625,310,720 |
+| Order new | 222 | 13,639,680 | 1,363,968 | 27,279,360 |
+| Inspection old | 195,615 | 12,018,585,600 | 1,201,858,560 | 24,037,171,200 |
+| Inspection new | 210 | 12,902,400 | 1,290,240 | 25,804,800 |
+
+At p = 1,024, all layers write 12×1,025×15,872 = 195,225,600 bytes. A private router buffer needing one prompt copy would still write 12×512×(827+210) bytes over inspection. That would avoid 12×512×(195,615−827) = 1,196,777,472 logical output bytes. The first step alone saves zero.
+
+In excluded slots 1–2 verify old, new and result shape, dtype, device, stride, storage offset, live storage identity and cache implementation across layers and steps. In-place updates or an FP32 alias invalidate the respective old-copy or cast count. An address reused after release proves nothing. A future main prefix view with capacity C retains head stride 128C even when the packed stride is 128(p+1) and may induce another copy. Account separately for [refresh padding](../../../research/WP-0070/bench.py) in scoring. Across eight rebuilds per input, padding expands 2,975 to 3,200 router rows per layer on order and 7,331 to 7,552 on inspection.
+
+## Which timings discriminate?
+
+Use the [planned](../../../coordination/WP-0083/plan.md) native counts, full refresh and ordered Entmax. Each center c contributes p from c−3 through c+4, hence 8c+4 old rows. For P = 279 the zero-based step ranges are [6,14), [102,110), [198,206). For P = 827 use [2,10), [98,106), [194,202). Totals are 9,228 and 22,284 old rows plus 24 new each. Match offsets. Each window has 96 layer visits, 88 count reads, one refresh at c and seven hits. Report hits and refresh separately. Neither inspection transition at j = 71, 209 is sampled. Keep both in full checks. Width, mask, content and chronology confound length.
+
+* For each case show all four adjacent light and detailed pairs, both orders, each window and full durations. Divide disjoint region totals by the same eight choice intervals summed per reading. Close main update at line 510, router concatenation at 517 and casts at 477. Keep score, selection, mask, attention math and read separate. Reconcile uncovered time. Never disable a needed line on prefill or an earlier unsampled visit. Keep frame snapshots, retained tensors and synchronization out of timing.
+* For a proposed lead X over Y require the minimum detailed X−Y in milliseconds across four requests to exceed the maximum absolute paired detailed minus light window shift. For growth apply the same screen to last minus first X and the corresponding difference of shifts. Show middle windows and reversals. Gaps 9,10,11,12 ms clear shifts 1,−2,3,−4 ms. A minimum gap of 4 fails. This descriptive stress test cannot bound unequal hook costs or cancellation. Withhold a general ranking on mixed evidence.
+* Compare inspection [1021,1029) in slot 20 against 19 and 19 against the four ordinary detailed readings. Show both shifts and any reversal. Exclude two flanking steps per side. Require a complete [reader](../../../research/WP-0069/activity.cpp) snapshot, unique launch joins on the monitored thread and aligned clocks. Attribute by launch start. Separately count ends after region exit, ends after the next [read](../../../../research/astra/sources/hf-_sparse_base_impl.py.txt#L790) begins and actual overlap with that read, merging overlapping device intervals. Check 88 nested 512-byte transfers. Layer zero shares the next read with layer one. Zero pending kernels rules out matched work still in flight at those read entries. Overlap alone cannot identify why the host waited. A single perturbed trace cannot resolve a host tie.
+
+Stop on any missing coverage, guard or stock mismatch. Keep all attempts. Only a repeatable lead merits proposing one isolated change with exact parity, consumer and request clocks including seeding and reset. Otherwise retain the baseline and first check observer sensitivity. No speed claim or release.
+
+## Record
+
+- Research · eld-rd-carbon · 2026-12-23T15:01:06Z · ready-for-review. Continuing [OpenAI native Codex session](../../../coordination/WP-0082/design-session.json) `01a29d68-7959-7411-94af-ce2cf24a337a` under historical ID. Requested `gpt-6.3-astra` at `max`. Actual backend, effort and usage unexposed locally. Prior WP-0082 /001 author, distinct from chair. No self-acceptance.
+- jackgumpe/eledgercare · `research/wp-0083-design` · `/dev/shm/eld-wp0083-01a2949b/w083-astra`. Base `c9b27a7cb0a36c088eb239e7f191540234092fd2`, clean inspected dispatch `69eb280bdc0b9f3fd9c34081808950d7b78f42c0` per `git status --short --branch`, `git rev-parse HEAD` and `git rev-parse HEAD^`.
+- CPython 3.12.3 · `python3 -I -B -` enumerated archived steps, markers, widths, refreshes and byte totals, checked the gap examples. `python3 -I -B docs/research/WP-0079/trace.py` reproduced 26,816 historical joins and the cast result. No new timing, model, hardware or external work. The [plan](../../../coordination/WP-0083/plan.md) pins the proposed runtime separately.
+- Only [reserved](../../../../INDEX.md#wp-0083--linux-history-copies-and-conversion-costs) addition `docs/agent-reports/eld-rd-carbon/WP-0083/001_2026-12-23_research_eld-rd-carbon.md`. No staging, commit or push. Publication unchanged and remote receipt pending eld-coordinator. Next owner eld-owner-probe checks frozen source and runtime independently.
