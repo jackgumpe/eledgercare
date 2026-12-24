@@ -1,0 +1,37 @@
+{
+  "source": "6b809c83f58bbc13267c8c4bfbb30e53dd646f99",
+  "python": "3.12.10",
+  "cuda_visible_devices": "",
+  "review": "90ff033819b29173506793a825681992f2ae8512",
+  "commands": {
+    "standard": "python -I -B docs/research/WP-0087/check.py",
+    "render_and_torch": "python -I -B docs/research/WP-0087/check.py --torch-cpu --render",
+    "decorators": "python -I -B docs/research/WP-0067/check.py --torch-cpu"
+  },
+  "observed": {
+    "standard": [
+      "Five arm bindings and exceptional exits passed, real torch decorator False",
+      "Historical decode ns/ID [49310774.550040945, 47139750.64283374, 45492991.68918919]",
+      "All 69 controls, host partition, overhead, balance and lease tests passed"
+    ],
+    "render_and_torch": [
+      "Five arm bindings and exceptional exits passed, real torch decorator True",
+      "Historical decode ns/ID [49310774.550040945, 47139750.64283374, 45492991.68918919]",
+      "All 69 controls, host partition, overhead, balance and lease tests passed",
+      "Warm page and three control rasters matched"
+    ],
+    "decorators": [
+      "{\"bad_records\": 22, \"mixed_kernel\": 1, \"clocks\": 3, \"series\": 5, \"paths\": 2, \"callback_frames\": true, \"tripwire\": true, \"device_calls\": 0}",
+      "{\"original_failures\": 3, \"accepted_paths\": 4, \"rejected_faults\": 21, \"actual_no_grad\": true}"
+    ]
+  },
+  "transition": {
+    "source": "from pathlib import Path\nimport sys\nsys.path.insert(0,'docs/research/WP-0087')\nimport check\nfrom check import history,regions\nscope = {}\nexec(\"def prepare():\\n\"+\"\\n\"*538+\"    a=2\\n\"+\"\\n\"*39+\"    return a\",scope)\nexec(\"def gen(ids):\\n\"+\"\\n\"*1164+\"    for step,nxt in enumerate(ids):\\n        a=nxt\\n\"+\"\\n\"*8+\n     \"        b=a\\n        c=a\",scope)\ncodes = {k:scope[k].__code__ for k in (\"gen\",\"prepare\")}\nfor name,labels in regions.SITES.items():\n    if name in codes:\n        continue\n    lines=[\"\"]*max(labels)\n    lines[0]=f\"def {name}():\"\n    for n in labels:\n        lines[n-1]=\"    a=2\"\n    exec(\"\\n\".join(lines),scope)\n    codes[name]=scope[name].__code__\nfor j in range(16):\n with history.Clock(codes) as timer:\n  scope['prepare']()\n  scope['gen']([2,1])\n assert len(timer.choices)==len(timer.prefill)==2\n with regions.Regions(codes) as timer:\n  scope['prepare']()\n  scope['gen']([2,1])\n assert len(timer.choices)==len(timer.prefill)==2 and [l for _,l in timer.marks]==['head_and_guards','argmax']\nprint(sys.version,'16 ordinary to detail transitions passed')\n",
+    "result": "3.12.10 (main, May 30 2025, 05:37:37) [Clang 20.1.4 ] 16 ordinary to detail transitions passed"
+  },
+  "verified_sha256": {
+    "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+    "preflight": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+    "rasters": "291520351d2501c48c98ecb9ad680ded9aa1e630ef3ed466c532b6eea371d484"
+  }
+}
