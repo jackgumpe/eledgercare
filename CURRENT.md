@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0087 open | Linux decode timing and observer cost
+## WP-0087 closed | Linux decode timing and observer cost
 
-[Assignment](docs/coordination/WP-0087/assignment.md) · [Plan](docs/coordination/WP-0087/plan.md) · [Ledger](INDEX.md#wp-0087--linux-decode-timing-and-observer-cost). Investigate variation and recurring per-token costs on the retained native Linux path from [WP-0086](docs/research/WP-0086/findings.md). Exact independent review and separate sole lease before any live comparison.
+[Findings](docs/research/WP-0087/findings.md) · [Pair timings](docs/research/WP-0087/measurements.md) · [Ledger](INDEX.md#wp-0087--linux-decode-timing-and-observer-cost) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0087/001_2026-12-24_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0087/002_2026-12-24_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0087/003_2026-12-24_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0087/004_2026-12-24_verification_eld-coordinator.md) at `83039e87fef2f8f15c513c9496ec8f8b18e0c1f3`.
+
+Keep summary reuse, ordered Entmax, native guards and full monitoring for Linux research. All 69 calls passed. In eight pairs each on pages 25–27 lighter monitoring always finished sooner and detailed tracing always finished later. Neither balanced effect (+212 and −318 ms) exceeded the 348 ms repeat threshold. No single host region qualified as the dominant cost. In the earlier 48-page series 6,085 of 6,105 matched token positions had lower median decode time in the last group than in the first. Cause unresolved.
+
+Next question for a separate decision is whether CPU placement contributes to the largest identical-repeat gaps. No CPU pinning or clock changes in this series. [GPU returned](docs/research/WP-0087/evidence/return.json). No open lease, new model change, application change or successor release.
 
 ## WP-0086 closed | Linux 48-page scale and component tests
 
