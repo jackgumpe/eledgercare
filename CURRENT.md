@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0086 open | Linux 48-page scale and component tests
+## WP-0086 closed | Linux 48-page scale and component tests
 
-[Assignment](docs/coordination/WP-0086/assignment.md) · [Plan](docs/coordination/WP-0086/plan.md) · [Ledger](INDEX.md#wp-0086--linux-48-page-scale-and-component-tests). Complete the [scale investigation](docs/research/WP-0081/scale-checkpoint.md) on native Linux. Freeze a reviewed title parser and a fresh 48-page fixture with a dense request targeting 2,100 emitted IDs. Compare the combination against stock and against each component alone. Independent review and separate exact sole lease before execution.
+[Findings](docs/research/WP-0086/findings.md) · [All pairs](docs/research/WP-0086/measurements.md) · [Ledger](INDEX.md#wp-0086--linux-48-page-scale-and-component-tests) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0086/001_2026-12-24_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0086/002_2026-12-24_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0086/003_2026-12-24_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0086/004_2026-12-24_verification_eld-coordinator.md) at `4553b5ef59b4a14c9b9455e5b568bb2d8be2b341`.
+
+Jack's [post-priority-five scale lane](docs/research/WP-0081/scale-checkpoint.md) is closed. Retain summary reuse and ordered Entmax together for native Linux research. The combination saved a median 35.46 s (10.08%) against stock over one 48-page register and 8.26% in the 2,878-token dense request. All eight document pairs favored it. Fifteen of sixteen windows met the consistency rule. Pages 25–27 were faster in all eight pairs but remained unresolved by the margin rule. All 2,304 page returns matched the 48 reference texts, including all 111 order numbers per document. The new reader leaves WP-0085's withheld result intact.
+
+Adding reuse to ordered Entmax saved 7.06% per document. Adding ordering to reuse saved 1.22% per document and remained unresolved on the dense request. These separate effects cannot be summed. Keep native history, expert dispatch and repetition checks. Investigate run-to-run variation and observer costs before another architecture change. Each document required 16 separate calls. Continuous context above three pages and generalization to other page mixes remain untested. [GPU returned](docs/research/WP-0086/evidence/return.json). No open lease, production change or follow-on execution.
 
 ## WP-0085 closed | Linux twelve-page scale checkpoint
 
