@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0088 open | Linux CPU–GPU synchronization and core topology
+## WP-0088 closed | Linux CPU–GPU synchronization and core topology
 
-[Assignment](docs/coordination/WP-0088/assignment.md) · [Plan](docs/coordination/WP-0088/plan.md) · [Ledger](INDEX.md#wp-0088--linux-cpugpu-synchronization-and-core-topology). Study CPU–GPU synchronization and placement together. Adaptive scheduling ranks third and awaits evidence of a useful control signal. Separate source review and sole admission before a live run.
+[Findings](docs/research/WP-0088/findings.md) · [All measurements](docs/research/WP-0088/measurements.md) · [Ledger](INDEX.md#wp-0088--linux-cpugpu-synchronization-and-core-topology) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0088/001_2026-12-24_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0088/002_2026-12-24_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0088/003_2026-12-24_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0088/004_2026-12-24_verification_eld-coordinator.md) · [Fable /005](docs/agent-reports/eld-fixture-fable/WP-0088/005_2026-12-24_research_eld-fixture-fable.md) · [Opus recheck /006](docs/agent-reports/eld-owner-probe/WP-0088/006_2026-12-24_review_eld-owner-probe.md). Chair publication `eef7f46315af02493c2cdb1f13dd741ffa10f362`.
+
+**Primary result withheld.** All 80 calls completed and output checks passed. The [original test](docs/coordination/WP-0088/primary-status.json) assumed 24 uploads on both inputs. A [separately reviewed reconstruction](docs/research/WP-0088/replay.md) matched the observed 24 and 16 using the page guard. These results are retrospective.
+
+Keep default CPU scheduling. Each of the three placement comparisons split four wins each way. The stream reported ready at 9,180 of 9,240 expert-count probes. Investigate the CPU's rate of submitting GPU work first. The detailed trace was 49.8% longer than its neighboring control. Core topology remains second and adaptive scheduling third. No placement change or performance promotion. [GPU returned](docs/research/WP-0088/evidence/return.json). No open lease or successor release.
 
 ## WP-0087 closed | Linux decode timing and observer cost
 
