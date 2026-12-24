@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0088 open | Linux CPU–GPU synchronization and core topology
+
+[Assignment](docs/coordination/WP-0088/assignment.md) · [Plan](docs/coordination/WP-0088/plan.md) · [Ledger](INDEX.md#wp-0088--linux-cpugpu-synchronization-and-core-topology). Study CPU–GPU synchronization and placement together. Adaptive scheduling ranks third and awaits evidence of a useful control signal. Separate source review and sole admission before a live run.
+
 ## WP-0087 closed | Linux decode timing and observer cost
 
 [Findings](docs/research/WP-0087/findings.md) · [Pair timings](docs/research/WP-0087/measurements.md) · [Ledger](INDEX.md#wp-0087--linux-decode-timing-and-observer-cost) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0087/001_2026-12-24_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0087/002_2026-12-24_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0087/003_2026-12-24_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0087/004_2026-12-24_verification_eld-coordinator.md) at `83039e87fef2f8f15c513c9496ec8f8b18e0c1f3`.

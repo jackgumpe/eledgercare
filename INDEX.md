@@ -2405,3 +2405,15 @@ Jack asked to proceed with the [WP-0086 recommendation](docs/research/WP-0086/fi
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0087/004_2026-12-24_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `83039e87fef2f8f15c513c9496ec8f8b18e0c1f3` |
 
 Closed with [findings](docs/research/WP-0087/findings.md) at `866e28f781ba55f78b89ce08764ff8ffccf814f4`. [Source](docs/research/WP-0087/README.md) `6b809c83f58bbc13267c8c4bfbb30e53dd646f99` · [release](docs/coordination/WP-0087/release.json) `acdbc8cd1a1b53edba8d809b77af733b000af7e8` · [evidence](docs/coordination/WP-0087/checks.json) `5ce45d6445e99b609cb13931f2a41f3c36ddb1a7`. All 69 calls completed. Accept the measurements and withhold attribution of observer cost or a dominant host region under the repeat controls. Retain the current Linux research path. [GPU returned](docs/research/WP-0087/evidence/return.json). No successor or production release.
+
+## WP-0088 | Linux CPU–GPU synchronization and core topology
+
+Jack reprioritized native Linux research around CPU–GPU synchronization and core topology together, with adaptive scheduling third. Base `9ee2edf2e108401410f99886cd918f3f5a98b3c6` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0088/assignment.md) · [Plan](docs/coordination/WP-0088/plan.md). No model changes.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0088/001_2026-12-24_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0088-design · w088-astra | Topology identification and matched comparisons | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0088/002_2026-12-24_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0088-runtime · w088-claude | Independent source, design and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0088/003_2026-12-24_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0088-replay · w088-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0088/004_2026-12-24_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
+| [005 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0088/005_2026-12-24_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0088-interactions · w088-fable | One memo on separating synchronization from submission | Reserved |
