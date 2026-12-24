@@ -1,0 +1,35 @@
+{
+  "source": "3dd9c52343e25507156a3987f34fd9481ae2fa53",
+  "python": "3.12.10",
+  "cuda_visible_devices": "",
+  "review": "ec534f95eeeae2f8146790677ce0837760d1da99",
+  "commands": {
+    "standard": "python -I -B docs/research/WP-0086/check.py",
+    "render_and_torch": "python -I -B docs/research/WP-0086/check.py --torch-cpu --render",
+    "decorators": "python -I -B docs/research/WP-0067/check.py --torch-cpu"
+  },
+  "observed": {
+    "standard": [
+      "192 archived pages and warm control reproduced, malformed headings rejected",
+      "Five arm bindings and exceptional exits passed, real torch decorator False",
+      "48 independent pages, 2423 reference words",
+      "768 timed slot fixtures, four arms, clock loss, duplicates and deadline tests passed"
+    ],
+    "render_and_torch": [
+      "192 archived pages and warm control reproduced, malformed headings rejected",
+      "Five arm bindings and exceptional exits passed, real torch decorator True",
+      "48 independent pages, 2423 reference words",
+      "768 timed slot fixtures, four arms, clock loss, duplicates and deadline tests passed",
+      "PDF text, bounds and 49 render hashes matched"
+    ],
+    "decorators": [
+      "{\"bad_records\": 22, \"mixed_kernel\": 1, \"clocks\": 3, \"series\": 5, \"paths\": 2, \"callback_frames\": true, \"tripwire\": true, \"device_calls\": 0}",
+      "{\"original_failures\": 3, \"accepted_paths\": 4, \"rejected_faults\": 21, \"actual_no_grad\": true}"
+    ]
+  },
+  "verified_sha256": {
+    "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+    "preflight": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+    "rasters": "ad850122bdfae1e9674b74c82b2916be0a7b3719aa76f3e903be5b4b1095091d"
+  }
+}
