@@ -1,0 +1,5 @@
+## Offline evidence amendment
+
+All calls completed and the GPU returned. The original analysis on [evidence](../../research/WP-0088/evidence/) `b12d1fac29095bafff46ccd4a1b776743b4c50aa` stopped at the [copy census](primary-status.json). It assumed 24 uploads on both documents. Preserve the failure and every primary source and record. No new device permission, settings or attempts. The chair may freeze a separate offline reconstruction of the actual page-count guard and per-step transfers, retaining the original timing and safety decisions.
+
+The existing runtime reviewer eld-owner-probe in w088-claude owns /006 with the same route and permissions as /002. Inspect the exact supplemental source, run its standard-library offline replay on the preserved evidence, review the prediction against both traces and return an independent report to the chair. The existing /003 reviewer will evaluate the outcomes separately. These are follow-up reviews of the same packet. Original packet base, roles and paths persist. The amendment base is `b12d1fac29095bafff46ccd4a1b776743b4c50aa`. The amended analysis is retrospective and cannot turn the primary into a pass.
