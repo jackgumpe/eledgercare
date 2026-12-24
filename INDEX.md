@@ -2392,3 +2392,14 @@ Jack authorized closure of the [scale investigation](docs/research/WP-0081/scale
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0086/004_2026-12-24_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `4553b5ef59b4a14c9b9455e5b568bb2d8be2b341` |
 
 [Findings](docs/research/WP-0086/findings.md) at `77695f3fbf9cf467a8697dabad4fdb577a948856` · [Measurements](docs/research/WP-0086/measurements.md) · [Release](docs/coordination/WP-0086/release.json) `56307dede8e4d46ef1b1217119e342f6729ba78a` · [Primary evidence](docs/coordination/WP-0086/checks.json) `f1f12a6704b05420c655240892fc94cb82b7e921` · [CPU supplement](docs/research/WP-0086/guard-replay.md) `75d800262b10fc8c7ab905bdc9cf40aaa3880bc7`. All 769 calls completed including one warm-up, with stock parity and zero normalized word edits. Combined 48-page saving 10.08%, dense 8.26%, uniform claim withheld. Separate document savings were 7.06% from adding reuse and 1.22% from adding ordered Entmax. The study closes the post-priority-five Linux scale lane. [Lease returned](docs/research/WP-0086/evidence/return.json). No production promotion.
+
+## WP-0087 | Linux decode timing and observer cost
+
+Jack asked to proceed with the [WP-0086 recommendation](docs/research/WP-0086/findings.md#decision). Base `0214798c3fb50ead10b78a53bf38b1759d75c768` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0087/assignment.md) · [Plan](docs/coordination/WP-0087/plan.md). Investigate repeated timings and observer overhead on the unchanged Linux research candidate. No new optimization.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0087/001_2026-12-24_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0087-design · w087-astra | Paired controls and drift design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0087/002_2026-12-24_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0087-runtime · w087-claude | Independent observer, source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0087/003_2026-12-24_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0087-replay · w087-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0087/004_2026-12-24_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |

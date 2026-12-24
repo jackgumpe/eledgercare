@@ -1,0 +1,10 @@
+# Can repeated timings identify the next decode cost?
+
+Jack agreed to proceed with the [WP-0086 recommendation](../../research/WP-0086/findings.md#decision). Use only jackgumpe/eledgercare at `0214798c3fb50ead10b78a53bf38b1759d75c768`. Read START_HERE, AGENTS, CURRENT, exact INDEX WP-0087, reporting guide, template and [plan](plan.md). INDEX records roles, reports, branches and requested routes. Chair checkout /home/eledgercare/dev/eledgercare. Other worktrees under /dev/shm/eld-wp0087-01a2949b. Record actual sessions, returns and publication separately.
+
+1. eld-rd-carbon, continuing native Codex contributor, owns /001 in w087-astra. Check the comparison design against existing raw data. Propose an uncertainty control for distinguishing observer cost, ordinary variation and recurring host time. Include a counterexample and falsifier. Return unstaged for unchanged publication. Next reviewer eld-owner-probe.
+2. eld-coordinator in CURRENT owns INDEX, CURRENT, docs/{research,coordination}/WP-0087/, the chair verification and ~/eLedgerCare-Speed/WP-0087/. Freeze code, endpoints, comparisons, controls, storage, monitoring and release. Carry out one separately admitted Linux series, archive every attempt and return, reconstruct results and reconcile independent review.
+3. eld-owner-probe in w087-claude owns /002. Inspect exact candidate, safety, light observer, anchors, phase definitions and runtime, and run the offline checks. Return a disposition for source admission before any lease.
+4. eld-math-reviewer in w087-gemini owns /003. Independently inspect captures and actual source, reconstruct arithmetic, scope and falsifiers including the prior drift, check return and run the offline verification. Return a disposition to the chair.
+
+Contributors use only the assigned checkout, read-only Git and standard-library CPython 3.12, no model, device, external research, other delegation, service or dependency actions. Reviewers return reports inline for unchanged publication. No change to arithmetic, dispatch, original worker or protocol, provider accounts, application, training, customer data or deployment.

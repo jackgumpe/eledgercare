@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0087 open | Linux decode timing and observer cost
+
+[Assignment](docs/coordination/WP-0087/assignment.md) · [Plan](docs/coordination/WP-0087/plan.md) · [Ledger](INDEX.md#wp-0087--linux-decode-timing-and-observer-cost). Investigate variation and recurring per-token costs on the retained native Linux path from [WP-0086](docs/research/WP-0086/findings.md). Exact independent review and separate sole lease before any live comparison.
+
 ## WP-0086 closed | Linux 48-page scale and component tests
 
 [Findings](docs/research/WP-0086/findings.md) · [All pairs](docs/research/WP-0086/measurements.md) · [Ledger](INDEX.md#wp-0086--linux-48-page-scale-and-component-tests) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0086/001_2026-12-24_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0086/002_2026-12-24_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0086/003_2026-12-24_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0086/004_2026-12-24_verification_eld-coordinator.md) at `4553b5ef59b4a14c9b9455e5b568bb2d8be2b341`.
