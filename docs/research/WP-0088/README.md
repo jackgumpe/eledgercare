@@ -1,0 +1,50 @@
+# Which side sets the pace of Linux OCR decoding?
+
+A worker can spend nearly the entire call on CPU while issuing new operations, polling for a result, or doing unrelated runtime work. During [identical calls](../WP-0087/findings.md) the thread changed CPUs often and decode times could differ by more than half a second. The earlier document drift was larger than some accepted optimizations. Jack made synchronization and core topology the first two questions. Both could contribute. Adaptive placement is third and needs a predictive signal.
+
+**Hold arithmetic fixed.** Use the [same control](../WP-0087/README.md) on pages 25–27, 827 prompt IDs, 210 outputs then natural stop. Keep full monitoring, retained summaries, ordered Entmax and native expert dispatch. Require the complete [stock bytes](../WP-0086/evidence/output-9.json), guards, page markers, reset, path and binding checks for every B call. One excluded unmodified warm call checks against WP-0067. Any missing slot, guard failure, changed response, scheduling violation or invalid return blocks a performance claim. Preserve attempts. No automatic retry.
+
+## Can we distinguish an earlier backlog from late issue?
+
+[Fable's memo](../../agent-reports/eld-fixture-fable/WP-0088/005_2026-12-24_research_eld-fixture-fable.md) gives two worlds. A count read runs from x=100 to y=140 µs. Its device copy is [131,133]. The preceding kernel can finish at q=130 or q=94. If the copy follows the kernel on the same stream, define β=max(0,q−x), h=m−max(x,q) and let [m,n] denote the copy. Then
+
+    y−x = β + h + (n−m) + (y−n).
+
+This follows by substituting x+β=max(x,q). Under q≤m and x≤m≤n≤y all parts are nonnegative. The first world gives 30+1+2+7 and the second 0+31+2+7. Thread CPU time could be 40 in both. **β measures time until that completion.** It can overlap host work. The delay h can include runtime or driver delay even if the CPU requested the copy earlier. A faster kernel only helps if its finish constrains the next copy and the benefit survives downstream waits. There is no measured removable saving in this identity.
+
+Use the pinned [single-use CUPTI reader](../WP-0069/activity.cpp), shared monotonic clock and [offline reconstruction](timeline.py). Inspect the eight inter-choice intervals at positions 1021 through 1028 inclusive. Positions use zero-based prefix length P+j with P=827. Capture positions [1019,1031) to exclude both startup and drain boundaries. Check the recorded stream, launch thread, one-to-one correlation of all launches and copies, non-overlapping device intervals, 88 expert-count reads of 512 bytes, eight choice reads of eight bytes and 24 host uploads. Match the 120 host transfers in order to runtime stream synchronization calls. This is a checked ordering in one process. The record lacks a synchronization-to-transfer identifier. Require the copy and synchronization inside each corresponding observed read. No inserted interior barrier.
+
+For consecutive recorded device operations let e be the previous finish, [a,b] the next initiating runtime call and s the new device start, all in ns. Given e≤s, a≤s and a≤b, split s−e at u=max(e,a) and v=min(s,max(u,b)). The pieces u−e, v−u, s−v are disjoint, nonnegative and telescope. At e=2, [a,b]=[5,7], s=9 they are 3,2,2. If b≤e the whole gap follows return. The first piece precedes runtime entry for the next launch. The CPU could be busy in framework code or waiting elsewhere. The sum across gaps plus first and last margins and all kernels and copies must equal the host window. The reader does not establish global GPU utilization or exclude work in other contexts.
+
+### Prediction and challenge
+
+For each kernel after the first, ask whether the previous kernel ended after this runtime launch began. Fable predicts fewer than 10% such overlaps and Σβ below half the count-read budget. More than half overlapping or Σβ above half favors the competing explanation at that scope. Other cases are open. A call may start before the prior finish and still submit late. Keep the runtime return times in the gap calculation. Before review the full [WP-0083 rejoin](../WP-0083/evidence/trace-20.json) found 200/24,547 overlaps and 46,451 ns of 3,527,022 ns to kernel completion. Those data informed the design. The frozen new test uses different content at the same positions.
+
+Activity recording can magnify the gaps. Compare the same eight intervals in neighboring H and G. In four independent probe calls Q use a nonblocking query of the worker's default current stream at entry to each read. Verify the stream identity again on return. Count responses by site separately. Record time from the entry stamp through the query. A ready result permits a finish during the query itself. A pending result cannot establish a long wait. If over half the count probes in every Q report ready, that supports frequent readiness by probe time. The mirror result supports frequent pending work. A split leaves this check unresolved. Report Q versus adjacent H shifts in both orders. No extrapolation of activity shares to ordinary execution. The clock probes and queries cannot individually identify a cause of the prior drift.
+
+## Does a change in allowed CPUs move an otherwise identical request?
+
+Adopt [Astra's matched topology design](../../agent-reports/eld-rd-carbon/WP-0088/001_2026-12-24_research_eld-rd-carbon.md) and its counterexample. Verify permitted CPUs, hardware thread siblings and shared L3 domains from local sysfs. Logical IDs 0,1,2 and 6,7,8 share one L3. IDs 3,4,5 and 9,10,11 share the other. Siblings differ by six. Only the current Python issuing thread receives the mask. Set it after the first choice. Verify and sample it across decode. Restore immediately at stop and on exceptional exit. Check for surviving new threads with a restricted mask. A transient helper could escape those snapshots. No changes to other threads or system configuration.
+
+| Contrast | Reference A | Candidate B |
+| --- | --- | --- |
+| U | Unrestricted | Unrestricted repeat |
+| P | Unrestricted | CPU 1 only |
+| S | Two siblings on one core | Distinct cores sharing L3 |
+| T | Distinct cores sharing L3 | Distinct cores across L3 groups |
+
+[Placement](placement.py) gives the exact order and masks. In each round every contrast occurs once. Reference first in rounds 1,4,5,8 and second otherwise. Each pair position occurs once per order per contrast. In S and T, each arm covers logical CPUs 0,1,3,4,6,7,9,10 exactly once per half and once per order. Thus any cost additive in **eligible** endpoints cancels in the mean. This does not hold for actual placement or for a median. If Linux always runs on the lower ID, half the shared L3 pairs use the second group and none of the cross-group pairs do. An unrelated 200 ms penalty in the second group fabricates a 100 ms mean difference without any migrations. P also mixes CPU identity and restriction. These are policy contrasts. They neither impose a sibling workload nor force a cache crossing.
+
+Read scheduling counters after placement and before restoration. Record thread CPU, migration, voluntary and involuntary switches, run queue delay where accounted, collector counts and CPU at each choice. These snapshots bracket most of decode with small measurement offsets. Choice samples omit intervening moves. Keep all zero-migration calls. A speed difference there cannot be explained solely by migrations within the measured mask. Compare median, median absolute deviation and range separately from paired speed. For the two-CPU arms also report four absolute differences between same-mask visits. Two visits give no tail guarantee.
+
+### Population and timing screen
+
+All 80 slots use one resident worker. Slot 0 warms and checks fixtures. Slot 1 warms the retained path. F has input, choice and placement measurements. H adds 11 pairs of count-read marks and one greedy scalar-read start in each interval. The choice closes the last span. All 64 primary slots 4–67 use H. Slots 2–3 and 68–69 flank them in FH and HF order. Q adds a stream query. Slots 70–77 are HQ QH QH HQ. Slots 78–79 are HG, with activity recording only in G. All side comparisons are descriptive.
+
+The primary endpoint is render through synchronized durable publication, charging entry, restoration and completion checks. Repeat the same screen on first choice to stop and on the sum of non-overlapping count and choice brackets as diagnostic endpoints. The latter includes issuance, copies, interpreter and waits. No diagnostic result substitutes for the full request. Report decoded time per emitted ID by dividing by 210.
+
+Use [the balanced decision](../WP-0087/README.md#can-a-difference-survive-the-controls) on eight pairs per contrast. A positive d=A−B in ns favors B. Report median d and median 100d/A. For each two-round block average opposite-order differences to obtain q and halve their order-specific difference to obtain r. An additive order effect cancels in q and shifts r by that effect. Require at least seven wins, three per order, four positive q, and median(q) strictly greater than both 2 max(MAD(q),median|r|) and the largest two-round mean absolute U difference. Mirror for slowdown. A directional U screen vetoes attribution for that endpoint. The repeat floor covers sign reversals of the observed U differences by the triangle inequality. It bounds no future disturbance. Missing conditions leave the question unresolved.
+
+## Replay and authority
+
+Run `python3 -I -B docs/research/WP-0088/check.py` offline. It tests all schedules with synthetic binding and queue cases and reconstructs the archive. After capture use `python3 -I -B docs/research/WP-0088/report.py --brief` or omit the flag for full replay. The [plan](../../coordination/WP-0088/plan.md) and [assignment](../../coordination/WP-0088/assignment.md) govern custody, review and limits. No adaptive policy is fitted. An adaptive proposal would need an early observable and a held-out gain after switching costs against the best fixed policy.
