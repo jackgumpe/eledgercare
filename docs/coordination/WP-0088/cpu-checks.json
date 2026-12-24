@@ -1,0 +1,37 @@
+{
+  "source": "5809cf08735555e3cb48a1280c45c840c155e790",
+  "python": "3.12.10",
+  "cuda_visible_devices": "",
+  "review": "bda1a2faaacb9148f54c3f3de7ddf98c69fad4e2",
+  "commands": {
+    "standard": "python -I -B docs/research/WP-0088/check.py",
+    "render_and_torch": "python -I -B docs/research/WP-0088/check.py --torch-cpu --render",
+    "decorators": "python -I -B docs/research/WP-0067/check.py --torch-cpu"
+  },
+  "observed": {
+    "standard": [
+      "Prior eight steps 24548 kernel correlations, 200 early launches",
+      "Five arm bindings and exceptional exits passed, real torch decorator False",
+      "All 80 schedules, synthetic bindings, clocks, queue partitions, pair decisions and guard checks passed"
+    ],
+    "render_and_torch": [
+      "Prior eight steps 24548 kernel correlations, 200 early launches",
+      "Five arm bindings and exceptional exits passed, real torch decorator True",
+      "All 80 schedules, synthetic bindings, clocks, queue partitions, pair decisions and guard checks passed",
+      "Warm page and three control rasters matched"
+    ],
+    "decorators": [
+      "{\"bad_records\": 22, \"mixed_kernel\": 1, \"clocks\": 3, \"series\": 5, \"paths\": 2, \"callback_frames\": true, \"tripwire\": true, \"device_calls\": 0}",
+      "{\"original_failures\": 3, \"accepted_paths\": 4, \"rejected_faults\": 21, \"actual_no_grad\": true}"
+    ]
+  },
+  "transition": {
+    "source": "import sys,os,threading\nsys.path.insert(0,'docs/research/WP-0088')\nimport page_lease,placement,topology\nassert os.environ[\"CUDA_VISIBLE_DEVICES\"]==\"\" and threading.active_count()==1\npage_lease.dependencies()\ninitial=topology.inspect_host()\nfor idx,mask in enumerate(placement.MASKS):\n    binding=topology.Binding(mask)\n    try:\n        binding.bind()\n        assert topology.allowed()==mask and topology.CPU() in mask\n        if idx%2:raise InterruptedError\n        binding.finish()\n    except InterruptedError:\n        assert idx%2\n    finally:\n        binding.restore()\n    assert topology.allowed()==initial[\"allowed\"]\nprint(sys.version.split()[0],initial,\"all 80 masks returned, including 40 interrupted paths\")\n",
+    "result": "3.12.10 {'allowed': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'cores': [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]], 'l3': [[0, 1, 2, 6, 7, 8], [3, 4, 5, 9, 10, 11]]} all 80 masks returned, including 40 interrupted paths"
+  },
+  "verified_sha256": {
+    "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+    "preflight": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+    "rasters": "291520351d2501c48c98ecb9ad680ded9aa1e630ef3ed466c532b6eea371d484"
+  }
+}
