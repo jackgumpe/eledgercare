@@ -2379,3 +2379,14 @@ Jack asked for a [larger document and page checkpoint](docs/research/WP-0081/sca
 | [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0085/005_2026-12-23_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0085-runtime · w085-claude | Prelaunch monitor amendment and exact source recheck | `be54cc3b85774196ca176cfec2294782d1210752` |
 
 [Findings](docs/research/WP-0085/findings.md) at `2523a77f88f344fb1144ef5e7e9a7c0790ff9b00`. [Released](docs/coordination/WP-0085/release.json) amended source `1ee2a34afc7318f2d2c2a85951037edde529467e` after /005. Primary evidence `91fd9b1e7e71cebfac756a2ee6601da7119b51e1` · supplementary evidence `8695c4f63d899186a003dfa831eacbd4ec0c2937`. All 65 calls completed, including one excluded warm-up. Median paired saving 8.39% on the twelve-page document. All time comparisons passed. Adopt /003's request to withhold qualification after the frozen source check failed on title metadata. The separate audit explains all 96 extra words. [Lease returned](docs/research/WP-0085/evidence/return.json). Measurement closed with no retry or promotion.
+
+## WP-0086 | Linux 48-page scale and component tests
+
+Jack authorized closure of the [scale investigation](docs/research/WP-0081/scale-checkpoint.md) after [WP-0085](docs/research/WP-0085/findings.md). Base `3ad89de12e35e76855a703e425b8d4a7db9b5a83` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0086/assignment.md) · [Plan](docs/coordination/WP-0086/plan.md). Validate title reading independently, measure long generation, 48 pages and each individual contribution on Linux, then reassess bottlenecks.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0086/001_2026-12-24_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0086-design · w086-astra | Scale, attribution and coverage design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0086/002_2026-12-24_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0086-runtime · w086-claude | Independent parser, source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0086/003_2026-12-24_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0086-replay · w086-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0086/004_2026-12-24_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
