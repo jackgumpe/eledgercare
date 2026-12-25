@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0090 open | Linux long decode and first-use router replay
+
+[Assignment](docs/coordination/WP-0090/assignment.md) · [Plan](docs/coordination/WP-0090/plan.md) · [Ledger](INDEX.md#wp-0090--linux-long-decode-and-first-use-router-replay). Test first-use costs and late positions on the dense register window. Keep the existing projection boundary. Exact source review and sole device admission before execution.
+
 ## WP-0089 closed | Linux CUDA Graph replay for router projections
 
 [Findings](docs/research/WP-0089/findings.md) · [Pair chart](docs/research/WP-0089/pairs.svg) · [Measurements](docs/research/WP-0089/measurements.md) · [Ledger](INDEX.md#wp-0089--linux-cuda-graph-replay-for-router-projections) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0089/001_2026-12-25_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0089/002_2026-12-25_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0089/003_2026-12-25_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0089/004_2026-12-25_verification_eld-coordinator.md) · [Opus recheck /005](docs/agent-reports/eld-owner-probe/WP-0089/005_2026-12-25_review_eld-owner-probe.md). Chair publication `9cc51ce5225326cb741944f3cc295c07e084e882`.

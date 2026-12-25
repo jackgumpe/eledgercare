@@ -2434,3 +2434,14 @@ Jack approved the [submission experiment](docs/research/WP-0088/findings.md#deci
 | [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0089/005_2026-12-25_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0089-runtime · w089-claude | Prelaunch verification of the corrected brief reader and regression | `84ff89f9d37cedbadbad3c53e4a58d79e24eebc9` |
 
 Closed with [findings](docs/research/WP-0089/findings.md) at `85fce9bc0e959e9d4b77b63c6f1bd2c5e79e9271`. [First review](docs/coordination/WP-0089/initial-review.json) held the brief reader. [Accepted source](docs/research/WP-0089/README.md) `735b947e0612ff4e6e2bf23e4df2323d465303b4` after /005 · [release](docs/coordination/WP-0089/release.json) `71769616a25cfb73661e61f6261f073b1c535c43` · [evidence](docs/coordination/WP-0089/checks.json) `d6caed5d56067fbec13b97e061e976fd62c1a803`. Both local gates passed. Median whole-request saving 11.16%, 8/8 wins on the 210-step window, 9.155 s net across eight requests after graph setup and disposal. All 36 slots completed with reference parity. Retain for research only. [GPU returned](docs/research/WP-0089/evidence/return.json). No successor released.
+
+## WP-0090 | Linux long decode and first-use router replay
+
+Jack approved advancing the [WP-0089 recommendation](docs/research/WP-0089/findings.md#decision). Base `2a618ad1b844f389e07663230d0dbe1110230a98` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0090/assignment.md) · [Plan](docs/coordination/WP-0090/plan.md). Test the same projection on the 2,878-step window, including capture from live inputs.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0090/001_2026-12-25_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0090-design · w090-astra | First-use design and long decode contrasts | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0090/002_2026-12-25_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0090-runtime · w090-claude | Independent source, design and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0090/003_2026-12-25_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0090-replay · w090-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0090/004_2026-12-25_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
