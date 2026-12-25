@@ -1,0 +1,43 @@
+# Do first-use costs or long histories erase the gain from replay?
+
+[WP-0089](../WP-0089/findings.md) saved a median 11.16% on 210 decode steps with a resident model and graphs captured from available examples. The new test keeps the model resident but starts every timed replay request with no graph or examples. Test the dense [register pages 4–6](../WP-0086/findings.md) with 2,878 naturally emitted IDs and 827 prompt IDs. A gain during the first few hundred steps could coexist with a net loss or a late slowdown. Measure these separately.
+
+## Which work changes?
+
+E is eager execution of the retained Linux path, [cached summaries](../WP-0074/reuse.py) and [ordered Entmax](../WP-0077/isolate.py). G keeps both changes and privately substitutes the same [single-token router function](../../../research/astra/sources/hf-modeling_deepseekv2.py.txt#L365-L377) as WP-0089. Keep its [definitions, operations, clone argument and key-history induction](../WP-0089/README.md#what-is-fixed) at `2a618ad1b844f389e07663230d0dbe1110230a98`. The offline test verifies that the [signature and Projection code](replay.py) matches that revision exactly.
+
+For layer l from 0 to 11 write F_l(x,c,s) for the native hidden-state sanitization, query and key projection, normalized rotation, FP32 conversion and final sanitization. Hidden input x has shape (1,1,1280). Rotary inputs c and s each have shape (1,1,128). All three are BF16. E returns F_l directly. G copies the three current inputs into fixed buffers, runs the captured F_l and publishes independent clones of the two (1,1,128) FP32 results. No graph contains changing history, selection, stopping, experts or prefill.
+
+The change here is when the graph exists. On the first decode visit for each layer, drain the live producer, clone its inputs to side-stream buffers, warm three times with the native function, drain, capture and perform one setup launch. Restore the worker stream after the captured stream is drained. Copy live inputs and replay once for the requested visit, including the first one. Stable router identity, one model, fixed layout, unchanged parameters and serialized work are necessary. G must have twelve separate captures between choices 0 and 1 and 2,878 returned replays per layer, or 34,536 publications plus twelve setup launches. Drain before disposal and release the private binding, bank and summaries. Keep the existing [witness](../WP-0067/paired_observer.py), history checks, CPU scheduling, guard logic, monitoring and stock parser.
+
+Within a layer, output cloning on the same stream precedes the next buffer write. If the previous key were a borrowed view and changed from 2 to 7 on a subsequent replay, immediate byte checks alone could miss it. In three excluded D requests retain one graph per layer over the sequence short, dense, short, with new histories and counters at every request. Compare every published Q and K to fresh native results on the same inputs. Compare previously published tensors again after the next replay of their layer, including both request transitions. Check shape, stride, dtype, device and actual bytes. Stream each layer's Q then K bytes in visit order into one digest per request. Require matching short digests before and after. There are 12 × (210 + 2,878 + 210) = 39,576 immediate comparisons of pairs and 39,564 rechecks. The last pair per layer has no next replay. These extra checks stay outside timed comparisons.
+
+Given equal 827-row prefill key seeds and identical new keys, appending once per step yields identical index histories by induction, ending at 3,705 rows per dense layer. Intermediate byte equality is tested on D. Timed calls require the complete stock reference, binding, visit, layer, cache, position and natural stop checks. These are empirical obligations. Equality of output text alone cannot prove intermediate equality. [Reference inputs](../../coordination/WP-0090/rasters.json) and stock [dense](../WP-0086/evidence/output-2.json) and [short](../WP-0086/evidence/output-9.json) outputs include exact source linkage and independently known visible text.
+
+## Which costs are included?
+
+The [worker](page_worker.py) records synchronized elapsed time in nanoseconds from just before rendering to durable publication, including live acquisition, setup, input copies, clones, graph disposal and output checks up to publication. Separate audit of receipts and subsequent resource sampling are outside this interval. For a dense call let t_j denote the choice clock at emitted offset j, with j from 0 through 2,878 inclusive and the last clock at stop. If T and U mark start and end, then
+
+```text
+U − T = (t₀ − T) + (t₁ − t₀) + (t₂₈₇₈ − t₁) + (U − t₂₈₇₈).
+```
+
+This telescoping identity locates capture in the first decode interval and disposal in the tail. Their nested durations must never be added a second time. Total decode spans t₀ through t₂₈₇₈. First use means a fresh graph bank on an already loaded model. Process startup, model load and diagnostics are excluded. Runtime caches can outlive earlier requests.
+
+One stock warm-up W and three D requests precede [32 timed calls](experiment.py). In each of eight rounds there is one E/G pair and one E/E repeat pair. Swap which pair runs first on each round. Within each contrast the labeled order is AB BA BA AB twice. A is eager, B is replay in the treatment and eager in repeats. No forced length, early selection, retry or dropped pair. A safety breach, wrong output, incomplete request, binding drift or failed verification withholds qualification. The [supervisor](page_lease.py) enforces the [bounds](../../coordination/WP-0090/plan.md) on one sole device lease.
+
+## Can the advantage persist and still shrink?
+
+Use [Astra's matched positions](../../agent-reports/eld-rd-carbon/WP-0090/001_2026-12-25_research_eld-rd-carbon.md). Each interval [a,b) costs t_b − t_a. The first 512 steps include initial capture and 17 summary builds. Instead compare [30,542) and [2366,2878), with [1054,1566) as a descriptive middle window. Their starts differ by multiples of 32. Since 827+30=857 and the next multiple is 864, each has 16 builds at relative offsets 7+32k for k=0…15. None crosses markers 0,959,1919. The final interval ends at natural stop. Content, context and guard history change, so the contrast cannot isolate a pure history-length effect.
+
+For elapsed, decode and each window apply the [eight-pair rule](../WP-0086/series.py#L61) and repeat threshold from [WP-0089](../WP-0089/experiment.py#L78). Each pair has signed saving d=A−B and percent 100d/A. For each adjacent opposite-order block take u and v as the two oriented differences, q=(u+v)/2 and r=(u−v)/2. Opposite additive order effects cancel in q. Require at least seven wins, at least three per order, all four q positive and m=median(q) strictly greater than twice the larger of median(|q−m|) and median(|r|). Mirror for slowdown. Veto either directional E/E result. Require |m| above the largest adjacent-block mean absolute E/E difference. Otherwise unresolved. E/E cannot rule out all thermal or allocator carryover.
+
+* Recovery requires faster elapsed and decode and positive summed elapsed savings. The cost is paid on every G call.
+* Persistence requires faster early and late windows. Test the combined claim only if both recovery and persistence hold.
+* For each pair subtract late d from early d. Apply the same signed screen to those eight differences and their matched E/E controls. Positive means erosion, negative growth. Divide by 512 for time per step. The differences can be zero or negative, so do not form a percentage or apply a positive-duration check to them.
+
+For example, at 50 versus 45 ms per step early and 60 versus 55 late, percentages fall despite equal absolute savings. At 60 versus 61 late with no scatter, replay loses 512 ms in the last window and fails persistence even if a larger early gain covers it. An unresolved change cannot prove constant benefit. No pooling across positions, no inference to other page families or devices.
+
+## Offline reconstruction
+
+[Assignment](../../coordination/WP-0090/assignment.md) · repository base `2a618ad1b844f389e07663230d0dbe1110230a98`. Run `python3 -I -B docs/research/WP-0090/check.py` from the repository root with CPython 3.12. This checks prior reference traces, signed-zero behavior with the optional pinned CPU checks, a simulated diagnostic bank lifecycle and both positive and negative decisions. After the series, `python3 -I -B docs/research/WP-0090/report.py --brief` verifies the archive and recomputes all decisions. Live tensor checks retain digests, not tensors. No offline invocation starts the model.
