@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0089 open | Linux CUDA Graph replay for router projections
+
+[Assignment](docs/coordination/WP-0089/assignment.md) · [Plan](docs/coordination/WP-0089/plan.md) · [Ledger](INDEX.md#wp-0089--linux-cuda-graph-replay-for-router-projections). Test repeated GPU submission on real decode inputs first. Complete requests depend on exact local parity and savings through the next dependent result. Independent source review and separate device admission before execution.
+
 ## WP-0088 closed | Linux CPU–GPU synchronization and core topology
 
 [Findings](docs/research/WP-0088/findings.md) · [All measurements](docs/research/WP-0088/measurements.md) · [Ledger](INDEX.md#wp-0088--linux-cpugpu-synchronization-and-core-topology) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0088/001_2026-12-24_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0088/002_2026-12-24_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0088/003_2026-12-24_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0088/004_2026-12-24_verification_eld-coordinator.md) · [Fable /005](docs/agent-reports/eld-fixture-fable/WP-0088/005_2026-12-24_research_eld-fixture-fable.md) · [Opus recheck /006](docs/agent-reports/eld-owner-probe/WP-0088/006_2026-12-24_review_eld-owner-probe.md). Chair publication `eef7f46315af02493c2cdb1f13dd741ffa10f362`.

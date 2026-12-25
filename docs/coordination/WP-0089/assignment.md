@@ -1,0 +1,10 @@
+# Can replay reduce the time between GPU submissions?
+
+Jack approved the [next experiment](../../research/WP-0088/findings.md#decision-and-next-experiment) on the Linux team. Repository jackgumpe/eledgercare at `56097eb2442dcec4d2858a9e3930498704737c8f`. Read START_HERE, AGENTS, CURRENT, the exact WP-0089 reservation in INDEX, reporting guide and template, this assignment and the [plan](plan.md). INDEX binds paths, branches, requested providers, stable IDs and report sequences. Worktrees under /dev/shm/eld-wp0089-01a2949b. Record actual sessions and unexposed settings. eld-coordinator publishes returns unchanged.
+
+* eld-rd-carbon in w089-astra owns /001. Continuing native experimental designer. Recommend the smallest discriminating parity, timing and amortization design within the plan, with worked examples, failure rule, counterexample and criteria. Return the reserved report unstaged. Next reviewer eld-owner-probe.
+* eld-coordinator on coordination/bootstrap in /home/eledgercare/dev/eledgercare owns /004, shared ledgers, docs/{coordination,research}/WP-0089 and private ~/eLedgerCare-Speed/WP-0089. Freeze, seek independent source review, supervise one finite study, reconcile independent evidence and record exact custody. Next Jack after review.
+* eld-owner-probe in w089-claude owns /002. Inspect the exact source, design, gates, replay lifetime, leases, parity and cost accounting. Run offline checks, return independent disposition to chair before any live release.
+* eld-math-reviewer in w089-gemini owns /003. Independently test source and evidence, reconstruct timings and eligibility, inspect return and assess claims. Send disposition to chair.
+
+Other agents use read-only source, Git and standard CPython 3.12 in assigned checkout. CLI reports are inline. No installation, hardware execution, inference, external research, services, other delegation or extra files. No training, deployment, host policy, product or checkpoint changes. Future scheduling experiments remain separate.

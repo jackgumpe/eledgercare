@@ -2420,3 +2420,14 @@ Jack reprioritized native Linux research around CPU–GPU synchronization and co
 | [006 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0088/006_2026-12-24_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0088-runtime · w088-claude | Independent review of page-count-aware offline replay only | `15c74656fb720130318c8b2d2593a96d8389bb2d` |
 
 Closed with [findings](docs/research/WP-0088/findings.md) at `06bab379c43755faee6adab8e826fa2a96aad78b`. [Source](docs/research/WP-0088/README.md) `5809cf08735555e3cb48a1280c45c840c155e790` · [release](docs/coordination/WP-0088/release.json) `f7942fe07fb737c5ff4e24772536cf17cab47de6` · [evidence](docs/coordination/WP-0088/checks.json) `b12d1fac29095bafff46ccd4a1b776743b4c50aa` · [secondary replay](docs/research/WP-0088/replay.md) `de0ac65f9daa8ea4c0f12fc921c6cfc47ec342e2` · [supplement](docs/coordination/WP-0088/supplement.json) `f5d1c48a88e7a097fb1ecb7d91c6d934836f06aa`. All 80 slots completed. Primary result withheld after the host transfer count failed its check. Preserve the reviewed retrospective evidence and default CPU placement. [GPU returned](docs/research/WP-0088/evidence/return.json). No live or production successor.
+
+## WP-0089 | Linux CUDA Graph replay for router projections
+
+Jack approved the [submission experiment](docs/research/WP-0088/findings.md#decision-and-next-experiment). Base `56097eb2442dcec4d2858a9e3930498704737c8f` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0089/assignment.md) · [Plan](docs/coordination/WP-0089/plan.md). Compare native single-token projections with replay. Keep default scheduling and the retained research path.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0089/001_2026-12-25_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0089-design · w089-astra | Cost, parity and paired timing design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0089/002_2026-12-25_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0089-runtime · w089-claude | Independent source, design and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0089/003_2026-12-25_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0089-replay · w089-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0089/004_2026-12-25_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
