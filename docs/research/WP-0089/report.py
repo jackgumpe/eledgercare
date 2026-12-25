@@ -168,16 +168,20 @@ def verify(folder):
     return result
 
 
+def brief(summary):
+    print(len(summary["pages"]),"valid slots")
+    for key,test in summary["contrasts"].items():
+        print(key,test["decision"],test["repeat"],test["veto"])
+        for name,r in test["results"].items():
+            print(name,r["advance"],r["slowdown"],r["median"],r["m"],r["hurdle"])
+    for k,r in summary["local"]["results"].items():
+        print(k,r["advance"],r["median"],r["m"],r["hurdle"])
+    print("cost",summary["overhead_ns"],"net",summary["recovery_ns"],"passed",summary["passed"])
+
+
 if __name__=="__main__":
     summary = verify(HERE/"evidence")
     if sys.argv[1:]==["--brief"]:
-        print(len(summary["pages"]),"valid slots")
-        for key,test in summary["contrasts"].items():
-            print(key,test["repeat"],test["veto"])
-            for name,r in test["results"].items():
-                print(name,r["decision"],r["median"],r["m"],r["hurdle"])
-        for k,r in summary["local"]["results"].items():
-            print(k,r["advance"],r["median"],r["m"],r["hurdle"])
-        print("cost",summary["overhead_ns"],"net",summary["recovery_ns"],"passed",summary["passed"])
+        brief(summary)
     else:
         print(json.dumps(summary,indent=2))

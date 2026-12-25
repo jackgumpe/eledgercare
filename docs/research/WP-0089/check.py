@@ -176,6 +176,7 @@ def timings():
     require(s.full_decision(rows,"d")["decision"]=="faster" and
             s.full_decision(rows,"d",10)["decision"]=="unresolved" and
             s.full_decision(rows,"d",11)["decision"]=="slower","setup cost")
+    contrast=s.full_decision(rows,"d")
     reject(s.full_decision,rows[:-1],"d")
     for p in s.PAIRS:
         if p["test"]=="R":
@@ -201,6 +202,30 @@ def timings():
         if r["endpoint"]=="append" and r["mode"]=="G":
             r["end"]=r["start"]+45
     require(not s.local_result(data)["advance"],"moved delay")
+    from contextlib import redirect_stdout
+    from io import StringIO
+    for allow in (False,True):
+        for r in runs:
+            if r["endpoint"]=="append" and r["mode"]=="G":
+                r["end"]=r["start"]+(15 if allow else 45)
+        local=s.local_result(data)
+        require(local["advance"] is allow,"local decision")
+        out=StringIO()
+        with redirect_stdout(out):
+            report.brief(dict(pages=rows if allow else rows[:2],local=local,passed=allow,
+                              contrasts={"elapsed_ns":contrast} if allow else {},
+                              overhead_ns=5,recovery_ns=75 if allow else None))
+        lines=out.getvalue().splitlines()
+        require(lines[0]==("36" if allow else "2")+" valid slots"
+                and lines[-2].startswith(f"append {allow} ")
+                and lines[-1].endswith(f"passed {allow}"),"local summary")
+        if allow:
+            require(lines[1].startswith("elapsed_ns faster ") and
+                    lines[2].startswith("R False False ") and
+                    lines[3].startswith("G True False "),"contrast and arm summary")
+        else:
+            require(len(lines)==4,"withheld summary")
+    print("Brief report covered both gate outcomes and separate contrast and arm decisions")
     page_lease.deadline(0,400*10**9,299*10**9)
     reject(page_lease.deadline,0,400*10**9,1)
     reject(page_lease.deadline,0,1801*10**9,1700*10**9)
