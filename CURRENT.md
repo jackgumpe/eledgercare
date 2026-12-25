@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0089 open | Linux CUDA Graph replay for router projections
+## WP-0089 closed | Linux CUDA Graph replay for router projections
 
-[Assignment](docs/coordination/WP-0089/assignment.md) · [Plan](docs/coordination/WP-0089/plan.md) · [Ledger](INDEX.md#wp-0089--linux-cuda-graph-replay-for-router-projections). Test repeated GPU submission on real decode inputs first. Complete requests depend on exact local parity and savings through the next dependent result. Independent source review and separate device admission before execution.
+[Findings](docs/research/WP-0089/findings.md) · [Pair chart](docs/research/WP-0089/pairs.svg) · [Measurements](docs/research/WP-0089/measurements.md) · [Ledger](INDEX.md#wp-0089--linux-cuda-graph-replay-for-router-projections) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0089/001_2026-12-25_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0089/002_2026-12-25_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0089/003_2026-12-25_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0089/004_2026-12-25_verification_eld-coordinator.md) · [Opus recheck /005](docs/agent-reports/eld-owner-probe/WP-0089/005_2026-12-25_review_eld-owner-probe.md). Chair publication `9cc51ce5225326cb741944f3cc295c07e084e882`.
+
+**Retain router projection replay for Linux research.** On the same synthetic register pages 25–27, replay reduced whole request time by a median 1.221 s (11.16%) against retained summary reuse and ordered Entmax. All eight pairs favored replay. All 35 three-page calls matched stock. Charging each request the entire measured 34.209 ms graph setup and disposal still gave 10.85%. This resident experiment had prepared inputs. First use and longer documents remain untested.
+
+Next candidate is a paired replication on the existing 2,878-token dense request before expanding the graph boundary. Core topology remains second and adaptive scheduling third. [GPU returned](docs/research/WP-0089/evidence/return.json). No live lease, production change or successor release.
 
 ## WP-0088 closed | Linux CPU–GPU synchronization and core topology
 
