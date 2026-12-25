@@ -1,0 +1,38 @@
+{
+  "source": "735b947e0612ff4e6e2bf23e4df2323d465303b4",
+  "python": "3.12.10",
+  "cuda_visible_devices": "",
+  "review": "84ff89f9d37cedbadbad3c53e4a58d79e24eebc9",
+  "commands": {
+    "standard": "python -I -B docs/research/WP-0089/check.py",
+    "render_and_torch": "python -I -B docs/research/WP-0089/check.py --render --torch-cpu",
+    "decorators": "python -I -B docs/research/WP-0067/check.py --torch-cpu"
+  },
+  "observed": {
+    "standard": [
+      "Five arm bindings and exceptional exits passed, real torch decorator False",
+      "Brief report covered both gate outcomes and separate contrast and arm decisions",
+      "36 slots, local/full gates, projection restoration, order, overhead and lease tests passed"
+    ],
+    "render_and_torch": [
+      "CPU copy, publication lifetime, type and signed-zero checks passed",
+      "Five arm bindings and exceptional exits passed, real torch decorator True",
+      "Brief report covered both gate outcomes and separate contrast and arm decisions",
+      "36 slots, local/full gates, projection restoration, order, overhead and lease tests passed",
+      "Warm page and three control rasters matched"
+    ],
+    "decorators": [
+      "{\"bad_records\": 22, \"mixed_kernel\": 1, \"clocks\": 3, \"series\": 5, \"paths\": 2, \"callback_frames\": true, \"tripwire\": true, \"device_calls\": 0}",
+      "{\"original_failures\": 3, \"accepted_paths\": 4, \"rejected_faults\": 21, \"actual_no_grad\": true}"
+    ]
+  },
+  "private_binding_test": {
+    "source": "\"\"\"Check paths and bound callback state using ordinary CPU tensors. No model, no device.\"\"\"\nimport os,sys\nfrom types import SimpleNamespace\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nsys.path.insert(0,'docs/research/WP-0089')\nimport page_worker,replay\nimport experiment as x\nimport torch\nfrom audit import read,publish\nassert os.environ[\"CUDA_VISIBLE_DEVICES\"]==\"\" and not torch.cuda.is_initialized()\nassert x.SIZE==2520 and x.PREFIX==827\nassert page_worker.Clock.__module__==\"chronology\"\nclass CPU:\n    @staticmethod\n    def current_stream():\n        return 0\nclass Facade:\n    cuda=CPU\n    uint8=torch.uint8\n    float32=torch.float32\n    equal=torch.equal\n    cat=torch.cat\nclass FakeRouter:\n    q_proj=SimpleNamespace(weight=torch.ones(128,128))\ndef project(router,h,pe):\n    return h+pe[0], h+pe[1]\ndef attend(*args):\n    return args[4]\ndef decode():\n    pass\nclass Replay:\n    def __init__(self):\n        self.count=0\n    def run(self,*args):\n        self.count+=1\n        return project(*args)\nds=SimpleNamespace(_router_qk=project,_decode_attend=attend,_dash_decode_forward=decode)\nenv=decode.__globals__\nenv.update(_router_qk=project,_decode_attend=attend)\ntorch.set_num_threads(1)\nwith TemporaryDirectory() as d:\n    exp=replay.Study(Facade,ds,Path(d))\n    exp.routers=[FakeRouter() for _ in range(x.DEPTH)]\n    exp.advance=True\n    exp.graphs=[Replay() for _ in exp.routers]\n    for mode in 'EG':\n        with exp.bind(mode):\n            for j in range(x.N):\n                h=torch.full((1,1,128),j,dtype=torch.float32)\n                for router in exp.routers:\n                    q,k=env[\"_router_qk\"](router,h,(h,h))\n                    assert q.shape==k.shape==(1,1,128)\n        assert env[\"_router_qk\"] is project and exp.total()==(x.SIZE if mode==\"G\" else 0)\n    try:\n        with exp.bind(\"G\"):\n            env[\"_router_qk\"](exp.routers[1],h,(h,h))\n    except RuntimeError as e:\n        assert 'decode visit' in str(e)\n    else:\n        raise AssertionError(\"wrong layer admitted\")\n    assert env[\"_router_qk\"] is project and exp.total()==x.SIZE\n    try:\n        with exp.bind(\"G\"):\n            pass\n    except RuntimeError as e:\n        assert 'replay count' in str(e)\n    else:\n        raise AssertionError(\"empty replay admitted\")\n    assert env[\"_router_qk\"] is project\nassert not torch.cuda.is_initialized()\nprint(sys.version.split()[0],torch.__version__,\"CPU shell verified E/G counts, failed wrong layer and empty replay, restored bindings without CUDA\")\n",
+    "result": "3.12.10 2.13.0+cu130 CPU shell verified E/G counts, failed wrong layer and empty replay, restored bindings without CUDA"
+  },
+  "verified_sha256": {
+    "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+    "preflight": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+    "rasters": "291520351d2501c48c98ecb9ad680ded9aa1e630ef3ed466c532b6eea371d484"
+  }
+}
