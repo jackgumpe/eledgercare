@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0094 open | Linux isolated attention projections
+## WP-0094 closed | Linux isolated attention projections
 
-[Assignment](docs/coordination/WP-0094/assignment.md) · [Plan](docs/coordination/WP-0094/plan.md) · [Ledger](INDEX.md#wp-0094--linux-isolated-attention-projections). Measure host issue and synchronized completion for main Q/K/V alone on matched inputs. Independent source review before sole lease.
+[Findings](docs/research/WP-0094/findings.md) · [Pair chart](docs/research/WP-0094/pairs.svg) · [Measurements](docs/research/WP-0094/measurements.md) · [Ledger](INDEX.md#wp-0094--linux-isolated-attention-projections) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0094/001_2026-12-26_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0094/002_2026-12-26_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0094/003_2026-12-26_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0094/004_2026-12-26_verification_eld-coordinator.md). Chair publication `a0fa2e46bcba88e5a30faf96142040442a2dd14f`.
+
+**Replay saved 12.915 ms (10.83%) per isolated sweep** across 2,520 matched main projection visits. It finished sooner in all eight pairs. The balance after charging setup and disposal once was 104.112 ms across eight sweeps. A full transfer would be about 0.14% of the earlier 9.2 s request before setup. WP-0093 remains inconclusive. Keep the existing router replay and native main projections for document research.
+
+Next proposed comparison tests the CPU issuing thread across the six physical cores against unrestricted scheduling, including actual residence, queue delay and request variation. Adaptive scheduling remains third. [GPU returned](docs/research/WP-0094/evidence/return.json). No active lease, production change or successor release.
 
 ## WP-0093 closed | Linux main attention projection replay
 
