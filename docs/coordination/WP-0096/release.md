@@ -1,0 +1,3 @@
+# Offline prediction release
+
+The CPU-only prediction is admitted at source `f31396513a517c24209ebc9e85550ce99e170c80` after [independent approval](../../agent-reports/eld-owner-probe/WP-0096/002_2026-12-26_review_eld-owner-probe.md) `c535521a1eb6c21e7dfb3abe07bda85ac4367dcc`. Check the [commitment](seal.json) before execution. Use the three frozen policies once each on the same anonymous cases. Preserve the initial results before opening any solutions. Evaluate strict reversals, the single-stream control, capacities and negative cases in addition to the numerical gate. A failure stands. No GPU, new model run or live scheduling release.
