@@ -48,16 +48,35 @@ def evidence():
         diffs = [p["A"] - p["B"] for p in pairs]
         assert len(diffs) == 8 and sum(d > 0 for d in diffs) == wins
         assert round(median(diffs) / unit, 3) == saving
+        if n in (93, 94):
+            q = [(a + b) / 2 for a, b in zip(diffs[::2], diffs[1::2])]
+            assert round(median(q) / 1e6, 3) == {93: -7.938, 94: 12.651}[n]
         if pct is not None:
             assert round(median(100 * d / p["A"] for d, p in zip(diffs, pairs)), 2) == pct
         else:
             assert test["sign"] == 0 and round(test["floor"] / unit, 3) == 111.992
             assert round(median(p["A"] for p in pairs) / unit, 3) == 9210.757
+    replay = record(89)["contrasts"]
+    times = [median(p["B"] for p in replay[clock]["results"]["G"]["pairs"]) / 1e9
+             for clock in ("elapsed_ns", "decode_ns")]
+    assert [round(t, 3) for t in times] == [9.808, 9.221]
+    assert round(100 * (times[0] - times[1]) / times[0], 1) == 6.0
     assert round(100 * 12.915 / 9210.757, 3) == 0.140
     print("Five Linux records agree, including the withheld and unresolved results.")
 
 
 def examples():
+    # The earlier issue cannot start until 10 ms. Nonoverlap alone permits
+    # the later issue to use the gap. A FIFO stream must leave that gap open.
+    def two_tasks(fifo):
+        finishes = []
+        for first, second in product(range(10, 15), range(2, 15)):
+            if second >= first + 1 or (not fifo and second + 3 <= first):
+                finishes.append(max(first + 1, second + 3))
+        return min(finishes)
+
+    assert (two_tasks(False), two_tasks(True)) == (11, 14)
+
     # Reconstruct completions from dispatch lengths and independent service.
     def finish(order, gpu):
         time, end = 0, []

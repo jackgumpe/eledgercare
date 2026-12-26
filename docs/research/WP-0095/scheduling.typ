@@ -146,6 +146,8 @@ A fixed rule can win on one document. A scheduler earns a stronger claim if it c
   [#link(prior("93"))[WP-0093] \ Request],[Add replay of main query, key and value projections on pages 25–27.],[Four wins in eight. Median saving −0.276 ms with a 111.992 ms repeat threshold. Direction unresolved.],
   [#link(prior("94"))[WP-0094] \ Component],[Same main projections in isolation. 210 steps across twelve layers.],[Eight wins in eight. Median saving 12.915 ms, or 10.83% of the isolated work.],
 )
+#caption[Time savings are medians of eight pair differences. The order-balanced medians used for decisions on #link(<test>)[page 16] are separate statistics. The last two studies reported −7.938 ms and +12.651 ms respectively on that measure.]
+
 #topic[Putting the denominators back]
 The earlier reference request took a median 9,210.757 ms. Even if the entire isolated benefit transferred unchanged, its scale would be
 $ (12.915 " ms")/(9 thin 210.757 " ms") times 100% approx 0.140%. $
@@ -157,22 +159,24 @@ The two clocks came from separate experiments. Different overlap or setup costs 
 
 #level("10","5","JOINT SCHEDULING   /   MODEL")
 = One clock for both processors <d10>
-#intro[Choose the placement and order of work so that the last required result finishes as early as possible. A CPU task can matter most because of the GPU work it releases.]
+#intro[Choose the placement and order of work so that the last required result finishes as early as possible. A short CPU task can matter most because of the GPU work it releases.]
 
-Represent a request by a directed acyclic graph $G=(V,E)$. A node $v in V$ is an indivisible task. An edge $(u,v) in E$ means $v$ needs $u$ to finish. Include preparation, dispatch, device work, validation, durable output and the final join. Time starts at request arrival and is measured in milliseconds.
+In a directed acyclic graph $G=(V,E)$, nodes are indivisible tasks and edges are dependencies. Include preparation, dispatch, device work, validation, durable output and the final join. Measure milliseconds from arrival.
 
-#topic[Legal schedules]
-Assign task $v$ to an eligible resource $p_v in P_v$ with start $s_v >= 0$, duration $w_(v,p_v) > 0$ and finish $f_v$. Let $c_(u v) >= 0$ be the extra delay after $u$ before its result is available to $v$ at the chosen locations.
+#topic[Which schedules can actually run?]
+Assign task $v$ to an eligible resource $p_v in P_v$ with start $s_v >= 0$, duration $w_(v,p_v)>0$ and finish $f_v$. An edge adds a nonnegative delay $c_(u v)$ until data arrive at the chosen destination. Count contested copies as tasks and each delay once. GPU kernels stay on the GPU. Use only validated implementations.
 #boxeq[$ f_v = s_v + w_(v,p_v) quad "and" quad s_v >= f_u + c_(u v) quad ((u,v) in E) $]
-Each exclusive worker and the single ordered GPU stream execute one task at a time. For distinct tasks $u,v$ on the same resource, require $f_u <= s_v$ or $f_v <= s_u$. Model contested copies as tasks. Count each delay only once. GPU kernels stay on the GPU. Only validated implementations belong in $P_v$.
+Tasks on one exclusive CPU worker cannot overlap. A single issuer submits device tasks to one #link(streams)[ordered stream]. Model each submission as a distinct dispatch $D_v$ ending at issue time $e_v=f_(D_v)$. Every device task must satisfy
+#boxeq[$ s_v >= e_v quad "and" quad e_u < e_v ==> f_u <= s_v. $]
+The second rule forbids overtaking even if an earlier task is waiting for input.
 
-For each memory pool, count each distinct allocation $b$ of size $m_b$ bytes from allocation $a_b$ through its last required use, releasing at $r_b$. With capacity $M$ bytes the goal and the constraint are
-#boxeq[$ min_(p,s) C_"max" , quad C_"max" = max_(v in V) f_v , quad sum_(b: a_b <= t < r_b) m_b <= M quad "for all" t. $]
+For pool $k$ of capacity $M_k$ bytes, count each buffer $b in B_k$ once, with size $m_b$ bytes. Allocate at producer start $a_b=s_("prod"(b))$. Release at $r_b=max_(v in U_b) f_v$, where $U_b$ includes its producer and all users. Model retained storage through its actual release.
+$ sum_(b in B_k: a_b <= t < r_b) m_b <= M_k quad "for every pool and time" t. $
 
-#topic[What the dependency graph proves]
-For fixed placement, repeatedly substituting the edge inequalities bounds completion below by the sum of task times and edge delays on every path. The longest such path is a lower bound. Two independent 3 ms tasks on one worker have a longest path of 3 ms and take at least 6 ms together.
+#topic[The objective and a lower bound]
+Minimize $C_"max" = max_(v in V) f_v$ over legal placements and starts. Repeated substitution along any path bounds completion below by the sum of its task times and delays. The longest path for a fixed placement gives a lower bound. Two independent 3 ms tasks sharing a worker need 6 ms.
 
-#note[THE HARD PART][A solver can enumerate legal resource orders and start times on tiny, bounded integer-time graphs. In live use, costs are uncertain and the scheduler must act before the future is known. Pages 5–7 separate the two problems.]
+#note[WHY ISSUE ORDER MATTERS][Suppose two tasks issue at 1 and 2 ms. The first must wait until 10 ms and takes 1 ms. The second takes 3 ms. Letting it slip into the gap predicts an 11 ms finish. The stream must run them in order and finishes at 14 ms. Opus supplied this counterexample in the runtime review.]
 
 #pagebreak()
 
@@ -227,16 +231,16 @@ For either order, waiting cannot make a branch finish earlier. Starting every op
 #intro[The reversal on page 5 tests a decision about order. A heterogeneous scheduler must also show that it can place work legally, react to a change in resources and abstain when no schedule exists.]
 
 #topic[1   Establish the correct answer independently]
-Freeze a small, unseen set of task graphs with integer times, explicit dependencies, eligible workers, buffer lifetimes and budgets. Give the policy the input costs but withhold the answers. A separate checker can search all placements and integer start times through a declared deadline. Define feasibility here within that finite horizon. The public examples below describe families of cases. Hold back the final parameters and graphs.
+Freeze a small, unseen set of task graphs with integer ticks of 0.5 ms, explicit dependencies, eligible workers, buffer lifetimes and budgets. Give the policy the input costs but withhold the answers. A separate checker can search all placements and tick-aligned starts through a declared deadline. Define feasibility here within that finite horizon. These public examples define families. Keep final parameters and graphs hidden.
 
 #tbl((108pt,1fr,1.05fr),
   [Challenge],[Change one fact],[Required behavior],
-  [Order],[Vary the GPU duration. Include both sides of the tie.],[Pick each winning order when appropriate. Accept both optima at the tie.],
+  [Order],[Vary GPU time. Include 4.5 ms and both sides of the tie.],[Pick each winning order when appropriate. Accept both optima at the tie.],
   [Placement],[A helper takes 4 ms locally or 2 ms remotely plus a delay $d$. It alone determines the finish.],[Choose remote for $d = 1$ ms and local for $d = 3$ ms. Keep the GPU task fixed.],
   [Dependency],[Dispatch B now requires the result of the GPU task.],[Reject B-first and any overlap that violates this edge.],
   [Capacity],[Two distinct 6 MiB results must coexist at the join. Only 10 MiB are available.],[Report infeasibility. Reordering cannot fit 12 MiB. No spilling, aliasing or recomputation.],
 )
-For each feasible instance $i$, compare policy finish $C_i$ to the independently minimized finish $C_i^star$. Require $C_i-C_i^star = 0$ ms on every declared tiny case and correct rejection on every infeasible case. A timeout, illegal schedule or abstention on a feasible case fails. Publish every instance after scoring.
+For each feasible instance $i$, compare policy finish $C_i$ to the independently minimized finish $C_i^star$. Require $C_i-C_i^star = 0$ ms on every declared tiny case and correct rejection on every infeasible case. A timeout, an illegal schedule or abstention on a feasible case fails. Include the two-task stream case on page 4. Score simple rules too. Require at least one held-out case that separates the joint policy from graph ranking (#link(<d7>)[page 9]). Publish all cases after scoring.
 
 #note[2   REMOVE ADVANCE KNOWLEDGE][Next, hide future durations. Use only observations available at dispatch, charge decision time and compare to fixed and simpler adaptive rules. Count every fallback. Then test actual OCR on unseen documents under the controls on #link(<test>)[page 16]. Passing the finite exercise alone establishes neither general optimality nor a speedup.]
 
@@ -246,7 +250,7 @@ For each feasible instance $i$, compare policy finish $C_i$ to the independently
 = How much is prediction worth? <d9>
 #intro[For an online scheduler, the value of a correct decision has to cover mistakes, observation time and the cost of changing course.]
 
-At decision $t$, let $x_t$ contain the current phase, queue depth and recent issue times. No future tokens or completion times are available. For a legal action $a in A_t$, predict remaining time $hat(T)(x_t,a)$ in milliseconds, excluding the extra switching cost $M(a_(t-1),a)$ from the previous action.
+At decision $t$, let $x_t$ contain phase, recent issue times and a queue estimate from issued work minus observed completions. Charge for recording and polling. A readiness flag alone cannot give depth. Exclude future information. For a legal action $a in A_t$, predict remaining time $hat(T)(x_t,a)$ in milliseconds, excluding the extra switching cost $M(a_(t-1),a)$ from the previous action.
 #boxeq[$ a_t in op("arg min", limits: #true)_(a in A_t) {hat(T)(x_t,a) + M(a_(t-1),a)} $]
 The expression gives the raw preference. Break ties by staying put when legal. Require a predicted improvement greater than a fixed margin before switching. This reduces repeated moves near a tie. It can also suppress a real, small advantage.
 
@@ -301,7 +305,7 @@ The #link(heft)[Heterogeneous Earliest Finish Time algorithm (HEFT)] provides th
 Here $"succ"(v)$ denotes immediate successors. Use zero for an empty maximum. By induction on the remaining edges this is the longest downstream path in the averaged graph, including the node itself.
 
 #topic[How to turn a rank into a schedule]
-Among ready tasks, select one with greatest rank. For each legal worker $p$, take the latest predecessor arrival as the release time. Find the first free interval at or after release wide enough for $w_(v,p)$. Select the smallest resulting finish, breaking ties by a fixed worker order. Enforce all live memory and output constraints before committing.
+Rank tasks whose predecessors are scheduled. For ordinary CPU work on each eligible worker $p$, find the first free interval of length $w_(v,p)$ after all inputs arrive. Append dispatches in the chosen issuer order. Append device tasks strictly in issue order, even across idle gaps. Among legal placements of the highest-ranked admissible task, select earliest finish, using a fixed tie order. Reject any dead end. Check memory, dependencies and output order.
 
 #topic[An illustrative failure of the heuristic]
 Use the dispatches on #link(<flip>)[page 5] with $g=6$ ms and zero extra delays. Including the join, A ranks $2+6+1=9$ and B ranks $3+4+1=8$. The heuristic picks A, the optimal first dispatch here.
@@ -347,6 +351,8 @@ Let $L=max(P,G,R)$. The slowest stage has to process all $n$ windows. Its first 
 
 With sixteen windows this example takes 83 ms against 128 ms serially. For one window the expressions agree. A common final join adds its duration to both.
 
+#caption[For scale, #link(prior("89"))[WP-0089] reported separate replay medians of 9.808 s for a request and 9.221 s for decode. The difference is about 6% of the former. This is neither a measured overlap budget nor a bound on other documents.]
+
 #note[WHAT COULD BREAK THE PIPELINE][A shared interpreter, a required reset or a full queue can prevent useful overlap. Test a bounded queue against serial service on a joined document. Charge extra memory, waiting, backpressure and final drain. The earlier 48-page measurement used serial service.]
 
 #pagebreak()
@@ -379,7 +385,7 @@ Suppose the issuer and validator each need 4 ms. Together they incur no extra ex
 
 #level("04","3","DEDICATED SUBMITTER")
 = Keep the device supplied with work <d4>
-#intro[Reserve a physical core for the CPU worker that issues device work. Move permitted helpers away from that core, including its sibling. First establish how much earlier submission could actually matter.]
+#intro[Place the CPU worker issuing device work on its own physical core within the experiment. Exclude both logical siblings from every other controlled worker’s allowed CPUs.]
 
 For a single ordered #link(streams)[CUDA stream], let $S_k$ be when operation $k$ becomes available for service, $G_k$ its service duration and $F_k$ its finish, in milliseconds. Assume no other waits once ready and take $F_0=0$. Availability includes any required input and dispatch delay.
 #boxeq[$ F_k = max(S_k,F_(k-1)) + G_k quad quad B_k = max(0,S_k-F_(k-1)) $]
@@ -392,6 +398,8 @@ If the preceding operation finishes at 10 ms and the next takes 3 ms, moving ava
 #link(prior("88"))[WP-0088] matched 24,548 kernels to CPU calls over eight recorded steps. The recorded stream had 326.173 ms between earlier activity ending and the next submission call beginning. The recorded window lasted 553.591 ms. A neighboring untraced window lasted 369.555 ms.
 #boxeq[$ (553.591 - 369.555) / 369.555 times 100% approx 49.8% $]
 #caption[The recorder coincided with a large increase. The gaps can include interpreter work, framework costs or dependency waits. They reveal neither ordinary device utilization nor the time recoverable by reserving a core.]
+
+#caption[This separates the research workers only. Affinity cannot keep unrelated processes off the core. A claim of exclusive access would require separate system isolation and verification. Record outside contention.]
 
 #note[CONTROL FOR THE COST OF RESERVATION][Give the shared-worker control the same total core budget. Charge helper displacement, queue delay and any handoff. Require an untraced end-to-end improvement. A shorter host interval with unchanged completion is insufficient.]
 
