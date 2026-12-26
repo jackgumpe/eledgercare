@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0093 open | Linux main attention projection replay
+## WP-0093 closed | Linux main attention projection replay
 
-[Assignment](docs/coordination/WP-0093/assignment.md) · [Plan](docs/coordination/WP-0093/plan.md) · [Ledger](INDEX.md#wp-0093--linux-main-attention-projection-replay). Test the incremental value of main Q/K/V graphs with router replay held fixed. Independent source review before sole lease.
+[Findings](docs/research/WP-0093/findings.md) · [Pair chart](docs/research/WP-0093/pairs.svg) · [Measurements](docs/research/WP-0093/measurements.md) · [Ledger](INDEX.md#wp-0093--linux-main-attention-projection-replay) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0093/001_2026-12-26_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0093/002_2026-12-26_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0093/003_2026-12-26_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0093/004_2026-12-26_verification_eld-coordinator.md). Chair publication `799eea9c3ff655ea0bf31d9f7cf7c1e43c9f0260`.
+
+**Keep router replay and leave the main projections eager.** On pages 25–27, replaying the three additional projections won four of eight pairs. The first step was a median 7.039 ms slower with capture. Neither the full request nor the remaining 209 decode steps resolved a direction. All 38 slots passed. One diagnostic reuse showed no reservation growth. The prior 48-page router result stands.
+
+Next proposed comparison isolates the submission and publication cost of just the three projections on matching inputs. Core topology remains second and adaptive scheduling third. [GPU returned](docs/research/WP-0093/evidence/return.json). No active lease, production change or successor release.
 
 ## WP-0092 closed | Linux persistent replay across 48 pages
 
