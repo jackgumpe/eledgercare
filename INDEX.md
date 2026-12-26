@@ -2499,3 +2499,13 @@ Jack approved the [WP-0093 recommendation](docs/research/WP-0093/findings.md#dec
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0094/004_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `a0fa2e46bcba88e5a30faf96142040442a2dd14f` |
 
 Closed with [findings](docs/research/WP-0094/findings.md) at `fc60936a8f506eeeff8fa1331a355a606df7c3d6`. [Frozen source](docs/research/WP-0094/README.md) `8b483514cd65ecb64ad2717dfa82596db442ef5d` · [release](docs/coordination/WP-0094/release.json) `01b424a184f80585fb7c920941deaaeab318e956` · [evidence](docs/coordination/WP-0094/checks.json) `58746cab2447ff0bbb9d692f547e64954b64be88`. [Isolated completion](docs/research/WP-0094/measurements.md) saved 12.915 ms (10.83%) at the paired median with eight wins in eight pairs. Exact collection and publication checks, 32 scored sweeps and 104.112 ms summed saving after setup and disposal. Keep the prior whole-request result unresolved and leave main projections eager on that path. [Device returned](docs/research/WP-0094/evidence/return.json). No successor or production release.
+
+## WP-0095 | Heterogeneous scheduling paper
+
+Jack requested a typeset comparison before experimentation with the hardest design first. [Document assignment](docs/coordination/WP-0095/assignment.md) on jackgumpe/eledgercare at `c96ea02a1a4327ba30772a737e8b30f52e1d8a87`. Independent document reviews only. No runtime or placement release.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0095/001_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0095-runtime · w095-claude | Source and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0095/002_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0095-math · w095-gemini | Independent mathematical reconstruction | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0095/003_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Manuscript and publication verification | Reserved |

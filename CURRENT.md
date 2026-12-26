@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0095 open | Heterogeneous scheduling paper
+
+[Assignment](docs/coordination/WP-0095/assignment.md) · [Ledger](INDEX.md#wp-0095--heterogeneous-scheduling-paper). Document the ten CPU and GPU scheduling designs, beginning with the joint scheduler and a proposed capability test. Publication to the owned repository only. No execution release.
+
 ## WP-0094 closed | Linux isolated attention projections
 
 [Findings](docs/research/WP-0094/findings.md) · [Pair chart](docs/research/WP-0094/pairs.svg) · [Measurements](docs/research/WP-0094/measurements.md) · [Ledger](INDEX.md#wp-0094--linux-isolated-attention-projections) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0094/001_2026-12-26_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0094/002_2026-12-26_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0094/003_2026-12-26_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0094/004_2026-12-26_verification_eld-coordinator.md). Chair publication `a0fa2e46bcba88e5a30faf96142040442a2dd14f`.
