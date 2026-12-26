@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0096 open | Linux joint scheduling capability
+## WP-0096 closed | Linux joint scheduling capability
 
-[Assignment](docs/coordination/WP-0096/assignment.md) · [Ledger](INDEX.md#wp-0096--linux-joint-scheduling-capability). Start with the joint scheduling question in WP-0095. Inspect real Linux OCR dependencies, build a finite offline scheduler and compare it with simpler choices against a separately sealed challenge. No model, GPU or product work.
+[Findings](docs/research/WP-0096/findings.md) · [Three-page note](docs/research/WP-0096/note.pdf) · [Ledger](INDEX.md#wp-0096--linux-joint-scheduling-capability) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0096/001_2026-12-26_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0096/002_2026-12-26_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0096/003_2026-12-26_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0096/004_2026-12-26_verification_eld-coordinator.md). Chair publication `495bcda19a75ac486a7188a7eb5e2c7139682769`.
+
+**The exact joint policy passed all 19 finite cases.** Fifteen minimum finishes and four correct rejections under known costs. Ranking produced 12 minimum finishes, one slower schedule and six abstentions. The separated CPU repeat scan agreed on 6,121 saved decisions, all empty, and 3,398 constructed decisions, including 2,879 nonempty sets.
+
+Next question is whether moving the scan across the next device submission shortens the critical path after handoff costs. Pages 4–6 and 25–27 provide a 149-fold contrast in comparison counts. Keep the existing native Linux reference. No GPU, model, production or subsequent experiment release.
 
 ## WP-0095 closed | Heterogeneous scheduling paper
 
