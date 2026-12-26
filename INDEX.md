@@ -2513,3 +2513,14 @@ Jack requested a typeset comparison before experimentation with the hardest desi
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0095/005_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0095-math · w095-gemini | Mathematics amendment recheck | `1c694d570dc80f2f58dae9a9d991f956a0d1b1c8` |
 
 Closed with an [18-page paper](docs/research/WP-0095/scheduling.pdf), [editable source](docs/research/WP-0095/scheduling.typ) and [offline checks](docs/research/WP-0095/README.md) at `a2075afd9826069639f408b67a3433ca1309b458`. [Review and verification](docs/coordination/WP-0095/verification.md) `6ffd8924c3d720a90b393d4fc806ec7eb8321f12` records the issue-order counterexample, the accepted research proposal and final typesetting checks. The hardest design comes first. No scheduler implementation, measurement campaign or device release.
+
+## WP-0096 | Linux joint scheduling capability
+
+Jack approved starting the hardest design after WP-0095. [Assignment](docs/coordination/WP-0096/assignment.md) and [finite contract](docs/coordination/WP-0096/contract.md) on jackgumpe/eledgercare, base `17441250797bbc544b948190d5d85cc07fc5e2b7`. Offline CPU-only research on the real dependency graph and independent tiny cases. No GPU, model or production release.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0096/001_2026-12-26_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0096-challenge · w096-astra | Independent tiny challenge, exact answers and custody | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0096/002_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0096-runtime · w096-claude | Source, real dependencies and policy before opening | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0096/003_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0096-math · w096-gemini | Reconstruct sealed evaluation, correctness and limitations | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0096/004_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Dependency map, policy, evaluation and disposition | Reserved |

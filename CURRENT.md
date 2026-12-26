@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0096 open | Linux joint scheduling capability
+
+[Assignment](docs/coordination/WP-0096/assignment.md) · [Ledger](INDEX.md#wp-0096--linux-joint-scheduling-capability). Start with the joint scheduling question in WP-0095. Inspect real Linux OCR dependencies, build a finite offline scheduler and compare it with simpler choices against a separately sealed challenge. No model, GPU or product work.
+
 ## WP-0095 closed | Heterogeneous scheduling paper
 
 [Paper](docs/research/WP-0095/scheduling.pdf) · [Editable source](docs/research/WP-0095/scheduling.typ) · [Checks and disposition](docs/coordination/WP-0095/verification.md) · [Ledger](INDEX.md#wp-0095--heterogeneous-scheduling-paper) · [Coordinator verification](docs/agent-reports/eld-coordinator/WP-0095/003_2026-12-26_verification_eld-coordinator.md) `0969fde0fa471d1484dc7b3b4eac9201679d1fcb`.
