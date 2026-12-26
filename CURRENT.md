@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0093 open | Linux main attention projection replay
+
+[Assignment](docs/coordination/WP-0093/assignment.md) · [Plan](docs/coordination/WP-0093/plan.md) · [Ledger](INDEX.md#wp-0093--linux-main-attention-projection-replay). Test the incremental value of main Q/K/V graphs with router replay held fixed. Independent source review before sole lease.
+
 ## WP-0092 closed | Linux persistent replay across 48 pages
 
 [Findings](docs/research/WP-0092/findings.md) · [Pair chart](docs/research/WP-0092/pairs.svg) · [Measurements](docs/research/WP-0092/measurements.md) · [Ledger](INDEX.md#wp-0092--linux-persistent-replay-across-48-pages) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0092/001_2026-12-26_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0092/002_2026-12-26_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0092/003_2026-12-26_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0092/004_2026-12-26_verification_eld-coordinator.md). Chair publication `1477cf7039c65289dd9fca25e8e76e3a0c1677f7`.

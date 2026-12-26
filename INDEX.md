@@ -2473,3 +2473,14 @@ Jack approved the [WP-0091 recommendation](docs/research/WP-0091/findings.md#dec
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0092/004_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `1477cf7039c65289dd9fca25e8e76e3a0c1677f7` |
 
 Closed with [findings](docs/research/WP-0092/findings.md) at `2c9b90e0adabf53983f652d920bc079dceddbcbe`. [Frozen source](docs/research/WP-0092/README.md) `f58668d01a113a5b343229718a8cdcb27087ecb2` · [release](docs/coordination/WP-0092/release.json) `65e0f5dd78b17bbf44d45913a48634b8b1e55112` · [evidence](docs/coordination/WP-0092/checks.json) `b10a5e8260051c52ff26689c140989e2970e6884`. The [paired comparison](docs/research/WP-0092/measurements.md) passed both timing and memory checks. Median saving of 31.120 s (11.01%) over the 48-page synthetic register. All 545 slots valid and 34 joins stock-exact. Retain compatible graphs in Linux research. [Device returned](docs/research/WP-0092/evidence/return.json). No production, scheduling, wider graph or successor release.
+
+## WP-0093 | Linux main attention projection replay
+
+Jack approved the [WP-0092 recommendation](docs/research/WP-0092/findings.md#decision-and-next-experiment). Base `7bc69210b18d3ae37ef0f3d1391c6787e52b88fb` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0093/assignment.md) · [Plan](docs/coordination/WP-0093/plan.md). Measure main attention Q/K/V replay against retained router replay on synthetic pages 25–27.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0093/001_2026-12-26_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0093-design · w093-astra | Projection boundary and incremental timing design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0093/002_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0093-runtime · w093-claude | Independent source, design and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0093/003_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0093-replay · w093-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0093/004_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |
