@@ -105,7 +105,7 @@
 #set text(fill: ink)
 #set page(fill: white,
   header: [#tag[eLedgerCare   /   SYSTEMS RESEARCH] #h(1fr) #tag(color: slate)[LINUX OCR    ·    WP-0095] #v(-1pt) #paperline()],
-  footer: context [#paperline() #v(-1pt) #link(<map>)[#tag[DESIGN INDEX]] #h(12pt) #tag(color: slate)[·   26 DEC 2026] #h(1fr) #tag(color: slate)[PROPOSAL     #counter(page).display("01")  /  18]])
+  footer: context [#paperline() #v(-1pt) #link(<map>)[#tag[DESIGN INDEX]] #h(12pt) #tag(color: slate)[·   26 DEC 2026] #h(1fr) #tag(color: slate)[PROPOSAL     #counter(page).display("1")  /  18]])
 #mark[FIELD GUIDE][READING ORDER]
 = The question behind the ten designs <map>
 #intro[Can a scheduler choose the order and location of work across CPU cores and a GPU, preserve every output, and finish a document sooner than the strongest simpler alternative?]
@@ -240,7 +240,7 @@ Freeze a small, unseen set of task graphs with integer ticks of 0.5 ms, explicit
   [Dependency],[Dispatch B now requires the result of the GPU task.],[Reject B-first and any overlap that violates this edge.],
   [Capacity],[Two distinct 6 MiB results must coexist at the join. Only 10 MiB are available.],[Report infeasibility. Reordering cannot fit 12 MiB. No spilling, aliasing or recomputation.],
 )
-For each feasible instance $i$, compare policy finish $C_i$ to the independently minimized finish $C_i^star$. Require $C_i-C_i^star = 0$ ms on every declared tiny case and correct rejection on every infeasible case. A timeout, an illegal schedule or abstention on a feasible case fails. Include the two-task stream case on page 4. Score simple rules too. Require at least one held-out case that separates the joint policy from graph ranking (#link(<d7>)[page 9]). Publish all cases after scoring.
+For each feasible instance $i$, compare policy finish $C_i$ to the independently minimized finish $C_i^star$. Require $C_i-C_i^star = 0$ ms on every declared tiny case and correct rejection on every infeasible case. A timeout, an illegal schedule or abstention on a feasible case fails. For the stream case on page 4, keep issue times fixed at 1 and 2 ms. Score simple rules too. Require at least one held-out case that separates the joint policy from graph ranking (#link(<d7>)[page 9]). Publish all cases after scoring.
 
 #note[2   REMOVE ADVANCE KNOWLEDGE][Next, hide future durations. Use only observations available at dispatch, charge decision time and compare to fixed and simpler adaptive rules. Count every fallback. Then test actual OCR on unseen documents under the controls on #link(<test>)[page 16]. Passing the finite exercise alone establishes neither general optimality nor a speedup.]
 
@@ -273,12 +273,12 @@ Use the two equally frequent cases $g=2$ and $g=6$ ms from #link(<flip>)[page 5]
 = Move only when the next phase pays <d8>
 #intro[Rendering, processing the prompt, generating tokens and validating output make different demands on the host. The best arrangement for one phase can be expensive to enter or leave.]
 
-Let $t = 1, dots, K$ index consecutive phases and $p$ be a legal placement of the host roles. Let $C_t(p)$ be that phase’s elapsed time, including all work it waits for. Let $M_t(q,p)$ be the extra transition time from placement $q$ to $p$. Use milliseconds and a fixed starting placement $p_0$.
+Let $t = 1, dots, K$ index consecutive phases and $p$ be a legal placement of the host roles. Let $C_(t)(p)$ be that phase’s elapsed time, including all work it waits for. Let $M_(t)(q,p)$ be the extra transition time from placement $q$ to $p$. Use milliseconds and a fixed starting placement $p_0$.
 
 #topic[A shortest path through the phases]
-Let $V_t(p)$ be the least time to finish phase $t$ in placement $p$. Start with $V_0(p_0)=0$ and infinity for every other initial placement. Then
-#boxeq[$ V_t(p) = C_t(p) + min_q {V_(t-1)(q) + M_t(q,p)}. $]
-Every route to $p$ has a predecessor $q$. If earlier history changes no future cost, replacing its prefix with the cheapest one ending at $q$ cannot hurt. Induction gives the optimum $min_p V_K(p)$, and saving each minimizing predecessor reconstructs the route.
+Let $V_(t)(p)$ be the least time to finish phase $t$ in placement $p$. Start with $V_(0)(p_0)=0$ and infinity for every other initial placement. Then
+#boxeq[$ V_(t)(p) = C_(t)(p) + min_q {V_(t-1)(q) + M_(t)(q,p)}. $]
+Every route to $p$ has a predecessor $q$. If earlier history changes no future cost, replacing its prefix with the cheapest one ending at $q$ cannot hurt. Induction gives the optimum $min_p V_(K)(p)$, and saving each minimizing predecessor reconstructs the route.
 
 #topic[Illustrative two-phase decision]
 Begin in X. Staying costs zero and a move costs 2 ms. For the two phases the costs in X are 4 and 9 ms. The costs in Y are 8 and 3 ms.
