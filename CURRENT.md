@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0092 open | Linux persistent replay across 48 pages
+
+[Assignment](docs/coordination/WP-0092/assignment.md) · [Plan](docs/coordination/WP-0092/plan.md) · [Ledger](INDEX.md#wp-0092--linux-persistent-replay-across-48-pages). Validate full-document savings, memory and output with a retained graph set across all sixteen windows. Independent source review before sole lease.
+
 ## WP-0091 closed | Linux graph lifetime and allocator growth
 
 [Findings](docs/research/WP-0091/findings.md) · [Memory chart](docs/research/WP-0091/allocator.svg) · [Measurements](docs/research/WP-0091/measurements.md) · [Ledger](INDEX.md#wp-0091--linux-graph-lifetime-and-allocator-growth) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0091/001_2026-12-26_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0091/002_2026-12-26_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0091/003_2026-12-26_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0091/004_2026-12-26_verification_eld-coordinator.md). Chair publication `d088e599b967ee3d8fea44d5894f1999fd991ed7`.
