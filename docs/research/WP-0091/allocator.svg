@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="608" viewBox="0 0 1100 608" role="img" aria-labelledby="title desc">
+<title id="title">Change in GPU memory reserved by the PyTorch allocator over 40 OCR requests</title>
+<desc id="desc">Three fresh workers compared creating new streams and graphs, holding one stream and recreating graphs, or keeping one set of graphs. Numbers are cumulative net changes in mebibytes, including final disposal.</desc>
+<rect x="0" y="0" width="1100" height="608" fill="#f9fbfc" rx="14"/>
+<g font-family="DejaVu Sans,sans-serif">
+<text x="34" y="42" fill="#172f42" font-size="25" font-weight="700" text-anchor="start">How much memory stayed reserved after each request?</text>
+<text x="34" y="72" fill="#172f42" font-size="16" font-weight="400" text-anchor="start">Each line starts at its worker’s eager baseline. All three processed the same 210-step request 40 times.</text>
+<text x="34" y="111" fill="#172f42" font-size="15" font-weight="700" text-anchor="start">Cumulative increase in reserved memory (MiB)</text>
+<rect x="740" y="132" width="160" height="368" fill="#f9ecd9"/>
+<text x="746" y="111" fill="#96440c" font-size="14" font-weight="700" text-anchor="start">Stream reuse in F</text>
+<text x="82" y="505.0" fill="#172f42" font-size="14" font-weight="400" text-anchor="end">0</text>
+<path d="M100,500.0L900,500.0" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="413.0" fill="#172f42" font-size="14" font-weight="400" text-anchor="end">512</text>
+<path d="M100,408.0L900,408.0" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="321.0" fill="#172f42" font-size="14" font-weight="400" text-anchor="end">1,024</text>
+<path d="M100,316.0L900,316.0" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="229.0" fill="#172f42" font-size="14" font-weight="400" text-anchor="end">1,536</text>
+<path d="M100,224.0L900,224.0" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<text x="82" y="137.0" fill="#172f42" font-size="14" font-weight="400" text-anchor="end">2,048</text>
+<path d="M100,132.0L900,132.0" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="none"/>
+<path d="M100,132L100,500" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="5,6"/>
+<text x="100" y="527" fill="#172f42" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M260,132L260,500" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="5,6"/>
+<text x="260" y="527" fill="#172f42" font-size="14" font-weight="400" text-anchor="middle">8</text>
+<path d="M420,132L420,500" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="5,6"/>
+<text x="420" y="527" fill="#172f42" font-size="14" font-weight="400" text-anchor="middle">16</text>
+<path d="M580,132L580,500" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="5,6"/>
+<text x="580" y="527" fill="#172f42" font-size="14" font-weight="400" text-anchor="middle">24</text>
+<path d="M740,132L740,500" stroke="#b78045" stroke-width="1" stroke-dasharray="5,6"/>
+<text x="740" y="527" fill="#172f42" font-size="14" font-weight="400" text-anchor="middle">32</text>
+<path d="M900,132L900,500" stroke="#d6dfe4" stroke-width="1" stroke-dasharray="5,6"/>
+<text x="900" y="527" fill="#172f42" font-size="14" font-weight="400" text-anchor="middle">40</text>
+<polyline points="100,500.0 120,489.58 140,479.16 160,468.73 180,458.31 200,447.89 220,437.47 240,427.05 260,416.62 280,406.2 300,395.78 320,385.36 340,374.94 360,364.52 380,354.09 400,343.67 420,333.25 440,322.83 460,312.41 480,301.98 500,291.56 520,281.14 540,270.72 560,260.3 580,249.88 600,239.45 620,229.03 640,218.61 660,208.19 680,197.77 700,187.34 720,176.92 740,166.5 760,162.19 780,157.88 800,153.56 820,149.25 840,144.94 860,140.62 880,136.31 900,132.0" fill="none" stroke="#96440c" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="120" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#96440c"/>
+<circle cx="260" cy="416.62" r="4.5" stroke="#fff" stroke-width="1" fill="#96440c"/>
+<circle cx="420" cy="333.25" r="4.5" stroke="#fff" stroke-width="1" fill="#96440c"/>
+<circle cx="580" cy="249.88" r="4.5" stroke="#fff" stroke-width="1" fill="#96440c"/>
+<circle cx="740" cy="166.5" r="4.5" stroke="#fff" stroke-width="1" fill="#96440c"/>
+<circle cx="900" cy="132.0" r="4.5" stroke="#fff" stroke-width="1" fill="#96440c"/>
+<text x="919" y="137.0" fill="#96440c" font-size="17" font-weight="700" text-anchor="start">F   +2,048 MiB</text>
+<polyline points="100,500.0 120,489.58 140,485.27 160,480.95 180,476.64 200,472.33 220,468.02 240,463.7 260,459.39 280,455.08 300,450.77 320,446.45 340,442.14 360,437.83 380,433.52 400,429.2 420,424.89 440,420.58 460,416.27 480,411.95 500,407.64 520,403.33 540,399.02 560,394.7 580,390.39 600,386.08 620,381.77 640,377.45 660,373.14 680,368.83 700,364.52 720,360.2 740,355.89 760,351.58 780,347.27 800,342.95 820,338.64 840,334.33 860,330.02 880,325.7 900,321.39" fill="none" stroke="#264bb8" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="120" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#264bb8"/>
+<circle cx="260" cy="459.39" r="4.5" stroke="#fff" stroke-width="1" fill="#264bb8"/>
+<circle cx="420" cy="424.89" r="4.5" stroke="#fff" stroke-width="1" fill="#264bb8"/>
+<circle cx="580" cy="390.39" r="4.5" stroke="#fff" stroke-width="1" fill="#264bb8"/>
+<circle cx="740" cy="355.89" r="4.5" stroke="#fff" stroke-width="1" fill="#264bb8"/>
+<circle cx="900" cy="321.39" r="4.5" stroke="#fff" stroke-width="1" fill="#264bb8"/>
+<text x="919" y="326.39" fill="#264bb8" font-size="17" font-weight="700" text-anchor="start">S   +994 MiB</text>
+<polyline points="100,500.0 120,489.58 140,489.58 160,489.58 180,489.58 200,489.58 220,489.58 240,489.58 260,489.58 280,489.58 300,489.58 320,489.58 340,489.58 360,489.58 380,489.58 400,489.58 420,489.58 440,489.58 460,489.58 480,489.58 500,489.58 520,489.58 540,489.58 560,489.58 580,489.58 600,489.58 620,489.58 640,489.58 660,489.58 680,489.58 700,489.58 720,489.58 740,489.58 760,489.58 780,489.58 800,489.58 820,489.58 840,489.58 860,489.58 880,489.58 900,489.58" fill="none" stroke="#007265" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="120" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#007265"/>
+<circle cx="260" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#007265"/>
+<circle cx="420" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#007265"/>
+<circle cx="580" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#007265"/>
+<circle cx="740" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#007265"/>
+<circle cx="900" cy="489.58" r="4.5" stroke="#fff" stroke-width="1" fill="#007265"/>
+<text x="919" y="494.58" fill="#007265" font-size="17" font-weight="700" text-anchor="start">P   +58 MiB</text>
+<text x="500" y="557" fill="#172f42" font-size="15" font-weight="700" text-anchor="middle">Completed replay requests</text>
+<text x="36" y="589" fill="#96440c" font-size="15" font-weight="700" text-anchor="start">F   New stream request and new graphs</text>
+<text x="439" y="589" fill="#264bb8" font-size="15" font-weight="700" text-anchor="start">S   One stream, new graphs</text>
+<text x="766" y="589" fill="#007265" font-size="15" font-weight="700" text-anchor="start">P   One set of graphs</text>
+</g></svg>
