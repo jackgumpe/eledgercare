@@ -2447,3 +2447,14 @@ Jack approved advancing the [WP-0089 recommendation](docs/research/WP-0089/findi
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0090/004_2026-12-25_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | `dafbb44e4a84afdeb149498b25f4d4b8475688d9` |
 
 Closed with [findings](docs/research/WP-0090/findings.md) at `2dc93f10b9d4beaffb4614e9c427b84582c9dcce`. [Source](docs/research/WP-0090/README.md) `5178460e1d31d7d6cd37cad9522678163b933ada` · [release](docs/coordination/WP-0090/release.json) `2762fcd8896cf315ae0dba126a7e777c86bcb547` · [evidence](docs/coordination/WP-0090/checks.json) `16ebfc07b6fc9f1639f0e81a3bf83e3e367d3c23`. Median whole-request saving 11.58% with live setup and disposal, 8/8 wins on the 2,878-step request, 130.420 s net. Both recovery and persistence passed. The early versus late change is unresolved. All 36 calls valid. Investigate rising allocator reservations before widening capture. [GPU returned](docs/research/WP-0090/evidence/return.json). No production change or successor released.
+
+## WP-0091 | Linux graph lifetime and allocator growth
+
+Jack approved isolating the memory growth in [WP-0090](docs/research/WP-0090/findings.md#what-needs-isolating-next). Base `15984bc9c444226edf8f6dee8cb8c3055d440dbd` in jackgumpe/eledgercare. [Assignment](docs/coordination/WP-0091/assignment.md) · [Plan](docs/coordination/WP-0091/plan.md). Compare fresh streams, a reused stream and a retained graph set in separate workers.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0091/001_2026-12-26_research_eld-rd-carbon.md) | OpenAI gpt-6.3-astra max · Codex · research/wp-0091-design · w091-astra | Memory and stream reuse experiment design | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0091/002_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0091-runtime · w091-claude | Independent source, design and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0091/003_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0091-replay · w091-gemini | Independent evidence reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0091/004_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Chair verification | Reserved |

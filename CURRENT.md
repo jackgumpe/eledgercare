@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0091 open | Linux graph lifetime and allocator growth
+
+[Assignment](docs/coordination/WP-0091/assignment.md) · [Plan](docs/coordination/WP-0091/plan.md) · [Ledger](INDEX.md#wp-0091--linux-graph-lifetime-and-allocator-growth). Isolate memory growth under repeated capture on the existing router boundary. Freeze source and obtain independent review before any sole lease.
+
 ## WP-0090 closed | Linux long decode and first-use router replay
 
 [Findings](docs/research/WP-0090/findings.md) · [Pair chart](docs/research/WP-0090/pairs.svg) · [Measurements](docs/research/WP-0090/measurements.md) · [Ledger](INDEX.md#wp-0090--linux-long-decode-and-first-use-router-replay) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0090/001_2026-12-25_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0090/002_2026-12-25_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0090/003_2026-12-25_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0090/004_2026-12-25_verification_eld-coordinator.md). Chair publication `dafbb44e4a84afdeb149498b25f4d4b8475688d9`.
