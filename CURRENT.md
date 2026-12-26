@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0095 open | Heterogeneous scheduling paper
+## WP-0095 closed | Heterogeneous scheduling paper
 
-[Assignment](docs/coordination/WP-0095/assignment.md) · [Ledger](INDEX.md#wp-0095--heterogeneous-scheduling-paper). Document the ten CPU and GPU scheduling designs, beginning with the joint scheduler and a proposed capability test. Publication to the owned repository only. No execution release.
+[Paper](docs/research/WP-0095/scheduling.pdf) · [Editable source](docs/research/WP-0095/scheduling.typ) · [Checks and disposition](docs/coordination/WP-0095/verification.md) · [Ledger](INDEX.md#wp-0095--heterogeneous-scheduling-paper) · [Coordinator verification](docs/agent-reports/eld-coordinator/WP-0095/003_2026-12-26_verification_eld-coordinator.md) `0969fde0fa471d1484dc7b3b4eac9201679d1fcb`.
+
+The paper presents ten designs from hardest to easiest. Start with joint CPU and GPU scheduling. The first open question is whether a real host operation can move across device submission without breaking dependencies or output identity. The illustrated cases test the proposed logic. The capability and any document speedup remain unmeasured. No scheduler, live experiment or production change is released.
 
 ## WP-0094 closed | Linux isolated attention projections
 

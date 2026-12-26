@@ -2506,8 +2506,10 @@ Jack requested a typeset comparison before experimentation with the hardest desi
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0095/001_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0095-runtime · w095-claude | Source and runtime review | Reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0095/002_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0095-math · w095-gemini | Independent mathematical reconstruction | Reserved |
-| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0095/003_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Manuscript and publication verification | Reserved |
-| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0095/004_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0095-runtime · w095-claude | Runtime amendment recheck | Reserved |
-| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0095/005_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0095-math · w095-gemini | Mathematics amendment recheck | Reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0095/001_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0095-runtime · w095-claude | Source and runtime review | `f9ee4b79a7e6c0404d55008ae439924d1c101bef` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0095/002_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0095-math · w095-gemini | Independent mathematical reconstruction | `a6d940523fee653a5fa54828a6c189211c269f5d` |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0095/003_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Manuscript and publication verification | `0969fde0fa471d1484dc7b3b4eac9201679d1fcb` |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0095/004_2026-12-26_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0095-runtime · w095-claude | Runtime amendment recheck | `c220fcddaebd44072c3900ed5d9fa73b2960517d` |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0095/005_2026-12-26_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0095-math · w095-gemini | Mathematics amendment recheck | `1c694d570dc80f2f58dae9a9d991f956a0d1b1c8` |
+
+Closed with an [18-page paper](docs/research/WP-0095/scheduling.pdf), [editable source](docs/research/WP-0095/scheduling.typ) and [offline checks](docs/research/WP-0095/README.md) at `a2075afd9826069639f408b67a3433ca1309b458`. [Review and verification](docs/coordination/WP-0095/verification.md) `6ffd8924c3d720a90b393d4fc806ec7eb8321f12` records the issue-order counterexample, the accepted research proposal and final typesetting checks. The hardest design comes first. No scheduler implementation, measurement campaign or device release.
