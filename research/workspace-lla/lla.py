@@ -34,11 +34,17 @@ def evaluate(command, data, version):
         core.need(old["study"]["parent"] is None, "one linked alternative per exercise")
         core.need(old["packet"] == new["packet"] and new["generation"] > old["generation"],
                   "wrong successor")
+        for who in new["panel"].values():
+            for key in ("principal", "session"):
+                core.need(all(who[key].casefold() != p[key].casefold() for p in old["authors"]),
+                          "original author cannot review child")
         used = old["spent"] + len(old["panel"]) - len(first["awaiting"])
         core.need(new["spent"] >= used, "child forgot spent turns")
         return dict(original=first, child=child, effects=[])
     core.need(command == "check", "unknown command")
-    return core.assess(data, policy, version)
+    outcome = core.assess(data, policy, version)
+    core.need(data["ticket"]["study"]["parent"] is None, "linked study requires lineage")
+    return outcome
 
 
 def main(args):

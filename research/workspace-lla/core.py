@@ -82,19 +82,21 @@ def team(ticket, roles, ceiling):
 
 def reconcile(inbox, panel, binding):
     need(type(inbox) is list and len(inbox) <= 16, "invalid return count")
-    receipts = {}
+    receipts, quarantined = {}, 0
     for event in inbox:
         fields(event, "seat session binding verdict evidence check")
         seat = event["seat"]
         label(seat)
-        need(seat in panel and event["session"] == panel[seat]["session"], "wrong origin")
-        need(event["binding"] == binding, "stale or foreign return")
+        if (seat not in panel or event["session"] != panel[seat]["session"]
+                or event["binding"] != binding):
+            quarantined += 1
+            continue
         need(event["verdict"] in ("support", "challenge", "unknown"), "invalid return")
         text(event["check"])
         pin(event["evidence"])
         need(event == receipts.get(seat, event), "conflicting returns")
         receipts[seat] = event
-    return receipts
+    return receipts, quarantined
 
 
 def assess(card, profile, policy_hash):
@@ -112,10 +114,12 @@ def assess(card, profile, policy_hash):
     finding, actions, roles = profile.evaluate(study)
     remaining = team(task, roles, profile.CAP)
     binding = digest({"policy": policy_hash, "ticket": task})
-    reviews = reconcile(card["returns"], task["panel"], binding)
+    reviews, quarantined = reconcile(card["returns"], task["panel"], binding)
     wait = sorted(set(roles) - reviews.keys())
     dissent = {r: e["check"] for r, e in sorted(reviews.items()) if e["verdict"] != "support"}
-    if dissent:
+    if quarantined:
+        state = "hold for quarantined returns"
+    elif dissent:
         state = "hold for reconciliation"
     elif not roles:
         state = "exploration only"
@@ -124,7 +128,8 @@ def assess(card, profile, policy_hash):
     else:
         state = "return to chair"
     record_id = digest({"binding": binding, "reviews": reviews})
-    return dict(binding=binding, record_id=record_id, state=state, finding=finding,
+    return dict(binding=binding, record_id=record_id, quarantined=quarantined,
+                state=state, finding=finding,
                 next_checks=actions, reopen=study["reopen"],
                 unreserved_turns=remaining, awaiting=wait, objections=dissent,
                 effects=[], authority="advisory only")

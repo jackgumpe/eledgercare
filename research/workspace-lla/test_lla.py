@@ -38,7 +38,7 @@ class Routing(unittest.TestCase):
             with self.assertRaises(ValueError):
                 policy.plan(dict(p, spent=n))
         for gaps, num in [(["work", "ownership"], 1), (["work", "impossibility"], 1),
-                          (["work", "measurement"], 0), ([], 0)]:
+                          (["work", "measurement"], 0), (["measurement", "transition"], 1), ([], 0)]:
             self.assertEqual(num, len(policy.plan(dict(p, gaps=gaps, covered=[]))["suggestions"]))
         for gaps in [["target", "target"], ["other"]]:
             with self.assertRaises(ValueError):
@@ -75,20 +75,28 @@ class Routing(unittest.TestCase):
         c = example("work")
         c["returns"].append(receipt(c, "math"))
         for k, value in [("packet", "elsewhere"), ("generation", 2), ("spent", 2),
-                         ("revision", "1" * 40), ("module", "games")]:
-            with self.assertRaises(ValueError):
-                run(dict(c, ticket=dict(c["ticket"], **{k: value})))
+                         ("revision", "1" * 40)]:
+            self.assertEqual(1, run(dict(c, ticket=dict(c["ticket"], **{k: value})))["quarantined"])
         with self.assertRaises(ValueError):
-            run(c, "next")
+            run(dict(c, ticket=dict(c["ticket"], module="games")))
+        self.assertEqual(1, run(c, "next")["quarantined"])
         for path, key, value in [("study", "inputs", "2" * 64), ("study", "question", "edited"),
                                  ("study", "parent", "c" * 64), ("study", "falsifier", "changed")]:
             d = deepcopy(c)
             d["ticket"][path][key] = value
-            with self.assertRaises(ValueError):
-                run(d)
-        for name, v in [("seat", "chair"), ("session", "r1"), ("verdict", "approved")]:
-            with self.assertRaises(ValueError):
-                run(dict(c, returns=[dict(c["returns"][0], **{name: v})]))
+            if key == "parent":
+                with self.assertRaises(ValueError):
+                    run(d)
+            else:
+                self.assertEqual(1, run(d)["quarantined"])
+        for name, v in [("seat", "chair"), ("session", "r1")]:
+            returned = [dict(c["returns"][0], **{name: v}), receipt(c, "runtime", "challenge")]
+            result = run(dict(c, returns=returned))
+            self.assertEqual(1, result["quarantined"])
+            self.assertIn("runtime", result["objections"])
+            self.assertEqual("hold for quarantined returns", result["state"])
+        with self.assertRaises(ValueError):
+            run(dict(c, returns=[dict(c["returns"][0], verdict="approved")]))
 
     def test_unknown_fields_and_inputs(self):
         for value in [None, 123, True, {}, [], "foo", dict(example("work"), device=True)]:
@@ -109,7 +117,7 @@ class Routing(unittest.TestCase):
         other["study"]["parent"] = run(c)["record_id"]
         pair = dict(original=c, child=d)
         verdict = run(pair, command="lineage")
-        self.assertEqual("counterexample", verdict["original"]["finding"])
+        self.assertEqual("counterexample", verdict["original"]["finding"]["result"])
         self.assertIn("math", verdict["original"]["objections"])
         self.assertEqual("park", verdict["child"]["finding"]["screen"])
         other["spent"] = 1
@@ -119,6 +127,23 @@ class Routing(unittest.TestCase):
         c["returns"].clear()
         with self.assertRaises(ValueError):
             run(pair, command="lineage")
+
+    def test_inherited_authorship(self):
+        c, d = example("exact"), example("redesign")
+        new = d["ticket"]
+        new.update(packet=c["ticket"]["packet"], generation=2, spent=2)
+        new["study"]["parent"] = run(c)["record_id"]
+        new["authors"][0].update(principal="successor", session="a2")
+        pair = dict(original=c, child=d)
+        self.assertEqual("park", run(pair, command="lineage")["child"]["finding"]["screen"])
+        with self.assertRaises(ValueError):
+            run(d)
+        for key in ("principal", "session"):
+            altered = deepcopy(pair)
+            panel = altered["child"]["ticket"]["panel"]
+            panel["math"][key] = c["ticket"]["authors"][0][key].upper()
+            with self.assertRaisesRegex(ValueError, "original author"):
+                run(altered, command="lineage")
 
 class Research(unittest.TestCase):
     def test_work(self):
@@ -163,24 +188,40 @@ class Research(unittest.TestCase):
     def test_exact(self):
         c = example("exact")
         obs = c["ticket"]["study"]["observation"]
+        self.assertEqual(["rollback"], run(c)["finding"]["mismatched"])
         obs["controls_stable"] = False
-        self.assertEqual("inconclusive", run(c)["finding"])
-        obs.update(controls_stable=True, mismatched=0)
-        self.assertEqual("incomplete", run(c)["finding"])
-        obs["failed"] = 1
-        self.assertEqual("incomplete", run(c)["finding"])
-        obs.update(failed=0, matched=1)
-        self.assertEqual("finite agreement", run(c)["finding"])
-        obs["mismatched"] = 1
+        self.assertEqual("inconclusive", run(c)["finding"]["result"])
+        obs.update(controls_stable=True, rows={})
+        self.assertEqual("incomplete", run(c)["finding"]["result"])
+        obs["rows"]["rollback"] = dict(proposed=None)
+        self.assertEqual("incomplete", run(c)["finding"]["result"])
+        obs["rows"]["rollback"]["proposed"] = obs["planned"]["rollback"]
+        self.assertEqual("finite agreement", run(c)["finding"]["result"])
+        obs["rows"]["unplanned"] = dict(proposed=None)
         with self.assertRaises(ValueError):
             run(c)
 
     def test_redesign(self):
         c = example("redesign")
-        self.assertEqual(1, run(c)["finding"]["new_errors"])
-        c["ticket"]["study"]["observation"].update(loss=0, neither=2)
-        self.assertEqual(dict(screen="promising", events=3, baseline_correct=0, proposed_correct=1,
-                              new_errors=0), run(c)["finding"])
+        self.assertEqual(["genuine"], run(c)["finding"]["losses"])
+        obs = c["ticket"]["study"]["observation"]
+        obs["rows"]["genuine"]["proposed"] = obs["planned"]["genuine"]
+        verdict = run(c)["finding"]
+        self.assertEqual(("promising", 1, 2), (verdict["screen"], verdict["baseline_correct"],
+                                               verdict["proposed_correct"]))
+        obs["rows"]["genuine"]["proposed"] = None
+        self.assertEqual("park", run(c)["finding"]["screen"])
+
+    def test_missing_loss(self):
+        c = example("redesign")
+        obs = c["ticket"]["study"]["observation"]
+        del obs["rows"]["genuine"]
+        verdict = run(c)["finding"]
+        self.assertEqual((2, 1, ["genuine"], "incomplete"),
+                         (verdict["planned"], verdict["observed"], verdict["missing"], verdict["screen"]))
+        obs["rows"]["different"] = obs["rows"]["duplicate"]
+        with self.assertRaises(ValueError):
+            run(c)
 
     def test_trace(self):
         # Literal expectations, including accepted states after a miss and first-row stop.

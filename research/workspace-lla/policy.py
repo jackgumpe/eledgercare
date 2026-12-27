@@ -1,5 +1,5 @@
 """LLA profile. Distinguish the actual observation from the stronger claim."""
-from core import count, fields, need, text
+from core import count, fields, label, need, pin, text
 
 MODULE = "workspace-2.0.lla-v1"
 CAP = 6
@@ -30,32 +30,64 @@ def evaluate(study):
         need(ready + failed <= due, "inconsistent denominator")
         return ({"ready": ready, "due": due, "late": due - ready - failed, "failed": failed,
                  "speed": "unresolved"}, ["separate matched whole-request measurements"], PANEL)
-    if mode == "exact":
-        fields(observed, "planned matched mismatched failed controls_stable")
-        planned = count(observed["planned"], 1)
-        matched, changed, failed = (count(observed[k]) for k in ("matched", "mismatched", "failed"))
-        need(matched + changed + failed <= planned, "overlapping case counts")
-        need(type(observed["controls_stable"]) is bool, "invalid control")
-        if not observed["controls_stable"]:
-            return "inconclusive", ["stabilize the repeated reference"], PANEL
-        if changed:
-            return "counterexample", ["retain first divergence and replay from clean state"], PANEL
-        if matched < planned:
-            return "incomplete", ["account for all failed and missing cases"], PANEL
-        return "finite agreement", ["look for an untested transition or a surviving defect"], PANEL
-    if mode == "redesign":
-        # Strict exploratory rule. Different labels, failures and abstentions never become exact.
-        fields(observed, "target both gain loss neither")
-        text(observed["target"])
-        both, gain, loss, neither = (count(observed[k]) for k in ("both", "gain", "loss", "neither"))
-        total = both + gain + loss + neither
-        need(total > 0, "no scored events")
-        advance = gain > 0 and loss == 0
-        return ({"events": total, "baseline_correct": both + loss, "proposed_correct": both + gain,
-                 "new_errors": loss, "screen": "promising" if advance else "park"},
-                ["independent target and fresh held-out evaluation" if advance
-                 else "seek an observation that separates the conflicting cases"], PANEL)
+    if mode in ("exact", "redesign"):
+        return paired(mode, observed)
     raise ValueError("unknown LLA mode")
+
+
+def paired(mode, data):
+    exact = mode == "exact"
+    fields(data, "planned rows controls_stable" if exact else "planned rows target")
+    planned, rows = data["planned"], data["rows"]
+    need(type(planned) is dict and planned and type(rows) is dict, "expected case maps")
+    need(rows.keys() <= planned.keys(), "unplanned case")
+    for name, expected in planned.items():
+        label(name)
+        pin(expected)
+    missing = sorted(planned.keys() - rows.keys())
+    totals = dict(planned=len(planned), observed=len(rows), missing=missing)
+    wrong, failed, gains, losses = [], [], [], []
+    correct = 0
+    for name, row in sorted(rows.items()):
+        fields(row, "proposed" if exact else "baseline proposed")
+        for value in row.values():
+            if value is not None:
+                pin(value)
+        if row["proposed"] is None:
+            failed.append(name)
+        hit = row["proposed"] == planned[name]
+        if not hit and row["proposed"] is not None:
+            wrong.append(name)
+        correct += hit
+        if not exact:
+            reference = row["baseline"] == planned[name]
+            if reference and not hit:
+                losses.append(name)
+            if hit and not reference:
+                gains.append(name)
+    totals.update(proposed_correct=correct, proposed_failures=failed)
+    if exact:
+        stable = data["controls_stable"]
+        need(type(stable) is bool, "invalid control")
+        if not stable:
+            result, action = "inconclusive", "stabilize the repeated reference"
+        elif wrong:
+            result, action = "counterexample", "replay the first divergence from clean state"
+        elif missing or failed:
+            result, action = "incomplete", "account for failed and missing cases"
+        else:
+            result, action = "finite agreement", "look for a surviving defect"
+        totals.update(result=result, mismatched=wrong)
+    else:
+        text(data["target"])
+        result = "promising" if gains and not losses else "park"
+        action = ("independent target and fresh held-out evaluation" if result == "promising"
+                  else "seek a distinguishing observation")
+        if missing:
+            result, action = "incomplete", "account for all planned events"
+        totals.update(screen=result, gains=gains, losses=losses,
+                      baseline_correct=correct - len(gains) + len(losses))
+    return totals, [action], PANEL
 
 
 # The chair supplies disjoint questions in priority order. A bottleneck takes priority.
@@ -82,7 +114,7 @@ def plan(data):
     pending = [g for g in data["gaps"] if g not in data["covered"]]
     first = next((g for g in ("ownership", "impossibility", "measurement") if g in pending), None)
     if first == "measurement":
-        chosen = []
+        chosen = ["transition"][:remaining] if "transition" in pending else []
     elif first:
         chosen = [first][:remaining]
     else:
