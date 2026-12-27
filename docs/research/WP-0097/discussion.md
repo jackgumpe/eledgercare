@@ -1,5 +1,7 @@
 # The first proposed decoder experiment
 
+**Read the [amendment](amendment.md) for the required state checks and comparison order.**
+
 **The saved register justifies building a verifier test.** A no-training history lookup found 1,628 chances to turn two serial decisions into one call. The current implementation has no valid two-row shortcut. Its width switch can discard exactly the history that the second decision needs. This makes rejection and recovery the first engineering test.
 
 ## Two independent findings change the order

@@ -1,5 +1,7 @@
 # Must one output token cost one model call?
 
+**Read the [amendment](amendment.md) for the required state checks and comparison order.**
+
 A 48-page synthetic register took 16 fresh three-page requests and 6,121 greedy decisions, including 16 stops. [Replaying the routers](../WP-0092/findings.md) saved a median 31.120 seconds across that document, or 11.01% against eager routers in eight live pairs. The number of decisions stayed the same. Can we reduce the number of sequential calls while preserving **every** decision?
 
 **The order of accepted tokens matters. Work on tentative tokens may overlap.** An issuer can queue GPU work while a CPU helper prepares legal constraints, another window can make progress independently, and a block of predictions can be tested together. A single chain still limits the information available at each point. A wrong guess invalidates the decisions that depended on it. More cores cannot establish that a guess was right.
