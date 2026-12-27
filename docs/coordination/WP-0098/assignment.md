@@ -1,0 +1,12 @@
+# When can the issuer use the result from a second CPU core?
+
+Jack requested finishing the next scheduling milestone after the decoder discussion. Use the [reconciled controls](../../research/WP-0097/amendment.md) and [plan](plan.md). Separate real early submission of the WP-0096 computation from claims of device activity or a performance advantage. No change to the production worker, weights or decoding algorithm.
+
+Read START_HERE, AGENTS, CURRENT, your exact INDEX reservation, reporting guide, template and this plan. Repository jackgumpe/eledgercare at `de79308a2e694e0f898e8bf307422ec8794f589c`. INDEX binds ownership, branch, stable role, requested model, sequence and report path. All w098-* worktrees under /dev/shm/eld-wp0098-01a2949b. Initial author starts at the reservation commit. Subsequent kickoff pins the reviewed revision. Record actual session and any unexposed model or effort.
+
+- eld-decoder-systems in w098-helper owns /001 and docs/research/WP-0098/host.py and host_test.py only. Continuing local Codex session 01a2b640-e3c2-70b0-baf7-818c23cc8592. Build the matched host computations, single-outstanding helper, message and timing checks, and CPU tests. Local standard library only. Freeze source, run CPU tests and commit own report separately. Chair publishes unchanged. Next eld-owner-probe.
+- eld-owner-probe in w098-claude independently reviews frozen integrated source, guard order, observe/restore paths, release and timing assumptions. Check CPU tests before the live decision. Return /002 to chair for unchanged publication.
+- eld-math-reviewer in w098-gemini independently reconstructs counts and timing from real records or assesses any impediment. Check the decision rule and limitations. Return /003 to chair for unchanged publication.
+- eld-coordinator in /home/eledgercare/dev/eledgercare, coordination/bootstrap, session 01a2949b-a5d9-74d2-83ab-f96f5c2eabec owns /004, shared routing, docs/{coordination,research}/WP-0098 except the assigned host files and ~/eLedgerCare-Speed/WP-0098. Prepare and validate integration and supervision. Bind one finite worker only after source review acceptance and clear admission. Verify terminal state, preserve attempts and evidence, reconcile and report. Next Jack.
+
+Author and reviewers use only their assigned checkouts and CPython 3.12 standard library, no model, GPU, application or external service. Only the chair has the bounded device assignment. No training, serving, customer data, installation, policy migration or other repository change.

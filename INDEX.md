@@ -2540,3 +2540,14 @@ Jack requested a team discussion and additional decoder specialists before the l
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0097/005_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0097-math · w097-gemini | Independent mathematical reconstruction | Reserved |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0097/006_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | Reserved |
 | [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0097/007_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0097-runtime · w097-claude | Recheck corrective protocol in response to /004 | Reserved |
+
+## WP-0098 | Live history overlap diagnostic
+
+Jack confirmed continuing to the live scheduling milestone. [Assignment](docs/coordination/WP-0098/assignment.md) and [plan](docs/coordination/WP-0098/plan.md) on jackgumpe/eledgercare, starting revision `de79308a2e694e0f898e8bf307422ec8794f589c`. Separate frozen binding and observed lease required before device execution.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0098/001_2026-12-27_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0098-helper · w098-helper | CPU history helper and deterministic checks | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0098/002_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0098-runtime · w098-claude | Independent implementation and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0098/003_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0098-math · w098-gemini | Independent mathematical reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0098/004_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | Reserved |

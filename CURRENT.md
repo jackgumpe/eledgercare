@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0098 in preparation | Live history overlap diagnostic
+
+[Assignment](docs/coordination/WP-0098/assignment.md) · [Plan](docs/coordination/WP-0098/plan.md) · [Ledger](INDEX.md#wp-0098--live-history-overlap-diagnostic). CPU development and review only until exact source acceptance and observed device admission. WP-0097 discussion and independent disposition remain separate.
+
 ## WP-0097 in progress | Parallel decoding and heterogeneous execution
 
 [Assignment](docs/coordination/WP-0097/assignment.md) · [Ledger](INDEX.md#wp-0097--parallel-decoding-and-heterogeneous-execution). Compare exact decoding strategies and the upcoming helper timing controls. Two local decoder specialists join the discussion. The cloud coordinator and DeepSeek have no assignments. Workspace Ledger's draft closure procedure remains separate. No model or GPU assignment here.
