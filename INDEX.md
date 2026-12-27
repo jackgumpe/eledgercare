@@ -2555,3 +2555,17 @@ Jack confirmed continuing to the live scheduling milestone. [Assignment](docs/co
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0098/004_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | `b02f522267e36edd15a5f468b639b21766554c2f` |
 
 Closed with [measured costs](docs/research/WP-0098/findings.md) at `b499f4336b1a9d8275a5789d61c591db8987847f` and [brief](docs/research/WP-0098/brief.pdf) at `38f744023af83fed4a499ea776850b08b5ccb719`. The helper's early responses were ready on every post-prefill decision. The rolling index used less observed issuer time. Whole-request speed remains unresolved. Verified resource return. No new model or product release.
+
+## WP-0099 | Workspace 2.0 Local LLM Advancement
+
+Jack requested a team design for a modular, isolated workspace for local model R&D. [Assignment](docs/coordination/WP-0099/assignment.md) on jackgumpe/eledgercare, starting revision `9825996188e32e50158b8871d77cd48701e43089`. Develop and challenge a portable research prototype in eLedgerCare only. The live working agreement and attribution stay intact.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0099/001_2026-12-27_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0099-team · w099-astra | Team size and delegated decisions | Reserved |
+| [002 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0099/002_2026-12-27_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0099-discovery · w099-discovery | Discovery, redesign and scientific memory | Reserved |
+| [003 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0099/003_2026-12-27_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0099-boundaries · w099-systems | Sandbox boundaries and failure drills | Reserved |
+| [004 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0099/004_2026-12-27_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0099-objection · w099-fable | One counterexample on independent evidence | Reserved |
+| [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0099/005_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0099-runtime · w099-claude | Independent source and runtime review | Reserved |
+| [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0099/006_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0099-math · w099-gemini | Independent scientific reconstruction | Reserved |
+| [007 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0099/007_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Prototype, synthesis, verification and disposition | Reserved |
