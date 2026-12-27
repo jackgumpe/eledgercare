@@ -2533,13 +2533,15 @@ Jack requested a team discussion and additional decoder specialists before the l
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0097/001_2026-12-27_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0097-controls · w097-astra | Critical path and competing baselines | Reserved |
-| [002 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0097/002_2026-12-27_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0097-proposals · w097-proposals | Training-free proposal experiment | Reserved |
-| [003 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0097/003_2026-12-27_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0097-verifier · w097-verifier | Verifier feasibility and failure cases | Reserved |
-| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0097/004_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0097-runtime · w097-claude | Independent implementation and runtime review | Reserved |
-| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0097/005_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0097-math · w097-gemini | Independent mathematical reconstruction | Reserved |
-| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0097/006_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | Reserved |
-| [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0097/007_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0097-runtime · w097-claude | Recheck corrective protocol in response to /004 | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0097/001_2026-12-27_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0097-controls · w097-astra | Critical path and competing baselines | `67faf0ec0ad93fb569c72fcafaee7bba8e6465fa` |
+| [002 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0097/002_2026-12-27_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0097-proposals · w097-proposals | Training-free proposal experiment | `1d9a99c4bd02895660a439b6a122e42ffa0341d5` |
+| [003 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0097/003_2026-12-27_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0097-verifier · w097-verifier | Verifier feasibility and failure cases | `2d1fa55571aadfc99380cd3644fb6125de92f905` |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0097/004_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0097-runtime · w097-claude | Independent implementation and runtime review | `99aec1b90d96a7859388ea5e8f62e0822a6e14b2` |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0097/005_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0097-math · w097-gemini | Independent mathematical reconstruction | `6acf5d56a2b8ffe1024283ccf79b7057b28996b6` |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0097/006_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | `33f4023ef7ac8eab7081d729e9c65c9f01404f84` |
+| [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0097/007_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0097-runtime · w097-claude | Recheck corrective protocol in response to /004 | `07a2f0322bd654612d4640a504defb0b11988af8` |
+
+[Reconciled protocol](docs/research/WP-0097/amendment.md) at `de79308a2e694e0f898e8bf307422ec8794f589c` · [Discussion](docs/research/WP-0097/discussion.md). Closed as offline research. The next diagnostic has a separate assignment. A two-row verifier remains unimplemented.
 
 ## WP-0098 | Live history overlap diagnostic
 

@@ -10,11 +10,13 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 ## WP-0098 in preparation | Live history overlap diagnostic
 
-[Assignment](docs/coordination/WP-0098/assignment.md) · [Plan](docs/coordination/WP-0098/plan.md) · [Ledger](INDEX.md#wp-0098--live-history-overlap-diagnostic). CPU development and review only until exact source acceptance and observed device admission. WP-0097 discussion and independent disposition remain separate.
+[Assignment](docs/coordination/WP-0098/assignment.md) · [Plan](docs/coordination/WP-0098/plan.md) · [Ledger](INDEX.md#wp-0098--live-history-overlap-diagnostic). CPU development and review only until exact source acceptance and observed device admission. WP-0097 is closed.
 
-## WP-0097 in progress | Parallel decoding and heterogeneous execution
+## WP-0097 closed | Parallel decoding and heterogeneous execution
 
-[Assignment](docs/coordination/WP-0097/assignment.md) · [Ledger](INDEX.md#wp-0097--parallel-decoding-and-heterogeneous-execution). Compare exact decoding strategies and the upcoming helper timing controls. Two local decoder specialists join the discussion. The cloud coordinator and DeepSeek have no assignments. Workspace Ledger's draft closure procedure remains separate. No model or GPU assignment here.
+[Discussion](docs/research/WP-0097/discussion.md) · [Required corrections](docs/research/WP-0097/amendment.md) · [Ledger](INDEX.md#wp-0097--parallel-decoding-and-heterogeneous-execution) · [Chair](docs/agent-reports/eld-coordinator/WP-0097/006_2026-12-27_verification_eld-coordinator.md). First guesses would reduce 6,105 decisions to 4,477 calls if the target can verify two rows faithfully. This increases evaluated rows to 6,922. No measured latency benefit or automatic decoder release. The next decoder question is exact recovery after a wrong page marker.
+
+The cloud coordinator and DeepSeek have no assignments. Workspace Ledger’s draft closure procedure remains separate.
 
 ## WP-0096 closed | Linux joint scheduling capability
 
