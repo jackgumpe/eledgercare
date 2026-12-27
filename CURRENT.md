@@ -8,11 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0100 open | Two-position decoder recovery
+## WP-0100 closed | Two-position decoder recovery
 
-[Assignment](docs/coordination/WP-0100/assignment.md) · [Ledger](INDEX.md#wp-0100--two-position-decoder-recovery). Start the [amended verifier study](docs/research/WP-0097/amendment.md) on w09. No live run before frozen source review, specific binding and a verified sole lease. Preserve the native Linux reference.
+[Two-page brief](docs/research/WP-0100/brief.pdf) · [Initial control difference](docs/research/WP-0100/findings.md) · [Warmed results](docs/research/WP-0100/primed/findings.md) · [Verification](docs/coordination/WP-0100/verification.md) · [Ledger](INDEX.md#wp-0100--two-position-decoder-recovery) · [Chair](docs/agent-reports/eld-coordinator/WP-0100/004_2026-12-27_verification_eld-coordinator.md).
 
-The [first serial call](docs/research/WP-0100/findings.md) differed at six coordinates. The first release has ended. The [startup amendment](docs/coordination/WP-0100/startup.md) requires its own independent source review and resource binding.
+An unwarmed serial request differed from history in six box coordinates. After the original stock warm-up and fixtures, two serial controls and seven supplied guesses agreed on retained behavior at `935fc9720006195bfca5187288dc1856ed82798a`. A deliberately wrong marker changed all twelve tentative layer states. Rejection and continuation recovered the recorded serial state. One synthetic window and one trial per case. The cause of the startup difference, actual proposal quality and speed remain open.
+
+Both GPU services have ended. Retain Linux singleton decoding as the reference. The next question is whether a proposal made only from prior IDs survives repeated verification, including misses and abstentions throughout a window. No new live release.
 
 ## WP-0099 closed | Workspace 2.0 Local LLM Advancement
 
