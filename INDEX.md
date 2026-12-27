@@ -2574,3 +2574,14 @@ Jack requested a team design for a modular, isolated workspace for local model R
 | [010 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0099/010_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0099-runtime · w099-claude | Verify final cross-study accounting and failure disclosure | `40f6d6abbaef73c6cb756b98bb896152131055c2` |
 
 Closed as an advisory local research prototype. [Source and module](research/workspace-lla/README.md) `20d1b9e911e165b21ee62edfe0ca27c3420acc83` and [verification](docs/coordination/WP-0099/verification.md) `75d584266bd7574a85371d0725792c2de95a85e0`. [The team](docs/research/WP-0099/README.md) favors additional specialists for different failure modes. Keep the first trial small. The source and mathematics reviewers rechecked the final changes. No live adoption, new model run or sibling workspace edits.
+
+## WP-0100 | Two-position decoder recovery
+
+Jack requested starting the decoder investigation. [Assignment](docs/coordination/WP-0100/assignment.md) on jackgumpe/eledgercare at `f7704944f6ad0b74e15f5e7e3be5c5899d58278b`. Test cached verification and state recovery on w09, using the [amended protocol](docs/research/WP-0097/amendment.md). A finite live diagnostic requires separate exact review, binding and observed resource ownership. No speed campaign, quality redesign or product change.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0100/001_2026-12-27_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0100-controls · w100-systems | State recovery and stop challenge | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0100/002_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0100-runtime · w100-claude | Frozen source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0100/003_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0100-evidence · w100-gemini | Independent reconstruction and disposition | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0100/004_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Paired path, isolated execution and findings | Reserved |

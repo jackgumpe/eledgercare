@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0100 open | Two-position decoder recovery
+
+[Assignment](docs/coordination/WP-0100/assignment.md) · [Ledger](INDEX.md#wp-0100--two-position-decoder-recovery). Start the [amended verifier study](docs/research/WP-0097/amendment.md) on w09. No live run before frozen source review, specific binding and a verified sole lease. Preserve the native Linux reference.
+
 ## WP-0099 closed | Workspace 2.0 Local LLM Advancement
 
 [Team recommendations](docs/research/WP-0099/README.md) · [Portable module](research/workspace-lla/README.md) · [Proposed agreement](research/workspace-lla/MODULE.md) · [Verification](docs/coordination/WP-0099/verification.md) · [Ledger](INDEX.md#wp-0099--workspace-20-local-llm-advancement). The offline preview passed 18 tests in the checkout and unpacked kit at `20d1b9e911e165b21ee62edfe0ca27c3420acc83`. Independent checks closed three reproduced failures. Chair report `abfae0b47a143d3602b99438a08a3c1abb54771c`.
