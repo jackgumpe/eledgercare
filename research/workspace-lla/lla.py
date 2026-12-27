@@ -38,9 +38,17 @@ def evaluate(command, data, version):
             for key in ("principal", "session"):
                 core.need(all(who[key].casefold() != p[key].casefold() for p in old["authors"]),
                           "original author cannot review child")
-        used = old["spent"] + len(old["panel"]) - len(first["awaiting"])
-        core.need(new["spent"] >= used, "child forgot spent turns")
-        return dict(original=first, child=child, effects=[])
+        # Parent checks stay charged whether returned, timed out, or still reserved.
+        # A continuing author can sketch both ideas within one already counted turn.
+        def writers(ticket):
+            return {(p["principal"].casefold(), p["session"].casefold())
+                    for p in ticket["authors"]}
+
+        inherited = old["spent"] + len(old["panel"])
+        added = len(writers(new) - writers(old))
+        core.need(new["spent"] >= inherited + added, "child omitted prior or new commitments")
+        return dict(original=first, child=child, committed=new["spent"] + len(new["panel"]),
+                    effects=[])
     core.need(command == "check", "unknown command")
     outcome = core.assess(data, policy, version)
     core.need(data["ticket"]["study"]["parent"] is None, "linked study requires lineage")

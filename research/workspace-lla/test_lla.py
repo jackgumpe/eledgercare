@@ -113,7 +113,7 @@ class Routing(unittest.TestCase):
         c, d = example("exact"), example("redesign")
         c["returns"].append(receipt(c, "math", "challenge"))
         other = d["ticket"]
-        other.update(packet=c["ticket"]["packet"], generation=2, spent=2)
+        other.update(packet=c["ticket"]["packet"], generation=2, spent=3)
         other["study"]["parent"] = run(c)["record_id"]
         pair = dict(original=c, child=d)
         verdict = run(pair, command="lineage")
@@ -123,7 +123,7 @@ class Routing(unittest.TestCase):
         other["spent"] = 1
         with self.assertRaises(ValueError):
             run(pair, command="lineage")
-        other["spent"] = 2
+        other["spent"] = 3
         c["returns"].clear()
         with self.assertRaises(ValueError):
             run(pair, command="lineage")
@@ -131,8 +131,9 @@ class Routing(unittest.TestCase):
     def test_inherited_authorship(self):
         c, d = example("exact"), example("redesign")
         new = d["ticket"]
-        new.update(packet=c["ticket"]["packet"], generation=2, spent=2)
+        new.update(packet=c["ticket"]["packet"], generation=2, spent=3)
         new["study"]["parent"] = run(c)["record_id"]
+        new["spent"] = 4
         new["authors"][0].update(principal="successor", session="a2")
         pair = dict(original=c, child=d)
         self.assertEqual("park", run(pair, command="lineage")["child"]["finding"]["screen"])
@@ -144,6 +145,31 @@ class Routing(unittest.TestCase):
             panel["math"][key] = c["ticket"]["authors"][0][key].upper()
             with self.assertRaisesRegex(ValueError, "original author"):
                 run(altered, command="lineage")
+
+    def test_joint_budget(self):
+        for spent in range(1, 5):
+            for returned in range(3):
+                a = example("exact")
+                a["ticket"]["spent"] = spent
+                for role in ("runtime", "math")[:returned]:
+                    a["returns"].append(receipt(a, role))
+                for extra in (0, 1):
+                    for charge in range(1, 5):
+                        b = example("redesign")
+                        b["ticket"].update(packet=a["ticket"]["packet"], generation=2, spent=charge)
+                        if extra:
+                            b["ticket"]["authors"][0].update(session="new")
+                        b["ticket"]["study"]["parent"] = run(a)["record_id"]
+                        pair = dict(original=a, child=b)
+                        # Both panels cost two turns, even before any replies.
+                        if charge < spent + 2 + extra:
+                            with self.assertRaisesRegex(ValueError, "omitted prior"):
+                                run(pair, command="lineage")
+                        else:
+                            result = run(pair, command="lineage")
+                            self.assertLessEqual(spent + 4 + extra, result["committed"])
+                            self.assertEqual(6, result["committed"] + result["child"]["unreserved_turns"])
+
 
 class Research(unittest.TestCase):
     def test_work(self):
@@ -211,6 +237,21 @@ class Research(unittest.TestCase):
                                                verdict["proposed_correct"]))
         obs["rows"]["genuine"]["proposed"] = None
         self.assertEqual("park", run(c)["finding"]["screen"])
+
+    def test_quality_failures(self):
+        c = example("redesign")
+        rows = c["ticket"]["study"]["observation"]["rows"]
+        rows["genuine"].update(baseline=None, proposed="abstain")
+        rows["duplicate"].update(baseline="abstain", proposed=None)
+        result = run(c)["finding"]
+        self.assertEqual(["genuine"], result["baseline_failures"])
+        self.assertEqual(["duplicate"], result["baseline_abstentions"])
+        self.assertEqual(["duplicate"], result["proposed_failures"])
+        self.assertEqual(["genuine"], result["proposed_abstentions"])
+        self.assertEqual("park", result["screen"])
+        e = example("exact")
+        e["ticket"]["study"]["observation"]["rows"]["rollback"]["proposed"] = "abstain"
+        self.assertEqual("incomplete", run(e)["finding"]["result"])
 
     def test_missing_loss(self):
         c = example("redesign")

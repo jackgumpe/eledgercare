@@ -47,25 +47,33 @@ def paired(mode, data):
     missing = sorted(planned.keys() - rows.keys())
     totals = dict(planned=len(planned), observed=len(rows), missing=missing)
     wrong, failed, gains, losses = [], [], [], []
+    abstained, base_failed, base_abstained = [], [], []
     correct = 0
     for name, row in sorted(rows.items()):
         fields(row, "proposed" if exact else "baseline proposed")
         for value in row.values():
-            if value is not None:
+            if value is not None and value != "abstain":
                 pin(value)
         if row["proposed"] is None:
             failed.append(name)
+        elif row["proposed"] == "abstain":
+            abstained.append(name)
         hit = row["proposed"] == planned[name]
-        if not hit and row["proposed"] is not None:
+        if not hit and row["proposed"] not in (None, "abstain"):
             wrong.append(name)
         correct += hit
         if not exact:
+            if row["baseline"] is None:
+                base_failed.append(name)
+            elif row["baseline"] == "abstain":
+                base_abstained.append(name)
             reference = row["baseline"] == planned[name]
             if reference and not hit:
                 losses.append(name)
             if hit and not reference:
                 gains.append(name)
-    totals.update(proposed_correct=correct, proposed_failures=failed)
+    totals.update(proposed_correct=correct, proposed_failures=failed,
+                  proposed_abstentions=abstained)
     if exact:
         stable = data["controls_stable"]
         need(type(stable) is bool, "invalid control")
@@ -73,7 +81,7 @@ def paired(mode, data):
             result, action = "inconclusive", "stabilize the repeated reference"
         elif wrong:
             result, action = "counterexample", "replay the first divergence from clean state"
-        elif missing or failed:
+        elif missing or failed or abstained:
             result, action = "incomplete", "account for failed and missing cases"
         else:
             result, action = "finite agreement", "look for a surviving defect"
@@ -86,6 +94,7 @@ def paired(mode, data):
         if missing:
             result, action = "incomplete", "account for all planned events"
         totals.update(screen=result, gains=gains, losses=losses,
+                      baseline_failures=base_failed, baseline_abstentions=base_abstained,
                       baseline_correct=correct - len(gains) + len(losses))
     return totals, [action], PANEL
 

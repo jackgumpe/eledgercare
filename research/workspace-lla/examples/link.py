@@ -10,6 +10,6 @@ import lla
 original, child = [json.loads((HERE / (name + ".json")).read_bytes())
                    for name in ("exact", "redesign")]
 result = lla.evaluate("check", original, lla.fingerprint())
-child["ticket"].update(packet=original["ticket"]["packet"], generation=2)
+child["ticket"].update(packet=original["ticket"]["packet"], generation=2, spent=3)
 child["ticket"]["study"]["parent"] = result["record_id"]
 print(json.dumps({"original": original, "child": child}))
