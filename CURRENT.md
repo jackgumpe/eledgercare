@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0098 in preparation | Live history overlap diagnostic
+## WP-0098 closed | Live history overlap diagnostic
 
-[Assignment](docs/coordination/WP-0098/assignment.md) · [Plan](docs/coordination/WP-0098/plan.md) · [Ledger](INDEX.md#wp-0098--live-history-overlap-diagnostic). CPU development and review only until exact source acceptance and observed device admission. WP-0097 is closed.
+[Live results](docs/research/WP-0098/findings.md) · [Two-page brief](docs/research/WP-0098/brief.pdf) · [Ledger](INDEX.md#wp-0098--live-history-overlap-diagnostic) · [Chair](docs/agent-reports/eld-coordinator/WP-0098/004_2026-12-27_verification_eld-coordinator.md). Early helper responses were ready on 3,088 of 3,088 post-prefill decisions. All ten measured outputs matched. The rolling index used the least observed main-thread time. One request per method per window leaves speed unresolved. GPU returned. Keep the native Linux reference.
+
+The next recommended question is whether two positions can be verified with exact state recovery after a wrong page marker. Follow the [amended WP-0097 protocol](docs/research/WP-0097/amendment.md). No successor assignment, production change, training or automatic device use.
 
 ## WP-0097 closed | Parallel decoding and heterogeneous execution
 

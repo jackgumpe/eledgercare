@@ -2549,7 +2549,9 @@ Jack confirmed continuing to the live scheduling milestone. [Assignment](docs/co
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0098/001_2026-12-27_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0098-helper · w098-helper | CPU history helper and deterministic checks | Reserved |
-| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0098/002_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0098-runtime · w098-claude | Independent implementation and runtime review | Reserved |
-| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0098/003_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0098-math · w098-gemini | Independent mathematical reconstruction | Reserved |
-| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0098/004_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | Reserved |
+| [001 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0098/001_2026-12-27_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0098-helper · w098-helper | CPU history helper and deterministic checks | `8d216f7f8a27c7def59262ab5d3a629f054481cd` |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0098/002_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0098-runtime · w098-claude | Independent implementation and runtime review | `157488ae6877a579f406b9d8287d44f8eff0090d` |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0098/003_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0098-math · w098-gemini | Independent mathematical reconstruction | `73fc63052d85a4201fe12d5c7f2c6db7f32f6f13` |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0098/004_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | `b02f522267e36edd15a5f468b639b21766554c2f` |
+
+Closed with [measured costs](docs/research/WP-0098/findings.md) at `b499f4336b1a9d8275a5789d61c591db8987847f` and [brief](docs/research/WP-0098/brief.pdf) at `38f744023af83fed4a499ea776850b08b5ccb719`. The helper's early responses were ready on every post-prefill decision. The rolling index used less observed issuer time. Whole-request speed remains unresolved. Verified resource return. No new model or product release.
