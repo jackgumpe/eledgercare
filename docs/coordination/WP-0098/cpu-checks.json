@@ -1,0 +1,36 @@
+{
+  "source": "47d449a10ae3451f458f95ac4f72d0bce0aeb5cd",
+  "review": "157488ae6877a579f406b9d8287d44f8eff0090d",
+  "verified_sha256": {
+    "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+    "preflight": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+    "rasters": "ad850122bdfae1e9674b74c82b2916be0a7b3719aa76f3e903be5b4b1095091d"
+  },
+  "helper": "8d216f7f8a27c7def59262ab5d3a629f054481cd",
+  "commands": "See the exact offline release operations.cpu_capture steps, with CUDA hidden and no weight execution.",
+  "logs": {
+    "decorators": [
+      "{\"bad_records\": 22, \"mixed_kernel\": 1, \"clocks\": 3, \"series\": 5, \"paths\": 2, \"callback_frames\": true, \"tripwire\": true, \"device_calls\": 0}",
+      "{\"original_failures\": 3, \"accepted_paths\": 4, \"rejected_faults\": 21, \"actual_no_grad\": true}"
+    ],
+    "check": [
+      "PASS CPU observer, all five arms with stops, caps, restoration and failure, frozen schedule, disk and time guards"
+    ],
+    "renders": [
+      "PASS CPU observer, all five arms with stops, caps, restoration and failure, frozen schedule, disk and time guards",
+      "PASS CPU tensors before and after the page guard including a forced banned marker"
+    ],
+    "host": [
+      "test_bad_records (__main__.TestScan.test_bad_records) ... ok",
+      "test_positive_and_expiry (__main__.TestScan.test_positive_and_expiry) ... ok",
+      "test_protocol_and_cleanup (__main__.TestScan.test_protocol_and_cleanup) ... ok",
+      "test_real_timeout (__main__.TestScan.test_real_timeout) ... ok",
+      "test_saved (__main__.TestScan.test_saved) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 5 tests in 11.846s",
+      "",
+      "OK"
+    ]
+  }
+}
