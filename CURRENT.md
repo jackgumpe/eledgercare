@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0097 in progress | Parallel decoding and heterogeneous execution
+
+[Assignment](docs/coordination/WP-0097/assignment.md) · [Ledger](INDEX.md#wp-0097--parallel-decoding-and-heterogeneous-execution). Compare exact decoding strategies and the upcoming helper timing controls. Two local decoder specialists join the discussion. The cloud coordinator and DeepSeek have no assignments. Workspace Ledger's draft closure procedure remains separate. No model or GPU assignment here.
+
 ## WP-0096 closed | Linux joint scheduling capability
 
 [Findings](docs/research/WP-0096/findings.md) · [Three-page note](docs/research/WP-0096/note.pdf) · [Ledger](INDEX.md#wp-0096--linux-joint-scheduling-capability) · [Astra /001](docs/agent-reports/eld-rd-carbon/WP-0096/001_2026-12-26_research_eld-rd-carbon.md) · [Opus /002](docs/agent-reports/eld-owner-probe/WP-0096/002_2026-12-26_review_eld-owner-probe.md) · [Neon /003](docs/agent-reports/eld-math-reviewer/WP-0096/003_2026-12-26_review_eld-math-reviewer.md) · [Chair /004](docs/agent-reports/eld-coordinator/WP-0096/004_2026-12-26_verification_eld-coordinator.md). Chair publication `495bcda19a75ac486a7188a7eb5e2c7139682769`.

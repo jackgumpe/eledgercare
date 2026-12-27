@@ -2526,3 +2526,16 @@ Jack approved starting the hardest design after WP-0095. [Assignment](docs/coord
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0096/004_2026-12-26_verification_eld-coordinator.md) | OpenAI gpt-6.3-astra max · coordination/bootstrap · eledgercare | Dependency map, policy, evaluation and disposition | `495bcda19a75ac486a7188a7eb5e2c7139682769` |
 
 Closed as a finite known-cost test. [Findings](docs/research/WP-0096/findings.md) and [note](docs/research/WP-0096/note.pdf) at `a71ea00c30eee82886c79adffb52f43fe5eae723`. [Frozen source](docs/research/WP-0096/README.md) `f31396513a517c24209ebc9e85550ce99e170c80` · [initial predictions](docs/coordination/WP-0096/prediction.json) `998e3f3e6102dca4c1676000764014f78540111a`. Fifteen optimal schedules and four correct rejections. A separate CPU history replay matched every saved and constructed mask set. Live timing, online adaptation and deployment remain open.
+
+## WP-0097 | Parallel decoding and heterogeneous execution
+
+Jack requested a team discussion and additional decoder specialists before the live scheduling milestone. [Assignment](docs/coordination/WP-0097/assignment.md) on jackgumpe/eledgercare, starting revision `bf2a75e87b99a53238551396df8609fd14692822`. Research, finite offline CPU checks and recommendations. No live model or product change.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0097/001_2026-12-27_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0097-controls · w097-astra | Critical path and competing baselines | Reserved |
+| [002 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0097/002_2026-12-27_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0097-proposals · w097-proposals | Training-free proposal experiment | Reserved |
+| [003 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0097/003_2026-12-27_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0097-verifier · w097-verifier | Verifier feasibility and failure cases | Reserved |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0097/004_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0097-runtime · w097-claude | Independent implementation and runtime review | Reserved |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0097/005_2026-12-27_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0097-math · w097-gemini | Independent mathematical reconstruction | Reserved |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0097/006_2026-12-27_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Chair, scientific synthesis and evidence | Reserved |

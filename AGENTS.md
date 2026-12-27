@@ -119,7 +119,7 @@ Give Fable one question, pinned evidence, the strongest existing alternative, a 
 
 For the pilot, budget one research memo. Open a follow-up when the coordinator identifies a specific objection or new evidence that could change the decision. Record available usage information and the actual provider, model, effort if exposed, and session. If the route is unavailable, record the unfilled assignment and continue other authorized work. Keep routine capture, implementation and independent reconstruction with their assigned owners.
 
-Local Codex owns reservation, release and disposition. Opus reviews the source and runtime assumptions. Gemini independently reconstructs the mathematics and tests. Attribute every proposed design to its author and assign an uninvolved reviewer to any claim selected for acceptance. Cloud Codex may draft research and synthesize reviews under the existing advisory arrangement.
+Local Codex owns reservation, release and disposition. Opus reviews the source and runtime assumptions. Gemini independently reconstructs the mathematics and tests. Attribute every proposed design to its author and assign an uninvolved reviewer to any claim selected for acceptance. Jack retired the cloud coordinator and removed DeepSeek from the team. The local coordinator alone assigns work and writes the shared ledger. Prior authorship stays intact.
 
 After the first completed Fable assignment, the coordinator records whether it changed a design, resolved a proof obligation, exposed a counterexample, avoided an experiment, or added no decision-relevant evidence. Use that return and the observed usage to retain, revise or retire the pilot. Preserve the historical WP-0060 fixture assignment and its recorded outcome.
 
