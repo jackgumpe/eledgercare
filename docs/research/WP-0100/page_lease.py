@@ -11,12 +11,12 @@ from time import monotonic_ns as now
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "WP-0066")]
 from audit import COORD as PREFLIGHT_DIR, GIB, ROOT, publish, read, require, sha
-COORD = ROOT / "docs/coordination/WP-0100"
+COORD = ROOT / "docs/coordination/WP-0100/primed"
 
 PRIVATE = Path("/home/eledgercare/eLedgerCare-Speed/WP-0100")
 LOCK = PRIVATE.parent / "eledgercare-gpu.lock"
 VENV = PRIVATE.with_name("WP-0066") / "venv"
-RUN = PRIVATE / "series"
+RUN = PRIVATE / "primed" / "series"
 RECORD = RUN / "record"
 SECOND = 10**9
 DISK_FLOOR = 10*GIB
@@ -38,10 +38,15 @@ def release_check(opening=True):
             and release["preflight"] == sha((PREFLIGHT_DIR / "preflight.json").read_bytes()),
             "release binding")
     require(release["sources"]==sources(),"pinned Linux inputs")
-    require(release["rasters"] == sha((COORD / "rasters.json").read_bytes()), "inputs")
+    require(release["rasters"] == sha((COORD.parent / "rasters.json").read_bytes()), "inputs")
     require(release["groups"]==GROUPS and release["schedule"]==SCHEDULE
             and release["installed"] == sha((PREFLIGHT_DIR / "installed.json").read_bytes()), "schedule")
+    warm = HERE.parent/"WP-0098/evidence/output-0.json"
+    require(release["warm_sha256"] == sha(warm.read_bytes()) ==
+            "75044bef0af24ff55ee6d61af0adf2362e7b98f02960bcc29db899c21b7d4da4"
+            and release["startup"] == ["warm", "cutoff", "fixtures"], "startup control")
     receipt = read(COORD / "source-review.json")
+    require(Path(receipt["report"]).name.startswith("005_"), "startup recheck")
     require(receipt.get("disposition") == "accepted" and receipt["model_requested"]=="claude-opus-5-6" and receipt["effort_requested"]=="xhigh"
             and receipt["metered_models"]==["claude-opus-5-6"] and receipt["status"]=="success",
             "review route")
@@ -54,14 +59,14 @@ def release_check(opening=True):
     require(git("branch", "--show-current") == "coordination/bootstrap"
             and git("status", "--porcelain", "-uall") == "" and
             git("rev-parse", "HEAD^") == release["integrated"]
-            and git("diff", "--name-only", "HEAD^", "HEAD") == "docs/coordination/WP-0100/release.json",
+            and git("diff", "--name-only", "HEAD^", "HEAD") == "docs/coordination/WP-0100/primed/release.json",
             "release revision")
     for rev in (release["review"], release["source"]):
         git("merge-base", "--is-ancestor", rev, "HEAD")
     require(not git("diff", "--name-only", release["source"], "HEAD", "--", "docs/research",
                     "workers/local_ocr", "docs/evaluation", "docs/coordination/WP-0065", "docs/coordination/WP-0066",
                     "docs/coordination/WP-0067", "docs/coordination/WP-0069", "docs/coordination/WP-0070", "docs/coordination/WP-0023/fixtures", "docs/coordination/WP-0086", "docs/coordination/WP-0087", "docs/coordination/WP-0100/rasters.json", "docs/coordination/WP-0100/plan.md",
-                    "docs/coordination/WP-0100/assignment.md", "docs/coordination/WP-0098", "research/astra/sources", "AGENTS.md"),
+                    "docs/coordination/WP-0100/assignment.md", "docs/coordination/WP-0100/startup.md", "docs/coordination/WP-0098", "research/astra/sources", "AGENTS.md"),
             "source changed after review")
     require(release["from"] <= time.time() < release["until"]-(2600 if opening else 60)
             and release["until"]-release["from"] <= 3000, "lease window")
@@ -208,6 +213,8 @@ def supervise(release, lock_fd):
                     records.append(dict(sample,owner=owner,**volume(),context=context(proc.pid),observed_ns=now()))
                     attempts=[i for i in slots if (RECORD/f"start-{i}.json").exists()]
                     stamp=current_start(attempts[-1]) if attempts else None
+                    if not attempts and (RECORD/"warm-start.json").exists():
+                        deadline(begin,now(),read(RECORD/"warm-start.json")["mono"],started)
                     deadline(begin,now(),stamp,started)
                     require(time.time()<release["until"]-60,"wall expiry")
                     require(log.tell()<=16*2**20,"log size")
@@ -226,7 +233,9 @@ def supervise(release, lock_fd):
                 require(indices("valid")==indices("start")==expected and
                         (RECORD/f"verified-{owner}.json").exists(),
                         "missing verification")
-                require(read(RECORD/f"loaded-{owner}.json")["ready_ns"]-started<=600*SECOND,
+                require(read(RECORD/f"loaded-{owner}.json")["ready_ns"] <=
+                        read(RECORD/"warm-start.json")["mono"] <= read(RECORD/"warm-verified.json")["mono"]
+                        <= current_start(0) <= started+600*SECOND,
                         "startup time")
                 require(any(s["owner"]==owner and s["owned_mib"]>0 for s in records),"no live GPU observation")
                 _,retired=device(release,None,False)
@@ -263,7 +272,7 @@ def supervise(release, lock_fd):
 if __name__ == "__main__":
     os.umask(0o077)
     require(os.environ.get("CODEX_THREAD_ID") == "01a2949b-a5d9-74d2-83ab-f96f5c2eabec", "owner")
-    require(PRIVATE.resolve() == PRIVATE and PRIVATE.stat().st_mode & 0o077 == 0, "private root")
+    require(RUN.parent.resolve() == RUN.parent and RUN.parent.stat().st_mode & 0o077 == 0, "private root")
     release = release_check()
     volume(admission=True)
     device(release, None, True)

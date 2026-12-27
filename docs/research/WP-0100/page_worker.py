@@ -96,6 +96,53 @@ def trial(rt, model, tokenizer, slot, inputs, ds, original, ref, path):
     return result
 
 
+def startup(rt, model, tokenizer, inputs, ds, native, ref, paths, entered, release):
+    """Restore the WP-0098 stock warm-up and device fixtures before the first w09."""
+    import torch
+    from experiment import parse, prompt, verify_output, check_fixtures
+    from reuse import cutoff
+    from isolate import fixtures
+
+    device(release, os.getpid(), False)
+    volume()
+    start = now()
+    publish(RECORD/"warm-start.json", dict(mono=start))
+    case = "warm"
+    kwargs = protocol.build_call_kwargs(len(inputs[case]))
+    witness = Witness(model)
+    binding = []
+    images, raster = render(case)
+    try:
+        require(raster == inputs[case], "warm raster")
+        with activate(ds, witness, "W", None, native, len(prompt(case)), 0, binding) as req:
+            with witness:
+                raw, count, _, memory = rt.run_infer_multi(model, tokenizer, images, kwargs)
+    finally:
+        for image in images:
+            image.close()
+    one, = witness.native_results
+    require(req is None and binding == ["A","A"] and len(raw.encode()) <= protocol.MAX_RAW_OUTPUT_BYTES
+            and memory["cuda_max_reserved_bytes"] <= 12*GIB, "warm stock path")
+    row = dict(case=case, raw=raw, raw_sha256=sha(raw.encode()), count=count, rasters=raster,
+               prompt=protocol.PROMPT, kwargs=kwargs, parsed=parse(raw, raster),
+               token_ids=one["token_ids"], native_match=(raw == one["text"] and
+               count == len(one["token_ids"]) and one["prompt_len"] == len(witness.prompt_ids)),
+               pages=one["num_pages_out"], expected=one["expected_pages"],
+               stop=one["finish_reason"], witness=witness.finish())
+    digest = publish(RECORD/"warm-output.json",row)
+    verify_output(row,0,inputs,ref)
+    require(digest == release["warm_sha256"], "stock warm-up mismatch")
+    with torch.no_grad():
+        example = cutoff(ds,"cuda:0")
+        tests = fixtures(ds,paths,"cuda:0")
+        check_fixtures(tests)
+    torch.cuda.synchronize()
+    peak = torch.cuda.max_memory_reserved()
+    require(peak <= 12*GIB and now()-start<=420*10**9 and now()-entered<=600*10**9, "warm bounds")
+    publish(RECORD/"warm-verified.json",dict(mono=now(), sha256=digest, peak=peak,
+                                              cutoff=example, fixtures=tests))
+
+
 def main(fd,owner):
     start = now()
     require(os.getpid() == os.getpgrp() and os.path.samestat(os.fstat(fd), LOCK.stat())
@@ -109,7 +156,7 @@ def main(fd,owner):
     require(not any(key.startswith("DASH_") for key in os.environ) and
             os.environ["HF_HUB_OFFLINE"] == os.environ["TRANSFORMERS_OFFLINE"] == "1", "environment")
     pre = read(COORD / "preflight.json")
-    inputs = read(PLAN/"rasters.json")
+    inputs = read(PLAN.parent/"rasters.json")
     ref = reference()
     require(inputs==expected_inputs(), "pinned rasters")
     original = snapshot(MODEL, NOTICE)
@@ -131,7 +178,10 @@ def main(fd,owner):
         ds, _ = resolve(model)
         bench.torch = torch
         native = (ds._dash_decode_forward,ds._block_scores_infer,ds._infer_route_select,ds._decode_attend)
-        path = variant(ds, True)
+        paths = {arm:variant(ds,arm=="B") for arm in "AB"}
+        path = paths["B"]
+        startup(rt, model, tokenizer, inputs, ds, native, ref, paths,
+                read(RECORD/f"begin-{owner}.json")["mono"], release)
         baseline = None
         for i in GROUPS[owner]:
             device(release, os.getpid(), False)
