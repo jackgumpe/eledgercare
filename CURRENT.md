@@ -8,9 +8,12 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0099 open | Workspace 2.0 Local LLM Advancement
+## WP-0099 closed | Workspace 2.0 Local LLM Advancement
 
-[Assignment](docs/coordination/WP-0099/assignment.md) · [Ledger](INDEX.md#wp-0099--workspace-20-local-llm-advancement). Design and challenge an isolated research module for local model work. Team proposals and offline tests only. The current working agreement stays in force.
+[Team recommendations](docs/research/WP-0099/README.md) · [Portable module](research/workspace-lla/README.md) · [Proposed agreement](research/workspace-lla/MODULE.md) · [Verification](docs/coordination/WP-0099/verification.md) · [Ledger](INDEX.md#wp-0099--workspace-20-local-llm-advancement). The offline preview passed 18 tests in the checkout and unpacked kit at `20d1b9e911e165b21ee62edfe0ca27c3420acc83`. Independent checks closed three reproduced failures. Chair report `abfae0b47a143d3602b99438a08a3c1abb54771c`.
+
+Start with a specific challenge to the favored mechanism. Keep independent reviews and the shared resource record with the local coordinator. The checker evaluates one supplied record at a time. Identity, true costs and serialization still require a trusted host. The working agreement remains unchanged. No new GPU or production release. The next proposed Linux study remains [exact recovery after a wrong marker](docs/research/WP-0097/amendment.md).
+
 
 ## WP-0098 closed | Live history overlap diagnostic
 
