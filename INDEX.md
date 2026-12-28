@@ -2599,3 +2599,17 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0101/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0101-runtime · w101-claude | Frozen implementation and protocol review | `07562eafcb55b98e104c079221eceae285045515` |
 | [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0101/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0101-evidence · w101-gemini | Reconstruct proposal and cost evidence | `4f956ac93dc6ef26399ee7e9c29d82318da4e77f` |
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0101/004_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Live proposal, validation and performance | `d8f1c77e46b0d27b8deac08c94621537f66ce162` |
+
+## WP-0102 | Synchronization choices for predictive decoding
+
+[Assignment](docs/coordination/WP-0102/assignment.md) at `d1929b2dded6cd6acc4e303424b4123cfc6bf819`. Compare native Linux designs and select an experiment. Source and CPU examples only. No device or implementation release.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0102/001_2026-12-28_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0102-order · w102-team | Order and host checks | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0102/002_2026-12-28_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0102-commit · w102-systems | Device verification and commitment | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0102/003_2026-12-28_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0102-overlap · w102-discovery | Alternative overlap and scheduling | Reserved |
+| [004 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0102/004_2026-12-28_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0102-attribution · w102-fable | Distinguishing hidden wait from critical cost | Reserved |
+| [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0102/005_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0102-runtime · w102-claude | Independent source and runtime review | Reserved |
+| [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0102/006_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0102-models · w102-gemini | Independent reconstruction of models and decisions | Reserved |
+| [007 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0102/007_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Compare mechanisms and choose the next test | Reserved |

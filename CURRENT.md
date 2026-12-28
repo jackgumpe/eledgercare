@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0102 open | Synchronization choices for predictive decoding
+
+[Assignment](docs/coordination/WP-0102/assignment.md) · [Ledger](INDEX.md#wp-0102--synchronization-choices-for-predictive-decoding). Compare the default host-position change with other mechanisms. Offline research only.
+
 ## WP-0101 closed | Live prediction from the emitted prefix
 
 [Two-page brief](docs/research/WP-0101/brief.pdf) · [Study](docs/research/WP-0101/findings.md) · [Counts and clocks](docs/coordination/WP-0101/summary.json) · [Verification](docs/coordination/WP-0101/verification.md) · [Ledger](INDEX.md#wp-0101--live-prediction-from-the-emitted-prefix) · [Chair](docs/agent-reports/eld-coordinator/WP-0101/004_2026-12-28_verification_eld-coordinator.md).
