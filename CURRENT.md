@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0108 open | One native-order Triton gate projection
+
+[Assignment](docs/coordination/WP-0108/assignment.md) · [Ledger](INDEX.md#wp-0108--one-native-order-triton-gate-projection) · [Prior evidence](docs/research/WP-0107/findings.md). One packed gate projection with an explicit FP32 accumulation order. Test generated code, new probes and all seven stage boundaries before timing against both exact hybrids. No model, decoder or production edits.
+
 ## WP-0107 closed | Triton diagnostics and direct weight transfers
 
 [Full study](docs/research/WP-0107/findings.md) · [Interactive GPU examples](docs/research/WP-0107/explorer.html) · [Two-page brief](docs/research/WP-0107/brief.pdf) · [Verification](docs/coordination/WP-0107/verification.md) · [Ledger](INDEX.md#wp-0107--triton-diagnostics-and-direct-weight-transfers) · [Chair](docs/agent-reports/eld-coordinator/WP-0107/006_2026-12-28_verification_eld-coordinator.md)

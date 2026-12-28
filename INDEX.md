@@ -2680,3 +2680,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0107/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0107-outcomes · w107-gemini | Independent mathematical and evidence review | `b98f5ad7125a776ffa94e72ab0e3813d166211df` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0107/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Joint GPU comparison, release and evidence | `54d3e1ea924a3cb18a81adb8bbe5a52bbc18a6a1` |
 | [007 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0107/007_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0107-outcomes · w107-gemini | [Reconstruct outcomes after restoring the missing WP-0101 dependency](docs/coordination/WP-0107/recheck.md) | `14f530c0ef4bad737947ecba0a97685706c50a3b` |
+
+## WP-0108 | One native-order Triton gate projection
+
+[Assignment](docs/coordination/WP-0108/assignment.md) at `1d5a0b9a58347c2b53f503a7ea9aa21271d30a09`. Jack accepted one width-1,280 gate challenge. CPU preparation first. The chair can release one finite shadow series after independent acceptance.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0108/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0108-gate · w108-team | One explicit 32-stripe Triton gate | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0108/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0108-probes · w108-systems | Independent cancellation and conversion challenges | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0108/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0108-stores · w108-discovery | Addressing and complete-store tests | Reserved |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0108/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0108-runtime · w108-claude | Independent source and runtime review | Reserved |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0108/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0108-outcomes · w108-gemini | Independent mathematical and outcome review | Reserved |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0108/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Gate comparison, release and verification | Reserved |
