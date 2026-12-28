@@ -1,0 +1,7 @@
+# Response to source review before device admission
+
+At reviewed revision `3d04e171beef454c8a579ab460a367835c4a65d3` the chair ran the exact CPU checks in the operations record. The integrated tree repeats them for [this transcript](cpu.txt) after the independent [Opus source review](../../agent-reports/eld-owner-probe/WP-0103/002_2026-12-28_review_eld-owner-probe.md). The chair checks the [script digests](cpu.sha256) again before release. No runtime source, evaluation rule, plan or assigned scope changed. The historical warm-versus-cold differences in that transcript are constructed from WP-0100 evidence.
+
+The short serial range in the scoring rule is 1,944.904 ms. Its conservative threshold can leave a small genuine saving unresolved. Holding the previous 844.804 ms mean gap fixed as an illustration, the changed predictor would need around 2.790 seconds against the earlier predictor to clear that historical serial variation. The actual comparison uses within-triple savings and the greater of current and historical ranges. The dense serial range of 347.770 ms and dense predictive range of 2,176.395 ms each come from only two pairs. The sample cannot establish a population threshold.
+
+Treat a worker failure due to a changed position as rejection of the changed path even if it exits before a trial file is written. Preserve any failure and unstarted slots. A binding or control failure halts inference and precludes speed claims. A successful run would test only the admitted path. Keep the original position checks on other paths.

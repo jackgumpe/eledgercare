@@ -1,0 +1,36 @@
+PASS 4094 binary prefix/policy checks and constructed round controls
+case k decisions rounds abstentions attempts hits misses evaluated_rows EOS sha256
+w09 1 210 173 100 73 37 36 246 abstain a3f5494cbf82ae564ae2a7d89cf9c104a1ab8e8cd9bb631a31a138c7bd5e6911
+w09 2 210 173 100 73 37 36 246 abstain a3f5494cbf82ae564ae2a7d89cf9c104a1ab8e8cd9bb631a31a138c7bd5e6911
+w02 1 2878 1897 571 1326 981 345 3223 miss d32657b174118c535e02e2637050891f331028d8b3336ac9dc078a9b083b498e
+w02 2 2878 1897 571 1326 981 345 3223 miss d32657b174118c535e02e2637050891f331028d8b3336ac9dc078a9b083b498e
+Pair AST matches after replacing base reads and excluding diagnostic sample blocks
+4,094 prefix checks and disjoint walks passed, including overlap, expiry, reset and stops
+w09 P (210, 173, 100, 73, 37, 36, 246, 'abstain') a3f5494cbf82ae564ae2a7d89cf9c104a1ab8e8cd9bb631a31a138c7bd5e6911
+w09 C (210, 173, 100, 73, 37, 36, 246, 'abstain') a3f5494cbf82ae564ae2a7d89cf9c104a1ab8e8cd9bb631a31a138c7bd5e6911
+w02 P (2878, 1897, 571, 1326, 981, 345, 3223, 'miss') d32657b174118c535e02e2637050891f331028d8b3336ac9dc078a9b083b498e
+w02 C (2878, 1897, 571, 1326, 981, 345, 3223, 'miss') d32657b174118c535e02e2637050891f331028d8b3336ac9dc078a9b083b498e
+32 receipt fixtures passed. Rejected 9 original corruptions, 25 bad sites and 24 timed leaks
+w09 historical gap and P/A ranges in ns (844803947.75, 439018021, 1944903577)
+w02 historical gap and P/A ranges in ns (13111973532.0, 2176394769, 347769909)
+Resolution and direction controls passed
+24 scripted CPU traversals match, including consecutive guesses, rejections, two stop locations and both observation modes
+All 25 transient faults caught by the checked pair on CPU, no snapshots on the timed path
+serial [] 210 matched
+repeat [] 210 matched
+hit-width ['accepted'] 210 matched
+miss-marker ['discarded'] 211 matched
+marker-last ['accepted'] 210 matched
+marker-first ['accepted'] 210 matched
+unlock ['accepted'] 210 matched
+second-stop ['accepted'] 210 matched
+first-stop ['first-stop'] 211 matched
+{'completed': 9, 'difference': None, 'status': 'pass'}
+Unwarmed versus restored startup raw 211 differences, first [0]
+Unwarmed versus restored startup masked 211 differences, first [0]
+Choice differences between initial controls [59, 83, 102, 130, 157, 197]
+Common retained SHA-256 e11df50163f4d3001adad6dd28cc2e3a429e23e00fc6b37ba0b00836b2fd96d4
+{'physical': 1892, 'visits': 22704, 'singleton': 1887, 'accepted': 5, 'choices': 1899, 'layers': 1080}
+w09, nine schedules, 108 layer histories, alias separation and exception cleanup passed
+CPU DynamicCache, two drafts, both boundaries, 12 layers and retained tensors passed
+Verified worker imports, transaction bytes, prior warm-up and both w09 and w02 full records
