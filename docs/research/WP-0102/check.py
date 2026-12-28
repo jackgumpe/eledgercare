@@ -39,6 +39,33 @@ def queue(wait, service, issue, tail):
     return blocked, free
 
 
+def challenge_position():
+    """One integer stand-in for mutable storage, 25 check sites inside a pair."""
+    p = 827 + 1919 - 1
+
+    def example(mutation=None):
+        storage = [p]
+        immediate, cached, copies, aliases = [], [], [], []
+        for site in range(READS):
+            # Inject just before one legacy read, then restore before the next use.
+            storage[0] = p + int(site == mutation)
+            offset = 0 if site == 0 else 1 + (site - 1) % 2
+            actual_length = p + offset
+            immediate.append(actual_length == storage[0] + offset)
+            cached.append(actual_length == p + offset)
+            copies.append(storage[0])
+            aliases.append(storage)
+            storage[0] = p
+        require(all(cached) and all(a[0] == p for a in aliases), "cached or aliased")
+        require(all(immediate) == (mutation is None), "live read")
+        require(immediate == [value == p for value in copies], "value snapshots")
+
+    example()
+    for site in range(READS):
+        example(site)
+    print("25 injected position changes detected with value snapshots, missed with aliases")
+
+
 def routing():
     """Lossless row-labelled count transport, not GPU kernels or floating-point parity."""
     cfg = json.loads((HERE.parents[2] / "research/astra/sources/hf-config.json.txt").read_bytes())
@@ -126,6 +153,7 @@ def compare(summary, name, slots, decisions, guesses, hits):
 
 
 def main():
+    challenge_position()
     routing()
     summary = read(SUMMARY, "1df6d66dc3e206e90d6b29ce3d6427cca8e97d2acac0daff226460c6d246e875")
     require(summary["decision"] == {"status": "pass", "completed": 20, "difference": None}, "completion")
