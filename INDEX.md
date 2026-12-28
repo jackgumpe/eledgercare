@@ -2624,3 +2624,17 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0103/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0103-runtime · w103-claude | Independent source, safety and protocol review | `494bb75d63de9ec18137f1e9bf67207d6d2ecd43` |
 | [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0103/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0103-outcomes · w103-gemini | Independent timing and recovery reconstruction | `0e4392257e5b2622df797d8b7c0037f8c2596b8f` |
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0103/004_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Position experiment and architectural decision | `4a5c4f24b10921ed93e4d9a813369aab7322acb8` |
+
+## WP-0104 | Competing architectures for two-row decoding
+
+[Assignment](docs/coordination/WP-0104/assignment.md) at `b76ed94986a86f0ba99654179a5bfe48362c5792`. Independent branches, competing predictions and a decision tree before choosing any live test.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0104/001_2026-12-28_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0104-grouping · w104-team | Expert grouping, stable row and slot recovery | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0104/002_2026-12-28_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0104-device · w104-systems | Device scheduling with and without overlap | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0104/003_2026-12-28_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0104-independent · w104-discovery | Two-row work outside routed experts | Reserved |
+| [004 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0104/004_2026-12-28_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0104-attribution · w104-fable | Design discriminator and counterexample | Reserved |
+| [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0104/005_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0104-runtime · w104-claude | Independent source and execution review | Reserved |
+| [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0104/006_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0104-models · w104-gemini | Independent reconstruction and decision review | Reserved |
+| [007 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0104/007_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Compare architectures and their combinations | Reserved |

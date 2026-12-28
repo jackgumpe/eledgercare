@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0104 open | Competing architectures for two-row decoding
+
+[Assignment](docs/coordination/WP-0104/assignment.md) · [Ledger](INDEX.md#wp-0104--competing-architectures-for-two-row-decoding). Compare independent proposals, their combinations and separating tests. CPU and source study only.
+
 ## WP-0103 closed | Reusing the checked position
 
 [Two-page brief](docs/research/WP-0103/brief.pdf) · [Study and alternatives](docs/research/WP-0103/findings.md) · [Verification](docs/coordination/WP-0103/verification.md) · [Ledger](INDEX.md#wp-0103--reusing-the-checked-position) · [Chair](docs/agent-reports/eld-coordinator/WP-0103/004_2026-12-28_verification_eld-coordinator.md).
