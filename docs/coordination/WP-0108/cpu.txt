@@ -1,0 +1,35 @@
+sm_120 gate, 40 products, 44 additions, descending shuffles, one BF16 store
+4096 unique fresh triples 18172a4cb6b7e4ce933b2da1f30705ecfe515f5f2ad9354747d1e0d79304f681 old order differs on 2678
+353 batches, 33410 launches, 296948736 output words, 2138240 guards
+Complete rotations and strict paired criterion passed
+test_address_limits (__main__.GateTests.test_address_limits) ... ok
+test_buffers (__main__.GateTests.test_buffers) ... ok
+test_cpu_fold (__main__.GateTests.test_cpu_fold) ... ok
+test_offline_arithmetic (__main__.GateTests.test_offline_arithmetic) ... {'passed': True, 'reason': None, 'lanes': 32, 'products': 40, 'fp32_adds': 44, 'merges': [16, 8, 4, 2, 1], 'bf16_rounds': 1} PTX SHA256 32656e911ed0312674db3bd97f7cb7cf289867ab9b308e253420e61713830473
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.312s
+
+OK
+test_complete (__main__.ProbeTests.test_complete) ... ok
+test_prior_and_holdout (__main__.ProbeTests.test_prior_and_holdout) ... ok
+test_reject_damage (__main__.ProbeTests.test_reject_damage) ... ok
+test_scientific_failure (__main__.ProbeTests.test_scientific_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 7.611s
+
+OK
+Synthetic evidence bytes 278054 summary {'passed': True, 'first': None, 'counts': {'fresh': 4096, 'old_panel': 4, 'old_triples': 2678, '1': {'words_per_arm': 387072, 'native_bad': 0, 'custom_bad': 0, 'disagree': 0}, '2': {'words_per_arm': 774144, 'native_bad': 0, 'custom_bad': 0, 'disagree': 0}}}
+......
+----------------------------------------------------------------------
+Ran 6 tests in 13.726s
+
+OK
+Tagged bank and independent integer code check passed
+Verified worker imports, synthetic gather/reorder/weights, invalid routes, seven bit flips and no CUDA
+Verified balanced clocks, strict range comparison and all row-index quotients
+Checked retained stages for all 16 tagged cases with CPU adapters
+Gate witnesses, emitted-code comparison controls and no CUDA verified
+Frozen CPU suite, compiler reproduction and earlier records passed
