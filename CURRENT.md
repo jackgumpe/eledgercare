@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0105 open | GPU scheduling capability test
+## WP-0105 closed | GPU scheduling capability test
 
-[Assignment](docs/coordination/WP-0105/assignment.md) · [Ledger](INDEX.md#wp-0105--gpu-scheduling-capability-test). Test fixed GPU slot scheduling as Jack's capability priority. Isolate correctness, coverage and timing. Device work waits for source acceptance and an exact release.
+[Two-page brief](docs/research/WP-0105/brief.pdf) · [Study and timings](docs/research/WP-0105/findings.md) · [Verification](docs/coordination/WP-0105/verification.md) · [Ledger](INDEX.md#wp-0105--gpu-scheduling-capability-test)
+
+Jack selected GPU scheduling ahead of the WP-0104 preference. Device-indexed gather preserved all recorded stage values on the first routed layer and beat native dispatch by 2.53–2.97× on six measured real-input segments. The custom grid passed tagged routing but failed numerical equivalence. Pairing had no resolved gain over improved singletons on the four timed natural pairs. No whole-window gain measured. The sole series returned, both independent reviews accepted their bounded scopes, and all assignments ended. Suggested next study is a reversible serial-only layer 1 comparison, with fixed feed-forward pairing still available. No successor released.
 
 ## WP-0104 closed | Competing architectures for two-row decoding
 

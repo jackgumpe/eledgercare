@@ -2641,13 +2641,13 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0105 | GPU scheduling capability test
 
-[Assignment](docs/coordination/WP-0105/assignment.md) at `c6d8ef247b412d50704d35e0c134404a88adccd1`. Jack selects GPU dispatch first to assess and document capability independently from speed. A separate release after source review binds the finite series.
+[Assignment](docs/coordination/WP-0105/assignment.md) at `c6d8ef247b412d50704d35e0c134404a88adccd1`. Jack selects GPU dispatch first to assess and document capability independently from speed. Closed after one reviewed GPU series. [Study](docs/research/WP-0105/findings.md) · [Two-page report](docs/research/WP-0105/brief.pdf) · [Disposition and return](docs/coordination/WP-0105/verification.md). No successor released.
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0105/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0105-resident · w105-team | Resident gather schedule and singleton reference | Reserved |
-| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0105/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0105-slot · w105-systems | Six and twelve slot Triton projections | Reserved |
-| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0105/003_2026-12-28_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0105-challenge · w105-discovery | Independent adversarial fixtures | Reserved |
-| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0105/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0105-runtime · w105-claude | Independent source and runtime review | Reserved |
-| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0105/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0105-outcomes · w105-gemini | Independent evidence and capability reconstruction | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0105/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0105-resident · w105-team | Resident gather schedule and singleton reference | `dadd3a5b435da2142f24256462821ee9572e3025` |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0105/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0105-slot · w105-systems | Six and twelve slot Triton projections | `b4e5351429f1b419fb6637f982fbdc7dda47370b` |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0105/003_2026-12-28_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0105-challenge · w105-discovery | Independent adversarial fixtures | `74311f9caf30ac468b1a142345061012f1132d89` |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0105/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0105-runtime · w105-claude | Independent source and runtime review | `63d5b0faa6090f095702f7b916516270082733d5` |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0105/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0105-outcomes · w105-gemini | Independent evidence and capability reconstruction | `81aaa9268f6d297355c97edae811e7057fa7b675` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0105/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | GPU scheduling capability experiment | Reserved |
