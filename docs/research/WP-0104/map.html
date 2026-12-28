@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Two-row decoding · Architecture map | eLedgerCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#142f46;font:16px/1.52 system-ui,sans-serif}
+:root{--pine:#00685c;--ink:#112f49;--line:#c5d5d6;--slate:#41586b;--orange:#984218}
+header{background:var(--ink);color:white;border-bottom:5px solid #5fd3b1}
+main,header>div,footer{max-width:1130px;margin:auto;padding:32px 32px}
+header>div{padding-top:24px;padding-bottom:26px}
+.crumb,small,.pill,.eyebrow{font:700 12px/1.35 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+.crumb{display:flex;color:#b1f5dd;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,h3,h4,p{margin:0 0 12px}h1,h2,h3{font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.025em;margin:21px 0 10px}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:25px}h4{font-size:17px}
+header p{max-width:880px;color:#d9ebf5;margin:0;font-size:17px}
+p{max-width:83ch}main{padding-bottom:10px}section{margin-bottom:36px}
+.eyebrow,small{color:var(--pine)}.eyebrow{margin-bottom:9px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tree{display:grid;grid-template-columns:34% 1fr;margin-top:18px}
+button{font:inherit;color:inherit;cursor:pointer;outline-offset:-4px;border:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ce7628}
+nav{padding:15px 20px 15px 33px;position:relative;background:#ecf1f0}
+nav::before{content:'';display:block;position:absolute;left:17px;top:51px;bottom:51px;width:2px;background:#a8beba}
+nav button{position:relative;display:block;text-align:left;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:transparent;font-weight:700}
+nav button::before{content:'';position:absolute;background:#a8beba;width:15px;height:2px;left:-16px;top:50%}
+nav button span{display:block;font-size:13px;color:var(--slate);font-weight:500;margin-top:1px}
+nav button:hover{background:white;border-color:var(--line)}
+nav button[aria-pressed=true],.tog button[aria-pressed=true]{background:var(--pine);color:white}
+nav button[aria-pressed=true] span{color:#caeee6}
+nav button+button{margin-top:6px}
+article{padding:26px 32px}article p{color:var(--slate)}
+ul{padding:0;list-style:none;margin:12px 0 17px}
+li{padding:7px 0 7px 20px;position:relative;border-top:1px solid #e3eae9;line-height:1.45}
+li::before{content:"";height:7px;width:7px;position:absolute;left:1px;top:16px;border-radius:50%;background:#148679}
+.note{font-size:15px;background:#ffefe5;border-left:3px solid var(--orange);border-radius:2px;padding:10px 15px}
+.note b{color:var(--orange)}.note p{margin:0}.row,.control{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.control{margin:15px 0 13px}.control label{font-weight:600}input{width:100%;accent-color:var(--pine);cursor:pointer;margin:6px 0}
+.lab{display:grid;grid-template-columns:40% 1fr;margin-top:18px}
+.lab>div{padding:24px 28px}.inputs{background:#ecf1f0}
+.sub{font-size:14px;color:var(--slate)}.tog{background:#fff;border:1px solid var(--line);padding:3px;border-radius:8px;display:inline-flex;gap:2px}
+.tog button{background:white;padding:5px 14px;font-weight:600;border-radius:5px}
+output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pine)}
+.measure{background:white;padding:12px 16px;border-left:3px solid var(--pine);line-height:1.45}
+.measure h3{margin:4px 0;color:var(--pine)}.measure p{margin:0}
+.barrow{display:grid;grid-template-columns:66px 1fr 64px;gap:10px;align-items:center;font-size:14px;padding:6px 0;font-variant-numeric:tabular-nums}
+.barrow strong{text-align:right}.track{position:relative;width:100%;height:15px;background:#f3f5f6;border-radius:3px}
+.track i,.track b{display:block;position:absolute;height:100%;top:0;border-radius:2px}
+.track i{background:#4d8d90}.track i.loss{background:#d99367}.track i.best{background:#006354}
+.track b{width:1px;background:#233d53;height:21px;top:-3px}
+.lab h4{margin:0}.legend{margin-top:8px}.quiet{color:var(--slate);font-size:14px}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:16px}
+.gates>div{padding:13px 2px;border-top:2px solid #6e9a96}
+.gates p{font-size:15px}.gates strong{display:block;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding-top:17px;font-size:14px;color:var(--slate)}
+a{color:var(--pine);font-weight:650}footer a{margin-right:18px}#winner{font-size:22px}
+@media(max-width:790px){main,header>div,footer{padding:22px 17px}.tree,.lab,.gates{grid-template-columns:1fr}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:10px}nav button{font-size:14px;padding:8px}
+nav button span,nav::before,nav button::before{display:none}nav button+button{margin:0}
+article,.lab>div{padding:18px}.gates{gap:3px}.barrow{grid-template-columns:53px 1fr 54px;gap:5px}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:left .12s,width .12s}}
+</style>
+<header><div><div class="crumb"><span>eLedgerCare / Research</span><span>WP-0104 &nbsp; · &nbsp; Native Linux &nbsp; · &nbsp; 28 Dec 2026</span></div>
+<h1>Where can two rows share work?</h1>
+<p>One row evaluates the current token. The other privately tries a guess. Serial decoding still finished first in eight matched tests. Explore six ways to change the cost of prediction.</p></div></header>
+<main>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; Competing designs</div><h2>Choose a branch to see what would decide it</h2>
+<p>Both reviewers favor checking the fixed feed-forward layers first. GPU dispatch on disjoint routes and expert grouping on shared routes are the direct rivals.</p><div class="tree panel">
+<nav aria-label="Architecture branches" id="choices"></nav>
+<article aria-live="polite" id="detail"></article>
+</div></section>
+<section>
+<div class="eyebrow">02 &nbsp; / &nbsp; Try the admission model</div>
+<h2>When is an extra row worth attempting?</h2>
+<p>Seven rules change how many previous token IDs must match before the decoder guesses. Try a cost for the extra row. Cheaper verification can shift the preferred rule.</p>
+<div class="lab panel">
+<div class="inputs">
+<div class="row"><small>Saved input</small><div class="tog" role="group" aria-label="Window"><button id="short">Short</button><button id="dense">Dense</button></div></div>
+<div class="control"><label for="ratio">Pair premium</label><output id="rat" for="ratio"></output></div>
+<input type="range" min="0" max="100" step="1" value="80" id="ratio">
+<p class="sub">Incremental cost of a pair as a percentage of one ordinary decoder round. A hit avoids one future round.</p>
+<div class="measure" aria-live="polite"><small>Best under this assumption</small><h3 id="winner"></h3><p id="stats" class="sub"></p></div>
+</div>
+<div><h4>Net savings in round equivalents</h4><p class="sub">Hits − attempts × pair premium. Higher is better.</p><div id="bars"></div>
+<div class="sub legend">The vertical line is serial at zero. Orange extends to the left for a loss. Each view scales to its own values.</div></div>
+</div>
+<p class="quiet" style="margin-top:12px"><b>Illustration only.</b> Attempt and hit counts come from causal replays. Costs are hypothetical and constant. Fixed overhead is set to zero. These values are neither measured latencies nor estimates for a new document.</p>
+</section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Decision rules</div><h2>What earns another test?</h2>
+<div class="gates">
+<div><strong>Preserve every result</strong><p>Compare each routed slot, weight, retained state, output token and stop. A discarded row must leave no state behind.</p></div>
+<div><strong>Test both changes alone</strong><p>Measure the control, each change separately, then both together. Two changes can compete for the same saving.</p></div>
+<div><strong>Beat a fair serial baseline</strong><p>Give serial any shared improvements. Keep the original predictor and position reuse as controls. Check longer documents before generalizing.</p></div>
+</div>
+</section>
+</main>
+<footer><p>Study of two synthetic three-page windows. No additional model or device run. The map works offline. Source links open GitHub.</p><a href="https://github.com/jackgumpe/eledgercare/blob/4bbb027fc8982f8c4296b4b486167b80f5523ff5/docs/research/WP-0104/README.md">Technical comparison</a><a href="https://github.com/jackgumpe/eledgercare/blob/4bbb027fc8982f8c4296b4b486167b80f5523ff5/docs/research/WP-0104/selection.md">Replay and assumptions</a><a href="https://github.com/jackgumpe/eledgercare/blob/4bbb027fc8982f8c4296b4b486167b80f5523ff5/docs/research/WP-0104/check.py">Reproducible checks</a></footer>
+<noscript>Enable local JavaScript for the comparison controls, or read the linked technical comparison.</noscript>
+<script>
+const paths = [
+['Fixed feed-forward work','Independent of the routes','Can both rows read the same weights once?','The first layer is dense. Each of the next eleven includes a shared network that both rows must use, even with completely disjoint routed experts.',
+['First test the dense and shared feed-forward projections as pairs. Preserve both row outputs and the original order of additions.','Compare with paired query, key and value projections before either row changes the cache. Split before rotary operations. This alternative requires a revised observer.','Use two ordinary calls with the same split and copy overhead as the control.'], 'Reject a changed intermediate byte or an accidental switch to the prefill path. A dense operation can pick a different arithmetic order at width two.'],
+['Attention history','Long versus short contexts','How long before conversions dominate?','Both attention calls convert the same prefix of keys and values to FP32. The second row adds one private position.',
+['Convert the common prefix once. Keep the new tail invisible to the first row.','Match the scratch layout while repeating both conversions to expose hidden copy costs.','At history length 1,107 the ideal bytes avoided exceed those for fixed feed-forward pairing. That covers 1,247 dense attempts and zero short ones.'],'Hold for a long-context test. An earlier trace showed little device time in conversion. This path needs a new observer and a poisoned-tail check before timing.'],
+['Routed expert grouping','Locality versus batching','What if both rows choose the same expert?','Two six-expert selections share between zero and six IDs. Two common IDs can reduce twelve calls to ten while keeping all twelve input evaluations.',
+['Place the two ordinary calls next to each other. If this helps, locality alone may be enough.','Batch only common experts. Compare against the adjacent calls with identical packing.','A custom weight tile can serve two independent accumulators if native batching changes rounding.'],'Preserve both original row and gate slot. Use distinct inputs even at full overlap. A swapped slot can corrupt a retained row after a rejected guess.'],
+['GPU dispatch','Include disjoint routes','Can the GPU schedule experts directly?','The current loop returns expert counts to the CPU. Fixed slot dispatch can issue work even when the two rows share no experts.',
+['Return two count vectors together as a host control. Keep a second control with both gates first and separate returns.','Compare a twelve-slot GPU grid against two six-slot grids. Give the six-slot version to serial too.','Try an expert-indexed grid with independent row accumulators. Charge scratch, table construction and empty slots.'],'If serial saves as much time as prediction, the absolute speed improvement may still be valuable. The predictive gap remains.'],
+['When to speculate','Change the attempt set','Should a weak prediction cost a second row?','The broad rule accepts a matching suffix as short as two token IDs. Requiring six on dense changes 345 discards to 61 and 981 hits to 654.',
+['Replay the entire path. The stricter rule creates 132 attempts at positions that never received a guess under the old rule.','Cross the broad and selective policies with the same two verifier implementations. Refit nothing on the confirmation set.','Use the slider below to see which policy wins under different cost assumptions.'],'Discard counts can rise as the rule tightens. Seven matching IDs produced 145 dense discards. Cheaper pairs can make more frequent guessing attractive.'],
+['Token commitment','A separate, higher-risk path','Can two decisions return together?','Evaluate both guarded vocabulary choices privately. Keep the second choice invisible until the first actually matches the draft and continuation is legal.',
+['Compare the original two decisions with a combined read while preserving sequential publication.','Charge projections that never commit, first callback delay and disposal.','Reopen when exposed choice delay could pay these costs. Dense needs 11.125 ms net per hit if this is the only change to the position-reuse predictor.'],'A token can be wrong at one start and correct immediately afterward. The token ID alone cannot identify a valid staged cache.']
+];
+const $=id=>document.getElementById(id);
+const windows={short:[[73,37],[44,34],[35,26],[26,19],[19,14],[14,9],[9,5]], dense:[[1326,981],[1146,921],[1003,821],[894,670],[715,654],[675,530],[551,493]]};
+let scene='dense';
+function select(index){
+  const [title,tag,question,body,steps,caution]=paths[index];
+  [...$('choices').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  $('detail').innerHTML='<div class="eyebrow">Branch 0'+(index+1)+' &nbsp; / &nbsp; '+tag+'</div><h3>'+question+'</h3><p>'+body+'</p><ul>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ul><div class="note"><b>Decision check</b><p>'+caution+'</p></div>';
+}
+paths.forEach(([title,tag],i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=title+'<span>'+tag+'</span>';
+  b.onclick=()=>select(i); $('choices').append(b);
+});
+function update(){
+  const pct=Number($('ratio').value);
+  $('rat').textContent=pct+'%';
+  $('ratio').setAttribute('aria-valuetext',pct+' percent of a round');
+  for (const name of Object.keys(windows)) $(name).setAttribute('aria-pressed',String(name===scene));
+  const rows=windows[scene].map(([b,h],i)=>({name:'Min '+(i+2),b,h,val:100*h-pct*b}));
+  rows.push({name:'Serial',b:0,h:0,val:0});
+  const max=Math.max(...rows.map(r=>r.val)), min=Math.min(...rows.map(r=>r.val));
+  const span=max-min||1, zero=-100*min/span;
+  const best=rows.filter(r=>r.val===max);
+  $('winner').textContent=best.map(r=>r.name==='Serial'?'Stay serial':r.name+' IDs').join(' or ');
+  const r=best[0];
+  $('stats').textContent=r.b?r.b.toLocaleString('en-US')+' attempts · '+r.h+' hits · '+(r.b-r.h)+' discards':'No positive modeled gain from guessing.';
+  $('bars').innerHTML=rows.map(r=>{
+    const left=zero+Math.min(0,100*r.val/span), width=Math.abs(100*r.val/span);
+    return '<div class="barrow"><span>'+r.name+'</span><div class="track" aria-hidden="true"><i class="'+(r.val===max?'best':r.val<0?'loss':'')+'" style="left:'+left+'%;width:'+width+'%"></i><b style="left:'+zero+'%"></b></div><strong>'+(r.val/100).toFixed(2)+'</strong></div>';
+  }).join('');
+}
+for(const name of Object.keys(windows)) $(name).onclick=()=>{scene=name;update()};
+$('ratio').oninput=update;
+select(0);update();
+</script></html>
