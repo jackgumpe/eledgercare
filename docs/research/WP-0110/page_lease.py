@@ -46,7 +46,7 @@ def release_check(opening=True):
             "75044bef0af24ff55ee6d61af0adf2362e7b98f02960bcc29db899c21b7d4da4"
             and release["startup"] == ["warm", "cutoff", "fixtures"], "startup control")
     receipt = read(COORD / "source-review.json")
-    require(Path(receipt["report"]).name.startswith("004_"), "source review")
+    require(Path(receipt["report"]).name.startswith("007_"), "source review")
     require(receipt.get("disposition") == "accepted" and receipt["model_requested"]=="claude-opus-5-6" and receipt["effort_requested"]=="xhigh"
             and receipt["metered_models"]==["claude-opus-5-6"] and receipt["status"]=="success",
             "review route")
