@@ -2,9 +2,9 @@
 
 import os
 from pathlib import Path
+import subprocess
 import sys
 import unittest
-from unittest.mock import patch
 
 if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
     raise RuntimeError("hide all devices before running these offline checks")
@@ -68,9 +68,15 @@ class SlotTests(unittest.TestCase):
     def test_interpreted_addresses(self):
         # Exercise the production grid and actual kernel via Triton's CPU
         # interpreter. Integral dot products stay exactly representable in BF16.
-        with patch.object(slot, "_matvec", InterpretedFunction(slot._matvec.fn)):
-            self.check_grid(1280, 896, False)
-            self.check_grid(896, 1280, True)
+        # Include Triton's own JIT helpers by setting the mode before import.
+        if os.environ.get("TRITON_INTERPRET") != "1":
+            subprocess.run([sys.executable, "-I", "-B", __file__,
+                            "SlotTests.test_interpreted_addresses"],
+                           env=dict(os.environ, TRITON_INTERPRET="1"), check=True)
+            return
+        self.assertIsInstance(slot._matvec, InterpretedFunction)
+        self.check_grid(1280, 896, False)
+        self.check_grid(896, 1280, True)
 
     def check_grid(self, k, n, per_slot):
         weights = torch.zeros((64, n, k), dtype=torch.bfloat16)
