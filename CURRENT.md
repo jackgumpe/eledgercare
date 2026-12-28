@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0103 open | Reusing the checked position
+## WP-0103 closed | Reusing the checked position
 
-[Assignment](docs/coordination/WP-0103/assignment.md) · [Ledger](INDEX.md#wp-0103--reusing-the-checked-position). Compare checked host reuse with unchanged prediction and serial. Reopen the ambitious options if safety, resolution or value disappoints.
+[Two-page brief](docs/research/WP-0103/brief.pdf) · [Study and alternatives](docs/research/WP-0103/findings.md) · [Verification](docs/coordination/WP-0103/verification.md) · [Ledger](INDEX.md#wp-0103--reusing-the-checked-position) · [Chair](docs/agent-reports/eld-coordinator/WP-0103/004_2026-12-28_verification_eld-coordinator.md).
+
+All eight audits and 24 timed requests passed on native Linux. Serial finished first in every matched triple. Reuse saved a median 1.667 s against the original dense predictor, below repeat variation and the practical target. The dense loss against serial cleared variation. Both short comparisons stayed unresolved. The worker exited and the lease was returned.
+
+Jack’s condition applies. Reopen ambitious designs. First measure common expert selections across both rows, then test genuine two-row work against separate computation. Compare GPU-resident dispatch on serial as well. No automatic successor, further device use, production change or longer-document claim.
 
 ## WP-0102 closed | Synchronization choices for predictive decoding
 

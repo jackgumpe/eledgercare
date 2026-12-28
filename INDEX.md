@@ -2620,7 +2620,7 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0103/001_2026-12-28_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0103-position · w103-team | Audit source ownership and possible position mutation | Reserved |
-| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0103/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0103-runtime · w103-claude | Independent source, safety and protocol review | Reserved |
-| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0103/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0103-outcomes · w103-gemini | Independent timing and recovery reconstruction | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0103/001_2026-12-28_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0103-position · w103-team | Audit source ownership and possible position mutation | `36e992a81496b1be060c469c49f70db613c83ad8` |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0103/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0103-runtime · w103-claude | Independent source, safety and protocol review | `494bb75d63de9ec18137f1e9bf67207d6d2ecd43` |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0103/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0103-outcomes · w103-gemini | Independent timing and recovery reconstruction | `0e4392257e5b2622df797d8b7c0037f8c2596b8f` |
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0103/004_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Position experiment and architectural decision | Reserved |
