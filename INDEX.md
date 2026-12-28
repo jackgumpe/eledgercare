@@ -2693,3 +2693,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0108/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0108-runtime · w108-claude | Independent source and runtime review | `4bcdfb0cb72781818344d0f9eb7539df41b8b7e7` |
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0108/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0108-outcomes · w108-gemini | Independent mathematical and outcome review | `4c78e78aba7e9caba1c6878926f55c68fe6e6f40` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0108/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Gate comparison, release and verification | `5f77413dcb932c8878492cb78e1685fb31113403` |
+
+## WP-0109 | Transfer the Triton kernel to up and test both projections
+
+[Assignment](docs/coordination/WP-0109/assignment.md) at `1cbc70f53609c76d4f98c988e8a194c13bdc648a`. Jack approved the five-way comparison. CPU preparation first. The chair can release one finite shadow series after independent acceptance.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0109/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0109-projections · w109-team | Single and dual projections using the frozen kernel | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0109/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0109-witnesses · w109-systems | Gate and up regression targets and evidence checks | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0109/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0109-clock · w109-discovery | Balanced five-way clock and interaction tests | Reserved |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0109/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0109-runtime · w109-claude | Independent source and runtime review | Reserved |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0109/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0109-outcomes · w109-gemini | Independent mathematical and outcome review | Reserved |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0109/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Joint protocol, supervised comparison, evidence and integration | Reserved |
