@@ -16,7 +16,7 @@ if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
 
 HERE = Path(__file__).resolve().parent
 PREV = HERE.parent / "WP-0107"
-sys.path[:0] = [str(HERE), str(PREV)]
+sys.path[:0] = [str(HERE), str(PREV), str(HERE.parent / "WP-0105")]
 import probes108 as p
 from triple107 import paths, classify
 
