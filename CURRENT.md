@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0111 open | All eleven routed layers and a conditional 48-page comparison
+## WP-0111 closed | Eleven routed layers and a 48-page register
 
-[Assignment](docs/coordination/WP-0111/assignment.md) · [Ledger](INDEX.md#wp-0111--all-eleven-routed-layers-and-a-conditional-48-page-comparison). Require bitwise equality and simultaneous residence for all eleven layers. Only a successful qualification permits a whole-document comparison with stock and the previous engine in the isolated Linux study.
+[Measured results](docs/research/WP-0111/findings.md) · [Methods](docs/coordination/WP-0111/plan.md) · [Evidence and review](docs/coordination/WP-0111/verification.md) · [Two-page brief](docs/research/WP-0111/brief.pdf) · [Offline explorer](docs/research/WP-0111/explorer.html) · [Report ledger](INDEX.md#wp-0111--all-eleven-routed-layers-and-a-conditional-48-page-comparison)
+
+All eleven routed layers passed together. The unchanged Unlimited OCR 2 checkpoint produced identical records across 96 windows and six document passes. On this 48-page synthetic register, mean loaded-model time was 325.068 s for stock, 287.835 s with WP-0092 and 231.715 s with expert replay. The last change removed 19.50% of the previous engine's time. Peak allocator reservation reached 11,824 MiB out of 12,288. These are two passes per engine in one Linux session. The GPU returned with no outstanding worker.
+
+The research recommendation is to test a fresh, longer register with repeated dense groups before changing context length. No new run, product integration or checkpoint change is released.
 
 ## WP-0110 closed | Down alone and all three expert projections
 
