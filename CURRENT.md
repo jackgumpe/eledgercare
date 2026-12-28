@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0110 open | Down alone and all three expert projections
+## WP-0110 closed | Down alone and all three expert projections
 
-[Assignment](docs/coordination/WP-0110/assignment.md) · [Ledger](INDEX.md#wp-0110--down-alone-and-all-three-expert-projections) · [Prior findings](docs/research/WP-0109/findings.md). Test one 896-input down kernel with independent per-slot operands. Compare down alone and all three expert projections to packed, direct and gate plus up. Require exactness before timing. Shadow series only. No production or checkpoint changes.
+[Full study](docs/research/WP-0110/findings.md) · [Interactive evidence](docs/research/WP-0110/explorer.html) · [Printed brief](docs/research/WP-0110/brief.pdf) · [Verification](docs/coordination/WP-0110/verification.md) · [Ledger](INDEX.md#wp-0110--down-alone-and-all-three-expert-projections) · [Chair](docs/agent-reports/eld-coordinator/WP-0110/006_2026-12-28_verification_eld-coordinator.md)
+
+All three custom projections together cut median time 18.5–23.6% against gate plus up and 40.1–45.4% against packed on four changing sequences. All 17,495 seven-stage comparisons matched. Peak allocation fell 58.209 MiB versus gate plus up. This is one routed layer on two synthetic three-page windows. The GPU was returned. Next proposed step is an 11-layer exactness and peak memory check before a new 48-page benchmark. No successor, decoder or product change released.
 
 ## WP-0109 closed | Transfer the Triton kernel to up and test both projections
 

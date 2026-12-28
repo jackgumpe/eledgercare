@@ -2709,14 +2709,14 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0110 | Down alone and all three expert projections
 
-[Assignment](docs/coordination/WP-0110/assignment.md) at `c0b2c048be3c3b73b7d9ecdd0cba7ea287753c24`. Jack approved continuing with down. CPU preparation first. The chair can release one finite shadow series after independent acceptance.
+[Assignment](docs/coordination/WP-0110/assignment.md) at `c0b2c048be3c3b73b7d9ecdd0cba7ea287753c24`. Jack approved continuing with down. Closed after one supervised series and independent review. [Results](docs/research/WP-0110/findings.md) · [Printable brief](docs/research/WP-0110/brief.pdf) · [Explorer](docs/research/WP-0110/explorer.html) · [Verification](docs/coordination/WP-0110/verification.md). The GPU returned. No successor released.
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0110/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0110-down · w110-team | Triton down kernel and offline inspection | Reserved |
-| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0110/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0110-arithmetic · w110-systems | Numerical tests on 896-column products | Reserved |
-| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0110/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0110-slots · w110-discovery | Slot identity, store coverage and guards | Reserved |
-| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0110/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0110-runtime · w110-claude | Independent source and runtime review | Reserved |
-| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0110/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0110-outcomes · w110-gemini | Independent mathematical and outcome review | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0110/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0110-down · w110-team | Triton down kernel and offline inspection | `ad3c3beca56cb039c7f5efa7f916065f06b0f60b` |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0110/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0110-arithmetic · w110-systems | Numerical tests on 896-column products | `cb9ac46b29a328c8a8e8a725474ddf5e0828aac9` |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0110/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0110-slots · w110-discovery | Slot identity, store coverage and guards | `86b2629dcd4e26e81ef8c8eb301ca2c3c8d7d93d` |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0110/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0110-runtime · w110-claude | Independent source and runtime review | `633dedcd5461f5c67a70d4ce4b0e0d9ce3e5d94b` |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0110/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0110-outcomes · w110-gemini | Independent mathematical and outcome review | `d830b2602763ef49eb1161ada232049561d402c7` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0110/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Integrate down and all three projections, release and verify | Reserved |
-| [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0110/007_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0110-runtime · w110-claude | Recheck the clean release build and amended candidate | Reserved |
+| [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0110/007_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0110-runtime · w110-claude | Recheck the clean release build and amended candidate | `252748a29cafc49fc3f289f7188f235727a08f2d` |
