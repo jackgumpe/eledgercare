@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Inside the expert gate · eLedgerCare research</title>
+<style>
+:root{--ink:#102942;--blue:#225a86;--slate:#455e70;--deep:#0b2238;--pine:#006755;--mint:#dff4eb;--plum:#773957;--hair:#c3d4de;--fog:#eef4f7;--white:#fff;--mono:"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{background:#f4f7f8;margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink)}
+header{background:var(--deep);color:white;padding:24px 0 22px}
+main,header>div,footer{max-width:1040px;margin:auto;width:92%}
+.small,.kicker,.meta,th{font:600 12px/1.65 var(--mono);letter-spacing:.03em}
+.kicker{color:#96eed1;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2{font-family:Georgia,"Liberation Serif",serif;line-height:1.15;font-weight:500;letter-spacing:-.02em}
+h1{font-size:clamp(31px,5vw,49px);margin:20px 0 8px}
+h2{font-size:clamp(26px,4vw,34px);margin:7px 0 12px}h3{font-size:17px;margin:14px 0 6px}
+p{margin:6px 0 15px}header p{color:#d7e7ef;font-size:16px;margin:0}
+nav{display:flex;margin:20px 0 0;gap:6px;align-items:stretch}
+button,select,input{font:inherit;color:var(--ink);border:1px solid #92abba;background:white;border-radius:5px;padding:7px 12px;min-height:43px;max-width:100%;font-variant-numeric:tabular-nums}
+select{padding-right:7px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--pine);background:#f0fdfa}
+:focus-visible{outline:3px solid #ef9e37;outline-offset:3px}
+nav button{border:1px solid var(--hair);border-bottom:none;border-radius:8px 8px 0 0;background:#e6eef2;font-size:15px;font-weight:650;flex:1;padding:13px 3px}
+button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+section{background:white;padding:clamp(14px,3vw,30px);border:1px solid var(--hair);border-top:3px solid var(--pine);border-radius:0 0 8px 8px}
+.meta{color:var(--pine)}.muted,footer,.sub{color:var(--slate)}.sub,footer{font-size:14px}
+footer{padding:18px 0 28px}
+.box{background:var(--fog);padding:14px 18px;border-radius:7px;margin:17px 0}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+label{font-weight:650;font-size:14px}
+.unit{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.unit button{display:flex;flex-direction:column;font:600 16px/1.5 var(--mono);align-items:center;padding:10px 3px}
+.unit span{font:500 13px/1.6 system-ui,sans-serif}
+.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 13px}
+.compare>div{padding:12px 16px;border:1px solid var(--hair);border-radius:6px;min-width:0}
+.compare>div:nth-child(2){background:var(--mint);border-color:#92ccbb;color:var(--pine)}
+.compare>div:last-child{color:var(--plum)}
+.num{font:600 clamp(22px,3vw,29px)/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.callout{background:var(--mint);padding:13px 15px;border-left:4px solid var(--pine);margin-top:15px}
+.warn{background:#fff1e5;border-color:#a04816}
+svg{display:block;width:100%}
+code{font-family:var(--mono);font-size:.92em}
+#state{font-size:15px}#pick{width:100px}
+#guide{margin:10px 0 2px}
+#bits .num{font-size:clamp(17px,2.9vw,26px)}
+.bit{display:inline-block;color:inherit;margin-top:6px;font:600 clamp(12px,1.7vw,16px)/1.6 var(--mono)}
+mark{background:#ffd198;color:#652900}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 6px;border-bottom:1px solid var(--hair)}
+th{font-size:13px}td:first-child,th:first-child{text-align:left}
+tbody tr:first-child{background:var(--mint);color:#005847}
+#passes{margin:12px 0 2px;border-top:1px solid var(--hair)}
+.pass{display:grid;grid-template-columns:35px 1fr 95px;gap:12px;align-items:center;font:13px var(--mono);margin:7px 0}
+.track{background:#e6eef2;position:relative;height:15px}
+.track::after{content:"";position:absolute;left:50%;background:#6a8191;width:1px;height:100%}
+.track b{position:absolute;height:15px;top:0;background:var(--pine)}
+.right{text-align:right} .strong{font-weight:700}
+@media(max-width:680px){.compare{grid-template-columns:1fr;gap:6px}.compare>div{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:9px 10px}.compare .sub{display:none}.small{font-size:11px}.unit button{font-size:15px}.box{padding:12px}nav button{font-size:13px}.meta{font-size:11px}.actions{gap:6px}body{font-size:15px}td,th{font-size:13px;padding:7px 3px}.pass{grid-template-columns:19px 1fr 78px;gap:6px;font-size:12px}.bit{font-size:14px;margin-top:0}.num{font-size:20px}select{width:100%}button{font-size:14px}header{padding:18px 0}main,header>div,footer{width:94%}}
+@media(max-width:380px){.unit button{font-size:13px}.unit span{font-size:12px}td,th{font-size:11px}#bits .bit{width:100%}}
+</style>
+</head><body>
+<header><div><div class="kicker"><span>eLedgerCare / SYSTEMS RESEARCH</span><span>WP-0108 · LINUX</span></div>
+<h1>Inside the expert gate</h1><p>One Triton projection. 1,280 inputs. Follow a rounding decision from a synthetic probe to a measured replay.</p></div></header>
+<main>
+<nav aria-label="Measurements"><button aria-pressed="true" aria-controls="probe">Addition order</button><button aria-pressed="false" aria-controls="reg">Old failures</button><button aria-pressed="false" aria-controls="time">Performance</button></nav>
+<section id="probe">
+<div class="meta">01 / CONTROLLED CANCELLATION</div><h2>Which pair gets added first?</h2>
+<p>Two large terms cancel. A third term adds one. In FP32, adding that one to either large term first rounds it away. Put the one on a different column to see how the result changes.</p>
+<div class="box"><div class="actions"><label for="pick">Probe</label><input type="number" inputmode="numeric" id="pick" min="1" max="4096" value="1"><span class="sub">of 4,096</span><button id="back" aria-label="Previous probe">←</button><button id="next" aria-label="Next probe">→</button><button id="different">Find a different result</button></div>
+<div id="guide" class="sub">Select the column that receives +1. The other two receive opposite signs.</div>
+<div class="unit" id="choices" role="group" aria-label="Unit placement"></div>
+<div id="lanes" class="sub"></div></div>
+<div id="outputs" class="compare" aria-live="polite"></div>
+<div id="state"></div>
+<div class="callout" id="explain"></div>
+<p class="sub" style="margin-top:17px">The two measured values come from the first pass, first slot, single row. The old grid value is a prediction from the earlier 128-stripe model. All 4,096 triples were held out of the earlier tree reconstruction.</p>
+</section>
+<section id="reg" hidden>
+<div class="meta">02 / RECORDED GATE OUTPUTS</div><h2>Revisit a known disagreement</h2>
+<p>Inspect one of the 139 coordinates selected in the earlier study. The 16 bits below encode each BF16 output. Highlighted bits differ from the native word.</p>
+<div class="box"><div class="actions"><label for="case">Saved coordinate</label><select id="case"></select><button id="prevWord" aria-label="Previous coordinate">←</button><button id="nextWord" aria-label="Next coordinate">→</button></div><div id="position" style="margin-top:12px"></div></div>
+<div class="compare" id="bits" aria-live="polite"></div><p id="decoded" class="sub"></p>
+<div class="callout" id="repaired"></div>
+<h3>What the sample means</h3><p class="sub">These are selected disagreements at the expert gate. They include 64 from each synthetic three-page window and 11 forced cases. Each old word was compared with the same reference again. The complete audit also checked up, SiLU, product, down, routed and final outputs.</p>
+</section>
+<section id="time" hidden>
+<div class="meta">03 / CHANGING INPUTS</div><h2>How much time did the gate save?</h2>
+<div id="measured">
+<p>The gate reads packed weights directly. Packed and direct controls both use native arithmetic. Choose a population and comparator to inspect every pass.</p>
+<div class="box actions"><label for="population">Workload</label><select id="population"><option value="w02-2">Dense · pair</option><option value="w09-2">Short · pair</option><option value="w02-1">Dense · single</option><option value="w09-1">Short · single</option></select>
+<label for="control">Compare with</label><select id="control"><option value="packed">Packed</option><option value="direct">Direct</option></select></div>
+<div id="clocktitle" class="sub"></div><table><thead><tr><th>Method</th><th>Median µs</th><th>Minimum</th><th>Maximum</th></tr></thead><tbody id="numbers"></tbody></table>
+<div class="callout" id="decision" aria-live="polite"></div><h3>Microseconds saved per routed round</h3>
+<p class="sub">Each bar shows one complete pass. The center line marks zero. Positive savings extend right, extra time extends left.</p><div id="passes"></div></div>
+<div id="withheld" class="callout warn" hidden>Timing was withheld because a required comparison failed.</div>
+<p class="sub" style="margin-top:18px">Timing covers the isolated first routed layer, input copies, replay, route validation, output preservation and completion fence. The decoder, graph setup and shared layer are excluded. The comparison bank remained resident for all arms.</p>
+</section></main>
+<footer>eLedgerCare · 28 December 2026 · RTX 5070 Ti · BF16 outputs · Synthetic data only. This local report reads archived observations. It never starts inference.</footer>
+<script type="application/json" id="records">PAYLOAD108</script>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const model = JSON.parse($('records').textContent);
+const fmt = n=>n.toLocaleString("en-US");
+const hex = w=>"0x"+w.toString(16).padStart(4,"0");
+function scalar(w){
+  const u = new DataView(new ArrayBuffer(4))
+  u.setUint16(0,w)
+  return u.getFloat32(0)
+}
+function view(id){
+  for(const b of document.querySelectorAll('nav button')){
+    const target=b.getAttribute('aria-controls')
+    $(target).hidden = target!==id
+    b.setAttribute("aria-pressed",String(target===id))
+  }
+}
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>view(b.getAttribute('aria-controls'))
+let ix=0, unit=0
+const names=["+1","+2²⁶","−2²⁶"]
+function order(t,k,legacy){
+  const m=legacy ? 128:32, lanes=Array(m).fill(null), operations=[]
+  function add(a,b){
+    if(!b) return a
+    if(!a) return b
+    const value=Math.fround(a.value+b.value)
+    operations.push([a.cols,b.cols,value])
+    return {value,cols:a.cols+"+"+b.cols}
+  }
+  for(let j=0;j<3;j++){
+    const col=t[j], l=col%m, value=[1,2**26,-(2**26)][(j-k+3)%3]
+    lanes[l]=add(lanes[l],{value,cols:String(col)})
+  }
+  let sums=legacy?Array.from({length:16},(_,i)=>lanes.slice(i*8,i*8+8).reduce(add,null)):lanes
+  while(sums.length>1){
+    const half=sums.length/2
+    sums=sums.slice(0,half).map((x,i)=>add(x,sums[i+half]))
+  }
+  return {value:sums[0].value,first:operations[0]}
+}
+function panel(name,word,detail){
+  return '<div><div class="small">'+name+'</div><div class="num">'+word+'</div><div class="sub">'+detail+'</div></div>'
+}
+function describe(e){
+  const [l,r,y]=e.first
+  return "Columns "+l+" and "+r+" combine first, yielding "+fmt(y)+"."
+}
+for (let j=0;j<3;j++){
+  const b=document.createElement('button')
+  b.onclick=()=>renderProbe(ix,j)
+  $('choices').append(b)
+}
+function renderProbe(i,k){
+  if(!Number.isInteger(i)||i<0||i>=4096){$('pick').value=ix+1;return}
+  ix=i;unit=k;$('pick').value=ix+1
+  const t=model.triples[ix], vals=t.slice(3+3*k,6+3*k)
+  const a=order(t,k,false),b=order(t,k,true)
+  for(let j=0;j<3;j++){
+    const button=$('choices').children[j]
+    button.setAttribute("aria-pressed",String(j===k))
+    button.innerHTML='<span>Column '+t[j]+'</span>'+names[(j-k+3)%3]
+  }
+  $('lanes').textContent="Column numbers start at zero. The new kernel uses lanes "+t.slice(0,3).map(x=>x%32).join(", ")+" for these three terms."
+  $('outputs').innerHTML=panel("Native · measured",scalar(vals[0]),hex(vals[0]))+
+      panel("Triton gate · measured",scalar(vals[1]),hex(vals[1]))+panel("Old grid · predicted",scalar(vals[2]),hex(vals[2]))
+  $('state').innerHTML='<b>32-stripe prediction</b> &nbsp; '+describe(a)+'<br><b>128-stripe prediction</b> &nbsp; '+describe(b)
+  const agree=vals[0]===vals[1], shifted=vals[2]!==vals[0]
+  $('explain').className=agree?"callout":"callout warn"
+  $('explain').textContent=(agree?"The gate matches the native word. ":"The measured gate differs from native. ")+
+    (shifted?"This placement distinguishes the old grid. ":"The old grid predicts the native word here. ")+
+    "Across all placements, "+fmt(model.probes.old_triples)+" of 4,096 triples distinguish the predicted orders."
+}
+function findDifference(){
+  for(let j=1;j<=4096;j++){
+    const i=(ix+j)%4096,t=model.triples[i]
+    for (let k=0;k<3;k++) if(t[3+3*k]!==t[5+3*k]){renderProbe(i,k);return}
+  }
+}
+$('pick').onchange=()=>renderProbe(Number($('pick').value)-1,unit)
+$('back').onclick=()=>renderProbe((ix+4095)%4096,unit)
+$('next').onclick=()=>renderProbe((ix+1)%4096,unit)
+$('different').onclick=findDifference
+ix=4095;findDifference()
+const words=model.witnesses
+for(const [i,[key,w]] of words.entries()){
+  const text=key.replace('w02-','Dense · ').replace('w09-','Short · ').replace('forced-','Forced · ')
+  $('case').add(new Option(text+' / e'+w.expert+' · j'+w.coordinate[2],String(i)))
+}
+function renderWord(n){
+  $('case').selectedIndex=n
+  const [key,w]=words[n], [r,s,j]=w.coordinate
+  $('position').textContent="Row "+r+"  ·  slot "+s+"  ·  expert "+w.expert+"  ·  output "+j+"  ·  zero based"
+  const bits=x=>x.toString(2).padStart(16,"0")
+  function word(name,x){
+    const tb=Array.from(bits(x),(v,i)=>v===bits(w.native)[i]?v:'<mark>'+v+'</mark>').join("")
+    return '<div><div class="small">'+name+'</div><div class="num">'+hex(x)+'</div><code class="bit">'+tb+'</code></div>'
+  }
+  $('bits').innerHTML=word("Native",w.native)+word("New gate",w.gate)+word("Previous grid",w.previous_grid)
+  $('decoded').textContent="Native "+scalar(w.native)+"  ·  new gate "+scalar(w.gate)+"  ·  previous grid "+scalar(w.previous_grid)
+  const count=words.filter(([s,x])=>x.native===x.gate).length
+  $('repaired').className=count===words.length?"callout":"callout warn"
+  $('repaired').textContent=count+" of 139 selected disagreements now match the native gate. Across all natural rounds, the new gate differed in "+fmt(model.audit.totals.natural.gate_bad)+" of "+fmt(model.audit.totals.natural.gate_words)+" checked words."
+}
+$('case').onchange=()=>renderWord($('case').selectedIndex)
+$('prevWord').onclick=()=>renderWord(($('case').selectedIndex+words.length-1)%words.length)
+$('nextWord').onclick=()=>renderWord(($('case').selectedIndex+1)%words.length)
+renderWord(0)
+function renderClock(){
+  const key=$('population').value,control=$('control').value,clock=model.clocks[key]
+  if(!clock){$('measured').hidden=true;$('withheld').hidden=false;return}
+  const {times,stats}=clock, test=stats.decisions["gate_vs_"+control]
+  const med=stats.median_us, n=stats.rounds, d=n*1000
+  const values=times.map(row=>Object.fromEntries(row))
+  $('clocktitle').textContent=fmt(n)+" rounds per pass · 12 passes · microseconds per routed round"
+  const names={gate:"New gate",packed:"Packed",direct:"Direct"}
+  $('numbers').innerHTML=Object.entries(names).map(([k,label])=>{
+    const t=values.map(x=>x[k]/d)
+    return '<tr><td>'+label+'</td><td>'+med[k].toFixed(3)+'</td><td>'+Math.min(...t).toFixed(3)+'</td><td>'+Math.max(...t).toFixed(3)+'</td></tr>'
+  }).join("")
+  const delta=values.map(x=>(x[control]-x.gate)/d), range=Math.max(...delta.map(Math.abs),0.001)
+  const threshold=test.span_ns/d
+  const fast=test.outcome==="faster"
+  $('decision').className=fast?"callout":"callout warn"
+  $('decision').innerHTML="<b>"+(fast?"Gate wins":test.outcome==="slower"?"Gate loses":"Unresolved")+
+    " against "+names[control].toLowerCase()+".</b> "+test.wins+" of 12 passes favored the gate. Median paired saving "+(test.median_delta_ns/d).toFixed(2)+" µs. Larger timing range "+threshold.toFixed(2)+" µs. A win requires 12 favorable passes and savings above that range."
+  $('passes').innerHTML=delta.map((v,i)=>{const w=49*Math.abs(v)/range
+    return '<div class="pass"><span>'+String(i+1).padStart(2,"0")+'</span><div class="track"><b style="width:'+w+'%;left:'+(v<0?50-w:50)+'%;background:'+(v<0?"#9c401c":"#006755")+'"></b></div><span class="right">'+(v>0?"+":"")+v.toFixed(2)+'</span></div>'
+  }).join("")
+}
+$('population').onchange=renderClock
+$('control').onchange=renderClock
+renderClock()
+</script></body></html>
