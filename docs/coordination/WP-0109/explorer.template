@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Two projections, five schedules · WP-0109</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#f4f7f8;--ink:#102942;--deep:#0b2238;--muted:#425c70;--line:#c4d5e0;--pine:#006753;--mint:#e1f5ed;--rust:#993b19;--warm:#fff0e7;--blue:#285d8d;--mono:ui-monospace,"DejaVu Sans Mono",monospace}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+header{background:var(--deep);color:white;padding:30px 0 22px}
+header>div,main,footer{width:92%;max-width:1010px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.13;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4vw,3rem);margin:12px 0}
+h2{font-size:clamp(1.5rem,3.7vw,2rem);margin-bottom:10px}
+h3{font-size:16px;margin:1em 0 .4em}
+p{max-width:83ch}
+header p{color:#c2dbe9}
+.meta,label,.pill,.metric span,.head{font:600 12px/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.meta{display:flex;gap:.6em;justify-content:space-between;color:#a9ebd0;flex-wrap:wrap}
+nav,.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button,select{font:inherit;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;line-height:1.4;border:1px solid #a6bdcd;border-radius:7px;padding:10px 13px;background:white;min-height:44px;max-width:100%}
+button:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+button:focus-visible,select:focus-visible{outline:3px solid #c95115;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+label{color:var(--muted);display:block}
+select{display:block;margin-top:5px;width:100%;font:600 15px/1.4 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.tools{align-items:end}
+.tools label{flex:1 1 215px;min-width:0}
+section{border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,28px);background:white}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:20px 0}
+.metric{padding:12px 15px;background:#eef4f8;border-radius:8px;min-width:0}
+.metric span{color:var(--muted);display:block}
+.metric strong{font-size:21px;display:block}
+.metric.highlight{background:var(--mint);color:var(--pine)}
+.muted,footer{font-size:14px;color:var(--muted)}
+footer{margin:20px auto 28px}
+hr{border:none;border-top:1px solid var(--line);margin:19px 0}
+.item{display:grid;grid-template-columns:68px minmax(50px,1fr) 76px;align-items:center;gap:6px;margin:10px 0;font-size:14px}
+.item.label{font-weight:700;color:var(--pine)}
+.rail{position:relative;background:#eff3f7;height:13px;border-radius:3px;overflow:hidden}
+.rail b{position:absolute;background:var(--blue);top:0;bottom:0;border-radius:2px}
+.rail.zero::before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#728da2}
+.item .val{text-align:right;font:600 13px/1.5 var(--mono)}
+.bars .item{grid-template-columns:26px minmax(35px,1fr) 76px;margin:5px 0}
+.bars .val{font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;font-size:13px;color:var(--muted);margin:4px 0}
+.pill{background:var(--mint);color:var(--pine);padding:5px 9px;border-radius:5px;display:inline-block}
+.rule{background:#eef4f8;border-left:3px solid var(--blue);padding:12px 14px;margin:18px 0 0;color:var(--muted);font-size:15px}
+.formula{background:#e5f4ee;font:600 16px/1.6 Georgia,serif;padding:14px 15px;color:var(--pine);border-radius:7px;margin:15px 0}
+.word{padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:15px}
+.word code{font:600 16px/1.5 var(--mono);color:var(--pine)}
+.word .wrong{color:var(--rust)}
+#dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:4px;margin-top:12px}
+#dots button{font:600 12px var(--mono);padding:1px;border-radius:5px;min-height:35px;color:var(--pine);background:var(--mint);border-color:transparent}
+#dots button.miss{color:var(--rust);background:var(--warm)}
+#dots button[aria-pressed=true]{background:var(--ink);color:white}
+@media(max-width:720px){.two{grid-template-columns:1fr;gap:10px}header{padding:20px 0}nav{gap:6px}nav button{font-size:14px;padding:8px 10px;flex:auto}.tools{margin:14px 0}.item{font-size:13px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric strong{font-size:17px}.metric span{font-size:10px}}
+@media(max-width:410px){.item{grid-template-columns:63px minmax(15px,1fr) 62px}.metric strong{font-size:16px}.item .val{font-size:12px}.metrics{gap:6px}nav button{flex:1 1 auto}.meta{font-size:11px}.word{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="meta"><span>eLedgerCare · Systems research</span><span>WP-0109 &nbsp; / &nbsp; Native Linux</span></div>
+<h1>Two projections, five schedules</h1>
+<p>The gate and up projections read the same input with different weights. Can one Triton kernel do both jobs, in two separate calls, and save time twice?</p>
+</div></header>
+<main>
+<nav aria-label="Report views">
+<button id="btn-time" onclick="view('time')" aria-pressed="true">Timing</button>
+<button id="btn-add" onclick="view('add')" aria-pressed="false">Extra saving</button>
+<button id="btn-reg" onclick="view('reg')" aria-pressed="false">Exact words</button>
+</nav>
+<div class="tools" id="pickers">
+<label>Sequence<select id="population"></select></label>
+<label id="testlabel">Candidate compared with control<select id="test"></select></label>
+</div>
+<section id="time">
+<h2>Which schedule wins?</h2>
+<p id="intro"></p>
+<div class="metrics" id="stats" aria-live="polite"></div>
+<div class="two"><div>
+<h3>Median time per routed round · µs</h3>
+<div id="medians"></div>
+<p class="muted">Packed stages selected weights from a second bank. Direct stages from the original tensors. Gate and Up replace one packed operation each. The combined schedule uses two separate kernel calls. Down stays native.</p>
+</div><div>
+<h3>Time saved per round by pass · µs</h3>
+<div class="legend"><span>← Control faster</span><span>Candidate faster →</span></div>
+<div id="passes" class="bars"></div>
+<p class="muted">Each pair of passes runs the schedules in opposite order. A split pair runs its two rows separately.</p>
+</div></div>
+<p class="rule" id="decision"></p>
+</section>
+<section id="add" hidden>
+<h2>Does the first change affect the second?</h2>
+<p>Compare the saving from adding the custom up projection alone with the saving from adding it after the gate. This uses the same four schedules in each pass.</p>
+<div class="formula">Change in saving = (Gate − Both) − (Packed − Up)</div>
+<div class="metrics" id="effects" aria-live="polite"></div>
+<div class="two"><div><h3>Change in saving by pass · µs per round</h3>
+<div class="legend"><span>← Smaller after gate</span><span>Larger after gate →</span></div>
+<div id="effect-bars" class="bars"></div></div><div>
+<h3>How to read the difference</h3>
+<p id="interpretation"></p>
+<p class="rule">Zero means the savings add exactly within that pass. A negative value can occur even if the combined schedule is fastest. The median of paired differences can differ from a difference of medians.</p>
+</div></div>
+</section>
+<section id="reg" hidden>
+<h2>Did both projections match?</h2>
+<p id="reg-intro"></p>
+<div class="tools">
+<label>Projection<select id="stage"><option value="up">Up</option><option value="gate">Gate</option></select></label>
+<label>Previous difference<select id="choices"></select></label>
+<button id="back" aria-label="Previous coordinate">←</button><button id="next" aria-label="Next coordinate">→</button>
+</div>
+<div class="two"><div>
+<h3 id="which"></h3>
+<div id="words" aria-live="polite"></div>
+<p class="rule">Each four-digit hexadecimal value represents one BF16 word. Matching words agree in all 16 bits. Row, slot and output numbers start at zero.</p>
+</div><div>
+<h3 id="witness-title"></h3>
+<p class="muted">Select a saved coordinate. Green means both uses matched. Orange marks a discrepancy. The dark cell is selected.</p>
+<div id="dots"></div>
+</div></div>
+</section>
+</main>
+<footer>One RTX 5070 Ti · Two synthetic three-page windows · First routed layer only · No candidate output entered generation. Clocks exclude setup, route selection, the shared branch and the rest of the decoder. Repeat controls reuse one input 32 times.</footer>
+<script>
+'use strict'
+const model=PAYLOAD109
+const $=id=>document.getElementById(id)
+const fmt=(n,d=3)=>n.toFixed(d)
+const sign=x=>(x>0?'+':'')+fmt(x)
+const title=x=>x.charAt(0).toUpperCase()+x.slice(1).replace('-split',' split')
+const ms=(label,v,mark=false)=>'<div class="metric'+(mark?' highlight':'')+'"><span>'+label+'</span><strong>'+v+'</strong></div>'
+const rowOption=(v,label)=>new Option(label,v)
+const buckets=['time','add','reg']
+let tab='time'
+function view(name){
+  tab=name
+  buckets.forEach(k=>{$(k).hidden=k!==name;$('btn-'+k).setAttribute('aria-pressed',k===name)})
+  $('pickers').hidden=name==='reg'
+  $('pickers').style.display=name==='reg'?'none':'flex'
+  $('testlabel').hidden=name!=='time'
+  if(name==='reg')renderWord()
+  else renderClock()
+}
+function chart(id,labels,nums,focus){
+  const top=Math.max(.00001,...nums.map(Math.abs))
+  const bipolar=!focus
+  $(id).innerHTML=nums.map((v,i)=>{
+    const width=Math.abs(v)*(bipolar?50:100)/top
+    const left=bipolar?(v<0?50-width:50):0
+    const on=labels[i]===focus
+    const color=bipolar?(v<0?'var(--rust)':'var(--pine)'):(on?'var(--pine)':'var(--blue)')
+    return '<div class="item'+(on?' label':'')+'"><span>'+labels[i]+'</span><div class="rail'+(bipolar?' zero':'')+'"><b style="background:'+color+';left:'+left+'%;width:'+width+'%"></b></div><span class="val">'+(bipolar?sign(v):fmt(v))+'</span></div>'
+  }).join('')
+}
+function population(){
+  let p=model.clocks[$('population').value].stats, old=$('test').value
+  $('test').replaceChildren()
+  for(const key of Object.keys(p.decisions)){
+    const [a,c]=key.split('_vs_')
+    $('test').add(rowOption(key,title(a)+' vs '+title(c)))
+  }
+  $('test').value=old in p.decisions?old:'both_vs_gate'
+  renderClock()
+}
+function renderClock(){
+  const label=$('population').value, obj=model.clocks[label]
+  if(!obj)return
+  const s=obj.stats, key=$('test').value, [a,c]=key.split('_vs_')
+  const t=obj.times.map(row=>Object.fromEntries(row)), d=s.decisions[key]
+  const scale=s.rounds*1000, delta=t.map(r=>(r[c]-r[a])/scale)
+  const unit=v=>fmt(v)+' µs'
+  const mid=vals=>{const v=vals.slice().sort((i,j)=>i-j);return (v[4]+v[5])/2}
+  const saving=100*(1-mid(t.map(r=>r[a]))/mid(t.map(r=>r[c])))
+  const verdict={faster:'Candidate wins',slower:'Control wins',unresolved:'Unresolved'}[d.outcome]
+  $('intro').textContent=title(a)+' versus '+title(c)+' over '+s.rounds.toLocaleString('en-US')+' routed rounds per pass. '+(label.includes('repeated')?'This repeated input is a separate cache control.':'The inputs follow the captured sequence, including discarded guesses.')
+  $('stats').innerHTML=ms('Paired rule',verdict,true)+ms('Winning passes',d.wins+' / 10')+ms('Median time saved',fmt(saving,1)+'%')+ms('Paired saving',unit(d.median_delta_ns/scale))
+  const names=['packed','direct','gate','up','both']
+  if(c.endsWith('-split'))names.push(c)
+  chart('medians',names.map(title),names.map(n=>s.median_us[n]),title(a))
+  const passes=delta.map((_,i)=>String(i+1))
+  chart('passes',passes,delta)
+  $('decision').textContent='A win requires every pass to favor one method and its median paired saving to exceed the greater timing range. Here the larger range is '+unit(d.span_ns/scale)+' per round. Percentage change uses the ratio of the two separate medians.'
+  const extra=s.interaction, both=s.decisions.both_vs_gate, alone=s.decisions.up_vs_packed
+  $('effects').innerHTML=ms('Up alone',unit(alone.median_delta_ns/scale))+ms('After gate',unit(both.median_delta_ns/scale))+ms('Median change',sign(extra.median_ns/scale)+' µs',true)+ms('Positive passes',extra.blocks_ns.filter(x=>x>0).length+' / 10')
+  chart('effect-bars',passes,extra.blocks_ns.map(x=>x/scale))
+  $('interpretation').textContent='The observed range was '+sign(extra.min_ns/scale)+' to '+sign(extra.max_ns/scale)+' µs per round. '+(extra.min_ns>0?'Adding up saved more after the gate in all ten passes.':extra.max_ns<0?'Adding up saved less after the gate in all ten passes.':'These passes do not establish a consistent direction.')+' This contrast cannot isolate cache, arithmetic or submission costs.'
+}
+let words=[]
+const hex=n=>'0x'+n.toString(16).padStart(4,'0')
+function changeStage(){
+  const stage=$('stage').value
+  words=model.witnesses.filter(x=>x.stage===stage).sort((a,b)=>a.case.localeCompare(b.case,'en',{numeric:true}))
+  $('choices').replaceChildren(...words.map((w,i)=>rowOption(i,w.case+' · expert '+w.expert)))
+  $('dots').replaceChildren(...words.map((w,i)=>{
+    const b=document.createElement('button')
+    b.textContent=i+1
+    b.title=w.case
+    b.setAttribute('aria-label','Select '+w.case)
+    if(w.native!==w[stage]||w.native!==w.both)b.className='miss'
+    b.onclick=()=>{$('choices').value=i;renderWord()}
+    return b
+  }))
+  const n=model.audit.totals.natural, number=x=>x.toLocaleString('en-US')
+  $('reg-intro').textContent='Across '+number(n[stage+'_words'])+' natural '+stage+' outputs, the original grid disagreed on '+number(n['old_'+stage+'_bad'])+' words. The single replacement disagreed on '+number(n[stage+'_bad'])+' and the combined schedule on '+number(n['both_'+stage+'_bad'])+'. The examples below were selected for earlier errors.'
+  $('witness-title').textContent=words.length+' saved '+stage+' coordinates'
+  renderWord()
+}
+function renderWord(){
+  let ix=Number($('choices').value), w=words[ix]
+  const [r,s,j]=w.coordinate
+  $('which').textContent='Row '+r+' · slot '+s+' · output '+j
+  $('words').innerHTML=[['Native',w.native],['Original grid',w.previous_grid],[title(w.stage)+' alone',w[w.stage]],['Both',w.both]].map(([label,n])=>'<div class="word"><span>'+label+'</span><code class="'+(n!==w.native?'wrong':'')+'">'+hex(n)+'</code></div>').join('')
+  ;[...$('dots').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ix))
+}
+$('stage').onchange=changeStage
+$('choices').onchange=renderWord
+for(const [id,shift] of [['back',-1],['next',1]])$(id).onclick=()=>{
+  $('choices').value=(Number($('choices').value)+words.length+shift)%words.length
+  renderWord()
+}
+for(const repeat of [false,true]){
+  for(const win of ['w02','w09'])for(const w of [2,1]){
+    const k=win+'-'+w+(repeat?'-repeated':'')
+    if(k in model.clocks)$('population').add(rowOption(k,(win==='w02'?'Dense':'Short')+' · '+(w===2?'pairs':'singles')+(repeat?' · repeated':' · changing')))
+  }
+}
+$('population').onchange=population
+$('test').onchange=renderClock
+changeStage()
+if(Object.keys(model.clocks).length){population();view('time')}
+else{$('btn-time').disabled=$('btn-add').disabled=true;view('reg')}
+</script>
+</body>
+</html>
