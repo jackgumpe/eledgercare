@@ -2613,3 +2613,14 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0102/005_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0102-runtime · w102-claude | Independent source and runtime review | `d4b3c26a5c91f86e8337ecc02427992e12a8ffbb` |
 | [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0102/006_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0102-models · w102-gemini | Independent reconstruction of models and decisions | `be9bd13b69509738eca22c9d3be581e665174e4a` |
 | [007 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0102/007_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Compare mechanisms and choose the next test | `f43fe53951c6f5f87f754f44065ca4a4191a2b42` |
+
+## WP-0103 | Reusing the checked position
+
+[Assignment](docs/coordination/WP-0103/assignment.md) at `b1daa7b1aa581714df24b7d8cbf09cbd14344314`. Jack accepts the default study while keeping ambitious alternatives open on disappointing results. A finite GPU test requires an independently reviewed source, separate release and observed exclusive device.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0103/001_2026-12-28_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0103-position · w103-team | Audit source ownership and possible position mutation | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0103/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0103-runtime · w103-claude | Independent source, safety and protocol review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0103/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0103-outcomes · w103-gemini | Independent timing and recovery reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0103/004_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Position experiment and architectural decision | Reserved |
