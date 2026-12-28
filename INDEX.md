@@ -2638,3 +2638,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0104/005_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0104-runtime · w104-claude | Independent source and execution review | `4fa60cf8676ebb4eacaa973943aabc19637df623` |
 | [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0104/006_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0104-models · w104-gemini | Independent reconstruction and decision review | `b51f27fa8979e2161f8b83d6fc1c28b7137fbf52` |
 | [007 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0104/007_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Compare architectures and their combinations | `d1da810fc62e9d733bbdbec7e65c274baf8129eb` |
+
+## WP-0105 | GPU scheduling capability test
+
+[Assignment](docs/coordination/WP-0105/assignment.md) at `c6d8ef247b412d50704d35e0c134404a88adccd1`. Jack selects GPU dispatch first to assess and document capability independently from speed. A separate release after source review binds the finite series.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0105/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0105-resident · w105-team | Resident gather schedule and singleton reference | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0105/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0105-slot · w105-systems | Six and twelve slot Triton projections | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0105/003_2026-12-28_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0105-challenge · w105-discovery | Independent adversarial fixtures | Reserved |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0105/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0105-runtime · w105-claude | Independent source and runtime review | Reserved |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0105/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0105-outcomes · w105-gemini | Independent evidence and capability reconstruction | Reserved |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0105/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | GPU scheduling capability experiment | Reserved |
