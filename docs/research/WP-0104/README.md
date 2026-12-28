@@ -1,5 +1,7 @@
 # Where can a two-row decoder actually save time?
 
+> [Final decision after independent review](../../coordination/WP-0104/decision.md) · The first priority is fixed feed-forward pairing, with disjoint GPU dispatch and matched expert grouping as rivals. History conversion moves to later long-context work after reviewing trace scale and observer requirements.
+
 **Give three different mechanisms a fair first comparison.** Test the fixed feed-forward network that both rows always use, compare host and GPU scheduling on rows with no common experts, and compare nearby singleton calls with batching where experts coincide. Include a long-history challenger and a separate question about when to speculate. A single overlap count cannot select a winner. The alternatives below have different predictions even on the same inputs.
 
 [WP-0103](../WP-0103/findings.md) observed all eight complete matched comparisons favoring serial decoding. The dense loss cleared the variation screen. The short result was unresolved. The prior test isolated a single position change and missed its practical target. That is evidence about that intervention. It cannot establish that choosing one design caused the shortfall, or that combining changes will improve it.
