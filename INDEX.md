@@ -2706,3 +2706,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0109/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0109-runtime · w109-claude | Independent source and runtime review | `4dc21c42413c073a20b60aa6c750cf0edd06ec12` |
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0109/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0109-outcomes · w109-gemini | Independent mathematical and outcome review | `b01341a62a6650623664f9669320acdb286fc5e9` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0109/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Joint protocol, supervised comparison, evidence and integration | `8c852111339e9ba5349627a31258fd00b47cf2c6` |
+
+## WP-0110 | Down alone and all three expert projections
+
+[Assignment](docs/coordination/WP-0110/assignment.md) at `c0b2c048be3c3b73b7d9ecdd0cba7ea287753c24`. Jack approved continuing with down. CPU preparation first. The chair can release one finite shadow series after independent acceptance.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0110/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0110-down · w110-team | Triton down kernel and offline inspection | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0110/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0110-arithmetic · w110-systems | Numerical tests on 896-column products | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0110/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0110-slots · w110-discovery | Slot identity, store coverage and guards | Reserved |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0110/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0110-runtime · w110-claude | Independent source and runtime review | Reserved |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0110/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0110-outcomes · w110-gemini | Independent mathematical and outcome review | Reserved |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0110/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Integrate down and all three projections, release and verify | Reserved |
