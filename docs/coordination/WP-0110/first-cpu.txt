@@ -1,0 +1,48 @@
+sm_120 down, 28 products, 32 additions, descending shuffles, one BF16 store
+896-input cancellation panel {'passed': True, 'fresh': 4096, 'old_panel': 5, 'old_triples': 2748, 'triples_sha256': '72e5de8f3341f51082cf6f78e5e0cf92010195c33a956a34dc4bef3786aa3848', 'turns': 32, 'words_per_arm': 1474560}
+395 store batches, 38534 launches, 471444480 output words
+139 gate, 136 up and 141 down regressions
+Balanced positions, directed neighbors, interaction and strict paired criterion passed
+test_address_limits (__main__.GateTests.test_address_limits) ... ok
+test_buffers (__main__.GateTests.test_buffers) ... ok
+test_cpu_fold (__main__.GateTests.test_cpu_fold) ... ok
+test_offline_arithmetic (__main__.GateTests.test_offline_arithmetic) ... {'passed': True, 'reason': None, 'lanes': 32, 'products': 40, 'fp32_adds': 44, 'merges': [16, 8, 4, 2, 1], 'bf16_rounds': 1} PTX SHA256 32656e911ed0312674db3bd97f7cb7cf289867ab9b308e253420e61713830473
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.772s
+
+OK
+test_address_limits (__main__.DownTests.test_address_limits) ... ok
+test_buffers (__main__.DownTests.test_buffers) ... ok
+test_cpu_fold (__main__.DownTests.test_cpu_fold) ... ok
+test_offline_arithmetic (__main__.DownTests.test_offline_arithmetic) ... {'passed': True, 'reason': None, 'lanes': 32, 'products': 28, 'fp32_adds': 32, 'merges': [16, 8, 4, 2, 1], 'bf16_rounds': 1} PTX SHA256 a4dbc52e53df59e42042626badb0bb0b46af6cd29708f7f6abdeccba0f72b326
+ok
+test_shared_expert_different_products (__main__.DownTests.test_shared_expert_different_products) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.312s
+
+OK
+test_complete (__main__.ProbeTests.test_complete) ... ok
+test_prior_and_holdout (__main__.ProbeTests.test_prior_and_holdout) ... ok
+test_reject_damage (__main__.ProbeTests.test_reject_damage) ... ok
+test_scientific_failure (__main__.ProbeTests.test_scientific_failure) ... ok
+test_wrong_product_slot (__main__.ProbeTests.test_wrong_product_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.898s
+
+OK
+Synthetic evidence bytes 277112 summary {'passed': True, 'first': None, 'counts': {'fresh': 4096, 'old_panel': 5, 'old_triples': 2748, '1': {'words_per_arm': 491520, 'native_bad': 0, 'custom_bad': 0, 'disagree': 0}, '2': {'words_per_arm': 983040, 'native_bad': 0, 'custom_bad': 0, 'disagree': 0}}}
+........
+----------------------------------------------------------------------
+Ran 8 tests in 11.241s
+
+OK
+Tagged bank and independent integer code check passed
+Verified worker imports, synthetic gather/reorder/weights, invalid routes, seven bit flips and no CUDA
+Verified balanced clocks, strict range comparison and all row-index quotients
+Checked retained stages for all 16 tagged cases with CPU adapters
+All three sets of witnesses, emitted-code comparison controls and no CUDA verified
+Frozen CPU suite, compiler reproduction and earlier records passed
