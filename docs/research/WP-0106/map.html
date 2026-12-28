@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Triton kernel decision tree · eLedgerCare</title>
+<style>
+:root{--ink:#102e41;--paper:#f4f5ef;--muted:#496173;--line:#ccd8d5;--teal:#006c63;--gold:#ffe095;--rule:#92a9b1;--mono:'DejaVu Sans Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.52 'DejaVu Sans',Arial,sans-serif;color:var(--ink)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,'DejaVu Serif',serif;line-height:1.16}
+a{color:var(--teal);text-underline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:4px solid #df8a12;outline-offset:3px}
+main,header,footer{max-width:1220px;margin:auto;padding:0 34px}
+header,footer,.between,.tabs,.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-top:20px;padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.micro,.brand,.code{font:700 11px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.brand{font-size:12px;letter-spacing:.04em}.brand b{color:var(--teal)}
+nav{display:flex;gap:22px;font-size:13px;font-weight:700}
+.hero{padding:31px 0 23px;display:grid;grid-template-columns:1.65fr 1fr;gap:26px;align-items:center}
+h1{font-size:clamp(33px,3.5vw,52px);letter-spacing:-.045em}
+.hero p,.sub{color:var(--muted);max-width:70ch;margin-top:10px;font-size:15px}
+.signal{padding:14px 20px;background:#f1e4cc;border-left:4px solid #a25c20;color:#553019;font-size:14px}
+.signal strong{display:block;font:700 29px Georgia,'DejaVu Serif',serif}
+.root{background:var(--ink);color:white;padding:13px 19px;display:flex;align-items:center;gap:20px;border-radius:6px}
+.root span{color:#a3f3d9;flex-shrink:0}
+.root b{flex:1;font-size:16px}
+.root em{font-style:normal;font:12px var(--mono);color:#d7e3e4}
+.connector{height:32px;position:relative}
+.connector:before,.connector:after{content:"";position:absolute}
+.connector:before{height:16px;width:1.5px;background:var(--rule);left:50%}
+.connector:after{height:15px;top:15px;border-top:1.5px solid var(--rule);left:calc(12.5% - 6px);right:calc(12.5% - 6px)}
+#branches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.group{--t:#00665c;--bg:#d4ece4;position:relative}
+.group:nth-child(2){--t:#23588b;--bg:#dae8f5}
+.group:nth-child(3){--t:#74446b;--bg:#efdfeb}
+.group:nth-child(4){--t:#8a4c16;--bg:#f4e5cd}
+.group:before{content:"";position:absolute;left:50%;top:-16px;height:16px;border-left:1.5px solid var(--rule)}
+.grouphead{color:var(--t);background:var(--bg);padding:10px 12px;border-top:3px solid;border-radius:3px}
+.grouphead strong{display:block;font-size:15px;letter-spacing:-.025em}
+.grouphead .micro{font-size:10px;letter-spacing:.03em}
+.nodes{padding-left:19px;position:relative}
+.nodes:before{content:"";position:absolute;top:-8px;bottom:19px;left:7px;border-left:1px solid var(--rule)}
+.node{display:block;text-align:left;border-radius:5px;position:relative;border:1px solid var(--line);width:100%;background:#fff;padding:9px 22px 9px 10px;font-size:13px;line-height:19px;font-weight:600;margin-top:8px}
+.node:before{content:"";position:absolute;width:12px;top:50%;left:-13px;border-top:1px solid var(--rule)}
+.node:after{content:"+";position:absolute;right:8px;color:var(--t)}
+.node:hover{border-color:var(--t)}
+.node[aria-pressed=true]{background:var(--t);color:white;border-color:var(--t)}
+.node[aria-pressed=true]:after{content:"−";color:white}
+#detail{margin:20px 0 40px;background:white;border:1px solid var(--line);border-top:4px solid var(--t);border-radius:6px;padding:21px 24px}
+#detail .micro{color:var(--t)}
+#detail h2{font-size:25px;margin-top:6px}
+#detail a{color:var(--t);font-size:13px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
+.parts p{font-size:14px;margin-top:5px;color:#263f50}
+#lab{border-top:1.5px solid var(--rule);padding-top:26px}
+#lab h2{font-size:31px;letter-spacing:-.025em;margin:5px 0 8px}
+#lab .sub{max-width:90ch;margin-bottom:15px}
+.toolbar{background:white;padding:18px;border:1px solid var(--line);border-radius:6px}
+.tabs{justify-content:flex-start;gap:6px}
+.tabs button,.tabs select,.soft{border:1px solid #afc2c7;border-radius:4px;padding:7px 10px;background:white;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:white}
+#probe{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;margin:18px 0 12px}
+#probe label{font:700 12px var(--mono);display:grid;gap:6px;text-align:center}
+#probe label.star{color:#945112}
+#probe select{min-width:0;width:100%;text-align:center;border:1px solid #aac3c0;border-radius:4px;padding:8px 0;background:var(--paper);font:700 16px var(--mono)}
+#probe select.used{background:#e0f3e8;border-color:var(--teal)}
+.legend{font-size:12.5px;color:var(--muted)}
+#match{font-size:16px;font-weight:700;color:var(--teal);padding:12px 0 1px}
+#match[data-state=none]{color:#923c1d}
+#mode{color:var(--muted);font-size:13px}
+.tablewrap{margin-top:16px;background:white;overflow:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #d8e2df;padding:9px 14px}
+th{color:white;background:var(--ink);font-size:12px}
+td.bits{white-space:nowrap;font:700 15px var(--mono);letter-spacing:.18em}
+td.bits b{color:#a03918;background:#ffded4}
+td:last-child{color:var(--teal);font-size:13px;font-weight:700}
+tr.out td{background:#f7f6f4;color:#64717a}
+details{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+summary{font-weight:700;cursor:pointer;color:var(--teal)}
+details p{margin-top:9px}
+.conclusion{padding:18px 23px;border-left:4px solid var(--teal);background:#e1ede8;margin:27px 0}
+.conclusion p{font-size:14px;margin-top:6px}
+footer{color:var(--muted);font-size:12px;padding-bottom:25px}
+@media(max-width:980px){#branches{grid-template-columns:repeat(2,1fr)}.connector:after,.group:before{display:none}.connector{height:16px}.hero{grid-template-columns:1fr 1fr}.root em{display:none}.parts{grid-template-columns:1fr;gap:15px}#probe{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:650px){main,header,footer{padding-inline:16px}.hero{grid-template-columns:1fr;padding:20px 0;gap:14px}#branches{grid-template-columns:1fr}.root{display:block}.root b{display:block;font-size:14px}.node{min-height:44px;font-size:14px}.grouphead strong{font-size:16px}#detail{padding:16px}th,td{padding:8px}.tablewrap{font-size:12px}td.bits{font-size:13px;letter-spacing:.03em}.descr{display:none}.toolbar{padding:12px}.tabs button{font-size:12px}#probe{gap:6px}nav{gap:15px}.hrow{gap:9px}}
+@media print{nav,.toolbar{display:none}.hero{padding:16px 0}.node{font-size:10px}#lab{break-before:page}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="brand">eLedgerCare <b> / KERNEL RESEARCH</b></div><nav><a href="#tree">Decision tree</a><a href="#lab">Probe lab</a><a href="https://github.com/jackgumpe/eledgercare/blob/f921551d5ee5f71c00b9856482312e300f4aa25a/docs/research/WP-0106/README.md">Study ↗</a></nav></header>
+<main>
+<section id="tree">
+<div class="hero"><div><h1>Where did the grid diverge?</h1><p>Choose a branch to see what it changes, how to test it and what would rule it out. The four questions can lead to a combined design.</p></div><div class="signal"><strong>331 of 471</strong>rounds with identical product values still changed in the down projection. Earlier arithmetic cannot explain all the errors.</div></div>
+<div class="root"><span class="micro">Decision tree</span><b>Preserve every checked BF16 word while moving work onto the GPU</b><em>WP-0106 · Linux</em></div>
+<div class="connector"></div>
+<div id="branches"></div>
+<article id="detail" aria-live="polite"></article>
+<noscript>Open the accompanying PDF or study for the static tree. To use the controls, enable JavaScript locally.</noscript>
+</section>
+<section id="lab">
+<div class="micro">Arithmetic / 11 model predictions</div>
+<h2>Which orders fit the evidence?</h2>
+<p class="sub">Enter one probe at a time or load a simulated example. Each shape has its own workspace. All signatures are CPU predictions. Compare one output at a time after rotating all probes through that output. This tool performs no GPU work.</p>
+<div class="toolbar">
+<div class="between">
+<div class="tabs" id="shapes"><button id="in1280" type="button">Gate / up · K = 1,280</button><button id="in896" type="button">Down · K = 896</button></div>
+<div class="tabs"><select id="demo" aria-label="Load an illustrative signature"><option value="">Load example…</option></select><button type="button" id="clear">Clear shape</button></div></div>
+<div id="probe"></div>
+<div class="legend">★ Smallest separating subset in this panel &nbsp;·&nbsp; ? Unknown &nbsp;·&nbsp; × Other word<br>1–5 &nbsp; 0 = 0xbd30, 1 = 0xbd31 &nbsp;·&nbsp; 6–12 &nbsp; 0 = +0, 1 = +1. A negative zero counts as other.</div>
+<div id="match" aria-live="polite"></div><div id="mode"></div></div>
+<div class="tablewrap"><table><thead><tr><th>Model</th><th class="descr">Addition order</th><th>1–5</th><th>6–8</th><th>9–12</th><th>Fit</th></tr></thead><tbody id="codes"></tbody></table></div>
+<details><summary>How to construct the twelve probes</summary>
+<p>Use a full-size matrix, all-ones input and zeros outside each probe’s named columns. Column numbers start at zero. First sweep the operand addresses and check conversion separately. All-ones inputs can hide permutations. On rotation t = 0…11, use probe 1 + ((n + t) mod 12) at every zero-based output n. Reassemble each output in probe order.</p>
+<p><b>1–5</b> &nbsp; Set a = −11/256, b = −2⁻¹³, t = −3 × 2⁻³¹. Set (a, b, t, t) at (0, 1, h, h+1) for h equal to 2, 32 and 128. For probe 4 put (t, t, a, b) in columns 0 through 3. Probe 5 places (a, b, t, t) at (0, 1, 47, 48).</p>
+<p><b>6–12</b> &nbsp; Place (2²⁶, 1, −2²⁶) at (0,128,1), (0,33,32), (95,15,127), (1,0,2), (16,0,17), (63,255,128) and (32,0,48). The unit survives when the large terms cancel before meeting it.</p></details>
+<details><summary>Why a match is provisional</summary><p>The eleven candidates differ on at least two of the twelve results. One flipped digit cannot turn one complete signature into another. A different implementation outside this menu might match every probe. Test positions past column 255 and across the midpoint (448 or 640). Repeat with full real rows. A mismatch at any checked stage withholds timing.</p></details>
+<div class="conclusion"><b>What would justify a timed trial?</b><p>Verify exact routing, all seven BF16 stages, changed routes and both widths. Compare survivors against the successful gather path on changing inputs. No timing exists for the failed grid, and this study adds no new live run.</p></div>
+</section>
+</main>
+<footer><span>eLedgerCare · 28 December 2026 · WP-0106 · Offline edition</span><span><a href="https://github.com/jackgumpe/eledgercare/blob/f921551d5ee5f71c00b9856482312e300f4aa25a/docs/research/WP-0106/check.py">Reproduce the checks ↗</a> &nbsp; · &nbsp; <a href="#tree">Back to tree ↑</a></span></footer>
+<script>
+const groups=[["01","Locate the fault","Gather evidence",[["address","Trace each operand","First comparison","A neighboring column can produce the same two BF16 words as a different sum. The old uniform markers could miss that substitution.","Encode the matrix, expert, output and input column in four base-128 digits. Select one input column at a time. Start at expert 4, outputs 70 and 71. Sweep every input column for each digit, including 128 and 129.","If an exact tag fails, trace the source and destination indices before changing arithmetic. If they pass, check the dense signed control and the sum probes.","isolation.md"],["cross","Cross the down inputs","331 of 471 rounds","In 471 real rounds both implementations produced identical BF16 products. The down projection still changed in 331 of those rounds. A stricter subset had 290 failures with all four earlier stages equal.","Give each down implementation the native product and the grid product in turn. Hold weights, route and order fixed. This requires regenerated tensors.","A change with the same product points to the down path. A change in native down when only the product switches shows propagation. Both can occur.","isolation.md"],["store","Inspect conversion","When sums agree","A correct input address does not guarantee that the same sum is cast or stored in the right place.","Check exact FP32 ties at 1 + 2⁻⁸ and 1 + 2⁻⁷ + 2⁻⁸. Nearest-even gives 0x3f80 and 0x3f82. Truncation gives 0x3f80 and 0x3f81. Repeat with negative values.","Equal sums and unequal words direct attention to the cast or write. If the native sum is hidden, record that uncertainty. Keep every changed stage disqualified.","isolation.md"]]],["02","Keep native arithmetic","Hybrid kernels",[["packed","Copy from a bank","Copy-only control","Replace the gather operation with Triton integer-word copies from a contiguous expert bank. Keep native one-row projections, activation and weighting.","Compare the staged bytes, native call shapes and routed time with the accepted gather schedule. Inspect extra implicit copies.","A bit change stops the candidate. A clean result isolates the copy mechanism and provides the control for direct reads.","transport.md"],["direct","Read original tensors","420 MiB at stake","Bind eight groups of eight source tensors per projection. The group containing the expert owns its destination. This could avoid one 420 MiB bank.","Charge all 24 copy launches per graph and hold every source alive. Measure actual peak allocation without the reference bank remaining resident.","Select on a measured memory constraint or a repeatable timing gain. If extra reads or launch costs dominate, keep the packed path.","transport.md"],["partial","Replace one projection","Eight combinations","Gate, up and down may prefer different arithmetic. Three independent native or custom choices make eight combinations, including the gather baseline.","Hold two native. Change one at a time on identical inputs. Use the verified product for the first isolated down check.","Combine only exact survivors. Retest the joint graph for stale data, memory layout and launch-order changes. Keep native calculation on unresolved shapes.","README.md"]]],["03","Rebuild the arithmetic","Custom projections",[["tree","Match a reduction tree","11 CPU models","Try forward and reverse folds, contiguous balanced chunks and striped accumulators. Their order of additions differs even with identical selected weights.","Rotate all twelve probes through every output at each input width. Collect the twelve BF16 words at one output before comparing that signature. Check for different orders across outputs.","One disagreement rejects that specific model under its assumptions. A complete match earns unseen shifts and the full real-row audit. No match means the menu is incomplete.","reduction.md"],["exact","Round the exact sum","Accuracy control","A mathematically more accurate value can disagree with the reference. The sum of 1, 2⁻²⁴, 2⁻⁸ and 2⁻²⁴ rounds to 0x3f81, but two ordinary FP32 trees give 0x3f80.","Include exactly representable products near a BF16 rounding boundary. Compare the native word with a rational reference across shifted columns.","A single mismatch defeats unconditional replacement. Agreement on the probes cannot establish that native arithmetic is correctly rounded everywhere.","README.md"],["cert","Certify or fall back","Conditional design","Accept a candidate word only if a proven error enclosure for every admissible native result lies in its BF16 rounding cell. Otherwise repeat the full shape natively.","Count how often a whole projection lacks proof. Include bounds, flags, fences, and retries. Coordinate error rates alone cannot determine that probability. Without a proven native arithmetic contract, this branch must abstain.","For the unchanged failed grid, a perfect whole-round retry scheme has less than 2.08% of equal-cost gather time left for its extra work on pairs. Better arithmetic or finer correction needs new data.","README.md"]]],["04","Schedule exact work","Compare against gather",[["slots","Independent slots","Disjoint control","One original slot owns each output tile. Keep six slots for a singleton, twelve for a pair. Use the same validated arithmetic on both.","Benchmark two six-slot calls against one twelve-slot call on changing routes. Include split recovery, setup and memory. Keep rejected guesses in the sample.","All four natural pairs timed previously were disjoint and showed no resolved extra pairing gain. Pairing must beat the improved singleton twice.","README.md"],["share","Share a weight tile","Within a pair","For a shared expert, the first row owns a tile and updates two independent accumulators. The matching second slot skips its own tile but still gets its own output.","At layer 1, 540 selections could share a set among 16,788 visits. Compare zero, two and six common experts and real nonzero-overlap pairs.","The ideal repeated share is 3.22% in that layer. Any benefit must repay matching, extra registers and idle groups. This counts logical copies. Timing still needs measurement.","README.md"],["retain","Retain weights","Across calls","Keep immutable expert weights in six private entries per row. Reuse matches after permutation, publish tags after writes and restore original slot order.","The predictive trace has 2,257 reusable visits in 16,788 pair slots and 240 in 4,026 singleton slots. Replay changing inputs with cold starts and invalid-then-valid transitions.","Check actual copy savings against remapping, lifetime and memory costs. Never reuse an expert output for a different row. Repeated identical inputs can overstate the gain.","transport.md"],["fuse","Join gate and up","Shared input","Gate and up both read the same row. A joint launch may reduce submissions and duplicate input reads. Preserve two distinct accumulator paths.","Compare separate and combined launches at fixed order and validate both BF16 projections, SiLU and product separately. Check spills and occupancy.","Promote only if the entire joint path stays exact and beats the simpler parent. Down still needs the completed product.","README.md"]]]]
+const signatures=[["L","000101100010"],["Rev","111010011101"],["Tree","111111010101"],["C16","111101000110"],["C32","111111000111"],["S16","100100100000"],["S32","100100110100"],["Far32","000000110000"],["S64","110110000101"],["S128","110110010111"],["Exact","111111111111"]]
+const descriptions=['Forward fold','Reverse fold','Adjacent balanced tree','16-term chunks, then fold','32-term chunks, then fold','16 stripes, adjacent merge','32 stripes, adjacent merge','32 stripes, half-to-half merge','64 stripes, adjacent merge','128 stripes, adjacent merge','Exact sum, then BF16']
+const src="https://github.com/jackgumpe/eledgercare/blob/f921551d5ee5f71c00b9856482312e300f4aa25a/docs/research/WP-0106/"
+const $=id=>document.getElementById(id)
+const controls={}
+function choose(id,move=false){
+ const [node,group,el]=controls[id]
+ for(const b of document.querySelectorAll('.node'))b.setAttribute('aria-pressed',b.id===id)
+ $('detail').style.setProperty('--t',getComputedStyle(el).getPropertyValue('--t'))
+ $('detail').innerHTML='<div class="hrow"><div><div class="micro">'+group[0]+' / '+node[2]+'</div><h2>'+node[1]+'</h2></div><a href="'+src+node[6]+'">Read the model ↗</a></div><div class="parts">'+['Mechanism','Deciding test','Decision'].map((title,i)=>'<div><div class="micro">'+title+'</div><p>'+node[3+i]+'</p></div>').join('')+'</div>'
+ if(move && ($('detail').getBoundingClientRect().bottom>innerHeight||innerWidth<700))$('detail').scrollIntoView({block:'nearest'})
+}
+for(const group of groups){
+ const el=document.createElement('section')
+ el.className='group'
+ el.innerHTML='<div class="grouphead"><div class="micro">'+group[0]+' / '+group[2]+'</div><strong>'+group[1]+'</strong></div><div class="nodes"></div>'
+ for(const node of group[3]){
+  const button=document.createElement('button')
+  button.id=node[0];button.type='button';button.className='node';button.textContent=node[1]
+  button.setAttribute('aria-controls','detail')
+  controls[node[0]]=[node,group,el]
+  button.onclick=()=>choose(node[0],true)
+  el.lastElementChild.append(button)
+ }
+ $('branches').append(el)
+}
+choose('address')
+let k=1280
+const fresh=()=>({vals:Array(12).fill('?'),demo:''})
+const state={1280:fresh(),896:fresh()}
+for(const [name] of signatures)$('demo').append(new Option('Simulate '+name,name))
+const options=Array.from({length:12},(_,i)=>{
+ const l=document.createElement('label')
+ if([0,4,5,7,8].includes(i))l.className='star'
+ l.textContent=(i+1)+(l.className?'★':'')
+ const s=document.createElement('select')
+ s.setAttribute('aria-label','Probe '+(i+1))
+ for(const value of ['?','0','1','×'])s.append(new Option(value,value))
+ s.onchange=()=>{
+   state[k].vals[i]=s.value
+   if(state[k].demo)state[k].demo='edited'
+   render()
+ }
+ l.append(s);$('probe').append(l)
+ return s
+})
+function render(){
+ const {vals,demo}=state[k]
+ const count=vals.filter(v=>v!=='?').length
+ $('demo').value=demo==='edited'?'':demo
+ for(const n of [896,1280])$('in'+n).setAttribute('aria-pressed',k===n)
+ options.forEach((s,i)=>{s.value=vals[i];s.classList.toggle('used',s.value!=='?')})
+ let remaining=[]
+ $('codes').innerHTML=signatures.map(([key,code],i)=>{
+  let ok=true
+  const chars=[...code].map((v,j)=>{
+   if(vals[j]==='?'||vals[j]===v)return v
+   ok=false;return '<b>'+v+'</b>'
+  })
+  if(ok)remaining.push(key)
+  return '<tr class="'+(ok?'fit':'out')+'"><td><b>'+key+'</b></td><td class="descr">'+descriptions[i]+'</td>'+
+    [[0,5],[5,8],[8,12]].map(([a,b])=>'<td class="bits">'+chars.slice(a,b).join('')+'</td>').join('')+'<td>'+(ok?'Fits':'Out')+'</td></tr>'
+ }).join('')
+ $('match').dataset.state=remaining.length?'fits':'none'
+ $('match').textContent=remaining.length===1?'One listed model fits · '+remaining[0]:remaining.length?remaining.length+' of 11 models remain':'No listed model fits. Verify the operands and keep the result unresolved.'
+ $('mode').textContent=(demo==='edited'?'Edited simulation':demo?'Simulated '+demo:'Manual input')+' · '+count+' / 12 entered · '+(remaining.length===1?'A fit still requires held-out tests.':'Inspect the highlighted differences.')
+}
+$('demo').onchange=()=>{
+ const name=$('demo').value
+ if(!name){render();return}
+ state[k]={vals:signatures.find(v=>v[0]===name)[1].split(''),demo:name}
+ render()
+}
+for(const n of [896,1280])$('in'+n).onclick=()=>{k=n;render()}
+$('clear').onclick=()=>{state[k]=fresh();render()}
+render()
+</script>
+</body>
+</html>
