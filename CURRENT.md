@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0102 open | Synchronization choices for predictive decoding
+## WP-0102 closed | Synchronization choices for predictive decoding
 
-[Assignment](docs/coordination/WP-0102/assignment.md) · [Ledger](INDEX.md#wp-0102--synchronization-choices-for-predictive-decoding). Compare the default host-position change with other mechanisms. Offline research only.
+[Two-page brief](docs/research/WP-0102/brief.pdf) · [Seven designs](docs/research/WP-0102/README.md) · [Review and verification](docs/coordination/WP-0102/verification.md) · [Ledger](INDEX.md#wp-0102--synchronization-choices-for-predictive-decoding) · [Chair](docs/agent-reports/eld-coordinator/WP-0102/007_2026-12-28_verification_eld-coordinator.md).
+
+Directly test the 25 repeated position reads per guess only after checking all possible writes and validating fault detection. The twelve reads between attention rows deserve particular scrutiny. Compare against unchanged predictive and serial requests, with separate short and dense conclusions and a resolution check. Keep Fable’s serial injection as a control. Hiding all CPU lookup time at the replay medians would cover just 0.15% and 0.56% of the respective deficits. Both independent reviewers accepted the comparison at `2750bca20bc5854e74b9ded1ee2c46ba5e18f842`. No inference, live implementation, successor or device lease released.
 
 ## WP-0101 closed | Live prediction from the emitted prefix
 
