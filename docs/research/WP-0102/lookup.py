@@ -5,6 +5,7 @@ import sys
 from statistics import median
 from time import get_clock_info, perf_counter_ns, thread_time_ns
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import trial
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "WP-0101"))
 from proposal import propose
