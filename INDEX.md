@@ -2588,3 +2588,14 @@ Jack requested starting the decoder investigation. [Assignment](docs/coordinatio
 | [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0100/005_2026-12-27_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0100-runtime · w100-claude | [Startup amendment](docs/coordination/WP-0100/startup.md) and independent source recheck | `66457d57860de2a4c011c01acad4618e292e370c` |
 
 Closed with [the first control difference](docs/research/WP-0100/findings.md) preserved at `4f000547cc875efab5bc055900a96cb13b70d4e1`. After [separate review and startup](docs/coordination/WP-0100/startup.md), the [second study](docs/research/WP-0100/primed/findings.md) at `935fc9720006195bfca5187288dc1856ed82798a` matched both serial controls and all seven targeted comparisons. The [supplement](docs/coordination/WP-0100/verification.md) records both returns. No speed claim, causal attribution of startup differences, model change in use or open lease.
+
+## WP-0101 | Live prediction from the emitted prefix
+
+[Assignment](docs/coordination/WP-0101/assignment.md) at `6aedb22bb193d47b62241bb041e3f895c3027924`. Jack agreed to predictive decoding, whole-window validation and performance comparison. Sole Linux coordinator. No live execution without separate acceptance, exact binding and observed sole lease.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0101/001_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0101-oracle · w101-systems | Independent CPU proposal oracle | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0101/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0101-runtime · w101-claude | Frozen implementation and protocol review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0101/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0101-evidence · w101-gemini | Reconstruct proposal and cost evidence | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0101/004_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Live proposal, validation and performance | Reserved |
