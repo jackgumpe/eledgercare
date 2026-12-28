@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the one go? · eLedgerCare</title>
+<style>
+:root{--ink:#102942;--paper:#f7f6ef;--muted:#41586d;--line:#c7d3da;--teal:#00675f;--blue:#26518c;--rust:#943f12;--plum:#75376b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main,header,footer{max-width:1080px;margin:auto;padding:0 22px}
+header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-block:17px;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);margin-top:32px;font-size:13px}
+nav{display:flex;gap:16px}a{color:var(--teal);font-weight:650;text-underline-offset:4px}
+.tag,header b{font:bold 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:0}h1{font-size:clamp(34px,5.2vw,60px);letter-spacing:-.035em;margin:13px 0}
+h2{font-size:clamp(25px,4vw,37px);letter-spacing:-.02em}h3{font-size:24px}
+p{margin:10px 0;color:var(--muted)}.lead{font-size:clamp(17px,2vw,21px);max-width:820px}
+.hero{padding:34px 0 18px}.stack{display:flex;flex-wrap:wrap;align-items:end;gap:16px}
+.controls{background:var(--ink);color:#fff;padding:16px 22px 20px;border-radius:6px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600}
+button,input,select{font:inherit;color:var(--ink);font-size:15px;min-height:43px;padding:7px 12px;border:1px solid #869baa;border-radius:4px;background:white}
+input{width:114px;font-family:ui-monospace,monospace}button{cursor:pointer;font-weight:650}button:hover{background:#effaf5}
+:focus-visible{outline:3px solid #ed9248;outline-offset:3px}.controls button{background:#a1f2ce;border-color:#a1f2ce}
+.controls button:hover{background:#65dda7}
+#verdict{margin:15px 0;font-weight:600;padding:9px 15px;background:#e3efe9;color:var(--teal);border-left:3px solid currentColor}
+#verdict[data-flag="warn"]{background:#ffedde;color:var(--rust)}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:5px;background:white;padding:21px}
+article:first-child{--accent:var(--blue)}article:last-child{--accent:var(--plum)}
+article h3{color:var(--accent)}svg{width:100%;display:block;margin:8px auto;max-width:455px}
+.desc{font-size:15px;line-height:1.5;min-height:3rem}.detail{font:13px/1.5 ui-monospace,monospace;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+#note{font-size:14px;max-width:950px;margin-top:15px}.rule{height:1px;background:var(--line);margin:30px 0 28px}
+.bars{display:grid;gap:9px;background:white;border:1px solid var(--line);padding:19px;margin:16px 0 10px;border-radius:5px}
+.bars>div{display:grid;grid-template-columns:130px 1fr 104px;align-items:center;font-size:15px;gap:12px}
+.bars span{text-align:right;font-variant-numeric:tabular-nums}.bars i{display:block;height:20px;background:var(--teal);border-radius:2px}
+.micro{font-size:14px}.find{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}#clock{min-width:205px}
+@media(max-width:720px){.results{grid-template-columns:1fr}main,header,footer{padding-inline:15px}.stack{gap:10px}.controls{padding:14px}.controls label:first-child{width:100%}.controls label:not(:first-child){width:calc((100% - 20px)/3)}input{width:100%;min-width:0}article{padding:12px}.bars{padding:12px}.bars>div{grid-template-columns:87px 1fr 78px;gap:6px;font-size:12px}.hero{padding-top:20px}}
+</style>
+</head><body>
+<header><b>eLedgerCare / Linux research</b><nav><a href="#sum">Arithmetic</a><a href="#speed">Transfers</a></nav></header>
+<main>
+<section id="sum" class="hero"><div class="tag">WP-0107 &nbsp; / &nbsp; Reduction order</div>
+<h1>Where did the one go?</h1>
+<p class="lead">Two large terms cancel. A third term adds one. Move the terms between columns to see why two kernels can read the same numbers and return different answers.</p></section>
+<div class="stack controls">
+<label>Input width<select id="width"><option value="1280">Gate or up · 1,280</option><option value="896">Down · 896</option></select></label>
+<label>+2²⁶ column<input id="plus" type="number" min="0" step="1" required></label>
+<label>−2²⁶ column<input id="minus" type="number" min="0" step="1" required></label>
+<label>+1 column<input id="unit" type="number" min="0" step="1" required></label>
+<button id="example" type="button">Next example</button><button id="reset" type="button">Reset</button>
+</div>
+<div id="verdict" role="status"></div><div class="results"><article id="native"></article><article id="grid"></article></div>
+<p id="note"></p><p class="micro">The diagrams use binary trees inferred from sparse GPU tests, with one FP32 rounding at each addition. All other columns are zero. Any custom example is a CPU prediction in this browser. The actual instruction sequence remains unknown.</p>
+<div class="rule"></div>
+<section id="speed">
+<div class="tag">Same inputs &nbsp; / &nbsp; Separate experiment</div>
+<div class="find"><h2>Moving the weights</h2><label>Measured sequence<select id="clock"></select></label></div>
+<p>The hybrids use Triton to copy weights and keep native arithmetic. Each bar shows median time per round across eight passes through changing routes in one window. Shorter is faster.</p>
+<div id="bars" class="bars"></div>
+<p id="result"></p><p id="memory"></p>
+<p class="micro">These timings cover the routed section of the first expert layer. They include graph replay, input copies, the validity check and an output copy. They exclude graph setup and the rest of generation. Timing retained the reference bank. Memory was measured in separate runs.</p>
+</section>
+<footer><span>RTX 5070 Ti &nbsp; · &nbsp; 28 December 2026 &nbsp; · &nbsp; Two synthetic three-page windows</span><a href="#sum">Back to experiment ↑</a></footer></main>
+<script>
+const data = DATA107
+const $ = id => document.getElementById(id)
+const inputs = ['plus','minus','unit'].map($)
+const terms = ['+2²⁶','−2²⁶','+1']
+const labels={native:"Native singleton",grid:"Frozen Triton grid"}
+let cursor=0
+function outlier(paths,columns){
+ const [a,b,c]=columns.map(i=>paths[i])
+ for(let j=0;j<Math.min(a.length,b.length,c.length);j++){
+  if(a[j]!==b[j]||b[j]!==c[j])return b[j]===c[j]?0:a[j]===c[j]?1:2
+ }
+ throw Error('Invalid model')
+}
+function node(x,y,txt,fill,ink){
+ return '<rect x="'+(x-51)+'" y="'+y+'" width="102" height="37" rx="4" fill="'+fill+'"/><text x="'+x+'" y="'+(y+25)+'" font-size="19" font-weight="650" fill="'+ink+'">'+txt+'</text>'
+}
+function draw(arm,columns,odd){
+ const a=[0,1,2].filter(i=>i!==odd), b=odd===2
+ const text=b?'The two large terms cancel first. Adding the unit to zero preserves it.':'The unit meets a large term first. Rounding to FP32 loses the unit, and the large terms then cancel.'
+ const tint='var(--accent)'
+ const svg='<svg viewBox="0 0 400 205" text-anchor="middle" role="img" aria-label="'+text+'"><path d="M65 59V77H130V91M195 59V77H130M130 126V143H230V160M335 59V143H230" stroke="'+tint+'" stroke-width="2" fill="none"/>'+
+ [...a,odd].map((i,j)=>'<text x="'+[65,195,335][j]+'" y="15" font-size="14" fill="#41586d">Col '+columns[i]+'</text>'+node([65,195,335][j],23,terms[i],i===2?'#ffe7cb':'#e6eef4','#102942')).join('')+
+ node(130,90,b?'0':terms[a[0]],tint,'white')+node(230,158,'= '+Number(b),b?'#00675f':'#943f12','white')+'</svg>'
+ $(arm).innerHTML='<div class="tag">Predicted order</div><h3>'+labels[arm]+'</h3>'+svg+'<p class="desc">'+text+'</p><div class="detail">BF16 word &nbsp; '+(b?'0x3f80':'0x0000')+'</div>'
+}
+function render(){
+ const k=Number($('width').value),p=data.arms[k],xs=inputs.map(el=>el.valueAsNumber)
+ inputs.forEach(el=>el.max=k-1)
+ const valid=inputs.every(el=>el.validity.valid)&&new Set(xs).size===3
+ const info=$('verdict')
+ if(!valid){
+  info.dataset.flag='warn'
+  info.textContent='Choose three different whole numbers from 0 to '+(k-1)+'.'
+  $('native').innerHTML=$('grid').innerHTML=$('note').textContent=''
+  return
+ }
+ const y=['native','grid'].map(arm=>{
+  const ix=outlier(p[arm],xs)
+  draw(arm,xs,ix)
+  return Number(ix===2)
+ })
+ info.dataset.flag=y[0]===y[1]?'ok':'warn'
+ info.textContent=(y[0]===y[1]?'Same answer':'Different answers')+'   ·   Native '+y[0]+'   ·   Grid '+y[1]+'   ·   Exact sum 1'
+ const saved=data.examples[k].find(z=>z.slice(0,3).join()===xs.join())
+ $('note').textContent=saved?'GPU observation for this example · Native '+saved[3]+' and grid '+saved[4]+'. The probe was rotated across all outputs and repeated twice.':'These user-selected columns have no recorded result in the displayed probe set.'
+}
+function show(i){
+ const choices=data.examples[$('width').value]
+ cursor=i%choices.length
+ inputs.forEach((el,j)=>el.value=choices[cursor][j])
+ render()
+}
+inputs.forEach(el=>el.oninput=render)
+$('width').onchange=()=>show(0)
+$('example').onclick=()=>show(cursor+1)
+$('reset').onclick=()=>show(0)
+function timing(){
+ const r=data.times[$('clock').value],max=Math.max(...['gather','packed','direct'].map(k=>r.median_us[k])),us=r.median_us
+ const names={gather:'Gather',packed:'Packed copy',direct:'Direct copy'}
+ $('bars').innerHTML=Object.keys(names).filter(k=>us[k]).map((k,i)=>'<div><b>'+names[k]+'</b><i style="width:'+100*us[k]/max+'%;background:'+['#516781','#277074','#754d79'][i]+'"></i><span>'+us[k].toFixed(1)+' μs</span></div>').join('')
+ const direction={unresolved:'inconclusive',faster:'faster',slower:'slower'}
+ const line=Object.keys(names).slice(1).filter(k=>us[k]).map(k=>names[k]+' was '+direction[r.decisions[k+'_vs_gather'].outcome]+' than gather.').join(' ')
+ $('result').textContent=r.rounds.toLocaleString('en-US')+' rounds per pass. '+line
+ $('memory').textContent=data.memory
+}
+Object.keys(data.times).forEach(key=>$('clock').add(new Option(key,key)))
+$('clock').onchange=timing
+show(0)
+timing()
+</script></body></html>
