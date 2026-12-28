@@ -2696,13 +2696,13 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0109 | Transfer the Triton kernel to up and test both projections
 
-[Assignment](docs/coordination/WP-0109/assignment.md) at `1cbc70f53609c76d4f98c988e8a194c13bdc648a`. Jack approved the five-way comparison. CPU preparation first. The chair can release one finite shadow series after independent acceptance.
+[Assignment](docs/coordination/WP-0109/assignment.md) at `1cbc70f53609c76d4f98c988e8a194c13bdc648a`. Jack approved the five-way comparison. Closed after one supervised series and independent review. [Results](docs/research/WP-0109/findings.md) · [Printable brief](docs/research/WP-0109/brief.pdf) · [Explorer](docs/research/WP-0109/explorer.html) · [Verification](docs/coordination/WP-0109/verification.md). The GPU returned. No successor released.
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0109/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0109-projections · w109-team | Single and dual projections using the frozen kernel | Reserved |
-| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0109/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0109-witnesses · w109-systems | Gate and up regression targets and evidence checks | Reserved |
-| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0109/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0109-clock · w109-discovery | Balanced five-way clock and interaction tests | Reserved |
-| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0109/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0109-runtime · w109-claude | Independent source and runtime review | Reserved |
-| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0109/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0109-outcomes · w109-gemini | Independent mathematical and outcome review | Reserved |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0109/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0109-projections · w109-team | Single and dual projections using the frozen kernel | `99eb2d42ffda42f493f04ed794547e2925ac3cbe` |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0109/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0109-witnesses · w109-systems | Gate and up regression targets and evidence checks | `308c722137dcdf81387d28b3a4bf4091b1177fc4` |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0109/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0109-clock · w109-discovery | Balanced five-way clock and interaction tests | `d67bdb4a0c59d8478c4f748a9733a2998523d3e1` |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0109/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0109-runtime · w109-claude | Independent source and runtime review | `4dc21c42413c073a20b60aa6c750cf0edd06ec12` |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0109/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0109-outcomes · w109-gemini | Independent mathematical and outcome review | `b01341a62a6650623664f9669320acdb286fc5e9` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0109/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Joint protocol, supervised comparison, evidence and integration | Reserved |
