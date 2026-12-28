@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0111 open | All eleven routed layers and a conditional 48-page comparison
+
+[Assignment](docs/coordination/WP-0111/assignment.md) · [Ledger](INDEX.md#wp-0111--all-eleven-routed-layers-and-a-conditional-48-page-comparison). Require bitwise equality and simultaneous residence for all eleven layers. Only a successful qualification permits a whole-document comparison with stock and the previous engine in the isolated Linux study.
+
 ## WP-0110 closed | Down alone and all three expert projections
 
 [Full study](docs/research/WP-0110/findings.md) · [Interactive evidence](docs/research/WP-0110/explorer.html) · [Printed brief](docs/research/WP-0110/brief.pdf) · [Verification](docs/coordination/WP-0110/verification.md) · [Ledger](INDEX.md#wp-0110--down-alone-and-all-three-expert-projections) · [Chair](docs/agent-reports/eld-coordinator/WP-0110/006_2026-12-28_verification_eld-coordinator.md)

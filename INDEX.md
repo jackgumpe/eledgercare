@@ -2720,3 +2720,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0110/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0110-outcomes · w110-gemini | Independent mathematical and outcome review | `d830b2602763ef49eb1161ada232049561d402c7` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0110/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Integrate down and all three projections, release and verify | `b9b26fbfbc9c0af66c486aae659fa0057e2ab41e` |
 | [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0110/007_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0110-runtime · w110-claude | Recheck the clean release build and amended candidate | `252748a29cafc49fc3f289f7188f235727a08f2d` |
+
+## WP-0111 | All eleven routed layers and a conditional 48-page comparison
+
+[Assignment](docs/coordination/WP-0111/assignment.md) at `9e4c9b8fe0a2d14eb04a5846a6f4838333f37f08`. Jack approved the all-layer checkpoint and conditional document comparison. CPU preparation first. The chair can release one finite series after independent acceptance.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0111/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0111-resident · w111-team | Eleven resident banks, graph ownership and scoped decode binding | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0111/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0111-capture · w111-systems | All-layer native history capture and ledger | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0111/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0111-clocks · w111-discovery | Independent document clocks, identity checks and comparisons | Reserved |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0111/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0111-runtime · w111-claude | Independent integrated source and runtime review | Reserved |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0111/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0111-outcomes · w111-gemini | Independent mathematical and outcome review | Reserved |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0111/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Qualify all routed layers and conditionally benchmark the 48-page register | Reserved |
