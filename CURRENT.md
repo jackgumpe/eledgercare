@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0104 open | Competing architectures for two-row decoding
+## WP-0104 closed | Competing architectures for two-row decoding
 
-[Assignment](docs/coordination/WP-0104/assignment.md) · [Ledger](INDEX.md#wp-0104--competing-architectures-for-two-row-decoding). Compare independent proposals, their combinations and separating tests. CPU and source study only.
+[Interactive comparison](docs/research/WP-0104/map.html) · [Two-page brief](docs/research/WP-0104/brief.pdf) · [Full study](docs/research/WP-0104/README.md) · [Review disposition](docs/coordination/WP-0104/decision.md) · [Reproduction](docs/coordination/WP-0104/verification.md) · [Ledger](INDEX.md#wp-0104--competing-architectures-for-two-row-decoding) · [Chair](docs/agent-reports/eld-coordinator/WP-0104/007_2026-12-28_verification_eld-coordinator.md).
+
+Six families remain available. First test fixed feed-forward pairing for byte identity. Compare disjoint GPU slot dispatch and matched expert grouping on the same inputs before selecting an implementation. Cross eligible schedules with selective admission. Account for improved serial performance. History conversion and paired attention projections need a revised observer. Keep joint decisions separate. Historical traces inform prioritization only. The 14 replay paths are CPU counts on two previously seen windows. No live design, production change or successor is released.
 
 ## WP-0103 closed | Reusing the checked position
 
