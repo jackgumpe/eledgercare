@@ -1,0 +1,240 @@
+"""Resident worker for exactly one coordinator-owned, supervised series."""
+import os
+from pathlib import Path
+import sys
+from time import monotonic_ns as now, sleep
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+from page_lease import PRIVATE, RECORD, LOCK, RUN, device, volume, release_check
+from experiment import render, reference, expected_inputs, sources
+from design import SCHEDULE, GROUPS, MAX_STEPS, SAMPLE, digest as hash_json, reference as pinned
+from page_lease import COORD as PLAN
+from judgment import judge, status, visits
+from replay import Study
+from audit import COORD, GIB, publish, read
+from prepare import (check_model, prepare, protocol, require, sha, snapshot, verify_runtime)
+from paired_observer import weights, Witness, module_check
+from local_ocr.worker import RealTorchRuntime
+from positions import modules as resolve
+from isolate import variant
+from components import activate
+import bench
+
+MODEL = PRIVATE.parents[1] / "models/Unlimited_OCR_2_04809669"
+NOTICE = PRIVATE.parents[1] / ("models/notices/Unlimited-OCR-2_" + protocol.MODEL_REVISION)
+
+
+def setup(pre, uid, owner):
+    rt = RealTorchRuntime()
+    platform = rt.query_platform()
+    import torch
+    lock = dict(platform=dict(os="Linux", machine="x86_64", python="3.12.10"),
+                cuda=dict(torch_cuda_version_expected="13.0", device_capability=[12, 0],
+                          required_arch="sm_120"))
+    verify_runtime.verify_platform_and_gpu(lock, platform, uid)
+    require(platform["torch"] == pre["runtime"]["packages"]["torch"]
+            and torch.cuda.is_bf16_supported(including_emulation=False), "GPU build")
+    platform["device_uuid"] = sha(uid.encode())
+    platform.update(bf16=True, float32_matmul=torch.get_float32_matmul_precision(),
+                    deterministic=torch.are_deterministic_algorithms_enabled(),
+                    cudnn=torch.backends.cudnn.version(), benchmark=torch.backends.cudnn.benchmark,
+                    cudnn_tf32=torch.backends.cudnn.allow_tf32, matmul_tf32=torch.backends.cuda.matmul.allow_tf32)
+    total = torch.cuda.get_device_properties(0).total_memory
+    torch.cuda.memory.set_per_process_memory_fraction(12*GIB/total, 0)
+    require(torch.cuda.get_allocator_backend()=="native","non-native allocator")
+    publish(RECORD / f"platform-{owner}.json", platform)
+    return rt
+
+
+def audit_binding(model):
+    import torch
+    from transformers import cache_utils
+    require(sha(Path(cache_utils.__file__).read_bytes()) ==
+            "948b63ada8229fa46cc0d6eb28bf9a4f2e0a4721c1eb1b1d19b967019d96e4ac", "cache binding")
+    hooks = torch.nn.modules.module
+    require(not hooks._global_forward_pre_hooks and not hooks._global_forward_hooks and
+            all(not m._forward_hooks and not m._forward_pre_hooks for m in model.modules()),
+            "unexpected model hook")
+
+
+def trial(rt, model, tokenizer, slot, inputs, ds, original, ref, path):
+    import torch
+    from probe import run
+    case, arm, light = SCHEDULE[slot]
+    torch.cuda.synchronize()
+    opened = now()
+    images, raster = render(case)
+    witness = Witness(model)
+    binding = []
+    try:
+        kwargs = protocol.build_call_kwargs(len(images))
+        require(raster == inputs[case] and kwargs == ref["kwargs"], "fresh window")
+        def generate():
+            return rt.run_infer_multi(model, tokenizer, images, kwargs)
+
+        with activate(ds, witness, "B", path, original, 827, MAX_STEPS+1, binding) as req:
+            with witness:
+                result = run(model, req, ds, Study(torch, ds), generate, arm,
+                             () if light else SAMPLE[case], ref["witness"]["prompt_ids"])
+    finally:
+        for image in images:
+            image.close()
+    torch.cuda.synchronize()
+    closed = now()
+    result.update(opened=opened, closed=closed, design=SCHEDULE[slot])
+    require(binding == ["B", "B"] and req.calls == len(result["retained"]["streamed"])*12 and not req.engines
+            and (ds._dash_decode_forward, ds._block_scores_infer, ds._infer_route_select,
+                 ds._decode_attend) == original, "restored binding")
+    state = witness.finish()
+    native, = witness.native_results
+    a = result["retained"]
+    require(native["token_ids"] == a["streamed"] and native["finish_reason"] == "stop"
+            and native["expected_pages"] == native["num_pages_out"] == 3
+            and native["prompt_len"] == 827 and sha(native["text"].encode()) == a["text"],
+            "native callbacks")
+    for key in ("ngram", "page", "bail", "returned", "tripwire", "prompt_ids", "router",
+                "prefill_layout", "prefill_ids", "prefill_ok", "eos", "triton", "triton_ok",
+                "triton_none", "handled", "dense"):
+        require(state[key] == ref["witness"][key], "native observer "+key)
+    physical = list(visits(result["rounds"]))
+    require(len(witness.decoding) == len(physical), "visit count")
+    values = torch.stack([q.reshape(()) for _, _, q in witness.decoding]).tolist()
+    require(all(i == layer and pos == actual == length-1
+                for (i, length, _), actual, (layer, pos) in
+                zip(witness.decoding, values, physical, strict=True)), "physical positions")
+    n = len(physical)//12
+    require(state["layout"] == n+1 and all(v == [n+int(k not in ("attend","decode"))]*12
+            for k,v in state["layers"].items()), "native path")
+    result.update(observed_positions=len(physical), singleton_forwards=state["forwards"],
+                  positions_sha256=hash_json([[layer,pos] for (layer,_,_),pos in
+                                             zip(witness.decoding,values,strict=True)]))
+    return result
+
+
+def startup(rt, model, tokenizer, inputs, ds, native, ref, paths, entered, release):
+    """Restore the WP-0098 stock warm-up and device fixtures before the first w09."""
+    import torch
+    from experiment import parse, prompt, verify_output, check_fixtures
+    from reuse import cutoff
+    from isolate import fixtures
+
+    device(release, os.getpid(), False)
+    volume()
+    start = now()
+    publish(RECORD/"warm-start.json", dict(mono=start))
+    case = "warm"
+    kwargs = protocol.build_call_kwargs(len(inputs[case]))
+    witness = Witness(model)
+    binding = []
+    images, raster = render(case)
+    try:
+        require(raster == inputs[case], "warm raster")
+        with activate(ds, witness, "W", None, native, len(prompt(case)), 0, binding) as req:
+            with witness:
+                raw, count, _, memory = rt.run_infer_multi(model, tokenizer, images, kwargs)
+    finally:
+        for image in images:
+            image.close()
+    one, = witness.native_results
+    require(req is None and binding == ["A","A"] and len(raw.encode()) <= protocol.MAX_RAW_OUTPUT_BYTES
+            and memory["cuda_max_reserved_bytes"] <= 12*GIB, "warm stock path")
+    row = dict(case=case, raw=raw, raw_sha256=sha(raw.encode()), count=count, rasters=raster,
+               prompt=protocol.PROMPT, kwargs=kwargs, parsed=parse(raw, raster),
+               token_ids=one["token_ids"], native_match=(raw == one["text"] and
+               count == len(one["token_ids"]) and one["prompt_len"] == len(witness.prompt_ids)),
+               pages=one["num_pages_out"], expected=one["expected_pages"],
+               stop=one["finish_reason"], witness=witness.finish())
+    digest = publish(RECORD/"warm-output.json",row)
+    verify_output(row,0,inputs,ref)
+    require(digest == release["warm_sha256"], "stock warm-up mismatch")
+    with torch.no_grad():
+        example = cutoff(ds,"cuda:0")
+        tests = fixtures(ds,paths,"cuda:0")
+        check_fixtures(tests)
+    torch.cuda.synchronize()
+    peak = torch.cuda.max_memory_reserved()
+    require(peak <= 12*GIB and now()-start<=420*10**9 and now()-entered<=600*10**9, "warm bounds")
+    publish(RECORD/"warm-verified.json",dict(mono=now(), sha256=digest, peak=peak,
+                                              cutoff=example, fixtures=tests))
+
+
+def main(fd,owner):
+    start = now()
+    require(os.getpid() == os.getpgrp() and os.path.samestat(os.fstat(fd), LOCK.stat())
+            and Path.cwd() == RUN and read(RECORD / "opening.json")["supervisor"] == os.getppid(),
+            "supervisor")
+    while not (RECORD/f"begin-{owner}.json").exists() and now()-start<5*10**9:
+        sleep(.01)
+    require(owner in GROUPS and read(RECORD/f"begin-{owner}.json")["pid"]==os.getpid(), "worker binding")
+    release = release_check(opening=False)
+    uid = os.environ["CUDA_VISIBLE_DEVICES"]
+    require(not any(key.startswith("DASH_") for key in os.environ) and
+            os.environ["HF_HUB_OFFLINE"] == os.environ["TRANSFORMERS_OFFLINE"] == "1", "environment")
+    pre = read(COORD / "preflight.json")
+    inputs = read(PLAN/"rasters.json")
+    ref = reference()
+    require(all(ref[c] == pinned(c) for c in SAMPLE), "prior complete references")
+    require(inputs==expected_inputs(), "pinned rasters")
+    original = snapshot(MODEL, NOTICE)
+    require(prepare(MODEL, NOTICE) == pre, "preflight mismatch")
+    require(device(release, None, True)[0] == uid, "device identity")
+    rt = setup(pre, uid, owner)
+    import torch
+    t = now()
+    device(release, os.getpid(), False)
+    require(snapshot(MODEL, NOTICE) == original, "checkpoint before load")
+    tokenizer, model, load_ms = rt.load_model(MODEL)
+    loaded = None
+    try:
+        loaded = dict(modules=module_check(MODEL), weights=weights(model, MODEL))
+        require(tokenizer.eos_token_id == 1 and torch.cuda.max_memory_reserved() <= 12*GIB, "load settings")
+        loaded.update(start_ns=start, load_start_ns=t, ready_ns=now(), load_ms=load_ms,
+                      reserved=torch.cuda.max_memory_reserved())
+        publish(RECORD / f"loaded-{owner}.json", loaded)
+        ds, _ = resolve(model)
+        bench.torch = torch
+        native = (ds._dash_decode_forward,ds._block_scores_infer,ds._infer_route_select,ds._decode_attend)
+        paths = {arm:variant(ds,arm=="B") for arm in "AB"}
+        path = paths["B"]
+        startup(rt, model, tokenizer, inputs, ds, native, ref, paths,
+                read(RECORD/f"begin-{owner}.json")["mono"], release)
+        controls = {}
+        for i in GROUPS[owner]:
+            device(release, os.getpid(), False)
+            volume()
+            require(snapshot(MODEL, NOTICE) == original, "checkpoint before trial")
+            module_check(MODEL)
+            audit_binding(model)
+            begin = now()
+            publish(RECORD / f"start-{i}.json", dict(slot=i, mono=begin))
+            case = SCHEDULE[i][0]
+            record = trial(rt, model, tokenizer, i, inputs, ds, native, ref[case], path)
+            digest = publish(RECORD/f"trial-{i}.json", record)
+            issue = judge(i, record, controls.get(case), ref[case])
+            if i in (0,4):
+                controls[case] = record["retained"]
+            module_check(MODEL)
+            audit_binding(model)
+            require(snapshot(MODEL, NOTICE) == original and record["peak"] <= 12*GIB and
+                    now()-begin < 420*10**9, "trial limits")
+            publish(RECORD/f"valid-{i}.json", dict(slot=i, mono=now(), sha256=digest, difference=issue))
+            if issue:
+                break
+        publish(RECORD/"decision.json", dict(completed=i+1, status=status(i, issue), difference=issue))
+        require(ds._dash_decode_forward is native[0] and sources()==release["sources"], "end state")
+    finally:
+        check_model(MODEL, NOTICE)
+        require(snapshot(MODEL, NOTICE) == original, "checkpoint after suite")
+        if loaded is not None:
+            final = dict(modules=module_check(MODEL), weights=weights(model, MODEL))
+            require(final["weights"] == loaded["weights"], "changed router")
+            publish(RECORD / f"verified-{owner}.json", dict(final, mono=now()))
+
+
+if __name__ == "__main__":
+    try:
+        main(int(sys.argv[1]),sys.argv[2])
+    except BaseException as err:
+        publish(RECORD / "failure.json", dict(kind=type(err).__name__, mono=now(),
+                reason=str(err)[:140] if type(err) == RuntimeError else None))
+        raise
