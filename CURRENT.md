@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0106 open | Competing Triton kernel designs
+## WP-0106 closed | Competing Triton kernel designs
 
-[Assignment](docs/coordination/WP-0106/assignment.md) · [Ledger](INDEX.md#wp-0106--competing-triton-kernel-designs). Compare custom kernels and discriminating tests first. Serial integration and all GPU work remain on hold.
+[Interactive tree](docs/research/WP-0106/map.html) · [Two-page brief](docs/research/WP-0106/brief.pdf) · [Full study](docs/research/WP-0106/README.md) · [Review decisions](docs/coordination/WP-0106/decision.md) · [Reproduction](docs/coordination/WP-0106/verification.md) · [Ledger](INDEX.md#wp-0106--competing-triton-kernel-designs) · [Chair](docs/agent-reports/eld-coordinator/WP-0106/007_2026-12-28_verification_eld-coordinator.md)
+
+Four questions lead to thirteen alternatives. The first routed layer changed its down result in 331 of 471 rounds with identical product inputs. The saved data rules out upstream propagation as the sole explanation. Both independent reviews accepted the offline analysis. The next proposed test compares operand addressing, conversion and summation on the native singleton and frozen grid at both shapes. Compare direct grouped weight copies with native arithmetic against packed copies and gather. The interactive examples are CPU predictions. No GPU work, serial integration or successor released.
 
 ## WP-0105 closed | GPU scheduling capability test
 
