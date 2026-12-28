@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Eleven routed layers · WP-0111</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#f4f7f8;--ink:#102942;--deep:#0b2238;--muted:#425c70;--line:#c4d5e0;--pine:#006753;--mint:#e1f5ed;--rust:#993b19;--warm:#fff0e7;--blue:#285d8d;--mono:ui-monospace,"DejaVu Sans Mono",monospace}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+header{background:var(--deep);color:white;padding:30px 0 22px}
+header>div,main,footer{width:92%;max-width:1010px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.13;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4vw,3rem);margin:12px 0}
+h2{font-size:clamp(1.5rem,3.7vw,2rem);margin-bottom:10px}
+h3{font-size:16px;margin:1em 0 .4em}
+p{max-width:83ch}
+header p{color:#c2dbe9}
+.meta,label,.pill,.metric span,.head{font:600 12px/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.meta{display:flex;gap:.6em;justify-content:space-between;color:#a9ebd0;flex-wrap:wrap}
+nav,.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button,select{font:inherit;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;line-height:1.4;border:1px solid #a6bdcd;border-radius:7px;padding:10px 13px;background:white;min-height:44px;max-width:100%}
+button:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+button:focus-visible,select:focus-visible{outline:3px solid #c95115;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+label{color:var(--muted);display:block}
+select{display:block;margin-top:5px;width:100%;font:600 15px/1.4 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.tools{align-items:end}
+.tools label{flex:1 1 215px;min-width:0}
+section{border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,28px);background:white}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:20px 0}
+.metric{padding:12px 15px;background:#eef4f8;border-radius:8px;min-width:0}
+.metric span{color:var(--muted);display:block}
+.metric strong{font-size:21px;display:block}
+.metric.highlight{background:var(--mint);color:var(--pine)}
+.muted,footer{font-size:14px;color:var(--muted)}
+footer{margin:20px auto 28px}
+hr{border:none;border-top:1px solid var(--line);margin:19px 0}
+.item{display:grid;grid-template-columns:68px minmax(50px,1fr) 76px;align-items:center;gap:6px;margin:10px 0;font-size:14px}
+.item.label{font-weight:700;color:var(--pine)}
+.rail{position:relative;background:#eff3f7;height:13px;border-radius:3px;overflow:hidden}
+.rail b{position:absolute;background:var(--blue);top:0;bottom:0;border-radius:2px}
+.rail.zero::before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#728da2}
+.item .val{text-align:right;font:600 13px/1.5 var(--mono)}
+.bars .item{grid-template-columns:26px minmax(35px,1fr) 76px;margin:5px 0}
+.bars .val{font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;font-size:13px;color:var(--muted);margin:4px 0}
+.pill{background:var(--mint);color:var(--pine);padding:5px 9px;border-radius:5px;display:inline-block}
+.rule{background:#eef4f8;border-left:3px solid var(--blue);padding:12px 14px;margin:18px 0 0;color:var(--muted);font-size:15px}
+.formula{background:#e5f4ee;font:600 16px/1.6 Georgia,serif;padding:14px 15px;color:var(--pine);border-radius:7px;margin:15px 0}
+.word{padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:15px}
+.word code{font:600 16px/1.5 var(--mono);color:var(--pine)}
+.word .wrong{color:var(--rust)}
+#dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:4px;margin-top:12px}
+#dots button{font:600 12px var(--mono);padding:1px;border-radius:5px;min-height:35px;color:var(--pine);background:var(--mint);border-color:transparent}
+#dots button.miss{color:var(--rust);background:var(--warm)}
+#dots button[aria-pressed=true]{background:var(--ink);color:white}
+@media(max-width:720px){.two{grid-template-columns:1fr;gap:10px}header{padding:20px 0}nav{gap:6px}nav button{font-size:14px;padding:8px 10px;flex:auto}.tools{margin:14px 0}.item{font-size:13px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric strong{font-size:17px}.metric span{font-size:10px}}
+@media(max-width:410px){.item{grid-template-columns:63px minmax(15px,1fr) 62px}.metric strong{font-size:16px}.item .val{font-size:12px}.metrics{gap:6px}nav button{flex:1 1 auto}.meta{font-size:11px}.word{font-size:14px}}
+@media(max-width:490px){nav{display:grid;grid-template-columns:1fr 1fr}h1{font-size:26px}#reg label{min-width:100%}#reg .tools button{flex:1}#return{margin-bottom:1em}}
+.item{grid-template-columns:92px minmax(30px,1fr) 90px}
+.metric strong{overflow-wrap:anywhere}
+.tick{height:28px;position:relative;background:#edf3f6;overflow:hidden;border-radius:4px;display:flex}
+.tick b{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td,th{padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+#preview{margin-top:18px}
+#pages{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:15px 0}
+#pages button{display:flex;flex-direction:column;align-items:center;font:600 13px var(--mono);gap:6px;padding:8px 2px}
+#pages small{font-weight:400;font-size:12px}
+.stack{min-width:0;overflow-x:auto}
+.legend span b{display:inline-block;height:10px;width:10px;border-radius:2px;margin-right:5px}
+@media(max-width:680px){#pages{grid-template-columns:repeat(4,1fr)}td,th{padding:7px 3px;font-size:12px}.item{grid-template-columns:77px minmax(24px,1fr) 68px}.metric strong{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><div class="meta"><span>eLedgerCare · Linux OCR research</span><span>WP-0111 &nbsp; / &nbsp; 28 Dec 2026</span></div>
+<h1>Eleven layers, one register</h1>
+<p>Three engines read the same 48 synthetic pages twice on one RTX 5070 Ti. Each pass returned the same 6,105 token IDs, in order.</p>
+</div></header>
+<main>
+<nav aria-label="Sections">
+<button id="btn-time" aria-pressed="true" data-tab="time">Document</button>
+<button id="btn-windows" aria-pressed="false" data-tab="windows">By page group</button>
+<button id="btn-memory" aria-pressed="false" data-tab="memory">GPU memory</button>
+<button id="btn-proof" aria-pressed="false" data-tab="proof">Layer checks</button>
+</nav>
+<section id="time">
+<h2>How much time did the new execution path save?</h2>
+<p>Stock uses the original Unlimited OCR 2 code. Router adds block reuse, ordered Entmax and persistent attention router graphs. Eleven adds three Triton projections to each routed expert layer.</p>
+<div class="tools">
+<label>Compare<select id="contrast"><option value="all_vs_current">Eleven against Router</option><option value="all_vs_stock">Eleven against Stock</option><option value="current_vs_stock">Router against Stock</option></select></label>
+<label>Measured interval<select id="unit"><option value="total">All 48 pages, including setup</option><option value="dense">Dense group, pages 4–6</option><option value="other">Other 45 pages, windows only</option></select></label>
+</div>
+<div aria-live="polite" id="timeResult"></div>
+<p class="rule">The document clock includes setup, rendering, generation, checks between windows, graph cleanup and joining the pages. Model loading, warm-up and qualification are outside the clock. Group times include only the window work. Both passes use the same pages, so this check cannot establish a population speedup.</p>
+</section>
+<section id="windows" hidden>
+<h2>Where did the time go?</h2>
+<p>Select any three-page group. Each button gives the page range and number of generated tokens. A group has one clock for its three pages.</p>
+<div id="pages"></div><div id="preview" aria-live="polite"></div>
+</section>
+<section id="memory" hidden>
+<h2>What had to fit at once?</h2>
+<p>All eleven banks remain on the GPU together. The original weights stay in place. The allocator cap is 12,288 MiB. The device also carries memory outside this allocator.</p>
+<div class="tools"><label>Inspect<select id="resident"><option value="0">Qualification · 22 graphs</option><option value="1">Eleven · first pass · 11 graphs</option><option value="2">Eleven · second pass · 11 graphs</option></select></label></div>
+<div id="memResult" aria-live="polite"></div>
+<p class="rule">Allocated memory holds live tensors. Reserved memory also includes blocks kept for reuse. The cap applies to the whole allocator. A device reading from a different instant may include other uses such as CUDA context storage.</p>
+</section>
+<section id="proof" hidden>
+<h2>Did the same math survive every layer?</h2>
+<p>Each layer used its own native inputs and output. We checked gate, up, activation, product, down, weighted sum and final addition. Each pair was also replayed as two single rows.</p>
+<div id="dots" aria-label="Routed layer"></div>
+<div id="layerResult" aria-live="polite"></div>
+<div class="formula">6,325 row comparisons × 31,744 words × 11 layers = 2,208,588,800 BF16 comparisons</div>
+<p>These comparisons include repeated work, with 3,469 naturally visited rows per layer. A correct replay here does not guarantee equality on a new document. The six complete reads separately verified all stock token IDs, text and page order.</p>
+</section>
+</main><footer>Unchanged Unlimited OCR 2 weights · Linux research only · Times in seconds unless marked · Study <span id="pin"></span></footer>
+<script>
+"use strict";
+const model=__PAYLOAD__;
+const $=id=>document.getElementById(id);
+const engines=['stock','current','all'], names={stock:'Stock',current:'Router',all:'Eleven'};
+const colors={stock:'#72899a',current:'#285d8d',all:'#006753'};
+const fmt=(n,k=2)=>n.toFixed(k);
+const seconds=ns=>ns/1e9;
+const mib=bytes=>bytes/1048576;
+const count=n=>n.toLocaleString('en-US');
+const metric=(k,v,hot=false)=>'<div class="metric'+(hot?' highlight':'')+'"><span>'+k+'</span><strong>'+v+'</strong></div>';
+const metrics=(...vs)=>'<div class="metrics">'+vs.join('')+'</div>';
+const rail=(label,n,max,color,printed)=>'<div class="item"><span>'+label+'</span><div class="rail"><b style="width:'+Math.max(0,n/max*100)+'%;background:'+color+'"></b></div><span class="val">'+printed+'</span></div>';
+const table=(headers,rows)=>'<div class="stack"><table><thead><tr>'+headers.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const perf=(a,key)=>model.clocks.arms[a][key];
+function elapsed(key){
+  const high=Math.max(...engines.map(a=>perf(a,key).mean_s));
+  return engines.map(a=>rail(names[a],perf(a,key).mean_s,high,colors[a],fmt(perf(a,key).mean_s,3)+' s')).join('')+
+    table(['Engine','Pass 1','Pass 2','s / page','pages / min'],engines.map(a=>{
+      const p=perf(a,key);
+      return [names[a],...p.elapsed_ns.map(v=>fmt(seconds(v),3)),fmt(p.seconds_per_page,3),fmt(p.pages_per_minute)];
+    }));
+}
+function time(){
+  const key=$('unit').value,choice=$('contrast').value,[b,a]=choice.split('_vs_'),x=perf(a,key),y=perf(b,key);
+  const dif=model.clocks.comparisons[choice][key],d=seconds(dif.mean_delta_ns);
+  $('timeResult').innerHTML=metrics(metric('Time ratio',fmt(x.mean_s/y.mean_s,3)+'×',true),
+    metric(d<0?'Extra time':'Time saved',fmt(Math.abs(d),3)+' s'),metric('Time reduction',fmt(dif.reduction_pct)+'%'),metric('Decision',dif.outcome))+
+    '<div class="two"><div><h3>Mean elapsed time</h3>'+elapsed(key)+'</div><div><h3>'+names[a]+' minus '+names[b]+'</h3>'+
+    table(['Block','Difference'],dif.delta_ns.map((v,i)=>[i?'Second, reversed':'First',fmt(seconds(v),3)+' s']).concat([['Mean',fmt(d,3)+' s'],['Larger spread',fmt(seconds(dif.span_ns),3)+' s']]))+
+    '<p class="muted" style="margin-top:12px">Both differences must favor the same engine and the mean gap must exceed the larger change between passes for either engine. Otherwise the result stays unresolved.</p></div></div>';
+}
+function group(j){
+  const key=model.keys[j],tok=model.tokens[j],r=perf('all',key),q=perf('current',key);
+  const share=100*r.mean_ns/model.keys.reduce((n,k)=>n+perf('all',k).mean_ns,0);
+  [...$('pages').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===j)));
+  $('preview').innerHTML='<h3>Pages '+(3*j+1)+'–'+(3*j+3)+'</h3>'+
+    metrics(metric('Output tokens',count(tok)),metric('Share of tokens',fmt(100*tok/6105,1)+'%'),metric('Eleven time share',fmt(share,1)+'%'),metric('Router ÷ Eleven',fmt(q.mean_ns/r.mean_ns,3)+'×',true))+
+    elapsed(key)+'<p class="muted">Time share uses the sum of the 16 window means for Eleven. Every group matched all six times. The document decision uses the full clock.</p>';
+}
+function memory(){
+  const i=+$('resident').value,m=model.residence[i],peak=model.peaks[i],gap=12288-mib(peak);
+  const base=mib(m.before.allocated),delta=mib(m.bank_bytes),slack=12288-base-delta;
+  $('memResult').innerHTML=metrics(metric('Packed weights',count(delta)+' MiB'),metric('Peak reserved',fmt(mib(peak),0)+' MiB'),metric('Cap remaining',fmt(gap,0)+' MiB',true),metric('Pack + capture',fmt((m.pack_ns+m.capture_ns)/1e6,1)+' ms'))+
+    '<h3>Allocation budget at setup</h3><div class="tick">'+[base,delta,slack].map((n,j)=>'<b style="background:'+['#285d8d','#006753','#cadde5'][j]+';width:'+n/12288*100+'%"></b>').join('')+'</div><div class="legend"><span>Initial '+fmt(base,0)+' MiB</span><span>Weights 4,620 MiB</span><span>Other capacity '+fmt(slack,0)+' MiB</span></div>'+
+    table(['Snapshot','Live MiB','Reserved MiB'],['before','packed','ready','last','after'].map((key,j)=>[['Before packing','Weights packed','Graphs ready','Before release','After release'][j],fmt(mib(m[key].allocated),1),fmt(mib(m[key].reserved),1)]));
+}
+function layer(i){
+  const row=model.layers[i],h=model.coverage[i];
+  [...$('dots').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+  $('layerResult').innerHTML=metrics(metric('Layer',row.layer),metric('Comparisons',count(row.comparisons)),metric('Word differences',row.wrong,true),metric('Invalid IDs rejected',row.rejections+' / 6'))+
+  '<h3>How often did adjacent proposed rows share experts?</h3><p class="muted">The two histories include 1,399 proposed pairs per layer. Each row chooses six experts. The chart counts their overlap before any forced tests.</p>'+
+  h.map((v,k)=>rail(k+' shared',v,Math.max(...h),colors.current,count(v))).join('')+
+  '<p class="muted">All six valid calls after rejected routes also matched. '+(i===0?'Layer 1 matched all 416 selected historical failure locations.':'Only layer 1 had prior tensor fingerprints. This layer used fresh native captures, with expert IDs checked against the earlier history.')+'</p>';
+}
+for(const button of document.querySelectorAll('nav button')){
+  button.onclick=()=>{for(const el of document.querySelectorAll('nav button')){
+      $(el.dataset.tab).hidden=el!==button; el.setAttribute('aria-pressed',String(el===button));
+  }};
+}
+model.keys.forEach((k,j)=>{const b=document.createElement('button');b.innerHTML='<span>'+(j*3+1)+'–'+(j*3+3)+'</span><small>'+count(model.tokens[j])+'</small>';b.onclick=()=>group(j);$('pages').append(b)});
+model.layers.forEach((k,j)=>{const b=document.createElement('button');b.textContent=j+1;b.onclick=()=>layer(j);$('dots').append(b)});
+$('contrast').onchange=$('unit').onchange=time;
+$('resident').onchange=memory;
+$('pin').textContent=model.pin;
+time();group(1);memory();layer(0);
+</script>
+</body>
+</html>
