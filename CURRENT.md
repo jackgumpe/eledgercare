@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0108 open | One native-order Triton gate projection
+## WP-0108 closed | One native-order Triton gate projection
 
-[Assignment](docs/coordination/WP-0108/assignment.md) · [Ledger](INDEX.md#wp-0108--one-native-order-triton-gate-projection) · [Prior evidence](docs/research/WP-0107/findings.md). One packed gate projection with an explicit FP32 accumulation order. Test generated code, new probes and all seven stage boundaries before timing against both exact hybrids. No model, decoder or production edits.
+[Full study](docs/research/WP-0108/findings.md) · [Interactive evidence](docs/research/WP-0108/explorer.html) · [Printed brief](docs/research/WP-0108/brief.pdf) · [Verification](docs/coordination/WP-0108/verification.md) · [Ledger](INDEX.md#wp-0108--one-native-order-triton-gate-projection) · [Chair](docs/agent-reports/eld-coordinator/WP-0108/006_2026-12-28_verification_eld-coordinator.md)
+
+The single custom gate corrected all 139 selected discrepancies with zero mismatched gate words among 18,649,344 natural outputs. The full seven-stage check passed for both controls and the new gate in 2,086 rounds. Median time per routed round fell 11.3–12.6% against packed on changing inputs. Repeated inputs left that comparison unresolved. Direct retained the 420 MiB advantage in isolated Torch allocation. The two windows cover one routed layer. The GPU was returned. The next proposed comparison is up alone and gate plus up, with down kept native. No whole-decoder result or successor release.
 
 ## WP-0107 closed | Triton diagnostics and direct weight transfers
 
