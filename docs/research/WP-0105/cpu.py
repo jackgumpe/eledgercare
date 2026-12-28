@@ -31,6 +31,15 @@ def fake(bank, x, ids):
 layer = SimpleNamespace(experts=[lambda x,i=i: x+i for i in range(64)])
 x = torch.arange(2560).view(2,1280).remainder(17).to(torch.bfloat16)
 w = torch.arange(12,dtype=torch.float32).view(2,6)/17
+bank,marker_x = c.markers("cpu")
+for rows in c.fixtures.cases().values():
+    ids = torch.tensor(rows)
+    expected = c.marker_oracle(ids)
+    got = c.resident.reference(bank,marker_x[:len(rows)],ids)
+    assert all(c.raw(a)==c.raw(b) for a,b in zip(expected,got,strict=True))
+    assert torch.equal(expected[0][:,:,0].long(),ids+1+64*torch.arange(len(ids))[:,None])
+del bank
+print("Tagged bank and independent integer code check passed")
 for wanted, group in [(True,c.fixtures.cases()),(False,c.fixtures.invalid())]:
     for rows in group.values():
         n = len(rows)

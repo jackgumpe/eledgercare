@@ -223,6 +223,54 @@ def suite(windows):
     return {**made,**real}, invalid, timing
 
 
+def markers(device):
+    """A separate tagged arena. Live weights are never overwritten or aliased."""
+    e = torch.arange(1,65,device=device,dtype=torch.float32).to(torch.bfloat16)
+    bank = {p:torch.zeros((64,896,1280) if p!="down" else (64,1280,896),
+                          device=device,dtype=torch.bfloat16) for p in ("gate","up","down")}
+    for a in bank.values():
+        a[:,:,0] = e[:,None]
+    bank["gate"][:,:,1] = 64
+    x = torch.zeros(2,1280,device=device,dtype=torch.bfloat16)
+    x[:,0] = 1
+    x[1,1] = 1
+    return bank,x
+
+
+def marker_oracle(ids):
+    # Every output coordinate has at most two nonzero terms. No matrix library here.
+    row = torch.arange(len(ids),device=ids.device)[:,None]
+    expand = lambda v,n: v.to(torch.bfloat16)[:,:,None].expand(-1,-1,n).contiguous()
+    g = expand(ids+1+64*row,896)
+    u = expand(ids+1,896)
+    h = torch.nn.functional.silu(g)
+    p = h*u
+    d = p[:,:,:1]*expand(ids+1,1280)
+    return g,u,h,p,d
+
+
+def check_markers(stream, cases):
+    bank,x = markers(stream.device)
+    out = {}
+    forced = [(key,(x[:len(ids)],ids,w)) for key,((_,ids,w),_) in cases.items()
+              if key.startswith("forced-")]
+    for name,project in zip(ARMS,(resident.project,slot.project),strict=True):
+        results = {}
+        for width in (1,2):
+            group = [(k,a) for k,a in forced if len(a[0])==width]
+            runner = Replay(project,bank,stream,group[0][1])
+            for key,args in group:
+                got = runner.run(args,True)
+                want = marker_oracle(args[1])
+                expected = (*want,combine(want[-1],args[2]))
+                checks = [raw(a)==raw(b) for a,b in zip(got,expected,strict=True)]
+                results[key] = checks
+            stream.synchronize()
+            del runner
+        out[name] = results
+    return out
+
+
 def variants(arms,n):
     return ["native"] + (["counts"] if n==2 else []) + [
         name+suffix for name in arms for suffix in (["-split",""] if n==2 else [""])]
@@ -262,6 +310,11 @@ class Challenge:
         first = {}
         results = {}
         with torch.cuda.stream(self.stream):
+            tagged = check_markers(self.stream,self.cases)
+            for name,tests in tagged.items():
+                for key,ok in tests.items():
+                    if not all(ok):
+                        first.setdefault(name,dict(case=key,stage="marker "+STAGES[ok.index(False)]))
             for name,project in zip(ARMS,(resident.project,slot.project),strict=True):
                 start = now()
                 tables = {}
@@ -303,7 +356,7 @@ class Challenge:
             self.stream.synchronize()
         self.survivors = [name for name in ARMS if name not in first and name+"-split" not in first]
         self.counts_ok = "counts" not in first
-        return dict(cases=results, rejected=rejected, first=first, eligible=self.survivors,
+        return dict(cases=results, markers=tagged, rejected=rejected, first=first, eligible=self.survivors,
                     counts_ok=self.counts_ok, pack_ns=self.pack_ns, setup_ns=setup,
                     bank_bytes=sum(t.numel()*t.element_size() for t in self.bank.values()),
                     timing=self.timing)
