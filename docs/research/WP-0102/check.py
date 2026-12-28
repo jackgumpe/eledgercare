@@ -1,6 +1,7 @@
 """Offline arithmetic and queue examples for the synchronization decision. Standard library only."""
 from fractions import Fraction
 from hashlib import sha256
+from itertools import permutations, product
 from pathlib import Path
 import json
 from statistics import median
@@ -38,6 +39,41 @@ def queue(wait, service, issue, tail):
     return blocked, free
 
 
+def routing():
+    """Lossless row-labelled count transport, not GPU kernels or floating-point parity."""
+    cfg = json.loads((HERE.parents[2] / "research/astra/sources/hf-config.json.txt").read_bytes())
+    require([cfg[x] for x in ("num_hidden_layers", "first_k_dense_replace", "moe_layer_freq",
+                              "n_routed_experts", "num_experts_per_tok")] == [12, 1, 1, 64, 6], "config")
+
+    def counts(ids, width):
+        require(len(set(ids)) == len(ids) and all(0 <= i < width for i in ids), "top-k")
+        return tuple(ids.count(i) for i in range(width))
+
+    def dispatch(ids, hist, tag):
+        # Exact integer labels expose a wrong row, expert or inverse permutation.
+        order = sorted(range(len(ids)), key=ids.__getitem__)
+        active = [i for i, n in enumerate(hist) for _ in range(n)]
+        require(len(active) == len(order), "count")
+        result = [None] * len(order)
+        for index, expert in zip(order, active, strict=True):
+            result[index] = (tag, expert)
+        return result
+
+    def check_pair(a, b, width):
+        h0, h1 = counts(a, width), counts(b, width)
+        packet = h0 + h1
+        for tag, (ids, hist) in enumerate(((a, packet[:width]), (b, packet[width:]))):
+            require(dispatch(ids, hist, tag) == [(tag, i) for i in ids], "row order")
+
+    for pair in product(permutations(range(4), 2), repeat=2):
+        check_pair(*pair, 4)
+    check_pair((9, 1, 63, 7, 6, 3), (63, 9, 1, 5, 0, 2), 64)
+    a, b = counts((0,), 2), counts((1,), 2)
+    require(tuple(x+y for x, y in zip(a, b)) == tuple(x+y for x, y in zip(b, a))
+            and dispatch((0,), a, 0) != dispatch((0,), b, 0), "lost row identity")
+    print("144 ordered toy pairs and one six-of-64 example passed, aggregate ambiguity reproduced")
+
+
 def compare(summary, name, slots, decisions, guesses, hits):
     """Reconstruct pairs from physical clocks. Positive differences are slower."""
     report = summary["performance"][name]
@@ -72,7 +108,7 @@ def compare(summary, name, slots, decisions, guesses, hits):
           "mean_gap_ms", round(float(gap), 6))
     # Each line is a separate hypothetical intervention, never an additive attribution.
     for label, count in (("read", READS * guesses), ("attempt", guesses),
-                         ("hit", hits), ("physical_row_both", extra)):
+                         ("hit", hits), ("expert_join", guesses * 11), ("physical_row_both", extra)):
         threshold = gap / count
         require(threshold * count == gap, "break-even")
         print(" ", label, "net_count", count, "ms_to_tie", round(float(threshold), 6))
@@ -90,6 +126,7 @@ def compare(summary, name, slots, decisions, guesses, hits):
 
 
 def main():
+    routing()
     summary = read(SUMMARY, "1df6d66dc3e206e90d6b29ce3d6427cca8e97d2acac0daff226460c6d246e875")
     require(summary["decision"] == {"status": "pass", "completed": 20, "difference": None}, "completion")
     require(queue(500, 10, 500, 500) == (1510, 1000), "hidden issue")
