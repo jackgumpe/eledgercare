@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0101 open | Live prediction from the emitted prefix
+## WP-0101 closed | Live prediction from the emitted prefix
 
-[Assignment](docs/coordination/WP-0101/assignment.md) · [Ledger](INDEX.md#wp-0101--live-prediction-from-the-emitted-prefix). Test one and two known followers from the live prefix. Require exact whole-window controls before matched timing. Separate review and release required.
+[Two-page brief](docs/research/WP-0101/brief.pdf) · [Study](docs/research/WP-0101/findings.md) · [Counts and clocks](docs/coordination/WP-0101/summary.json) · [Verification](docs/coordination/WP-0101/verification.md) · [Ledger](INDEX.md#wp-0101--live-prediction-from-the-emitted-prefix) · [Chair](docs/agent-reports/eld-coordinator/WP-0101/004_2026-12-28_verification_eld-coordinator.md).
+
+The [predictor](docs/research/WP-0101/proposal.py) used only recently emitted IDs. All eight audits and twelve timing requests passed their checks at `912ab785db1065c8486a813d9343b809f692739f`. Both policies made identical guesses on two synthetic three-page windows. Dense accepted 981 of 1,326 guesses but still processed 345 extra positions per layer. Prediction was slower in five of six pairs, with median paired time up 11.45% on short and 10.91% on dense. Keep the serial reference. Isolating repeated device position reads is proposed. The GPU lease is returned. No successor or production change released.
 
 ## WP-0100 closed | Two-position decoder recovery
 

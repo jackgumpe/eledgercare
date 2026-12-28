@@ -2595,7 +2595,7 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 | Report | Owner, requested route and worktree | Scope | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0101/001_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0101-oracle · w101-systems | Independent CPU proposal oracle | Reserved |
-| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0101/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0101-runtime · w101-claude | Frozen implementation and protocol review | Reserved |
-| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0101/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0101-evidence · w101-gemini | Reconstruct proposal and cost evidence | Reserved |
+| [001 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0101/001_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0101-oracle · w101-systems | Independent CPU proposal oracle | `7efe8584e384f3d470dd3297a4aff53e4dc9547e` |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0101/002_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0101-runtime · w101-claude | Frozen implementation and protocol review | `07562eafcb55b98e104c079221eceae285045515` |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0101/003_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0101-evidence · w101-gemini | Reconstruct proposal and cost evidence | `4f956ac93dc6ef26399ee7e9c29d82318da4e77f` |
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0101/004_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Live proposal, validation and performance | Reserved |
