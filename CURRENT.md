@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0107 open | Triton diagnostics and direct weight transfers
+
+[Assignment](docs/coordination/WP-0107/assignment.md) · [Ledger](INDEX.md#wp-0107--triton-diagnostics-and-direct-weight-transfers) · [Design](docs/coordination/WP-0106/decision.md). Jack selected both branches. Prepare the diagnostic controls and hybrid copies independently. Only the chair can release a finite, reviewed shadow experiment. Hold serial integration.
+
 ## WP-0106 closed | Competing Triton kernel designs
 
 [Interactive tree](docs/research/WP-0106/map.html) · [Two-page brief](docs/research/WP-0106/brief.pdf) · [Full study](docs/research/WP-0106/README.md) · [Review decisions](docs/coordination/WP-0106/decision.md) · [Reproduction](docs/coordination/WP-0106/verification.md) · [Ledger](INDEX.md#wp-0106--competing-triton-kernel-designs) · [Chair](docs/agent-reports/eld-coordinator/WP-0106/007_2026-12-28_verification_eld-coordinator.md)

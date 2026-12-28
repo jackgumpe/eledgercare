@@ -2666,3 +2666,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0106/006_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0106-outcomes · w106-gemini | Independent reconstruction of arithmetic and evidence | `79396a24efd7c2fc32d8a848048dd4403c0de66e` |
 | [007 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0106/007_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Competing Triton kernel study and decision tree | `617c1901484b2c7e398723e308aeeebe012e8b41` |
 | [008 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0106/008_2026-12-28_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0106-identify · w106-fable | Bounded response on the fallback assumption | `d755c3bfabfc8b3431baeb3a4fe6bae9993ba26e` |
+
+## WP-0107 | Triton diagnostics and direct weight transfers
+
+[Assignment](docs/coordination/WP-0107/assignment.md) at `c04e5797ffba76e8633a3ebe2a02d1bcef973315`. Jack selected the combined diagnostic and direct-copy experiment. Implementation and review first. The chair alone may bind a subsequent isolated series.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0107/001_2026-12-28_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0107-transport · w107-team | Direct and packed Triton transport | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0107/002_2026-12-28_implementation_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0107-arithmetic · w107-systems | Arithmetic probes and conversion | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0107/003_2026-12-28_implementation_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0107-address · w107-discovery | Exact operand sweep | Reserved |
+| [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0107/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0107-runtime · w107-claude | Independent source and runtime review | Reserved |
+| [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0107/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0107-outcomes · w107-gemini | Independent mathematical and evidence review | Reserved |
+| [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0107/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Joint GPU comparison, release and evidence | Reserved |
