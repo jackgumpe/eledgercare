@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0106 open | Competing Triton kernel designs
+
+[Assignment](docs/coordination/WP-0106/assignment.md) · [Ledger](INDEX.md#wp-0106--competing-triton-kernel-designs). Compare custom kernels and discriminating tests first. Serial integration and all GPU work remain on hold.
+
 ## WP-0105 closed | GPU scheduling capability test
 
 [Two-page brief](docs/research/WP-0105/brief.pdf) · [Study and timings](docs/research/WP-0105/findings.md) · [Verification](docs/coordination/WP-0105/verification.md) · [Ledger](INDEX.md#wp-0105--gpu-scheduling-capability-test)

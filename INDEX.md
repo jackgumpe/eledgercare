@@ -2651,3 +2651,17 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0105/004_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0105-runtime · w105-claude | Independent source and runtime review | `63d5b0faa6090f095702f7b916516270082733d5` |
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0105/005_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0105-outcomes · w105-gemini | Independent evidence and capability reconstruction | `81aaa9268f6d297355c97edae811e7057fa7b675` |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0105/006_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | GPU scheduling capability experiment | `a72024b3b49eae2c2aae133124898bcc2a6b154f` |
+
+## WP-0106 | Competing Triton kernel designs
+
+[Assignment](docs/coordination/WP-0106/assignment.md) at `42fab53b5948114a5dab4c5e1129ee532471e655`. Jack requested a tree of competing custom kernel models before integration. Offline research only.
+
+| Report | Owner, requested route and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0106/001_2026-12-28_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0106-transport · w106-team | Native arithmetic with competing Triton data paths | Reserved |
+| [002 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0106/002_2026-12-28_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0106-reduction · w106-systems | Competing custom dot products and explicit reduction trees | Reserved |
+| [003 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0106/003_2026-12-28_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0106-isolation · w106-discovery | Independent isolation of indexing and arithmetic faults | Reserved |
+| [004 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0106/004_2026-12-28_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0106-identify · w106-fable | Decision-changing numerical counterexample | Reserved |
+| [005 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0106/005_2026-12-28_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0106-runtime · w106-claude | Independent source and runtime feasibility review | Reserved |
+| [006 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0106/006_2026-12-28_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0106-outcomes · w106-gemini | Independent reconstruction of arithmetic and evidence | Reserved |
+| [007 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0106/007_2026-12-28_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Competing Triton kernel study and decision tree | Reserved |
