@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0107 open | Triton diagnostics and direct weight transfers
+## WP-0107 closed | Triton diagnostics and direct weight transfers
 
-[Assignment](docs/coordination/WP-0107/assignment.md) · [Ledger](INDEX.md#wp-0107--triton-diagnostics-and-direct-weight-transfers) · [Design](docs/coordination/WP-0106/decision.md). Jack selected both branches. Prepare the diagnostic controls and hybrid copies independently. Only the chair can release a finite, reviewed shadow experiment. Hold serial integration.
+[Full study](docs/research/WP-0107/findings.md) · [Interactive GPU examples](docs/research/WP-0107/explorer.html) · [Two-page brief](docs/research/WP-0107/brief.pdf) · [Verification](docs/coordination/WP-0107/verification.md) · [Ledger](INDEX.md#wp-0107--triton-diagnostics-and-direct-weight-transfers) · [Chair](docs/agent-reports/eld-coordinator/WP-0107/006_2026-12-28_verification_eld-coordinator.md)
+
+The inferred native 32-stripe and grid 128-stripe sums predicted both observed words at all 384 targeted differences from two synthetic windows. The original grid still fails. Packed and direct transfers with native arithmetic passed all seven stages. Packed was fastest. Direct also beat gather and removed a 420 MiB duplicate bank in isolation. Pairing helped both hybrids on changing sequences. Results cover the first routed layer only. The GPU lease returned. Next proposed test is an explicit native-order calculation for one projection against both hybrid controls. No integration or successor released.
 
 ## WP-0106 closed | Competing Triton kernel designs
 
