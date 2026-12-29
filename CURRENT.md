@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0116 open | The missing score on page 186
+## WP-0116 closed | The missing score on page 186
 
-[Assignment](docs/coordination/WP-0116/assignment.md) · [Ledger](INDEX.md#wp-0116--the-missing-score-on-page-186). The single lease ended. The original page 186 rejection persists. [Offline design discussion](docs/coordination/WP-0116/panel.md) and independent disposition open. No new intervention or run released.
+[Findings](docs/research/WP-0116/findings.md) · [Two-page report](docs/research/WP-0116/brief.pdf) · [Verification](docs/coordination/WP-0116/verification.md) · [Ledger](INDEX.md#wp-0116--the-missing-score-on-page-186)
+
+The matched Linux replay reproduced the complete 2,888-ID window. At 1995, space led comma by 27.875 logit units. The repetition guard removed only space and the page guard changed nothing. The resulting second comma before order 702 still costs page 186 and its 22 orders under strict scoring. The lease ended. Recovery remains open.
+
+The [team discussion](docs/research/WP-0116/findings.md#what-could-replace-the-failed-choice) favors testing a narrow syntax check offline, preserving every valid choice. Compare restoring space with keeping the ban and allowing newline if the controls pass. Neither continuation has been measured. No successor, implementation, further inference, full-register run, performance claim or production change is released.
 
 ## WP-0115 closed | One-call recovery on repeated orders
 
