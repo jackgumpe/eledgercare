@@ -249,6 +249,23 @@ def burst(ids,other):
     return start,steps
 
 
+def original_masks():
+    def valid(row):
+        mask=0
+        for v in row:
+            if not 0<=v<64 or mask & (1<<v):
+                return False
+            mask |= 1<<v
+        return len(row)==6
+    good=[5,3,7,8,9,63]
+    bad=[*good[:-1],64]
+    assert [min(63,max(v,0)) for v in bad]==good
+    assert [all(valid(row) for row in pair) for pair in
+            ((good,good),(good,bad),(good,good))]==[True,False,True]
+    assert not valid([5,3,5,7,8,9]) and len(set(good+good))==6
+    print("Signed per-row masks before clamping",["accept","reject","accept"])
+
+
 def scheduling():
     def rounds(a,b,m,h):
         assert 0<=h<=m and m+h<=a
@@ -266,7 +283,10 @@ def scheduling():
         assert ids.count(PAGE)==3 and ids[0]==PAGE and EOS not in ids
         windows.append(ids)
     assert len(windows)==16 and sum(map(len,windows))==6105
-    baseline=hybrid=0
+    h=windows[1][:170]
+    assert [len({h[t] for t in range(k,len(h)) if h[t-k:t]==h[-k:]})
+            for k in range(8,3,-1)]==[0,0,0,0,3]
+    baseline=hybrid=paired=0
     for j in range(0,16,2):
         x,y=windows[j:j+2]
         ab=burst(x,y)
@@ -280,8 +300,11 @@ def scheduling():
             h=steps.count("hit")
             print("First eligible window",j+(1 if ab else 2),"prefix",start,"choices",steps)
         a,b=(len(y),len(x)) if ba else (len(x),len(y))
+        paired+=min(a,b)
         baseline+=max(a,b)
         hybrid+=rounds(a,b,m,h)
+    assert paired==1716 and baseline==hybrid==4389
+    print("Real pairs",paired,"remaining singletons",6105-2*paired)
     print("Adjacent real pairs and one-burst rule, unit rounds",baseline,hybrid)
 
 
@@ -291,4 +314,5 @@ if __name__=="__main__":
     storage()
     latency()
     occurrences()
+    original_masks()
     scheduling()
