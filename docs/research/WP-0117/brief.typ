@@ -57,7 +57,7 @@
   header: [#tag[eLedgerCare   /   SYSTEMS RESEARCH] #h(1fr) #tag(color:slate)[NATIVE LINUX   ·   WP-0117] #v(-1pt) #paperline()],
   footer: context [#paperline() #v(-1pt) #tag[DECODING    /    29 DEC 2026] #h(1fr) #tag(color:slate)[SYNTAX    #counter(page).display("1")  /  3]])
 
-#let pin = "https://github.com/jackgumpe/eledgercare/blob/5775ae98cf9caadab42d164516660c9c68ffcf9f/"
+#let pin = "https://github.com/jackgumpe/eledgercare/blob/487b155363540ee977daf972fd100fa77d71b5cf/"
 #let linkto(path, body) = link(pin + path, body)
 #let section(title, subtitle) = [= #title
 #intro[#subtitle]]
@@ -124,11 +124,11 @@ The restoration advocate and the numeric advocate ranked A first. The filtering 
 #v(8pt)
 #debate[B → C][One token contains a space, 107 and its closing comma. The original rule rejects that complete field and could choose 9. No digits appended to 9 can produce 107.]
 #v(9pt)
-#flex[C AMENDS THE RULE][Accept zero, fused punctuation and every decimal digit the reader accepts. The change alters all four leading candidates. C drops its own proposal to third place.]
+#flex[C AMENDS THE RULE][Accept zero, fused punctuation and every decimal digit the reader accepts. All four leading complete numeric fragments change. C drops its own proposal to third place.]
 #pagebreak()
 
 #mark[03    /    EVIDENCE AND DECISION][FOUR ARCHIVED FAILURES]
-#section[How far down the scores must we go?][No number began in the first 128 surviving choices at any of the four failures. A search limited to two choices would also miss legal whitespace on pages 67 and 124.]
+#section[How far down the scores must we go?][No complete digit start ranked in the first 128 at any failure. A search limited to two choices would also miss legal whitespace on pages 67 and 124.]
 
 #tbl((0.52fr,0.75fr,1.32fr,1.1fr,1.1fr),
 [Page], [A], [B · rank], [C initial · rank], [C revised · rank],
@@ -136,10 +136,10 @@ The restoration advocate and the numeric advocate ranked A first. The filtering 
 [124], [Space], [Two spaces · 6], [1 · 105,608], [#six · 23,358],
 [184], [Space], [Two spaces · 2], [885 · 122,083], [#six · 37,877],
 [186], [Space], [Newline · 2], [107 · 17,444], [#cjk("１０") · 6,002])
-#caption[Rank 1 is the highest finite score after both guards. Space won before the ban. Each row describes one recorded decision. Page 186 already includes an earlier exception on page 184.]
+#caption[Rank 1 is the highest finite score after both guards. Space led before the ban. The two C columns show complete numeric fragments only. Higher unresolved tokens can prevent selection.]
 
-#topic[A number can begin in more than one script]
-C’s revised rule finds a Persian six (#six) on the first three pages and fullwidth ten (#cjk("１０")) on page 186. Appending a 7 to that ten could still produce 107. Its eventual value is unknown. The narrower rule picks 885 on page 184, which cannot become 883, the number previously observed after a space. This rules out identical output there. The correct box is still unknown.
+#topic[A numeric candidate can be out of reach]
+The top complete fragments under revised C are a Persian six (#six) and fullwidth ten (#cjk("１０")). Gemini challenged whether the search could reach them. A conservative reader stopping on empty text or a replacement character would abstain at ranks 190, 95, 128 and 265. B finds legal whitespace before each of those points.
 
 #grid(columns:(1fr,1fr),gutter:11pt,
   flex([SPACE AT INDEX 1,995],[The next guard blocks the earlier footer top 964. It might also block a correct value in an aligned layout.]),
