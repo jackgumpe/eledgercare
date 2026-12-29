@@ -1,0 +1,122 @@
+{
+  "coordinator": "01a2949b-a5d9-74d2-83ab-f96f5c2eabec",
+  "source": "da83b84b9e2345c6ca5c41f90d5042dced4cc8f6",
+  "review": "71d9e26a6d04b8b8873ce315f30cf046ab78cbad",
+  "integrated": "9bcbd54d7df7e55beeb8f34dc359008cecdcc4f3",
+  "installed": "0566b93a19c618bb603376c4e09e7eddf755171113883083815d37b92cbac1e0",
+  "preflight": "6d8fb3866f782f34295714164c18850cdab2952942dc2e67522aca77a33ff06d",
+  "rasters": "fc2973f8b31070724c65111c2cb781c882ff36612e7d63fb52789a505c87331a",
+  "gpu": {
+    "uuid_sha256": "ccab100072cab21d7073965b5366a767a1eebcce82ae1f5c8064d28c269d098f",
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "580.196.07",
+    "capability": "12.0",
+    "total_mib": 16303
+  },
+  "observed": {
+    "free_mib": 15005,
+    "compute": 0,
+    "free_disk_bytes": 11461648384
+  },
+  "series": "/home/eledgercare/eLedgerCare-Speed/WP-0114/series",
+  "slots": 4,
+  "disk": {
+    "floor_bytes": 10737418240,
+    "admission_extra_bytes": 268435456,
+    "run_limit_bytes": 67108864
+  },
+  "sources": {
+    "pdf": "0abf81e7a3841318a60ebe4286db8294ab5588806069679e5a7f91824efa624d",
+    "truth": "531d4c502821009311e5df5f1bce3827e23f1754b45395ff7e5068636ccb8fc0",
+    "stock": "65eb197540e447953620eaaa90c3b485741be1fa5fc6554f3a0e881ed394cabf",
+    "history": "0fd2d094987abc1a10d90109fe73156b935f782ed6ec3667a4148370cb7c35e4",
+    "host_pins": {
+      "WP-0096/history.py": "7c767e38580eb3f7932e6f60b0310a732618ec0413fc445a070312db76040890",
+      "WP-0084/guard.py": "47a5671c046209713f604ab61b61c48a4a0a1a3797b96c5a5b223b051c32355b"
+    },
+    "joined": "3a766182741d85c86b79a61deb7d05ede2d594d74622df7ad5d387b5cd354396",
+    "score": "ba94f3394c4eb560c16fa458055a628090ad65c71635d33a8aefe7733ff34bb3",
+    "engine": {
+      "replay": "c6e7b58af714138e0818916efd4f875dd131e1d62bc352a78e248bf08e7e9e30",
+      "allocator": "0629a26e063750d4957f68aecd2bf58f0755668abc3ea0ccc6162cf2d6b45553"
+    },
+    "digests": "76e02594f429d683584c8bf74e15724856f828e354cfb978d53d2092af2bd914"
+  },
+  "groups": {
+    "S": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "schedule": [
+    [
+      2,
+      4,
+      195,
+      236,
+      11342,
+      17508
+    ],
+    [
+      23,
+      67,
+      405,
+      447,
+      223,
+      14
+    ],
+    [
+      42,
+      124,
+      614,
+      656,
+      223,
+      59799
+    ],
+    [
+      62,
+      184,
+      822,
+      864,
+      223,
+      59799
+    ]
+  ],
+  "operations": {
+    "shell": "Bash, clean product root /home/eledgercare/dev/eledgercare, umask 077 and PYTHONDONTWRITEBYTECODE=1.",
+    "bindings": "repo=/home/eledgercare/dev/eledgercare\nnew=01a2949b-a5d9-74d2-83ab-f96f5c2eabec\narch114=docs/research/WP-0114\nresearch114=\"$arch114\"\npath114=docs/coordination/WP-0114\nprivate=\"$HOME/eLedgerCare-Speed/WP-0114\"\nv66=$HOME/eLedgerCare-Speed/WP-0066/venv\nservice=eld-wp0114-native-01.service\nmodeldir=\"$HOME/models/Unlimited_OCR_2_04809669\"\nnoticedir=\"$HOME/models/notices/Unlimited-OCR-2_0480966938291445591f69f08a13b041c073a96a\"\nrd=\"$research114\"\nco=\"$path114\"\nrun108=docs/research/WP-0108\nplan108=docs/coordination/WP-0108\nrun109=docs/research/WP-0109\nplan109=docs/coordination/WP-0109\nrun110=docs/research/WP-0110\nplan110=docs/coordination/WP-0110\nrun111=docs/research/WP-0111\nplan111=docs/coordination/WP-0111\nrun113=docs/research/WP-0113\nplan113=docs/coordination/WP-0113\n",
+    "unit": "systemd-run --user --collect --unit=\"$service\" --property=RuntimeMaxSec=1900 --property=TimeoutStopSec=8 --property=KillMode=control-group --property=UMask=0077 --property=StandardOutput=append:\"$private/chair/supervisor.log\" --property=StandardError=inherit --working-directory=\"$repo\" --setenv=CODEX_THREAD_ID=\"$new\" /usr/bin/systemd-inhibit --what=sleep --mode=block --who=eLedgerCare-WP0114 --why='Maintain bounded WP-0114 supervision until lease return' /usr/bin/python3 -I -B \"$repo/$rd/lease114.py\"",
+    "observe_pids": "python3 -I -B - \"$private\" \"$service\" <<'PY'\nfrom pathlib import Path\nimport json,sys,subprocess as sp,time\np=Path(sys.argv[1])\nsvc=sys.argv[2]\ndef ctl(prop):\n return sp.check_output(['systemctl','--user','show',svc,'-p',prop,'--value'],text=True).strip()\nassert ctl('ActiveState')=='active'\ni=ctl('InvocationID')\nmain=int(ctl('MainPID'))\nfor _ in range(120):\n opening=p/'series/record/opening.json'\n if opening.exists():\n  pid=json.loads(opening.read_bytes())[\"supervisor\"]\n  begin=p/'series/record/begin-S.json'\n  if begin.exists():\n   ids=[json.loads(begin.read_bytes())[\"pid\"]]\n   if str(ids[0]) in Path(f'/proc/{pid}/task/{pid}/children').read_text().split() and b'worker114.py' in Path(f'/proc/{ids[0]}/cmdline').read_bytes():break\n time.sleep(.1)\nelse:raise RuntimeError(\"no observed worker\")\nassert 'lease114.py' in Path(f'/proc/{pid}/cmdline').read_text()\nd=dict(main=pid,unit_main=main,children=ids,invocation=i)\nwith (p/'chair/seen.json').open('x') as f:json.dump(d,f)\nprint(d)\nPY",
+    "cpu_capture": "set -- pre114\ntag=\"$1\"\nenvdir=\"$private/chair/$tag\"\nmkdir \"$envdir\"\n(\n export CUDA_VISIBLE_DEVICES=\"\" HOME=\"$envdir\" TMPDIR=\"$envdir\" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\n cmp \"$v66/../deps/linux/pylock.toml\" docs/research/WP-0066/pylock.toml\n \"$v66/bin/python\" -I -B \"$v66/../chair/record.py\" > \"$envdir/installed.json\"\n cmp docs/coordination/WP-0066/installed.json \"$envdir/installed.json\"\n echo \"Installation $tag matches\"\n \"$v66/bin/python\" -I -B docs/research/WP-0066/prepare.py \"$modeldir\" \"$noticedir\" > \"$envdir/preflight.json\"\n cmp docs/coordination/WP-0066/preflight.json \"$envdir/preflight.json\"\n echo \"Models and rasters $tag match\"\n \"$v66/bin/python\" -I -B docs/research/WP-0098/experiment.py > \"$envdir/rasters.json\"\n cmp docs/coordination/WP-0098/rasters.json \"$envdir/rasters.json\"\n \"$v66/bin/python\" -I -B \"$run113/register113.py\" | cmp - \"$plan113/rasters.json\"\n echo \"Synthetic inputs $tag match\"\n)\n",
+    "return_check": "python3 -I -B - \"$private\" \"$service\" <<'PY'\nfrom pathlib import Path\nimport hashlib, json, sys, os, fcntl, subprocess as sp, datetime as dt\nprivate = Path(sys.argv[1])\nservice = sys.argv[2]\nrecord = private/\"series/record\"\nread = lambda path: json.loads(path.read_bytes())\ncmd = lambda *args: sp.check_output(args,text=True,timeout=10).strip()\nassert cmd(\"systemctl\",\"--user\",\"show\",service,\"-p\",\"ActiveState\",\"--value\")==\"inactive\"\nopening=read(record/'opening.json')\nterm=read(record/'terminal.json')\nobs=read(record/'observations.json')\npids=read(private/'chair/seen.json')\nassert pids[\"main\"]==opening[\"supervisor\"] and pids['children']\nworkers=[read(record/f\"begin-{k}.json\")[\"pid\"] for k in \"S\" if (record/f\"begin-{k}.json\").exists()]\nassert len(workers)==len(set(workers)) and workers[0] in pids['children']\nassert all(not Path('/proc',str(pid)).exists() for pid in [*workers,pids['main'],pids['unit_main'],*pids['children']])\nassert not list(record.glob(\"history-*.json\"))\nassert term[\"released\"] and term[\"gpu\"][\"compute\"]==0\nwith (private.parent/'eledgercare-gpu.lock').open('r+b') as f:\n fcntl.flock(f,fcntl.LOCK_EX | fcntl.LOCK_NB)\n assert not cmd(\"nvidia-smi\",\"--query-compute-apps=pid\",\"--format=csv,noheader,nounits\")\n fcntl.flock(f,fcntl.LOCK_UN)\nlog=private/\"series/log\"\nreceipt=dict(checked=dt.datetime.now(dt.timezone.utc).isoformat(),release_commit=cmd(\"git\",\"rev-parse\",\"HEAD\"),service=service,invocation=pids['invocation'],supervisor_and_worker_absent=True,workers=workers,service_inactive=True,compute_jobs_at_recheck=0,file_lock_reacquired_and_returned=True,status=term['status'],log_sha256=hashlib.sha256(log.read_bytes()).hexdigest(),log_size=log.stat().st_size,samples=len(obs),peak_owned_mib=max(s['owned_mib'] for s in obs),min_free_disk_bytes=min(s['free'] for s in obs),peak_directory_sample_bytes=max(s['bytes'] for s in obs),attempted=term[\"attempted\"],valid=term[\"valid\"],not_started=term[\"not_started\"])\nwith (private/'chair/return.json').open('x') as f:\n  json.dump(receipt,f,indent=2)\n  f.write('\\n')\nprint({k:v for k,v in receipt.items() if not isinstance(v,list)})\nPY",
+    "return_record": "Copy $private/chair/return.json verbatim to evidence/return.json. The return check runs on the release commit.",
+    "cpu_return": "set -- post114\ntag=\"$1\"\nenvdir=\"$private/chair/$tag\"\nmkdir \"$envdir\"\n(\n export CUDA_VISIBLE_DEVICES=\"\" HOME=\"$envdir\" TMPDIR=\"$envdir\" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\n cmp \"$v66/../deps/linux/pylock.toml\" docs/research/WP-0066/pylock.toml\n \"$v66/bin/python\" -I -B \"$v66/../chair/record.py\" > \"$envdir/installed.json\"\n cmp docs/coordination/WP-0066/installed.json \"$envdir/installed.json\"\n echo \"Installation $tag matches\"\n \"$v66/bin/python\" -I -B docs/research/WP-0066/prepare.py \"$modeldir\" \"$noticedir\" > \"$envdir/preflight.json\"\n cmp docs/coordination/WP-0066/preflight.json \"$envdir/preflight.json\"\n echo \"Models and rasters $tag match\"\n \"$v66/bin/python\" -I -B docs/research/WP-0098/experiment.py > \"$envdir/rasters.json\"\n cmp docs/coordination/WP-0098/rasters.json \"$envdir/rasters.json\"\n \"$v66/bin/python\" -I -B \"$run113/register113.py\" | cmp - \"$plan113/rasters.json\"\n echo \"Synthetic inputs $tag match\"\n)\n",
+    "cpu_checks": "(\n\n export CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1\n [[ ! -e \"$private/chair/release-check\" ]]\n export HOME=\"$private/chair/release-check\" TMPDIR=\"$private/chair/release-check\"\n export TRITON_CACHE_DIR=\"$HOME/triton\" XDG_CACHE_HOME=\"$HOME/xdg\" CUDA_CACHE_PATH=\"$HOME/cuda\" TORCH_HOME=\"$HOME/torch\" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1\n mkdir -p \"$HOME\" \"$TRITON_CACHE_DIR\" \"$XDG_CACHE_HOME\" \"$CUDA_CACHE_PATH\" \"$TORCH_HOME\"\n\n sha256sum --check --quiet \"$co/offline-inputs.sha256\"\n sha256sum --check --quiet \"$plan113/SHA256SUMS\"\n python3 -I -B \"$rd/check114.py\"\n python3 -I -B \"$rd/boundary114_test.py\"\n python3 -I -B \"$rd/boundary114.py\" | cmp - \"$co/boundary.json\"\n \"$v66/bin/python\" -I -B \"$rd/cpu114.py\"\n python3 -I -B \"$run113/guard113.py\" | cmp - \"$plan113/mechanism.json\"\n echo \"Offline controls passed\"\n)"
+  },
+  "role": "WP-0114. One Stock warm-up and four matched synthetic register windows under passive CPython observation. Only the four target score traces, without any alternate decoding.",
+  "guards": "One 1800 s series. 600 s startup. 420 s per slot. Prior 12 GiB Torch, 10 GiB disk plus 256 MiB admission, 64 MiB private run, 16 MiB log, exclusive file lock and device guard. systemd watchdog at 1900 s, outer lease 2400 s.",
+  "authority": "Jack approved the investigation of four native repetition guard exclusions. No runtime or policy change, retry, other live work or product integration.",
+  "warm_sha256": "75044bef0af24ff55ee6d61af0adf2362e7b98f02960bcc29db899c21b7d4da4",
+  "startup": [
+    "warm",
+    "cutoff",
+    "fixtures"
+  ],
+  "until": 1798555881,
+  "from": 1798553481,
+  "register": {
+    "pdf": "2ace6c5af45f7e310326172c8431c3ac243e6f11d2a330957426c15e72edeb18",
+    "truth": "d36f905a4022d589b48e970c490183743062e98e2f4e2b827c6233ac74fa2bae",
+    "pages": 192,
+    "windows": 64
+  },
+  "controls": "ad850122bdfae1e9674b74c82b2916be0a7b3719aa76f3e903be5b4b1095091d",
+  "references": [
+    "561f300f5af2c9ac2142312423a7a06902a79b9496d5ae6b0c039c1288413196",
+    "c79eecb905a067d926c5427fd18645f66615473fecc39b6447e475cca4c132ea",
+    "3b4644c9cae06d2561d3370e7d4ca44a34af34243fb4f642aed8bfb26def907f",
+    "85618c67a95ab9a0c7d576e93e124262a4f2aae59d037a3a74ebfde00bdb2dd2"
+  ]
+}
