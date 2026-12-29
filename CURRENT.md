@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0113 open | Sustained Stock and Eleven comparison on 192 synthetic pages
+## WP-0113 closed | Stock and Eleven on 192 synthetic pages
 
-[Assignment](docs/coordination/WP-0113/assignment.md) · [Ledger](INDEX.md#wp-0113--sustained-stock-and-eleven-comparison-on-192-synthetic-pages). Stock stopped at page 67. The separate [raw diagnostic](docs/coordination/WP-0113/raw-plan.md) requires independent review before a fresh lease. No new architecture change.
+[Findings](docs/research/WP-0113/findings.md) · [Three-page brief](docs/research/WP-0113/brief.pdf) · [Offline viewer](docs/research/WP-0113/explorer.html) · [Register](docs/research/WP-0113/register.pdf) · [Verification](docs/coordination/WP-0113/verification.md) · [Ledger](INDEX.md#wp-0113--sustained-stock-and-eleven-comparison-on-192-synthetic-pages)
+
+**The end-to-end test failed on Stock at page 67.** In a separate raw comparison, Eleven averaged 864.139 s against 1,226.641 s, a 29.55% reduction. Four passes produced identical outputs. The strict page reader rejected pages 67, 124 and 184, leaving 378 of 444 usable orders. All 444 were present in the field text. The repetition guard excluded a space in each damaged header after a legitimate duplicate. The unmasked scores are unknown.
+
+The longer register checkpoint is complete. Both GPU leases are closed. Discuss the four fixed-prefix guard checks and the [architecture proposals](docs/research/WP-0112/README.md) with Jack before selecting a new lane. No parser, model, optimization or production changes are released.
 
 ## WP-0112 closed | Architecture discussion after Eleven
 
