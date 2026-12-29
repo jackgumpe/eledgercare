@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0114 open | Four native repetition guard decisions
+
+[Assignment](docs/coordination/WP-0114/assignment.md) · [Ledger](INDEX.md#wp-0114--four-native-repetition-guard-decisions). Determine what Stock preferred at four recorded prefixes while leaving the original guard in place. Review and sole lease required before execution.
+
 ## WP-0113 closed | Stock and Eleven on 192 synthetic pages
 
 [Findings](docs/research/WP-0113/findings.md) · [Three-page brief](docs/research/WP-0113/brief.pdf) · [Offline viewer](docs/research/WP-0113/explorer.html) · [Register](docs/research/WP-0113/register.pdf) · [Verification](docs/coordination/WP-0113/verification.md) · [Ledger](INDEX.md#wp-0113--sustained-stock-and-eleven-comparison-on-192-synthetic-pages)

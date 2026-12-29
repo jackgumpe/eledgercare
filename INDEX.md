@@ -2764,3 +2764,14 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0113/007_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0113-raw · w113-rawreview | Review raw capture and deferred strict scoring after Stock failed | `2f85bb24c7f90c931009bd57e491c600bc2b3caf` |
 
 [Raw diagnostic amendment](docs/coordination/WP-0113/raw-plan.md) at `aa433932b1900f6715e518dcb1f86e9556e1d17b`. Stock stopped at w23. Preserve that failure. The independently reviewed raw measurement is complete.
+
+## WP-0114 | Four native repetition guard decisions
+
+[Assignment](docs/coordination/WP-0114/assignment.md) at `15936fdcba20b00dc8e2f185255138a2e3d423a9`. Jack approved investigating whether the guard changed the preferred continuation at the four WP-0113 prefixes. Native Linux diagnostic only. CPU first. One finite sole lease subject to independent review and exact chair release.
+
+| Report | Requested route, branch and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0114/001_2026-12-29_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0114-boundary · w114-team | Offline overlap and repeated-line boundary analysis | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0114/002_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0114-runtime · w114-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0114/003_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0114-outcomes · w114-gemini | Independent score and mathematics reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0114/004_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native prefix capture, evidence and disposition | Reserved |
