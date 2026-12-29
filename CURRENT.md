@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0112 open | Architectural brainstorming after Eleven
+## WP-0112 closed | Architecture discussion after Eleven
 
-[Assignment](docs/coordination/WP-0112/assignment.md) · [Ledger](INDEX.md#wp-0112--architectural-brainstorming-after-eleven). Jack requested an open design discussion before difficulty ranking. The longer synthetic register remains the next empirical checkpoint. CPU examples and review only.
+[Team discussion](docs/research/WP-0112/README.md) · [Three-page brief](docs/research/WP-0112/brief.pdf) · [Interactive examples](docs/research/WP-0112/explorer.html) · [Verification](docs/coordination/WP-0112/verification.md) · [Ledger](INDEX.md#wp-0112--architectural-brainstorming-after-eleven)
+
+Four proposals, the chair's page-path and scheduling questions, and the independent challenges are ready for Jack. In unit rounds on archived IDs, immediate refill reduced 4,389 rounds to 3,131. The specific prediction trigger abstained. Neither an actual speed change nor a preferred implementation follows. The restricted page-reader test proves path agreement only. Eleven remains the measured Linux reference at 231.715 s per loaded 48-page register on the earlier two passes.
+
+**Discuss directions with Jack before tiering.** A substantially longer synthetic register precedes any new optimization lane. The 192-page illustration keeps three-page windows and separates sustained execution from context length. No benchmark, GPU lease, implementation, training, integration or successor is active.
 
 ## WP-0111 closed | Eleven routed layers and a 48-page register
 
