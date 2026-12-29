@@ -2803,3 +2803,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0116/004_2026-12-29_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0116-syntax · w116-syntax | Syntax-aware repetition guard | `98919e01919f62d3d4cca3598be54896b4be54e2` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0116/005_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0116-spatial · w116-spatial | Spatial progress and repetition | `fe07930808bc3cd5d0b89714e66bb57c8942ebab` |
 | [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0116/006_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0116-adaptive · w116-adaptive | Adaptive repetition detection | `400ccd40abf86494d0bb43465723c7e510b9bdad` |
+
+## WP-0117 | Syntax and repetition
+
+[Debate brief](docs/coordination/WP-0117/assignment.md) at `b77a3172918e0749cec7c9fead53d5f716feee80`. Jack requested adversarial discussion of competing syntax rules. Offline debate only. No live release.
+
+| Report | Requested route, branch and worktree | Role | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0117/001_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0117-runtime · w117-claude | Runtime challenge and source review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0117/002_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0117-math · w117-gemini | Independent formal challenge and evidence review | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0117/003_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Moderator, fixed-prefix exhibits, rulings and verification | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0117/004_2026-12-29_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0117-rescue · w117-rescue | A · Restore the barred space on proof of a dead end | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0117/005_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0117-survivor · w117-survivor | B · Preserve all bans and select a viable survivor | Reserved |
+| [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0117/006_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0117-progress · w117-progress | C · Require progress in the coordinate grammar | Reserved |
