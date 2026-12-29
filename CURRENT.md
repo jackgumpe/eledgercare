@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0115 open | One-call recovery on repeated orders
+## WP-0115 closed | One-call recovery on repeated orders
 
-[Assignment](docs/coordination/WP-0115/assignment.md) · [Ledger](INDEX.md#wp-0115--one-call-recovery-on-repeated-orders). The supervised series ended after recheck 008. Page 186 regressed. [Offline diagnosis](docs/coordination/WP-0115/diagnosis.md) and independent disposition open. No new design or live release. Further designs depend on recovery.
+[Findings](docs/research/WP-0115/findings.md) · [Two-page report](docs/research/WP-0115/brief.pdf) · [Eight-pair viewer](docs/research/WP-0115/explorer.html) · [Verification](docs/coordination/WP-0115/verification.md) · [Ledger](INDEX.md#wp-0115--one-call-recovery-on-repeated-orders)
+
+The sole native series ended. The control was byte-identical. Pages 67, 124 and 184 recovered. Page 186 was newly rejected. Strict delivery rose from 198 to 242 of 264 order occurrences. The full recovery gate failed. Order 701 crossed from page 185 to 186 and made a previously unseen exclusion possible after the footer box moved. The exclusion of space is known but its ranking against comma was not captured.
+
+Discuss one matched observation of window 62 with Jack before any further live work. No further exception, broader design comparison, optimization, deployment or full-register performance claim is active.
 
 ## WP-0114 closed | Four native repetition guard decisions
 
