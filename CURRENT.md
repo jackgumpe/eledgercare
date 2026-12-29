@@ -10,7 +10,7 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 ## WP-0115 open | One-call recovery on repeated orders
 
-[Assignment](docs/coordination/WP-0115/assignment.md) · [Ledger](INDEX.md#wp-0115--one-call-recovery-on-repeated-orders). Offline scoring and instrumentation open. Hold generation for accepted source, CPU controls and sole release. Further designs depend on recovery.
+[Assignment](docs/coordination/WP-0115/assignment.md) · [Ledger](INDEX.md#wp-0115--one-call-recovery-on-repeated-orders). Review 002 found a failure-recording gap. Hold generation for corrected source, review 008, fresh CPU controls and sole release. Further designs depend on recovery.
 
 ## WP-0114 closed | Four native repetition guard decisions
 
