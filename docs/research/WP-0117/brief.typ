@@ -57,7 +57,7 @@
   header: [#tag[eLedgerCare   /   SYSTEMS RESEARCH] #h(1fr) #tag(color:slate)[NATIVE LINUX   ·   WP-0117] #v(-1pt) #paperline()],
   footer: context [#paperline() #v(-1pt) #tag[DECODING    /    29 DEC 2026] #h(1fr) #tag(color:slate)[SYNTAX    #counter(page).display("1")  /  3]])
 
-#let pin = "https://github.com/jackgumpe/eledgercare/blob/2ea813287c65c970ec698b6dacdfed8df4ace189/"
+#let pin = "https://github.com/jackgumpe/eledgercare/blob/5775ae98cf9caadab42d164516660c9c68ffcf9f/"
 #let linkto(path, body) = link(pin + path, body)
 #let section(title, subtitle) = [= #title
 #intro[#subtitle]]
@@ -99,7 +99,7 @@ The numbers describe the box around the text. After the first comma, the reader 
 
 #topic[The closing vote was 2–1]
 The restoration advocate and the numeric advocate ranked A first. The filtering advocate held out for B. All three ranked C last after the challenges and the archived score comparison.
-#note[MODERATOR’S RULING][Test A and B from the same saved history. A gets first priority because the same immediate choice already helped on three earlier pages. B is the critical comparison because aligned rows can turn A’s apparent strength into a failure. No alternative was generated in this debate.]
+#note[MODERATOR’S RULING][Compare A and B from the first conflict on page 184. A gets priority if only one can run, given three earlier local successes. B cannot reach the recorded history on page 186 under its own rules. A comparison there alone would favor A’s path. No new generation ran.]
 #pagebreak()
 
 #mark[02    /    CROSS-EXAMINATION][CONSTRUCTED CASES    ·    NO NEW GENERATION]
@@ -146,8 +146,10 @@ C’s revised rule finds a Persian six (#six) on the first three pages and fullw
   flex([NEWLINE AT INDEX 1,995],[The next guard blocks nothing. The model could resume correctly, copy the footer or break the header again.],bg:apricot,color:rust))
 
 #topic[The deciding test]
-Start with offline cases covering complete tokens, bare numbers, ambiguity, forced stops and exhausted budgets. Then compare the two separators at the same history and challenge them on layouts where repeating the previous coordinate is correct or wrong.
+Opus challenged the original plan. On page 184, A would emit one space and B would emit two. The recorded history contains one. Only a local question about A’s path can be answered by starting at index 1,995.
 
-#note[WHAT WOULD COUNT AS RECOVERY][Require three readable pages, 138 printed lines, all 66 order occurrences in order and valid boxes, with a normal stop and no loops or extra rows. Count failed pages and abstentions. A clean result here would still need testing on fresh documents.]
+After offline checks, start both rules and the native control on page 184. Let each follow its own choices through page 186. Include separate challenges where repeating the old top is correct and where it is wrong.
+
+#note[WHAT WOULD COUNT AS RECOVERY][Require three readable pages, 138 printed lines, all 66 order occurrences in order and valid boxes, with a normal stop and no loops or extra rows. Count failed pages and abstentions. A valid box at the wrong location fails a challenge with known coordinates.]
 
 #tag[SOURCES] #h(7pt) #text(size:10.8pt)[#linkto("docs/research/WP-0117/findings.md")[Moderator’s report] · #linkto("docs/research/WP-0117/rescue.md")[A] · #linkto("docs/research/WP-0117/survivor.md")[B] · #linkto("docs/research/WP-0117/progress.md")[C] · #linkto("docs/coordination/WP-0117/exhibits.txt")[Score evidence] · #linkto("docs/research/WP-0116/findings.md")[Prior replay]]
