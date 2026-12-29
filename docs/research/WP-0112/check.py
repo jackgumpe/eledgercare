@@ -307,6 +307,36 @@ def scheduling():
     print("Real pairs",paired,"remaining singletons",6105-2*paired)
     print("Adjacent real pairs and one-burst rule, unit rounds",baseline,hybrid)
 
+    # FIFO refill. A free slot takes the next window in document order.
+    slots=[0,0]
+    for window in windows:
+        which=slots.index(min(slots))
+        slots[which]+=len(window)
+    assert slots==[2974,3131] and sum(slots)==6105
+    # Independently simulate one decision per busy slot with no issue stalls.
+    queue=iter(map(len,windows))
+    busy=[0,0]
+    single=both=0
+    while True:
+        busy=[n or next(queue,0) for n in busy]
+        if not any(busy):
+            break
+        both+=int(all(busy))
+        single+=int(not all(busy))
+        busy=[max(n-1,0) for n in busy]
+    assert (both,single)==(min(slots),max(slots)-min(slots))==(2974,157)
+    print("FIFO refill real pairs, singletons, unit rounds and ideal floor",
+          both,single,both+single,(sum(slots)+1)//2)
+    raw=(HERE.parents[1]/"coordination/WP-0110/summary.json").read_bytes()
+    assert sha256(raw).hexdigest()=="c1b2b90b136266792d572b9d3626d9989b6099a981957fb404612f875b054b14"
+    older=json.loads(raw)["timings"]
+    us=older["w02-2"]["median_us"]
+    assert (us["all-split"],us["all"])==(278.620,199.260)
+    assert older["w02-1"]["median_us"]["all"]==127.044
+    gap=us["all-split"]-us["all"]
+    assert paired*11*gap/1e6 < 1.596 < both*11*gap/1e6
+    print("Conditional layer-1 gap in us and adjacent / refill scales in s",
+          "%.3f"%gap,"%.3f"%(paired*11*gap/1e6),"%.3f"%(both*11*gap/1e6))
 
 if __name__=="__main__":
     overlap()
