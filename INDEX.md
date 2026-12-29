@@ -2761,3 +2761,6 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [004 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0113/004_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0113-runtime · w113-claude | Independent source and supervised runtime review | Reserved |
 | [005 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0113/005_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0113-outcomes · w113-gemini | Independent mathematics and evidence review | Reserved |
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0113/006_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Compare Stock and Eleven on a long register with unchanged three-page windows | Reserved |
+| [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0113/007_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0113-raw · w113-rawreview | Review raw capture and deferred strict scoring after Stock failed | Reserved |
+
+[Raw diagnostic amendment](docs/coordination/WP-0113/raw-plan.md) at `aa433932b1900f6715e518dcb1f86e9556e1d17b`. Stock stopped at w23. Preserve that failure. Independent review and a fresh chair release precede any raw measurement.

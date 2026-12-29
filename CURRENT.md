@@ -10,7 +10,7 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 ## WP-0113 open | Sustained Stock and Eleven comparison on 192 synthetic pages
 
-[Assignment](docs/coordination/WP-0113/assignment.md) · [Ledger](INDEX.md#wp-0113--sustained-stock-and-eleven-comparison-on-192-synthetic-pages). CPU preparation and independent review first. The chair holds live execution pending a reviewed release. No new architecture change.
+[Assignment](docs/coordination/WP-0113/assignment.md) · [Ledger](INDEX.md#wp-0113--sustained-stock-and-eleven-comparison-on-192-synthetic-pages). Stock stopped at page 67. The separate [raw diagnostic](docs/coordination/WP-0113/raw-plan.md) requires independent review before a fresh lease. No new architecture change.
 
 ## WP-0112 closed | Architecture discussion after Eleven
 
