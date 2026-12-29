@@ -135,6 +135,160 @@ def scan():
     print("Correlated-feature check and",trials,"rational path minima passed")
 
 
+def storage():
+    # Matrix lengths in 64 KiB units. Count whole aligned aliasable pages.
+    def interiors(start,gran):
+        return max(0,(start+35)//gran-((start+gran-1)//gran))
+    swap=[(e&~3)+2*(e&1)+((e>>1)&1) for e in range(64)]
+    identity=list(range(64))
+    assert sorted(swap)==identity
+    def fresh(mapping,phase):
+        hits=sum(phase(e)==j%2 for e,j in enumerate(mapping))
+        assert all(interiors(j*35,2)==17 for j in mapping)
+        return Q(1120-17*hits,8)
+    a,b=lambda e:(e//2)%2,lambda e:e%2
+    assert fresh(identity,a)==72 and fresh(swap,a)==4==fresh(identity,b)
+    assert 11*(2*fresh(swap,a)+fresh(swap,b))==880
+    assert 11*(2*fresh(swap,a)+fresh(identity,b))==132
+    assert 2*33*(70-sum(interiors(j*35,32) for j in identity))==4092
+    print("Hypothetical fresh MiB, separate / common / coarse lower bound",132,880,4092)
+
+
+def latency():
+    def join(k,E=1,D=3,V=3):
+        cpu=0
+        gpu=6
+        for j,cost in enumerate([3,4,5]):
+            if j==k:
+                cpu=max(cpu,D)+V
+                drain=E+max(cpu,gpu)
+            cpu+=3
+            gpu=max(gpu,cpu)+cost
+        if k==3:
+            cpu=max(cpu,D)+V
+            drain=E+max(cpu,gpu)
+        return E+max(gpu,max(cpu,6)+1),drain
+    pairs=[join(k) for k in range(4)]
+    assert pairs==[(22,7),(19,10),(19,14),(19,19)]
+    assert pairs[1][0]<join(0,0,6,1)[0]<join(1,5)[0]
+    print("Join and drain ticks",pairs,"higher setup",join(1,5))
+
+
+def occurrences():
+    def certificate(ink,edges,claims):
+        # For a tiny graph check that each nonempty support is connected.
+        if any(not c or not c<=ink for c in claims):
+            return False
+        if not all(sum(v in c for c in claims)==1 for v in ink):
+            return False
+        if not all(any({a,b}<=c for c in claims) for a,b in edges):
+            return False
+        for c in claims:
+            part={min(c)}
+            for _ in c:
+                for a,b in edges:
+                    if {a,b}<=c and (a in part or b in part):
+                        part.update((a,b))
+            if c!=part:
+                return False
+        return True
+    abc={1,3,5}
+    assert certificate(abc,[],[{1},{3},{5}])
+    assert not certificate(abc,[],[{1},{1},{5}])
+    assert not certificate(abc,[],[{1,3},{5}])
+    assert not certificate({1,5},[],[{1},{1},{5}])
+    # The bridge makes two true items into a single observed component.
+    assert certificate(abc,[(1,3)],[{1,3},{5}])
+    assert not certificate(abc,[(1,3)],[{1},{3},{5}])
+    print("Four claim examples and the joined-row failure passed")
+
+
+PAGE=128827
+EOS=1
+
+
+def follower(prefix):
+    # Match only committed positions. Overlap is legal if the follower is known.
+    h=prefix[-1024:]
+    for k in range(8,1,-1):
+        choices={h[t] for t in range(k,len(h)) if h[t-k:t]==h[-k:]}
+        if choices:
+            return next(iter(choices)) if len(choices)==1 else None
+    return None
+
+
+def burst(ids,other):
+    # A caller tests at most one burst per pair, on the first eligible prefix.
+    # p and q are the emitted prefixes. The initial page marker is prefill.
+    it,other_it=iter(ids+[EOS]),iter(other+[EOS])
+    p,q=[next(it)],[next(other_it)]
+    while p[-1]!=EOS and q[-1]!=EOS:
+        if p.count(PAGE)==1 and q.count(PAGE)==3:
+            break
+        p.append(next(it))
+        q.append(next(other_it))
+    else:
+        return None
+    steps=[]
+    start=len(p)
+    for _ in range(2):
+        g=follower(p)
+        if g is None:
+            steps.append("abstain")
+            break
+        actual=next(it)
+        p.append(actual)
+        if actual!=g:
+            steps.append("stop" if actual==EOS else "miss")
+            break
+        steps.append("hit")
+        second=next(it)
+        p.append(second)
+        if actual==PAGE or second in (EOS,PAGE):
+            break
+    return start,steps
+
+
+def scheduling():
+    def rounds(a,b,m,h):
+        assert 0<=h<=m and m+h<=a
+        return m+max(a-m-h,b)
+    assert rounds(8,3,2,2)==6 and rounds(5,5,2,2)==7
+    assert follower([9,8,7,9,8])==7 and follower([9,8,7,9,8,6,9,8]) is None
+    stock=HERE.parent/"WP-0086/evidence"
+    raw=(stock/"document-0.json").read_bytes()
+    assert sha256(raw).hexdigest()=="3a766182741d85c86b79a61deb7d05ede2d594d74622df7ad5d387b5cd354396"
+    windows=[]
+    for j,h in enumerate(json.loads(raw)["outputs"],1):
+        out=(stock/f"output-{j}.json").read_bytes()
+        assert sha256(out).hexdigest()==h
+        ids=json.loads(out)["token_ids"]
+        assert ids.count(PAGE)==3 and ids[0]==PAGE and EOS not in ids
+        windows.append(ids)
+    assert len(windows)==16 and sum(map(len,windows))==6105
+    baseline=hybrid=0
+    for j in range(0,16,2):
+        x,y=windows[j:j+2]
+        ab=burst(x,y)
+        ba=burst(y,x)
+        assert ab is None or ba is None
+        event=ab or ba
+        m=h=0
+        if event:
+            start,steps=event
+            m=sum(s!="abstain" for s in steps)
+            h=steps.count("hit")
+            print("First eligible window",j+(1 if ab else 2),"prefix",start,"choices",steps)
+        a,b=(len(y),len(x)) if ba else (len(x),len(y))
+        baseline+=max(a,b)
+        hybrid+=rounds(a,b,m,h)
+    print("Adjacent real pairs and one-burst rule, unit rounds",baseline,hybrid)
+
+
 if __name__=="__main__":
     overlap()
     scan()
+    storage()
+    latency()
+    occurrences()
+    scheduling()
