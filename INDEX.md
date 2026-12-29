@@ -2790,3 +2790,13 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [006 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0115/006_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0115-layout · w115-layout | Check downstream geometry and field identity | `4a9a4c55189efe917782ed2b9cb9b980ca0bbb8b` |
 | [007 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0115/007_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0115-causality · w115-causality | Bound causal claims at the new failure | `92f8217ef6278f5fb2e9730f0dfeb5ca152ff73b` |
 | [008 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0115/008_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0115-return · w115-recheck | Independent recheck of failure records and frozen runtime | `966b7d909d749bc2c5138ebc9ff9292267ad0d19` |
+
+## WP-0116 | The missing score on page 186
+
+[Assignment](docs/coordination/WP-0116/assignment.md) at `d07bea8b3cc7032ff5a02331a41d87d6788bea53`. Jack approved the page 186 data collection replay and a discussion of multiple solutions if unsuccessful. One window after independent review and exact release. No new intervention.
+
+| Report | Requested route, branch and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0116/001_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0116-runtime · w116-claude | Independent source and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0116/002_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0116-outcomes · w116-gemini | Independent score and mathematics reconstruction | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0116/003_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Single-window replay, evidence and disposition | Reserved |
