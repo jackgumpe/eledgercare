@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Eleven · 192-page register | eLedgerCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#102942;font:16px/1.45 system-ui,sans-serif}header{color:#fff;background:#0b2238}main,.wrap{width:min(1100px,94%);margin:auto}header .wrap{padding:24px 0 25px}.eyebrow,.minor{font:700 .79rem/1.45 monospace;letter-spacing:.09em;text-transform:uppercase;color:#00675f}header .eyebrow{color:#95efcf}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(27px,4.1vw,44px);margin:9px 0 12px}h2{font-size:26px;margin:4px 0 7px}h3{font-size:16px;margin:0 0 8px}
+header p{color:#eaf1f5;max-width:90ch}section{background:white;border:1px solid #d2dfe4;border-radius:8px;padding:20px;margin:14px 0}small,.small{color:#425d70;font-size:14px}button,input,select{font:inherit;max-width:100%;border:1px solid #abc1cd;border-radius:4px;color:#102942;background:white;font-weight:600;padding:6px 11px;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:hover:enabled,button[aria-pressed=true]{background:#0b504d;color:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d87211;outline-offset:2px}
+nav,.tools,.flex,.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{margin-top:14px}.tools{justify-content:space-between;margin-bottom:10px}.legend{margin:12px 0 4px;gap:17px}.dot{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}.good{background:#00675f}.fail{background:#a8461a}.light{background:#bdcfd9}
+#map{display:grid;gap:4px;grid-template-columns:repeat(16,1fr);margin:14px 0 4px}
+#map button{height:44px;font:700 13px monospace;min-width:0;padding:0;border:0}
+#map .good,#map .fail{color:white}#map button[aria-pressed=true]{outline:3px solid #102942;outline-offset:0;background:#fff;color:#102942;box-shadow:inset 0 -6px 0 #a8461a}
+#map button[aria-pressed=true]:not(.fail){box-shadow:inset 0 -6px 0 #00675f}
+#map button:focus-visible{outline:3px solid #d87211;z-index:2}input{width:81px}#runs{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-top:12px}.run{display:grid;align-items:center;gap:8px;grid-template-columns:71px 1fr 85px;font-size:14px}.run strong{text-align:right;font:700 14px monospace}.bar{background:#eaf1f5;height:14px}.bar span{height:100%;display:block;background:#24588b}.eleven .bar span{background:#00675f}
+#outcome{margin:16px 0;padding:15px;background:#e4f4ee;border-left:4px solid #00675f}#outcome.rejected{background:#fff1e5;border-color:#a8461a}#case{margin-top:7px;overflow-wrap:anywhere}
+#samples{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.48 monospace;margin:0;background:#f4f7f8;padding:12px;max-height:470px;overflow-y:auto}
+.repeated{background:#d4ede7;color:#00534e}mark{background:#ffdbb2;color:#722903}footer{padding:5px 0 32px}details{margin-top:12px}summary{cursor:pointer;font-weight:600}
+@media(max-width:720px){section{padding:13px}#map{grid-template-columns:repeat(8,1fr)}#map button{height:33px}#samples,#runs{grid-template-columns:minmax(0,1fr)}.run{grid-template-columns:64px 1fr 78px}.legend{gap:8px}.flex{gap:5px}button,input,select{padding:6px 8px}.tools{align-items:start}#picker{max-width:100%}}
+</style></head><body>
+<header><div class="wrap">
+<div class="eyebrow">eLedgerCare &nbsp; / &nbsp; WP-0113 &nbsp; · &nbsp; Synthetic OCR</div>
+<h1>Eleven on a 192-page register</h1>
+<p>Raw capture took <strong>14m 24s</strong> with Eleven and <strong>20m 27s</strong> with Stock. All four passes produced identical output. The strict run stopped on page 67. Parsing each page separately rejected three pages and left 378 of 444 orders usable.</p>
+</div></header>
+<main>
+<section aria-label="Explore the document">
+<div class="tools"><div><div class="eyebrow">Choose a window</div><h2>64 groups of three pages</h2></div>
+<div class="flex"><label for="number">Page</label><input id="number" min="1" max="192" type="number" value="67"><button id="go">Go</button><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div></div>
+<div id="map" aria-label="Windows in document order"></div>
+<div class="legend small"><span><i class="dot light"></i>Light</span><span><i class="dot good"></i>Dense, accepted</span><span><i class="dot fail"></i>Dense, one rejected page</span></div>
+<nav aria-label="Repeated order examples"><b>Repeated lines</b><button data-p="4">4 · valid</button><button data-p="67">67 · comma</button><button data-p="124">124 · extra header</button><button data-p="184">184 · extra header</button></nav>
+</section>
+<section>
+<div id="summary" aria-live="polite"><div id="window" class="eyebrow"></div><h2 id="heading"></h2></div>
+<div class="tools"><div id="timing"></div><div class="flex" id="picker"></div></div>
+<div id="runs"></div>
+<p class="small" style="margin-top:10px">Times cover the selected three-page window from fresh rendering through raw publication. Bars share a zero baseline and scale to the longest pass in this window. Setup and final join appear only in whole-document times.</p>
+<div id="outcome"><b id="status"></b><p id="case"></p></div>
+<div id="samples">
+<div><h3>Original synthetic lines</h3><pre tabindex="0" id="original"></pre></div>
+<div><h3>Raw output from both engines</h3><pre tabindex="0" id="raw"></pre></div>
+</div>
+<details><summary>How to read this comparison</summary>
+<p>Each engine ran twice. The separate raw diagnostic retained 24,565 token IDs per pass. The text between each field separator and the next markup matched all 192 reference pages after whitespace folding. A rejected page earns no strict credit. Green highlights both copies of a repeated order on the same page. Orange marks malformed headers. No box was repaired.</p>
+<p>The guard excludes the previous continuation of an identical 34-token history within 1,024 tokens. Positions start at zero in each window. The recorded choices establish exclusions, while the unmasked token scores remain unknown.</p></details>
+</section>
+<footer class="small">Local report · 29 December 2026 · One preloaded Linux RTX 5070 Ti · Two mirrored pairs · No live inference or external resources</footer>
+</main>
+<script>
+"use strict"
+const data=__DATA__
+const el=id=>document.getElementById(id)
+const set=(id,text)=>el(id).textContent=text
+let page=67
+function button(parent,label,callback){
+ const node=document.createElement("button")
+ node.type="button"
+ node.textContent=label
+ node.onclick=callback
+ el(parent).append(node)
+ return node
+}
+for(let k=0;k<64;k++){
+ const group=data.p.slice(3*k,3*k+3)
+ const bad=group.some(p=>p.failed)
+ const node=button("map",String(k+1).padStart(2,"0"),()=>show(3*k+1))
+ node.className=bad?"fail":group[0].lines.length>20?"good":"light"
+ node.title="Pages "+(3*k+1)+"–"+(3*k+3)+(bad?", one page rejected":", all pages accepted")
+ node.setAttribute("aria-label","Window "+(k+1)+". "+node.title)
+}
+function show(n){
+ if(!Number.isInteger(n)||n<1||n>192){el("number").value=page;return}
+ page=n
+ const k=Math.floor((n-1)/3),row=data.w[k],p=data.p[n-1],h=p.guard
+ el("number").value=n
+ el("prev").disabled=n===1; el("next").disabled=n===192
+ Array.from(el("map").children).forEach((e,i)=>e.setAttribute("aria-pressed",i===k))
+ document.querySelectorAll("[data-p]").forEach(e=>e.setAttribute("aria-pressed",+e.dataset.p===n))
+ set("window","Window "+(k+1)+"   /   "+row.tokens.toLocaleString("en-US")+" tokens   /   "+(100-100*row.b/row.a).toFixed(2)+"% less time")
+ set("heading","Page "+n+" · "+p.label)
+ set("timing","Window means   ·   Stock "+row.a.toFixed(2)+" s   ·   Eleven "+row.b.toFixed(2)+" s")
+ el("picker").replaceChildren()
+ for(let i=1;i<=3;i++){
+  const j=3*k+i
+  button("picker","Page "+j,()=>show(j)).setAttribute("aria-pressed",j===n)
+ }
+ el("runs").replaceChildren()
+ row.runs.forEach((s,i)=>{
+  const line=document.createElement("div")
+  line.className=(i===1||i===2)?"run eleven":"run"
+  const title=document.createElement("span"),scale=document.createElement("div"),bar=document.createElement("span"),num=document.createElement("strong")
+  title.textContent=["Stock 1","Eleven 1","Eleven 2","Stock 2"][i]
+  scale.className="bar"
+  bar.style.width=100*s/Math.max(...row.runs)+"%"
+  scale.append(bar);num.textContent=s.toFixed(3)+" s";line.append(title,scale,num)
+  el("runs").append(line)
+ })
+ set("status",p.failed?"Rejected · 22 orders withheld despite matching field text":"Accepted · exact text and order counts")
+ el("outcome").className=p.failed?"rejected":""
+ const word=x=>x===" "?"a space":x===","?"a comma":"“"+x+"”"
+ set("case",h?"After repeated order "+h.prefix.match(/Order (\d+)/)[1]+", the guard blocked "+word(h.excluded)+" at position "+h.position+". Both engines emitted "+word(h.emitted)+". "+(p.failed?"The next header failed validation.":"The new coordinate formed a valid box."):"No repetition exclusion was observed at an emitted token on this page.")
+ const repeated=h?"Order "+h.prefix.match(/Order (\d+)/)[1]+" ":null
+ function plainOrRepeat(node,line){
+  if(repeated&&line.includes(repeated)){
+   const b=document.createElement("span")
+   b.className="repeated";b.textContent=line;node.append(b)
+  }else node.append(document.createTextNode(line))
+ }
+ const original=el("original")
+ original.replaceChildren()
+ p.lines.forEach((line,i)=>plainOrRepeat(original,line+(i+1<p.lines.length?"\n":"")))
+ const pre=el("raw")
+ pre.replaceChildren()
+ for(const line of p.raw.split(/(?<=\n)/)){
+  if(line.includes("[56,,")||line.includes("[56,poly")){
+    const hi=document.createElement("mark")
+    const cut=line.indexOf("<FORK>")<0?line.length:line.indexOf("<FORK>")
+    hi.textContent=line.slice(0,cut);pre.append(hi,document.createTextNode(line.slice(cut)))
+  }else plainOrRepeat(pre,line)
+ }
+ pre.scrollTop=0;el("original").scrollTop=0
+ if(h){
+  for(const node of [pre,original]){
+   const repeat=node.querySelector(".repeated")
+   node.scrollTop=Math.max(0,repeat.offsetTop-node.offsetTop-9)
+   const marker=node.querySelector("mark")
+   if(marker&&marker.offsetTop-node.offsetTop-node.scrollTop>node.clientHeight-80)node.scrollTop=marker.offsetTop-node.offsetTop-170
+  }
+ }
+}
+el("go").onclick=()=>show(el("number").valueAsNumber)
+el("number").addEventListener("keydown",e=>{if(e.key==="Enter")el("go").click()})
+el("prev").onclick=()=>show(page-1)
+el("next").onclick=()=>show(page+1)
+document.querySelectorAll("[data-p]").forEach(e=>e.onclick=()=>show(+e.dataset.p))
+show(67)
+</script></body></html>
