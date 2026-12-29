@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>After Eleven · WP-0112</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#f4f7f8;--ink:#102942;--deep:#0b2238;--muted:#425c70;--line:#c4d5e0;--pine:#006753;--mint:#e1f5ed;--rust:#993b19;--warm:#fff0e7;--blue:#285d8d;--mono:ui-monospace,"DejaVu Sans Mono",monospace}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+header{background:var(--deep);color:white;padding:30px 0 22px}
+header>div,main,footer{width:92%;max-width:1010px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.13;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4vw,3rem);margin:12px 0}
+h2{font-size:clamp(1.5rem,3.7vw,2rem);margin-bottom:10px}
+h3{font-size:16px;margin:1em 0 .4em}
+p{max-width:83ch}
+header p{color:#c2dbe9}
+.meta,label,.pill,.metric span,.head{font:600 12px/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.meta{display:flex;gap:.6em;justify-content:space-between;color:#a9ebd0;flex-wrap:wrap}
+nav,.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button,select{font:inherit;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;line-height:1.4;border:1px solid #a6bdcd;border-radius:7px;padding:10px 13px;background:white;min-height:44px;max-width:100%}
+button:hover{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+button:focus-visible,select:focus-visible{outline:3px solid #c95115;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+label{color:var(--muted);display:block}
+select{display:block;margin-top:5px;width:100%;font:600 15px/1.4 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.tools{align-items:end}
+.tools label{flex:1 1 215px;min-width:0}
+section{border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,28px);background:white}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:20px 0}
+.metric{padding:12px 15px;background:#eef4f8;border-radius:8px;min-width:0}
+.metric span{color:var(--muted);display:block}
+.metric strong{font-size:21px;display:block}
+.metric.highlight{background:var(--mint);color:var(--pine)}
+.muted,footer{font-size:14px;color:var(--muted)}
+footer{margin:20px auto 28px}
+hr{border:none;border-top:1px solid var(--line);margin:19px 0}
+.item{display:grid;grid-template-columns:68px minmax(50px,1fr) 76px;align-items:center;gap:6px;margin:10px 0;font-size:14px}
+.item.label{font-weight:700;color:var(--pine)}
+.rail{position:relative;background:#eff3f7;height:13px;border-radius:3px;overflow:hidden}
+.rail b{position:absolute;background:var(--blue);top:0;bottom:0;border-radius:2px}
+.rail.zero::before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#728da2}
+.item .val{text-align:right;font:600 13px/1.5 var(--mono)}
+.bars .item{grid-template-columns:26px minmax(35px,1fr) 76px;margin:5px 0}
+.bars .val{font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;font-size:13px;color:var(--muted);margin:4px 0}
+.pill{background:var(--mint);color:var(--pine);padding:5px 9px;border-radius:5px;display:inline-block}
+.rule{background:#eef4f8;border-left:3px solid var(--blue);padding:12px 14px;margin:18px 0 0;color:var(--muted);font-size:15px}
+.formula{background:#e5f4ee;font:600 16px/1.6 Georgia,serif;padding:14px 15px;color:var(--pine);border-radius:7px;margin:15px 0}
+@media(max-width:720px){.two{grid-template-columns:1fr;gap:10px}header{padding:20px 0}nav{gap:6px}nav button{font-size:14px;padding:8px 10px;flex:auto}.tools{margin:14px 0}.item{font-size:13px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric strong{font-size:17px}.metric span{font-size:10px}}
+@media(max-width:410px){.item{grid-template-columns:63px minmax(15px,1fr) 62px}.metric strong{font-size:16px}.item .val{font-size:12px}.metrics{gap:6px}nav button{flex:1 1 auto}.meta{font-size:11px}.word{font-size:14px}}
+@media(max-width:490px){nav{display:grid;grid-template-columns:1fr 1fr}h1{font-size:26px}#reg label{min-width:100%}#reg .tools button{flex:1}#return{margin-bottom:1em}}
+.item{grid-template-columns:92px minmax(30px,1fr) 90px}
+.metric strong{overflow-wrap:anywhere}
+.tick{height:28px;position:relative;background:#edf3f6;overflow:hidden;border-radius:4px;display:flex}
+.tick b{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td,th{padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted)}
+
+input[type=range]{accent-color:var(--pine);width:100%;display:block;margin:5px 0;cursor:pointer;min-height:26px}
+input:focus-visible{outline:3px solid #c95115;outline-offset:3px}
+output{color:var(--pine);font-size:15px;float:right}
+.rule strong{color:var(--ink)}
+.panel{background:var(--paper);padding:16px;border-radius:8px;margin:16px 0}
+.line{display:grid;grid-template-columns:120px minmax(20px,1fr) 2.5ch;align-items:center;gap:10px;margin:14px 0;font-size:15px}
+.blocks{display:grid;grid-template-columns:repeat(14,1fr);gap:2px}
+.blocks b{height:28px;background:var(--line);border-radius:3px}
+.blocks .live{background:var(--blue)}
+.blocks .guess{background:var(--pine)}
+.blocks .back{background:var(--rust)}
+.bad{color:var(--rust)!important;background:var(--warm)!important}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:15px 0}
+.route{padding:14px 5px;border-radius:7px;color:var(--pine);background:var(--mint);font:600 15px var(--mono)}
+.route svg{width:95%;display:block;max-width:195px;margin:8px auto}
+.ink{font:700 clamp(12px,2vw,15px)/1.5 var(--mono);background:white;position:relative;padding:12px;border-radius:4px}
+.ink div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0 10px 12px;flex-wrap:wrap}
+.ink span{font-size:12px;padding:4px;color:var(--pine);background:var(--mint)}
+.ink.join div:nth-child(-n+2){border-left:3px solid var(--rust)}
+.chosen{background:var(--mint);color:var(--pine);font-weight:700}
+#footprint{font:13px var(--mono);overflow-wrap:anywhere}
+@media(max-width:650px){.two{gap:0}.route{font-size:13px}.routes{gap:5px}.line{font-size:13px;grid-template-columns:90px minmax(18px,1fr) 2.5ch;gap:4px}.blocks{gap:1px}.panel{padding:10px}td,th{padding:6px 3px;font-size:13px}.ink{padding:4px}}
+</style>
+</head>
+<body>
+<header><div><div class="meta"><span>eLedgerCare &nbsp; / &nbsp; research lab</span><span>WP-0112 &nbsp; · &nbsp; 29 Dec 2026</span></div>
+<h1>After Eleven</h1>
+<p>Four ways to challenge a design before building it. These small examples run offline. All times below are illustrative ticks.</p></div></header>
+<main>
+<nav aria-label="Architecture questions">
+<button id="btn-pair" aria-controls="pair" aria-pressed="true">Real or guessed?</button>
+<button id="btn-path" aria-controls="path" aria-pressed="false">Reading paths</button>
+<button id="btn-ink" aria-controls="ink" aria-pressed="false">Duplicate rows</button>
+<button id="btn-wait" aria-controls="wait" aria-pressed="false">CPU and GPU</button>
+</nav>
+<noscript>These examples need local JavaScript. The companion PDF includes the worked cases.</noscript>
+<section id="pair">
+<h2>Who gets the second row?</h2>
+<p>One GPU call could advance two windows or help check a guess in the first. Try two perfect guesses on windows of equal length, then shorten the second window.</p>
+<div class="two">
+<div class="panel">
+<label>Decisions in A <output for="a" id="va"></output><input type="range" id="a" min="4" max="12" value="5"></label>
+<label>Decisions in B <output for="b" id="vb"></output><input type="range" id="b" min="1" max="12" value="5"></label>
+<label>Hits in two attempts <output for="h" id="vh"></output><input type="range" id="h" min="0" max="2" value="2"></label>
+<div class="tools"><button id="even">Equal windows</button><button id="tail">Long tail</button></div>
+</div>
+<div><h3>One square per round</h3>
+<div class="line">Real rows<div class="blocks" id="real"></div><strong id="realN"></strong></div>
+<div class="line">Two guesses<div class="blocks" id="guess"></div><strong id="guessN"></strong></div>
+<div id="pairResult" class="formula" aria-live="polite"></div><p class="muted">Only A advances during the first two prediction rounds. A hit advances it twice. Every round costs one unit here. Recovery and setup cost zero.</p></div>
+</div>
+<hr><h3>What would adjacent pairs look like in the saved 48 pages?</h3>
+<div class="two"><div class="tools"><label>Three-page windows <select id="windows"></select></label></div><div><div class="formula" id="counts" aria-live="polite"></div></div></div>
+<div class="rule"><strong>Across all eight pairs</strong> we counted 1,716 paired rounds and 2,673 singles. A proposed page-marker trigger fired once at prefix 170 and abstained on three conflicting continuations. Both schedules took 4,389 rounds on paper.</div>
+<div class="metrics"><div class="metric"><span>Queue the next window immediately</span><strong id="replay"></strong></div><div class="metric highlight"><span>Refill in register order</span><strong id="refill"></strong></div></div>
+<p class="muted">Opus challenged the fixed pairs. With no delays, refill comes close to the 3,053-round capacity floor. Actual prefill, buffering, memory and per-call time still matter. Only expert calls would be shared in this proposal.</p>
+</section>
+<section id="path" hidden>
+<h2>Can two agreeing scans miss a disagreement?</h2>
+<p>R means right and D means down. Follow each highlighted route from top left to bottom right. Begin at zero. Halve the running value on each step, then add the offset on that edge.</p>
+<div class="panel"><label>Middle drop offset <output for="t" id="vt"></output><input id="t" type="range" min="-4" max="4" step="0.5" value="-2"></label>
+<div class="muted">The right drop adds 1. The lower left horizontal step adds 2. All remaining offsets are zero.</div></div>
+<div id="routes" class="routes"></div>
+<div class="formula" aria-live="polite" id="pathResult"></div>
+<div class="two"><div><h3>Why this works</h3><p>Every edge multiplies by the same nonnegative factor here. At each cell, keep the smallest incoming score. Its order survives the next multiplication. The worst final margin is the smaller of 1 and half the slider value.</p></div>
+<div><h3>Where it breaks</h3><p>Each allowed path must beat zero. A tie means abstain. All paths can agree on the wrong label. In a model, different decay factors for each feature can break the proof.</p></div></div>
+<div class="rule">Inspired by Jack’s liquid time-constant draft. A new image reader would need trained parameters and independent quality evaluation.</div>
+</section>
+<section id="ink" hidden>
+<h2>Two filters or a duplicated reading?</h2>
+<p>The first two cases produce identical text. Only their relationship to the ink reveals which reading missed a line.</p>
+<div class="tools"><label>Proposal and layout <select id="case">
+<option>Separate claims on two real lines</option>
+<option>Read line one twice and skip line two</option>
+<option>Merge the two separate lines</option>
+<option>Merge two lines joined by a ruling</option>
+<option>Separate two lines joined by a ruling</option>
+<option>Read a single real line twice</option>
+</select></label></div>
+<div class="two"><div class="panel"><div class="ink" id="paper"></div><p id="edge" class="muted"></p></div>
+<div><h3>Proposed text</h3><div id="proposal"></div>
+<div class="formula" id="inkResult" aria-live="polite"></div></div></div>
+<p id="explain"></p>
+<div class="rule"><strong>Three conditions.</strong> Each ink cell has one owner. Linked cells have the same owner. Each owner claims a nonempty connected region. This counts components. It counts real items only if those components match the layout.</div>
+</section>
+<section id="wait" hidden>
+<h2>How much work should run before validation?</h2>
+<p>The CPU can check the original expert IDs while the GPU computes private results. Starting shared work early may reduce a wait. When validation fails, all work already submitted must drain.</p>
+<div class="two"><div class="panel">
+<label>Extra setup ticks <output for="cost" id="vcost"></output><input id="cost" type="range" min="0" max="6" value="1"></label>
+<label>Maximum drain ticks <output for="budget" id="vbudget"></output><input id="budget" type="range" min="7" max="24" value="10"></label>
+<button id="reset">Reset example</button></div>
+<div><h3>Choose the fastest safe join</h3>
+<table><thead><tr><th>Early groups</th><th>Valid join</th><th>Drain</th><th>Fits?</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="formula" id="waitResult" aria-live="polite"></div>
+<p>Reference join and drain take 22 and 7 ticks. For this alternative, route completion takes 6 ticks, receipt and validation take 3 each, and issuing each group takes 3. The three GPU groups take 3, 4 and 5 ticks. Final host issue takes one.</p>
+<div class="rule">On a tie choose the earliest cut. These service times are fixed by construction. Actual contention could erase the gain. Each row needs its own validation before any result becomes visible.</div>
+</section>
+</main>
+<footer>Local examples · Source discussion <span id="footprint">STUDYPIN</span> · Archived lengths from WP-0086 · No network access needed.</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const groups = DATASET;
+function slider(id){
+  const value=+$(id).value;
+  $('v'+id).textContent=value;
+  return value;
+}
+for(const button of document.querySelectorAll('nav button')){
+  button.onclick=()=>{
+    for(const other of document.querySelectorAll('nav button')){
+      const active=button===other;
+      other.setAttribute('aria-pressed',String(active));
+      $(other.getAttribute('aria-controls')).hidden=!active;
+    }
+  };
+}
+function verdict(id,words,bad){
+  $(id).textContent=words;
+  $(id).classList.toggle('bad',bad);
+}
+function blocks(id,n,kind){
+  $(id+'N').textContent=n;
+  $(id).replaceChildren(...Array.from({length:14},(_,i)=>{
+    const tile=document.createElement('b');
+    if(i<n)tile.className=kind;
+    return tile;
+  }));
+}
+function schedule(){
+  const a=slider('a'), b=slider('b'), h=slider('h');
+  const real=Math.max(a,b), guess=2+Math.max(a-2-h,b);
+  blocks('real',real,'live');
+  blocks('guess',guess,guess>real?'back':'guess');
+  const d=guess-real;
+  const effect=d===0?'No change':Math.abs(d)+' '+(Math.abs(d)===1?'round ':'rounds ')+(d>0?'lost':'saved');
+  verdict('pairResult',effect+' · A has '+(a-2-h)+(a-2-h===1?' step':' steps')+' left. B still has '+b+'.',d>0);
+}
+for(const id of ['a','b','h'])$(id).oninput=schedule;
+function sample(a,b){
+  $('a').value=a;$('b').value=b;$('h').value=2;schedule();
+}
+$('even').onclick=()=>sample(5,5);
+$('tail').onclick=()=>sample(8,3);
+let p=0, q=0, avail=[0,0];
+for(const [i,a] of groups.entries()){
+  const j=avail[0]<=avail[1]?0:1;
+  avail[j]+=a;
+  if(i%2===1)continue;
+  const b=groups[i+1];
+  p+=Math.min(a,b);
+  q+=Math.abs(a-b);
+  $('windows').add(new Option('Pages '+(3*i+1)+'–'+(3*i+3)+' and '+(3*i+4)+'–'+(3*i+6),i));
+}
+$('windows').onchange=()=>{
+  const i=+$('windows').value;
+  const a=groups[i], b=groups[i+1];
+  $('counts').textContent=a+' and '+b+' decisions · '+Math.min(a,b)+' pairs + '+Math.abs(a-b)+' singles';
+};
+$('windows').onchange();
+$('replay').textContent=(p+q).toLocaleString('en-US')+' fixed rounds → '+Math.max(...avail).toLocaleString('en-US')+' with refill';
+$('refill').textContent=Math.min(...avail).toLocaleString('en-US')+' pairs + '+Math.abs(avail[0]-avail[1])+' singles';
+function paths(){
+  const t=slider('t');
+  const margins=[1,t/2,1];
+  const point=i=>(14+70*(i%3))+','+(14+60*Math.floor(i/3));
+  const labels=['R R D','R D R','D R R'];
+  const routes=[[0,1,2,5],[0,1,4,5],[0,3,4,5]];
+  $('routes').replaceChildren(...routes.map((path,j)=>{
+    const color=margins[j]>0?'var(--pine)':'var(--rust)';
+    const div=document.createElement('div');
+    div.className='route'+(margins[j]<=0?' bad':'');
+    div.innerHTML=labels[j]+'<svg aria-hidden="true" viewBox="0 0 168 88"><path fill="none" stroke="#c2d0d8" stroke-width="2" d="M14,14h140v60H14zM84,14v60"/><polyline points="'+path.map(point).join(' ')+'" stroke="'+color+'" stroke-width="5" fill="none"/>'+
+      groups.slice(0,6).map((_,i)=>'<circle cx="'+(14+70*(i%3))+'" cy="'+(14+60*Math.floor(i/3))+'" r="6" fill="'+(path.includes(i)?color:'#b8c8d1')+'"/>').join('')+'</svg>Margin '+(margins[j]>0?'+':'')+margins[j];
+    return div;
+  }));
+  const lower=Math.min(...margins);
+  verdict('pathResult','Worst margin '+lower+' · '+(lower<0?'The middle path reverses the vote.':lower===0?'The middle path ties. Abstain.':'Every allowed path votes for the same label.'),lower<=0);
+}
+$('t').oninput=paths;
+function ink(){
+  const i=$('case').selectedIndex;
+  const joined=i===3||i===4;
+  const real=i===5?[0,2]:[0,1,2];
+  const claims=[[[0],[1],[2]],[[0],[0],[2]],[[0,1],[2]],[[0,1],[2]],[[0],[1],[2]],[[0],[0],[2]]][i];
+  const names=['OIL FILTER  1  12.50','OIL FILTER  1  12.50','LABOR       2  90.00'];
+  const owners=real.map(x=>claims.flatMap((c,j)=>c.includes(x)?[j+1]:[]));
+  const unique=owners.every(o=>o.length===1);
+  const same=!joined||claims.some(c=>c.includes(0)&&c.includes(1));
+  const connected=claims.every(c=>c.length===1||joined);
+  const accept=unique&&same&&connected;
+  $('paper').classList.toggle('join',joined);
+  $('paper').innerHTML=real.map((x,j)=>'<div>'+names[x]+'<span'+(owners[j].length===1?'':' class="bad"')+'>'+(owners[j].length?'P'+owners[j].join(', P'):'No claim')+'</span></div>').join('');
+  $('edge').textContent=joined?'The vertical ruling joins the two filter lines.':'Each printed line is a separate component.';
+  $('proposal').innerHTML=claims.map((c,j)=>'<div>P'+(j+1)+' · '+names[c[0]]+'</div>').join('');
+  verdict('inkResult',(accept?'Accept':'Abstain')+' · '+(i===3?'one item lost':i===4?'correct answer rejected':!unique?'ink claimed twice':!connected?'one claim spans separate lines':'all three occurrences kept'),!accept||i===3);
+  $('explain').textContent=[
+    'Each proposal owns one real occurrence. Repeated wording is legitimate.',
+    'The proposed text is unchanged, even though the second item was skipped and the first was read twice.',
+    'A global ink count would pass. The first proposal claims disconnected pieces.',
+    'Every check passes. The layout broke the assumption that connected components represent real line items.',
+    'Both real items were read correctly. The graph links them, so the rule refuses their separate owners.',
+    'There is only one real filter line. Its proposed text matches what two genuine filter lines would produce.'
+  ][i];
+}
+$('case').onchange=ink;
+function timing(){
+  const e=slider('cost'), budget=slider('budget');
+  const all=Array.from({length:4},(_,k)=>{
+    const delay=3+Math.max(0,3-3*k);
+    const f=[6];
+    for(let i=1;i<=3;i++)f.push(Math.max(f[i-1],3*i+(i>k?delay:0))+[3,4,5][i-1]);
+    const join=e+Math.max(f[3],Math.max(6,9+delay)+1);
+    const drain=e+Math.max(f[k],Math.max(3,3*k)+3);
+    return {k,join,drain};
+  });
+  const best=all.filter(x=>x.drain<=budget).sort((x,y)=>x.join-y.join||x.k-y.k)[0];
+  $('rows').innerHTML=all.map(x=>'<tr class="'+(x===best?'chosen':'')+'"><td>'+x.k+'</td><td>'+x.join+'</td><td>'+x.drain+'</td><td>'+(x.drain<=budget?'Yes':'No')+'</td></tr>').join('');
+  verdict('waitResult',best?'Issue '+best.k+' early · join at '+best.join+', drain by '+best.drain+'. '+(best.join<22?'Faster than the reference.':best.join===22?'Level with the reference.':'The reference wins.'):'No early validation option fits this budget. Keep the reference.',!best||best.join>22);
+}
+for(const id of ['cost','budget'])$(id).oninput=timing;
+$('reset').onclick=()=>{$('cost').value=1;$('budget').value=10;timing()};
+schedule();paths();ink();timing();
+</script>
+</body>
+</html>
