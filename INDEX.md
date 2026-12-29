@@ -2775,3 +2775,14 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0114/002_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0114-runtime · w114-claude | Independent source and runtime review | `71d9e26a6d04b8b8873ce315f30cf046ab78cbad` |
 | [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0114/003_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0114-outcomes · w114-gemini | Independent score and mathematics reconstruction | `64e0da7661073390c35955d3e63fb507eb43116b` |
 | [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0114/004_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native prefix capture, evidence and disposition | `eea104e0e7ee35462e39791ebe918ff26d1db4f5` |
+
+## WP-0115 | One-call recovery on repeated orders
+
+[Assignment](docs/coordination/WP-0115/assignment.md) at `ead211dc7b3258a0062f16b11bcf8a961f3d5374`. Jack authorized the four-window recovery experiment and conditional design comparison. CPU first. One finite Linux series after independent review and exact chair release.
+
+| Report | Requested route, branch and worktree | Scope | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0115/001_2026-12-29_implementation_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0115-recovery · w115-team | Strict recovery scoring and failure controls | Reserved |
+| [002 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0115/002_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0115-runtime · w115-claude | Independent source and runtime review | Reserved |
+| [003 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0115/003_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0115-outcomes · w115-gemini | Independent score and mathematics reconstruction | Reserved |
+| [004 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0115/004_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | One-call exception, evidence and disposition | Reserved |
