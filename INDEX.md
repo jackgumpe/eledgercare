@@ -2806,15 +2806,15 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0117 | Syntax and repetition
 
-[Debate brief](docs/coordination/WP-0117/assignment.md) at `b77a3172918e0749cec7c9fead53d5f716feee80`. Jack requested adversarial discussion of competing syntax rules. Offline debate only. No live release.
+[Debate brief](docs/coordination/WP-0117/assignment.md) at `b77a3172918e0749cec7c9fead53d5f716feee80`. Jack requested adversarial discussion of competing syntax rules. Closed after six challenges. [Findings](docs/research/WP-0117/findings.md) · [Verification](docs/coordination/WP-0117/verification.md). No live release.
 
 | Report | Requested route, branch and worktree | Role | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0117/001_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0117-runtime · w117-claude | Runtime challenge and source review | Reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0117/002_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0117-math · w117-gemini | Independent formal challenge and evidence review | Reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0117/001_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0117-runtime · w117-claude | Runtime challenge and source review | `915c629caf71795a32f4a48335d7984f54cc093f` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0117/002_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0117-math · w117-gemini | Independent formal challenge and evidence review | `930922d0238a92ce71b1670439833848fbf09cf1` |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0117/003_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Moderator, fixed-prefix exhibits, rulings and verification | Reserved |
-| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0117/004_2026-12-29_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0117-rescue · w117-rescue | A · Restore the barred space on proof of a dead end | Reserved |
-| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0117/005_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0117-survivor · w117-survivor | B · Preserve all bans and select a viable survivor | Reserved |
-| [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0117/006_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0117-progress · w117-progress | C · Require progress in the coordinate grammar | Reserved |
-| [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0117/007_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0117-recheck · w117-recheck | Recheck history selection and the moderator’s correction | Reserved |
-| [008 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0117/008_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0117-recount · w117-recount | Recheck scope and the corrected mathematical comparison | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0117/004_2026-12-29_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0117-rescue · w117-rescue | A · Restore the barred space on proof of a dead end | `b0571e6d205b1c322b1662b37a194b1c60d761e1` |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0117/005_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0117-survivor · w117-survivor | B · Preserve all bans and select a viable survivor | `d0fc74a0716c853d6b442af3fc7c8779e1ee6ce9` |
+| [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0117/006_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0117-progress · w117-progress | C · Require progress in the coordinate grammar | `638a430a5cd5c5b403545474efb9228c193782c0` |
+| [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0117/007_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0117-recheck · w117-recheck | Recheck history selection and the moderator’s correction | `cd318fb39ba2003f5e634a0831493cc300184682` |
+| [008 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0117/008_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0117-recount · w117-recount | Recheck scope and the corrected mathematical comparison | `3e391d01aed58ec2f3448e0e08358769cf092c14` |

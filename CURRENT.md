@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0117 open | Syntax and repetition
+## WP-0117 closed | Syntax and repetition
 
-[Debate brief](docs/coordination/WP-0117/assignment.md) · [Ledger](INDEX.md#wp-0117--syntax-and-repetition). Three advocates, cross-examination and independent challenges. Discussion on frozen synthetic evidence only. No live work or change to the decoder.
+[Moderated debate](docs/research/WP-0117/findings.md) · [Three-page report](docs/research/WP-0117/brief.pdf) · [Verification](docs/coordination/WP-0117/verification.md) · [Ledger](INDEX.md#wp-0117--syntax-and-repetition)
+
+The advocates voted 2–1 to test the one-call space rescue first. The dissenter favors keeping every ban and choosing the best legal survivor. The first legal survivors were newline or two spaces at ranks 10, 6, 2 and 2. Requiring a number immediately failed to find one in the first 128 at all four sites. A genuine aligned repeat can reverse the advantage of blocking the next coordinate.
+
+The chair recommends offline checks of the shared trigger, then comparing both rules from page 184 on their own histories with separate aligned and stale-coordinate challenges if authorized. The saved page 186 history contains a single space at position 864 that the ban-preserving rule cannot emit. Comparing separators only on that history cannot rank the two policies. Page 186 remains unresolved. No implementation, model run, GPU release, performance claim or product effect.
 
 ## WP-0116 closed | The missing score on page 186
 
