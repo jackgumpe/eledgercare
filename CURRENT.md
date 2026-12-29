@@ -10,7 +10,7 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 ## WP-0116 open | The missing score on page 186
 
-[Assignment](docs/coordination/WP-0116/assignment.md) · [Ledger](INDEX.md#wp-0116--the-missing-score-on-page-186). Prepare a matching replay of the single three-page window 62. Source review, CPU checks and sole observed release precede collection. No new exception.
+[Assignment](docs/coordination/WP-0116/assignment.md) · [Ledger](INDEX.md#wp-0116--the-missing-score-on-page-186). The single lease ended. The original page 186 rejection persists. [Offline design discussion](docs/coordination/WP-0116/panel.md) and independent disposition open. No new intervention or run released.
 
 ## WP-0115 closed | One-call recovery on repeated orders
 
