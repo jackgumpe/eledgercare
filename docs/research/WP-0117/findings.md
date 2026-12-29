@@ -32,13 +32,13 @@ After a real duplicate order, the OCR system began a new text box. In the [page 
 
 **A and B broke the opening rule.** In a constructed vocabulary the single fragment ` 107,` scores 15. The best plain positive integer fragment is `7` or `9` at 8. The original rule discards the completed correct field. No decimal extension of 7 or 9 equals 107. It also excludes a perfectly legal top of zero.
 
-**C withdrew the spelling restriction.** The revised rule accepts any viable whole fragment that consumes a digit in the top field. It allows zero and fused delimiters. It also inherits the reader's Unicode decimal syntax. This changed all four leading numeric candidates, and C voted against testing its own approach first. Its remaining advantage is progress by one grammar state. It cannot ensure the correct coordinate, a delimiter or a complete box.
+**C withdrew the spelling restriction.** The revised rule accepts any viable whole fragment that consumes a digit in the top field. It allows zero and fused delimiters. It also inherits the reader's Unicode decimal syntax. This changed all four leading complete numeric fragments, and C voted against testing its own approach first. Its remaining advantage is progress by one grammar state. It cannot ensure the correct coordinate, a delimiter or a complete box.
 
 ## What the scores decide
 
 The chair used the [frozen ranking plan and labeled supplements](../../coordination/WP-0117/exhibit-plan.md). Each row is an independent question about one recorded history. The first three are from the [original run](../WP-0114/findings.md). Page 186 comes from a later history with the one exception on 184 already in effect. **B cannot reach the recorded page 186 history from the beginning.** At 864 on page 184 its two-space choice differs from the single space that led to this recording.
 
-| Page | Native | A · restore | B · best legal survivor | C · original | C · revised |
+| Page | Native | A · restore | B · best legal survivor | C · initial fragment | C · revised fragment |
 | ---: | --- | --- | --- | --- | --- |
 | 67 | comma | space | newline · 10 | `1` · 120,727 | `۶` · 42,768 |
 | 124 | `poly` | space | two spaces · 6 | `1` · 105,608 | `۶` · 23,358 |
@@ -49,7 +49,13 @@ Numbers after the dot are one-based ranks among all finite post-guard scores. Sp
 
 At 1995 on page 186, space scored 45.25, comma 17.375, newline 14.875, fullwidth `１０` −3.484375 and ASCII `107` −6.15625. The [direct rank count](../../coordination/WP-0117/count.txt) agrees with the [score ordering](../../coordination/WP-0117/exhibits.txt). A 30.375 logit gap between space and newline describes one decision. It says nothing conclusive about page quality.
 
-The revised C winner on the first three pages is the Persian decimal digit six. On 186 the fullwidth digits denote ten. The reader can interpret `１０7` as 107, so a prefix of ten need not mean a final top of ten. Conversely, no decimal expansion of the original C winner `885` on page 184 can reproduce the earlier observed 883. That refutes equivalence to the earlier choice. Neither number is established as ground truth here. The earlier 107 on page 69 is viable and the page 4 control did not lose its winner. Both belong in the leave-alone set.
+The top complete decimal-start fragment under revised C on the first three pages is the Persian decimal digit six. On 186 the fullwidth digits denote ten. The reader can interpret `１０7` as 107, so a prefix of ten need not mean a final top of ten. Conversely, no decimal expansion of the leading original C fragment `885` on page 184 can reproduce the earlier observed 883. That refutes equivalence to the earlier choice. Neither number is established as ground truth here. The earlier 107 on page 69 is viable and the page 4 control did not lose its winner. Both belong in the leave-alone set.
+
+### Can C safely reach those ranks?
+
+[Gemini /002](../../agent-reports/eld-math-reviewer/WP-0117/002_2026-12-29_review_eld-math-reviewer.md) challenged my use of “winner” for C. **The C columns rank complete fragments. They do not establish a selectable action.** C's submitted memo describes the checks still outstanding at its writing. The later [tokenizer extraction](numeric.py) verified contextual append on all digit-start fragments and the [exhibit reader](exhibits.py) verified legal witness tails for the displayed candidates. Neither operation resolves every higher fragment.
+
+The [supplement](../../coordination/WP-0117/boundary.txt) asks what happens if we skip known unassigned and control slots but refuse to pass any ordinary ID decoding to empty text or containing the Unicode replacement character. In page order, the first such IDs rank **190, 95, 128 and 265**. Each lies below B's legal choice in score and above both complete numeric candidates. This deliberately conservative search abstains for C at **all four sites**. At 186 alone, 76 flagged IDs precede the leading complete decimal-start fragment. Some may be provably ineligible under a more precise byte-level rule. A flag by itself proves neither partial UTF-8 nor eventual legality. We have no such stronger resolver here. This qualification strengthens the case for keeping C as a diagnostic challenger.
 
 ## What is actually guaranteed?
 
@@ -92,4 +98,4 @@ First test the shared trigger offline on viable, impossible, fused, ambiguous, t
 
 For the original window, account for all three pages, 138 printed lines, 66 order occurrences including both repeated pairs, valid increasing boxes, normal stop and no extra order or loop. Keep every failed page and abstention. Track box shifts and titles. Evaluate each fresh challenge against its own reference rather than pooling it with those 66 orders. A sole clean policy pass without a challenge regression earns priority for broader testing. If both pass, require fresh duplicates and copy loops before deciding. If neither passes, inspect the first bad transition. C addresses failure to leave whitespace. It cannot cure a fabricated row merely by requiring a digit.
 
-The vote and the original memos predate independent review. This amendment changes the comparison and pass interpretation. The score evidence, original proposals and votes are unchanged. No further generation, general guard, speed conclusion or production change was authorized by this debate.
+The vote and the original memos predate independent review. This amendment changes the comparison and pass interpretation. The numeric clarification narrows the selection claim and adds a conservative abstention check. The original score rankings, proposals and votes are unchanged. No further generation, general guard, speed conclusion or production change was authorized by this debate.
