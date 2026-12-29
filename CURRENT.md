@@ -8,9 +8,13 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0114 open | Four native repetition guard decisions
+## WP-0114 closed | Four native repetition guard decisions
 
-[Assignment](docs/coordination/WP-0114/assignment.md) · [Ledger](INDEX.md#wp-0114--four-native-repetition-guard-decisions). Determine what Stock preferred at four recorded prefixes while leaving the original guard in place. Review and sole lease required before execution.
+[Findings](docs/research/WP-0114/findings.md) · [Two-page brief](docs/research/WP-0114/brief.pdf) · [Score viewer](docs/research/WP-0114/explorer.html) · [Boundary analysis](docs/research/WP-0114/boundary.md) · [Verification](docs/coordination/WP-0114/verification.md) · [Ledger](INDEX.md#wp-0114--four-native-repetition-guard-decisions)
+
+The repetition guard changed Stock's winner from space to comma on page 67 and from space to `poly` on pages 124 and 184. Page 4's winner stayed 271. The four replays matched all 11,562 recorded IDs. This establishes the local effect on three rejected headers. No alternate continuation was decoded. Recovery of the three complete pages and the 66 withheld orders remains untested.
+
+The sole lease ended. Discuss the proposed three one-step exceptions with Jack before any treatment or new architecture lane. No guard setting, model, parser or product change is active.
 
 ## WP-0113 closed | Stock and Eleven on 192 synthetic pages
 
