@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>What changed the next token? · eLedgerCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102942;background:#edf2f4;font:16px/1.5 system-ui,sans-serif}
+header{background:#0b2238;color:white;padding:25px 0 30px}.wrap,main{width:min(94%,940px);margin:auto}
+h1,h2,p,h3{margin:0}h1,h2{font:700 clamp(29px,4.2vw,41px)/1.2 Georgia,serif}h2{font-size:25px}
+h1{margin:8px 0}header p{color:#dfedf2;max-width:78ch}
+small,.small{font-size:14px;color:#425d70}.tag{font:700 13px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase;color:#00675f}header .tag{color:#95efcf}
+section{background:white;margin:15px auto;border:1px solid #d2dfe4;border-radius:9px;padding:20px}
+nav,.mode,.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.line{justify-content:space-between;margin:16px 0 6px}
+button{border:1px solid #b5cad3;color:#112942;background:white;border-radius:5px;cursor:pointer;padding:8px 14px;font:600 15px system-ui}
+button[aria-pressed=true]{background:#0b504d;color:white;border-color:#0b504d}button:hover{box-shadow:inset 0 0 0 2px #7bb5a8}button:focus-visible{outline:3px solid #d96e28;outline-offset:2px}
+code,.label,.num{font:600 15px/1.5 monospace}#prefix{background:#eaf1f5;white-space:pre-wrap;overflow-wrap:anywhere;display:block;padding:12px;margin:12px 0}
+#prefix b{background:#c7ebe3;color:#064e45;white-space:pre-wrap}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.card{padding:13px;border-radius:5px;background:#e4f4ee}.card:last-child{background:#eef2f8}strong{display:block;font-size:19px}
+.row{display:grid;grid-template-columns:110px 1fr 95px 88px;gap:12px;align-items:center;padding:8px 0}.row+.row{border-top:1px solid #e6edf0}
+.num{text-align:right}.bar{background:#f1f5f7;height:22px}.bar i{height:100%;display:block;background:#627789}.win .bar i{background:#00675f}.out .bar i{background:repeating-linear-gradient(135deg,#f2b68d,#f2b68d 4px,#fff2e5 4px,#fff2e5 8px)}.win,.out{font-weight:700;color:#00675f}.out{color:#9c401c}
+#explain{border-left:3px solid #00675f;padding:9px 13px;background:#f4f8f7;margin:13px 0 0}
+footer{padding:0 0 30px}h3{font-size:17px}
+@media(max-width:640px){section{padding:13px}button{padding:9px;font-size:14px}nav,.mode{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.row{grid-template-columns:1fr 1fr 1fr;gap:6px}.num{text-align:center}.state{text-align:right;font-size:14px}.bar{grid-column:1/-1;grid-row:2}
+.compare{grid-template-columns:1fr}.tag{font-size:12px}.card{padding:10px}#prefix{font-size:13px}}
+</style></head>
+<body><header><div class="wrap">
+<div class="tag">eLedgerCare &nbsp;·&nbsp; WP-0114 &nbsp; / &nbsp; Stock decoder</div>
+<h1>What changed the next token?</h1>
+<p>In three damaged headers, the repetition guard blocked the model’s preferred space. Compare each case with the valid example on page 4.</p>
+</div></header>
+<main>
+<section>
+<nav id="choices" aria-label="Select a repeated line"></nav>
+<div class="line"><h2 id="title"></h2><span class="tag" id="step"></span></div>
+<p id="count"></p><code id="prefix"></code>
+<p class="small">The last 34 IDs match an earlier sequence. Green shows the beginning of the next box, including any trailing space. The rule blocks the ID that followed the earlier match.</p>
+</section>
+<section>
+<div class="line" style="margin-top:0"><h2>Next-token scores</h2><div class="mode" aria-label="Scoring rule"><button id="pageOnly">Page rule only</button><button id="both">Both rules</button></div></div>
+<div id="rows" aria-live="polite"></div>
+<p class="small">The two leading candidates before masking and the excluded ID are shown. Bars display original scores on a common scale from 0 to 55. A striped bar means the candidate is ineligible. Both views keep the page-count rule.</p>
+<div class="compare"><div class="card"><div class="tag">Page rule only · calculated</div><strong id="free"></strong></div>
+<div class="card"><div class="tag">Both rules · observed</div><strong id="actual"></strong></div></div>
+<p id="explain"></p>
+</section>
+<footer class="small">Recorded on Linux · 12 score vectors · Four three-page Stock windows · 11,562 matched tokens. These controls inspect a single decision at a fixed prefix. No alternate continuation or page recovery has been tested.</footer>
+</main>
+<script>
+"use strict"
+const data=[{"page":4,"order":"306","position":236,"n":26,"prefix":"]\u003cFORK>Order 306 included a box of yellow cards for the local shop. Gina left the box near the counter and signed the receipt.\n\u003cBLOCK>text[56, ","denied":11342,"options":[{"token":17508,"text":"271","score":40.0},{"token":13587,"text":"270","score":39.25},{"token":11342,"text":"230","score":22.875}],"actual":17508,"free":17508},{"page":67,"order":"432","position":447,"n":27,"prefix":"]\u003cFORK>Order 432 included a box of coral vests for the local shop. Oscar left the box inside the office and signed the receipt.\n\u003cBLOCK>text[56,","denied":223,"options":[{"token":223,"text":" ","score":51.5},{"token":14,"text":",","score":15.1875}],"actual":14,"free":223},{"page":124,"order":"553","position":656,"n":27,"prefix":"]\u003cFORK>Order 553 included a box of yellow napkins for the local shop. Ryan left the box near the lift and signed the receipt.\n\u003cBLOCK>text[56,","denied":223,"options":[{"token":223,"text":" ","score":49.5},{"token":59799,"text":"poly","score":14.5625}],"actual":59799,"free":223},{"page":184,"order":"677","position":864,"n":27,"prefix":"]\u003cFORK>Order 677 included a box of tan mats for the local shop. Daniel left the box by the side door and signed the receipt.\n\u003cBLOCK>text[56,","denied":223,"options":[{"token":223,"text":" ","score":44.25},{"token":59799,"text":"poly","score":19.375}],"actual":59799,"free":223}]
+const el=id=>document.getElementById(id)
+const nameOf=t=>t===" "?"Space":t===","?"Comma":"“"+t+"”"
+let index=1,guard=true
+function draw(){
+ const d=data[index]
+ Array.from(el("choices").children).forEach((n,i)=>n.setAttribute("aria-pressed",i===index))
+ el("pageOnly").setAttribute("aria-pressed",!guard)
+ el("both").setAttribute("aria-pressed",guard)
+ el("title").textContent="Order "+d.order+" appears twice"
+ el("step").textContent="Page "+d.page+" · Token "+d.position
+ el("count").textContent="2 opening IDs + "+d.n+" order text IDs + "+(32-d.n)+" header IDs = 34"
+ const tag=document.createElement("b")
+ const cut=d.prefix.indexOf("<BLOCK>")
+ tag.textContent=d.prefix.slice(cut).replace(/ $/,"␣")
+ el("prefix").replaceChildren(document.createTextNode(d.prefix.slice(0,cut)),tag)
+ const best=guard?d.actual:d.free
+ el("rows").replaceChildren()
+ for(const opt of d.options){
+  const row=document.createElement("div"),bar=document.createElement("div"),fill=document.createElement("i")
+  const blocked=guard&&opt.token===d.denied, won=opt.token===best
+  row.className="row"+(won?" win":blocked?" out":"")
+  const label=document.createElement("div"),value=document.createElement("div"),state=document.createElement("div")
+  label.className="label";label.textContent=nameOf(opt.text);value.className="num";value.textContent=opt.score
+  bar.className="bar";fill.style.width=100*opt.score/55+"%";bar.append(fill)
+  state.className="state";state.textContent=blocked?"Blocked":won?"Winner":"Eligible"
+  row.append(label,bar,value,state);el("rows").append(row)
+ }
+ const result=t=>nameOf(d.options.find(o=>o.token===t).text)+" · ID "+t
+ el("free").textContent=result(d.free);el("actual").textContent=result(d.actual)
+ el("explain").textContent=d.free===d.actual?"The blocked coordinate was already behind the winner. Both rules produce the same next token as the page rule alone.":"The space was ahead by "+(d.options[0].score-d.options[1].score)+" logit units. Removing it promoted the runner-up and broke the header."
+}
+data.forEach((r,i)=>{const b=document.createElement("button");b.textContent="Page "+r.page+(r.page===4?" · valid":"");b.onclick=()=>{index=i;draw()};el("choices").append(b)})
+el("pageOnly").onclick=()=>{guard=false;draw()}
+el("both").onclick=()=>{guard=true;draw()}
+draw()
+</script></body></html>
