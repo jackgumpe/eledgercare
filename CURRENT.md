@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0118 open | Syntax on independent histories
+
+[Assignment](docs/coordination/WP-0118/assignment.md) · [Ledger](INDEX.md#wp-0118--syntax-on-independent-histories). Jack approved the recommended A and B comparison with native, paired layouts and full independent histories. CPU preparation and independent review first. No GPU release yet.
+
 ## WP-0117 closed | Syntax and repetition
 
 [Moderated debate](docs/research/WP-0117/findings.md) · [Three-page report](docs/research/WP-0117/brief.pdf) · [Verification](docs/coordination/WP-0117/verification.md) · [Ledger](INDEX.md#wp-0117--syntax-and-repetition)

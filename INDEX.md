@@ -2818,3 +2818,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0117/006_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0117-progress · w117-progress | C · Require progress in the coordinate grammar | `638a430a5cd5c5b403545474efb9228c193782c0` |
 | [007 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0117/007_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0117-recheck · w117-recheck | Recheck history selection and the moderator’s correction | `cd318fb39ba2003f5e634a0831493cc300184682` |
 | [008 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0117/008_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0117-recount · w117-recount | Recheck scope and the corrected mathematical comparison | `3e391d01aed58ec2f3448e0e08358769cf092c14` |
+
+## WP-0118 | Syntax on independent histories
+
+[Assignment](docs/coordination/WP-0118/assignment.md) at `035a6414360ad6251db502ca3a546b2403883584`. Jack approved A against B and native with independent histories and geometry challenges. CPU preparation only pending review and lease.
+
+| Report | Requested route, branch and worktree | Role | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0118/001_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0118-runtime · w118-claude | Independent preflight, source and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0118/002_2026-12-29_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0118-math · w118-gemini | Independent outcome, mathematics and coverage review | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0118/003_2026-12-29_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Protocol, integration, CPU verification, sole live series and disposition | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0118/004_2026-12-29_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0118-policy · w118-policy | A and B causal syntax selection | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0118/005_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0118-layout · w118-layout | Matched synthetic layouts and reference-box assessment | Reserved |
+| [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0118/006_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0118-edge · w118-edge | Independent offline challenge suite for both selectors | Reserved |
