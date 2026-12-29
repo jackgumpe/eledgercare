@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0113 open | Sustained Stock and Eleven comparison on 192 synthetic pages
+
+[Assignment](docs/coordination/WP-0113/assignment.md) · [Ledger](INDEX.md#wp-0113--sustained-stock-and-eleven-comparison-on-192-synthetic-pages). CPU preparation and independent review first. The chair holds live execution pending a reviewed release. No new architecture change.
+
 ## WP-0112 closed | Architecture discussion after Eleven
 
 [Team discussion](docs/research/WP-0112/README.md) · [Three-page brief](docs/research/WP-0112/brief.pdf) · [Interactive examples](docs/research/WP-0112/explorer.html) · [Verification](docs/coordination/WP-0112/verification.md) · [Ledger](INDEX.md#wp-0112--architectural-brainstorming-after-eleven)
