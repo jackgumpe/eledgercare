@@ -37,7 +37,7 @@ def witness(prefix):
         if k != 128829 or end < 14:
             continue
         pos = end-9
-        if prefix[pos]!=223 or join(prefix[pos-4:pos])!='<BLOCK>text[56,':
+        if prefix[pos]!=223 or join(prefix[pos-5:pos])!='<BLOCK>text[56,':
             continue
         tail = prefix[pos:end+1]
         if any(t in excluded(prefix+tail[:i]) for i,t in enumerate(tail) if i):
