@@ -69,10 +69,8 @@ class Check(unittest.TestCase):
         original = ids(row)
         repeat,_ = functions()
         scope = {r.KEY:repeat}
-        for fault in ("early","prefix","size","input","second","abort"):
+        for fault in ("prefix","size","input","second","abort"):
             with self.assertRaises(RuntimeError),r.intervene(scope,row,original):
-                if fault=="early":
-                    continue
                 h = original[:row[3]]
                 if fault=="prefix":
                     h[2] += 1
@@ -85,6 +83,58 @@ class Check(unittest.TestCase):
                 if fault=="abort":
                     raise RuntimeError("decoder error")
             self.assertIs(scope[r.KEY],repeat)
+
+    def test_early(self):
+        row = r.SCHEDULE[1]
+        original = ids(row)
+        repeat,page = functions()
+        scope = {r.KEY:repeat}
+        probe = t.Capture(repeat,page,row,original)
+        with r.intervene(scope,row,original):
+            pass
+        self.assertIs(scope[r.KEY],repeat)
+        self.assertEqual(probe.snapshot()["observations"],[])
+        with self.assertRaises(RuntimeError):
+            probe.verify(0)
+
+    def test_returns(self):
+        from tempfile import TemporaryDirectory
+        from record115 import retain
+        sys.path.insert(0,str(r.PRIOR))
+        import raw113
+        from audit import encode
+        row = r.SCHEDULE[1]
+        case = "w23"
+        inputs = json.loads((r.PLAN/"rasters.json").read_bytes())
+        original = ids(row)
+        history,trace = exercise(row)
+        for fault in ("pages","length"):
+            out = json.loads(r.reference_path(row).read_bytes())
+            repeat,page = functions()
+            tap = t.Capture(repeat,page,row,original)
+            tap.calls = trace["calls"].copy()
+            tap.exceptions = trace["exceptions"]
+            tap.images = {x["target"]["position"]:{k:r.unwrap(v) for k,v in x["vectors"].items()}
+                          for x in trace["observations"]}
+            if fault=="pages":
+                out["pages"] = 2
+                out["raw"] = out["raw"].replace("<PAGE>","",1)
+                out["raw_sha256"] = r.digest(out["raw"].encode())
+            else:
+                out["stop"] = "length"
+                tap.calls = [out["count"]]*2
+            tap.sequence = sum(tap.calls)
+            with TemporaryDirectory() as directory:
+                dst = Path(directory)
+                with self.assertRaisesRegex(RuntimeError,"native output"):
+                    retain(dst,row,out,tap,inputs)
+                self.assertEqual((dst/"output-w23.json").read_bytes(),encode(out))
+                self.assertEqual((dst/"scores-w23.json").read_bytes(),encode(tap.snapshot()))
+                self.assertEqual(out["parsed"] is None,fault=="pages")
+                self.assertEqual(len(tap.snapshot()["observations"]),2)
+                if fault=="length":
+                    with self.assertRaises(RuntimeError):
+                        tap.verify(out["count"])
 
     def test_leak(self):
         with self.assertRaisesRegex(RuntimeError,"repeat settings"):

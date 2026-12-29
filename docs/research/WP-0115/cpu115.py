@@ -50,6 +50,14 @@ for row in r.SCHEDULE:
                 assert int(torch.argmax(buf))==history[j]
     assert scope[r.KEY] is repeat
     r.evaluate(row,history,probe.record(len(history)))
+    if row[0]==2:
+        from tempfile import TemporaryDirectory
+        from record115 import retain
+        with TemporaryDirectory() as scratch:
+            out = read(r.reference_path(row))
+            del out["parsed"]
+            h,obs,verdict = retain(Path(scratch),row,out,probe,inputs)
+            assert h==r.references()[0] and verdict["window"]==2
     assert all(sys.monitoring.get_tool(k) is None for k in (tap.TOOL,observer.TOOL_ID))
 assert not torch.cuda.is_initialized()
 print("Four Stock records, twelve input rasters, simultaneous monitors and exact tensor copies passed")

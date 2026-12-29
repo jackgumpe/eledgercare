@@ -84,11 +84,17 @@ class Capture:
             m.register_callback(TOOL,b,None)
             m.free_tool_id(TOOL)
 
-    def record(self, n):
+    def verify(self, n):
         need(sys.monitoring.get_tool(TOOL) is None and self.calls==[n+1,n+1]
              and self.sequence==2*(n+1) and list(self.images)==list(self.targets)
              and all(list(x)==["before","repeat","page"] for x in self.images.values()),
              "incomplete capture")
+
+    def record(self, n):
+        self.verify(n)
+        return self.snapshot()
+
+    def snapshot(self):
         return dict(calls=self.calls,exceptions=self.exceptions,
                     observations=[dict(target=self.targets[j],vectors={k:wrap(v) for k,v in d.items()})
                                   for j,d in self.images.items()])

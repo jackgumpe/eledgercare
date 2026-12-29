@@ -53,7 +53,7 @@ def intervene(scope, row, ids):
     scope[KEY] = once
     try:
         yield
-        need(scope[KEY] is original,"missed target")
+        # A short return must reach persistence. verify and evaluate reject missed targets.
     finally:
         scope[KEY] = original
 

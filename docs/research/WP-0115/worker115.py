@@ -10,13 +10,14 @@ from lease115 import PRIVATE, RECORD, LOCK, RUN, device, volume, release_check
 from experiment import render, reference, expected_inputs, sources
 import rules115 as cap
 from tap115 import Capture
+from record115 import retain
 sys.path.insert(0,str(cap.PRIOR))
 import protocol113
 sys.path.insert(0,str(HERE.parent/"WP-0111"))
 sys.path.insert(0,str(HERE.parent/"WP-0103"))
 from design import SAMPLE, reference as pinned
 from rules115 import PLAN
-from audit import COORD, GIB, publish, read, encode
+from audit import COORD, GIB, publish, read
 from prepare import (check_model, prepare, protocol, require, sha, snapshot, verify_runtime)
 from paired_observer import weights, Witness, module_check
 from local_ocr.worker import RealTorchRuntime
@@ -136,19 +137,13 @@ def window(rt, model, tokenizer, ds, native, row, inputs):
             "stock restoration")
     result, = watch.native_results
     out = dict(case=case,raw=raw,raw_sha256=sha(raw.encode()),count=n,rasters=rasters,
-               prompt=protocol.PROMPT,kwargs=kwargs,parsed=source.parse(raw,rasters),
+               prompt=protocol.PROMPT,kwargs=kwargs,
                token_ids=result["token_ids"],native_match=(raw==result["text"] and
                n==len(result["token_ids"]) and result["prompt_len"]==len(watch.prompt_ids)),
                pages=result["num_pages_out"],expected=result["expected_pages"],
                stop=result["finish_reason"],witness=watch.finish())
-    h = publish(RECORD/f"output-{case}.json",out)
-    trace = tap.record(n)
-    obs = publish(RECORD/f"scores-{case}.json",trace)
-    if row[0]==2:
-        require(encode(out)==cap.reference_path(row).read_bytes(), "control differs from Stock")
-    source.validate(out,case,inputs)
+    h,obs,verdict = retain(RECORD,row,out,tap,inputs)
     require(gpu["cuda_max_reserved_bytes"]<=12*GIB,"inference cap")
-    verdict = cap.evaluate(row,out["token_ids"],trace)
     torch.cuda.synchronize()
     return dict(target=row,output=h,scores=obs,verdict=verdict,peak=torch.cuda.max_memory_reserved())
 
