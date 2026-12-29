@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>A repeated order and a broken header · eLedgerCare</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102942;background:#edf2f4;font:16px/1.5 system-ui,sans-serif}
+header{background:#0b2238;color:white;padding:25px 0 30px}.wrap,main{width:min(94%,980px);margin:auto}
+h1,h2,p,h3{margin:0}h1,h2{font:700 clamp(29px,4.2vw,41px)/1.2 Georgia,serif}h2{font-size:25px}
+h1{margin:8px 0}header p{color:#dfedf2;max-width:78ch}
+small,.small{font-size:14px;color:#425d70}.tag{font:700 13px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase;color:#00675f}header .tag{color:#95efcf}
+section{background:white;margin:15px auto;border:1px solid #d2dfe4;border-radius:9px;padding:20px}
+*{min-width:0}h2{font-size:24px}h3{font-size:17px}
+nav,.mode,.line{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.line{justify-content:space-between}
+button{cursor:pointer;border:1px solid #b8ccd5;background:#fff;color:#102942;font:600 15px system-ui;padding:9px 14px;border-radius:6px}
+button[aria-pressed=true]{background:#00675f;color:white;border-color:#00675f}
+button:hover{outline:2px solid #66bfa9}button:focus-visible{outline:3px solid #b34819;outline-offset:2px}
+nav{margin:8px 0 15px}nav:last-child{margin-bottom:0}nav button{flex:1 1 140px}
+.mode button{padding:8px 13px}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.field{padding:12px 14px;border-radius:5px;background:#edf3f7}
+.field code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace;margin-top:7px}
+strong{color:#00675f}.alert{color:#923c12}mark{background:#ffddab;color:#6b2800;font-weight:bold}
+.meter{display:flex;gap:3px;margin-top:12px}
+.meter span{height:17px;flex:1;background:#007767;border-radius:2px}
+.meter span:last-child,.meter span:nth-last-child(-n+5){background:#456887}
+.meter .mismatch{background:#b54b1a!important}
+.meter .meta{background:#456887}
+div.out{background:#e4f4ee;border-left:4px solid #00675f;padding:12px;margin:15px 0 8px}
+div.bad{background:#fff1e5;border-color:#ad4216}
+.out code{font:600 16px/1.4 monospace;overflow-wrap:anywhere}
+.small{margin:6px 0 0}.why{margin:10px 0;max-width:90ch}
+section{padding:18px 21px}footer{padding:0 2px 22px}
+@media(max-width:660px){.pair{grid-template-columns:1fr}section{padding:14px}nav button{flex-basis:110px;padding:10px 2px;font-size:14px}
+.field code{font-size:13px}.meter{gap:2px}header{padding:16px 0}.small{font-size:13px}}
+</style></head>
+<body><header><div class="wrap"><div class="tag">eLedgerCare &nbsp; / &nbsp; WP-0115 &nbsp; · &nbsp; Native Linux</div>
+<h1>One space, three recoveries, one new error</h1>
+<p>The experiment restored 66 orders on three pages and lost 22 on page 186. Compare the two recorded histories to see when a genuine repeat blocks part of the next box.</p></div></header>
+<main>
+<section><div class="tag">Repeated on the same page</div><nav id="same" aria-label="Orders repeated on one page"></nav>
+<div class="tag">Repeated across pages</div><nav id="cross" aria-label="Orders repeated across pages"></nav></section>
+<section><div class="line"><h2 id="label"></h2>
+<div class="mode"><button id="stock">Stock</button><button id="candidate">Experiment</button></div></div>
+<div id="result" aria-live="polite">
+<p id="why" class="why"></p><div id="meter" class="meter" aria-hidden="true"></div><p class="small" id="caption"></p>
+<div class="pair"><div class="field"><div id="left" class="tag"></div><code id="first"></code></div>
+<div class="field"><div id="right" class="tag"></div><code id="second"></code></div></div>
+<p id="mask"></p><div id="out" class="out"><div class="tag" id="state"></div><code id="header"></code></div>
+<p id="outcome" class="small"></p></div></section>
+<footer class="small">Each strip covers the 34 IDs before the decision. Green marks order text, blue marks syntax, and orange marks a mismatch. A dot (·) marks a final space. Positions start at zero within a three-page window. These are saved outputs. Switching views runs no model.</footer></main>
+<script>
+const cases=[{"order":"306","pages":[4,4],"window":2,"stock":{"earlier":195,"position":236,"first":"]\u003cFORK>Order 306 included a box of yellow cards for the local shop. Gina left the box near the counter and signed the receipt.\n\u003cBLOCK>text[56, ","second":"]\u003cFORK>Order 306 included a box of yellow cards for the local shop. Gina left the box near the counter and signed the receipt.\n\u003cBLOCK>text[56, ","left":["56","56"],"content":26,"matched":34,"exempt":false,"conflict":"230","emitted":"271","header":"text[56, 271, 615, 303]"},"candidate":{"earlier":195,"position":236,"first":"]\u003cFORK>Order 306 included a box of yellow cards for the local shop. Gina left the box near the counter and signed the receipt.\n\u003cBLOCK>text[56, ","second":"]\u003cFORK>Order 306 included a box of yellow cards for the local shop. Gina left the box near the counter and signed the receipt.\n\u003cBLOCK>text[56, ","left":["56","56"],"content":26,"matched":34,"exempt":false,"conflict":"230","emitted":"271","header":"text[56, 271, 615, 303]"}},{"order":"345","pages":[5,6],"window":2,"stock":{"earlier":1906,"position":1990,"first":"]\u003cFORK>Order 345 included a box of white towels for the local shop. Mark left the box inside the office and signed the receipt.\n\u003cBLOCK>text[58, ","second":"]\u003cFORK>Order 345 included a box of white towels for the local shop. Mark left the box inside the office and signed the receipt.\n\u003cBLOCK>text[57, ","left":["58","57"],"content":26,"matched":33,"exempt":false,"conflict":null,"emitted":"107","header":"text[57, 107, 636, 140]"},"candidate":{"earlier":1906,"position":1990,"first":"]\u003cFORK>Order 345 included a box of white towels for the local shop. Mark left the box inside the office and signed the receipt.\n\u003cBLOCK>text[58, ","second":"]\u003cFORK>Order 345 included a box of white towels for the local shop. Mark left the box inside the office and signed the receipt.\n\u003cBLOCK>text[57, ","left":["58","57"],"content":26,"matched":33,"exempt":false,"conflict":null,"emitted":"107","header":"text[57, 107, 636, 140]"}},{"order":"432","pages":[67,67],"window":23,"stock":{"earlier":405,"position":447,"first":"]\u003cFORK>Order 432 included a box of coral vests for the local shop. Oscar left the box inside the office and signed the receipt.\n\u003cBLOCK>text[56,","second":"]\u003cFORK>Order 432 included a box of coral vests for the local shop. Oscar left the box inside the office and signed the receipt.\n\u003cBLOCK>text[56,","left":["56","56"],"content":27,"matched":34,"exempt":false,"conflict":" ","emitted":",","header":"text[56,, 475, 616, 507]"},"candidate":{"earlier":405,"position":447,"first":"]\u003cFORK>Order 432 included a box of coral vests for the local shop. Oscar left the box inside the office and signed the receipt.\n\u003cBLOCK>text[56,","second":"]\u003cFORK>Order 432 included a box of coral vests for the local shop. Oscar left the box inside the office and signed the receipt.\n\u003cBLOCK>text[56,","left":["56","56"],"content":27,"matched":34,"exempt":true,"conflict":" ","emitted":" ","header":"text[56, 475, 616, 507]"}},{"order":"466","pages":[68,69],"window":23,"stock":{"earlier":1913,"position":1997,"first":"]\u003cFORK>Order 466 included a box of navy folders for the local shop. Oscar left the box near the lift and signed the receipt.\n\u003cBLOCK>text[58, ","second":"]\u003cFORK>Order 466 included a box of navy folders for the local shop. Oscar left the box near the lift and signed the receipt.\n\u003cBLOCK>text[56, ","left":["58","56"],"content":26,"matched":33,"exempt":false,"conflict":null,"emitted":"107","header":"text[56, 107, 606, 140]"},"candidate":{"earlier":1912,"position":1996,"first":"]\u003cFORK>Order 466 included a box of navy folders for the local shop. Oscar left the box near the lift and signed the receipt.\n\u003cBLOCK>text[57, ","second":"]\u003cFORK>Order 466 included a box of navy folders for the local shop. Oscar left the box near the lift and signed the receipt.\n\u003cBLOCK>text[57, ","left":["57","57"],"content":26,"matched":34,"exempt":false,"conflict":"964","emitted":"107","header":"text[57, 107, 603, 140]"}},{"order":"553","pages":[124,124],"window":42,"stock":{"earlier":614,"position":656,"first":"]\u003cFORK>Order 553 included a box of yellow napkins for the local shop. Ryan left the box near the lift and signed the receipt.\n\u003cBLOCK>text[56,","second":"]\u003cFORK>Order 553 included a box of yellow napkins for the local shop. Ryan left the box near the lift and signed the receipt.\n\u003cBLOCK>text[56,","left":["56","56"],"content":27,"matched":34,"exempt":false,"conflict":" ","emitted":"poly","header":"text[56,polyclas."},"candidate":{"earlier":614,"position":656,"first":"]\u003cFORK>Order 553 included a box of yellow napkins for the local shop. Ryan left the box near the lift and signed the receipt.\n\u003cBLOCK>text[56,","second":"]\u003cFORK>Order 553 included a box of yellow napkins for the local shop. Ryan left the box near the lift and signed the receipt.\n\u003cBLOCK>text[56,","left":["56","56"],"content":27,"matched":34,"exempt":true,"conflict":" ","emitted":" ","header":"text[56, 679, 636, 711]"}},{"order":"582","pages":[125,126],"window":42,"stock":{"earlier":1920,"position":2005,"first":"]\u003cFORK>Order 582 included a box of tan cards for the local shop. Laura left the box near the lift and signed the receipt.\n\u003cBLOCK>text[58, ","second":"]\u003cFORK>Order 582 included a box of tan cards for the local shop. Laura left the box near the lift and signed the receipt.\n\u003cBLOCK>text[56, ","left":["58","56"],"content":26,"matched":33,"exempt":false,"conflict":null,"emitted":"107","header":"text[56, 107, 609, 140]"},"candidate":{"earlier":1911,"position":1996,"first":"]\u003cFORK>Order 582 included a box of tan cards for the local shop. Laura left the box near the lift and signed the receipt.\n\u003cBLOCK>text[58, ","second":"]\u003cFORK>Order 582 included a box of tan cards for the local shop. Laura left the box near the lift and signed the receipt.\n\u003cBLOCK>text[57, ","left":["58","57"],"content":26,"matched":33,"exempt":false,"conflict":null,"emitted":"107","header":"text[57, 107, 610, 140]"}},{"order":"677","pages":[184,184],"window":62,"stock":{"earlier":822,"position":864,"first":"]\u003cFORK>Order 677 included a box of tan mats for the local shop. Daniel left the box by the side door and signed the receipt.\n\u003cBLOCK>text[56,","second":"]\u003cFORK>Order 677 included a box of tan mats for the local shop. Daniel left the box by the side door and signed the receipt.\n\u003cBLOCK>text[56,","left":["56","56"],"content":27,"matched":34,"exempt":false,"conflict":" ","emitted":"poly","header":"text[56,polygon"},"candidate":{"earlier":822,"position":864,"first":"]\u003cFORK>Order 677 included a box of tan mats for the local shop. Daniel left the box by the side door and signed the receipt.\n\u003cBLOCK>text[56,","second":"]\u003cFORK>Order 677 included a box of tan mats for the local shop. Daniel left the box by the side door and signed the receipt.\n\u003cBLOCK>text[56,","left":["56","56"],"content":27,"matched":34,"exempt":true,"conflict":" ","emitted":" ","header":"text[56, 883, 626, 915]"}},{"order":"701","pages":[185,186],"window":62,"stock":{"earlier":1917,"position":2003,"first":"]\u003cFORK>Order 701 included a box of green sheets for the local shop. Laura left the box on the bottom shelf and signed the receipt.\n\u003cBLOCK>text[58,","second":"]\u003cFORK>Order 701 included a box of green sheets for the local shop. Laura left the box on the bottom shelf and signed the receipt.\n\u003cBLOCK>text[56,","left":["58","56"],"content":27,"matched":33,"exempt":false,"conflict":null,"emitted":" ","header":"text[56, 107, 624, 140]"},"candidate":{"earlier":1909,"position":1995,"first":"]\u003cFORK>Order 701 included a box of green sheets for the local shop. Laura left the box on the bottom shelf and signed the receipt.\n\u003cBLOCK>text[56,","second":"]\u003cFORK>Order 701 included a box of green sheets for the local shop. Laura left the box on the bottom shelf and signed the receipt.\n\u003cBLOCK>text[56,","left":["56","56"],"content":27,"matched":34,"exempt":false,"conflict":" ","emitted":",","header":"text[56,, 107, 624, 140]"}}]
+const byId=id=>document.getElementById(id)
+let current=7,mode="candidate"
+function put(id,message){byId(id).textContent=message}
+function pressed(el,on){el.setAttribute("aria-pressed",on?"true":"false")}
+const label=x=>x===" "?"space":x===","?"comma":x
+function fragment(id,t,x){
+ const e=byId(id);e.replaceChildren()
+ const at=t.lastIndexOf("[")+1
+ e.append(t.slice(0,at))
+ const m=document.createElement("mark")
+ m.textContent=x
+ if(view().matched===34){m.style.background="#b5ebdb";m.style.color="#064b45"}
+ e.append(m,t.slice(at+x.length).replace(/ $/,"·"))
+}
+function view(){return cases[current][mode]}
+function show(){
+ const row=cases[current],v=view(),p=row.pages,last=p[1],early=p[0]
+ const same=early===last,match=v.matched===34,comma=v.header.includes(",,"),invalid=comma||v.header.includes("poly")
+ const updated=mode==="candidate"
+ for(let i=0;i<cases.length;i++)pressed(byId("order"+i),current===i)
+ for(const name of ["stock","candidate"])pressed(byId(name),name===mode)
+ put("label","Order "+row.order+"  /  "+(same?"page "+last:"pages "+early+"–"+last))
+ const before=same?"the first copy":"the last order on page "+early
+ put("why","The box after "+before+" starts at "+v.left[0]+". The box after the second copy starts at "+v.left[1]+". "+(match?"All 34 IDs match.":"One coordinate breaks the match."))
+ const meter=byId("meter");meter.replaceChildren()
+ for(let i=0;i<34;i++){
+   const s=document.createElement("span")
+   if(i<2||i>=v.content+2)s.className="meta"
+   if(!match&&i===v.content+5)s.className="mismatch"
+   meter.append(s)
+ }
+ put("caption",v.matched+" of 34 IDs agree. The sequence contains "+v.content+" order IDs and "+(34-v.content)+" markup IDs.")
+ put("left","Earlier · position "+v.earlier)
+ put("right","Later · position "+v.position)
+ fragment("first",v.first,v.left[0]);fragment("second",v.second,v.left[1])
+ const mask=match?(v.exempt?"The guard allowed the space for this one decision.":"The guard excluded "+label(v.conflict)+"."):"No token was excluded by the repetition rule here."
+ put("mask",mask+" The decoder chose "+label(v.emitted)+".")
+ byId("out").className="out"+(invalid?" bad":"")
+ put("state","Page "+last+"  /  "+(invalid?"Rejected header":"Valid header"))
+ byId("state").className="tag"+(invalid?" alert":"")
+ put("header",v.header)
+ put("outcome",!same?(invalid?"All 22 orders on this page were withheld. The scores here were never recorded, so we cannot say whether the space would have won.":"This cross-page decision has no saved scores. Its output and the exclusion set are known."):v.exempt?"The space won without being forced. The normal guard resumed at the next coordinate.":invalid?"Stock preferred a space before masking. The damaged header caused the whole page to be rejected.":"The control stayed byte-identical in both runs.")
+}
+cases.forEach((row,i)=>{
+ const b=document.createElement("button");b.id="order"+i;b.type="button"
+ const [a,c]=row.pages
+ b.textContent=row.order+"  ·  "+(a===c?"p. "+a:a+" → "+c)
+ b.onclick=()=>{current=i;show()}
+ byId(a===c?"same":"cross").append(b)
+})
+for(const name of ["stock","candidate"])byId(name).onclick=()=>{mode=name;show()}
+show()
+</script></body></html>
