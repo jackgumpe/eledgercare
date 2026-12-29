@@ -8,6 +8,10 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## WP-0112 open | Architectural brainstorming after Eleven
+
+[Assignment](docs/coordination/WP-0112/assignment.md) · [Ledger](INDEX.md#wp-0112--architectural-brainstorming-after-eleven). Jack requested an open design discussion before difficulty ranking. The longer synthetic register remains the next empirical checkpoint. CPU examples and review only.
+
 ## WP-0111 closed | Eleven routed layers and a 48-page register
 
 [Measured results](docs/research/WP-0111/findings.md) · [Methods](docs/coordination/WP-0111/plan.md) · [Evidence and review](docs/coordination/WP-0111/verification.md) · [Two-page brief](docs/research/WP-0111/brief.pdf) · [Offline explorer](docs/research/WP-0111/explorer.html) · [Report ledger](INDEX.md#wp-0111--all-eleven-routed-layers-and-a-conditional-48-page-comparison)
