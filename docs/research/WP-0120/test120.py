@@ -29,7 +29,10 @@ class Evidence(unittest.TestCase):
              item(3,262,"horizontal"),item(4,19,"digit")]
         for n,mode in enumerate(("legacy","byte","horizontal","digit")):
             self.assertEqual(m.select(r,mode),("stop" if n==0 else "take",r[n]))
+        self.assertEqual(m.select(r,"spacing"),("stop",r[0]))
+        self.assertEqual(m.select(r[1:],"spacing"),("take",r[2]))
         r[1]["kind"] = "break-digit"
+        self.assertEqual(m.select(r[1:],"spacing"),("take",r[2]))
         self.assertEqual(m.select(r,"horizontal"),("take",r[2]))
         self.assertEqual(m.select(r,"digit"),("take",r[1]))
 
@@ -78,6 +81,12 @@ class Evidence(unittest.TestCase):
             path = rows[i]["paths"]
             self.assertEqual(path["horizontal"],dict(status="take",rank=n))
             self.assertEqual(rows[i]["trace"][n-1]["id"],262)
+            if i==8:
+                self.assertEqual(path["spacing"],dict(status="stop",rank=9))
+                self.assertEqual(rows[i]["trace"][8]["id"],227)
+                self.assertEqual(rows[i]["actual"],343)
+            else:
+                self.assertEqual(path["spacing"],path["horizontal"])
             self.assertEqual(path["digit"],dict(status="stop",rank=b))
             self.assertEqual(path["refined"],dict(status="stop",rank=f))
         for i in (2,3):

@@ -190,7 +190,7 @@ def select(trace,mode):
     # Each record is ranked after both guards. No choice may jump an unknown.
     for row in trace:
         kind = row["kind"]
-        if kind=="dead" or (kind=="impossible-byte" and mode!="legacy"):
+        if kind=="dead" or (kind=="impossible-byte" and mode not in ("legacy","spacing")):
             continue
         if kind=="control" and mode=="veto" and row["rank"]==1 and row["id"]==128828:
             continue
@@ -198,9 +198,9 @@ def select(trace,mode):
             return "stop",row
         if kind=="digit" or mode in ("legacy","byte"):
             return "take",row
-        if mode=="horizontal" and kind=="horizontal":
+        if mode in ("horizontal","spacing") and kind=="horizontal":
             return "take",row
-        if mode!="horizontal" and kind=="break-digit":
+        if mode not in ("horizontal","spacing") and kind=="break-digit":
             return "take",row
     raise ValueError("insufficient receipt")
 
@@ -277,7 +277,9 @@ def review(case,receipt):
     mode = case[3]
     if mode=="first":
         assert ws==""
-        modes = ["legacy","byte","horizontal","digit","refined"]
+        # "horizontal" is the frozen combination with the byte proof.
+        # Follow-up after /001 isolates spacing with B's original uncertainty stop.
+        modes = ["legacy","byte","horizontal","spacing","digit","refined"]
     elif mode=="restart":
         assert ws=="\n" and trace[0]["id"]==128828
         modes = ["guard","veto"]
