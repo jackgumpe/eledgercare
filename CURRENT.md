@@ -1,10 +1,12 @@
 # Current routing
 
-## WP-0126 | Line feed rescue study
+## WP-0126 closed | Can a line feed save a page?
 
-[Assignment](docs/coordination/WP-0126/assignment.md) · [Plan](docs/coordination/WP-0126/plan.md) · [Ledger](INDEX.md#wp-0126--can-a-line-feed-save-a-page)
+[Findings](docs/research/WP-0126/findings.md) · [Two-page brief](docs/research/WP-0126/brief.pdf) · [Verification](docs/coordination/WP-0126/verification.md) · [Ledger](INDEX.md#wp-0126--can-a-line-feed-save-a-page)
 
-The one-use service completed all 18 slots and released the GPU. The initial recount found 24/24 orders on four synthetic challenges for immediate spacing and the guarded predictor. The score alone retained 18/24. [Two CPU checks](docs/coordination/WP-0126/alternatives.md) and independent review are open. No further inference is released. WP-0037, worktree cleanup and all prior unrelated holds remain in force. No product change.
+Keep immediate horizontal spacing I as the research baseline and A as reference. Both kept 24/24 order occurrences on the four fresh matched challenges. Prediction with the restart veto tied them with twice the image prompts. Both the original continuous score and a retrospective peak score kept 18/24. Every eligible line feed opened a duplicate block. Removing one opener on saved copies restored the five failed pages, including one historical control. No edited output received official credit.
+
+The measured line feed lead rose sharply between two adjacent placements. The earlier linear estimate missed that reversal. To show a gain we still need an unedited line feed path that passes where I fails. Two non-restart winners, a lead at most ln 2 and different page outcomes would test the continuous score. A new study would need a fresh release. No follow-up, inference or product change is open. The one-use service and sole GPU lease ended. WP-0037, worktree cleanup and all unrelated holds remain in force.
 
 ## WP-0125 closed | Predictive horizontal selection
 

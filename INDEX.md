@@ -2939,7 +2939,7 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 ## WP-0126 | Can a line feed save a page?
 
-[Assignment](docs/coordination/WP-0126/assignment.md) at `ce4a27d55cbcfe50d5a084a531040ca1a4c0928b`. Jack requested the GPU follow-up. Fresh inputs only for the new placement study plus the historical control. [Plan](docs/coordination/WP-0126/plan.md) executed. The GPU lease ended. Offline diagnosis and review only.
+[Assignment](docs/coordination/WP-0126/assignment.md) at `ce4a27d55cbcfe50d5a084a531040ca1a4c0928b`. Closed after independent reviews. Keep immediate spacing I. [Findings](docs/research/WP-0126/findings.md) · [Verification](docs/coordination/WP-0126/verification.md). The GPU release is spent.
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
