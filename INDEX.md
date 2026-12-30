@@ -2965,8 +2965,8 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0127/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0127-runtime · w127-claude | Independent source, safety and runtime review before any inference. | reserved |
 | [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0127/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0127-math · w127-gemini | Independent reconstruction of gates, records and measured outcome after return. | reserved |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0127/003_2026-12-30_verification_eld-coordinator.md) | Codex xhigh · coordination/bootstrap · eledgercare | Remaining packet paths, exact protocol, resource limits, integration, qualification, supervised inference, evidence, disposition and ledger. | reserved |
-| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0127/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0127-policy · w127-policy | Frozen immediate rule binding and exact offline replay. | reserved |
-| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0127/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0127-grade · w127-grade | Dense and register acceptance. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0127/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0127-policy · w127-policy | Frozen immediate rule binding and exact offline replay. | `7f719934ca67b2db2a10a073957b3500c0737d8b` |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0127/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0127-grade · w127-grade | Dense and register acceptance. | `af4cc302a60a1d426c5409c20fbd11332e784844` |
 
 ## WP-0128 | OCR redesigns for one 16 GB card
 
