@@ -8,7 +8,7 @@
 | Saved rectangles | 1,110 | 188 | 6 | 6 / 6 |
 | One extra point per edge | 1,114 | 190 | 2 | 2 / 2 |
 
-All three returned 1,116 proposals. No mixes, untouched lines, duplicates or order losses occurred. Each failed strict match is one incomplete line and one extra proposal. All 444 order appearances, including the 30 appearances of repeated identifiers, retain their source indices. There is no text deduplication.
+All three returned 1,116 proposals. No mixes, untouched lines, duplicates or order losses occurred. Each failed strict match is one incomplete line and one extra proposal. Full-page detection captures all 444 order starts completely, including all 30 appearances of repeated identifiers. The regional arms retain their associations even on clipped lines. Page and line numbers here start at one, contact indices in the evidence at zero. There is no text deduplication.
 
 For example, page 5 line 20 has 26,123 dark pixels. The saved region ends six columns early, losing 48 pixels. Adding one point still loses 16. The other losses are 16, 9, 40, 16 and 8 pixels on page/line 5/40, 10/1, 124/44, 125/6 and 125/38. Only 124/44 also remains clipped with padding, by eight pixels. A cropped edge need not change the readout. Measure both outcomes with the same weights.
 
