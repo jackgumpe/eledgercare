@@ -57,7 +57,7 @@
   header: [#tag[eLedgerCare   /   SYSTEMS RESEARCH] #h(1fr) #tag(color:slate)[NATIVE LINUX   ·   WP-0119] #v(-1pt) #paperline()],
   footer: context [#paperline() #v(-1pt) #tag[DECODING    /    30 DEC 2026] #h(1fr) #tag(color:slate)[BOX RECOVERY    #counter(page).display("1")  /  3]])
 
-#let pin = "https://github.com/jackgumpe/eledgercare/blob/f0a1f054fa0cbff028ea5eb717f54cb572677e31/"
+#let pin = "https://github.com/jackgumpe/eledgercare/blob/dfccf3c96d8c57ef2cb1d0c416e0eb2f70538c35/"
 #let linkto(path, body) = link(pin + path, body)
 #let section(title, subtitle) = [= #title
 #intro[#subtitle]]
@@ -142,7 +142,7 @@ The reader maps a grid coordinate $t$ to $y(t) = 1224 t \/ 999$ points from the 
  #text(font:mono,fill:peach,size:11.5pt)[\<BLOCK\>text\[55,] \
  #text(font:mono,fill:white,size:11.5pt)[\<BLOCK\>text\[55, 172, 606, 206\]\<FORK\>Order 703 …]
  #v(8pt)
- #text(size:11.7pt,fill:white)[The second line contains the preferred 172. The first line still needs a number. Opening a new block leaves a fragment that invalidates the whole page.]
+ #text(size:11.7pt,fill:white)[The second line contains 172, A’s preferred top. The first line still needs a number. Opening a new block leaves a fragment that invalidates the whole page.]
 ]
 #tbl((1.3fr,1.5fr,1.6fr,1.4fr),
 [Layout],[Newline rank],[Newline score],[Restart score],
@@ -153,7 +153,7 @@ The reader maps a grid coordinate $t$ to $y(t) = 1224 t \/ 999$ points from the 
 On an earlier input B stopped at an ambiguous byte. With a verified complete character before it, hexadecimal 82 cannot start a UTF-8 character. Passing over that token would expose a newline. The same byte can be valid inside a character, so the boundary matters.
 #v(3pt)
 #plain[Independent CPU checks found zero disagreements in 1,362,428 calls. The byte study stayed offline. Neither new failure involved a byte abstention.]
-#topic[The distinction that changes the experiment]
-A syntax check asks whether any valid ending is still possible. The two recorded restarts answer a different question. Given the legal prefix, what did this model actually choose to do next?
-#note[NEXT TEST    /    REPLAY THE TWO SAVED DECISIONS][Check whether B can certify a digit for the top coordinate before it permits a restart. Preserve every uncertain higher choice as an abstention. Require valid A choices to survive. A viable digit would still need a separate test through the end of the page.]
+#topic[Two places to check for a digit]
+The independent reviewer pointed out that the reader allows a digit immediately after the comma. At 196 the space ban still applies. By 197 it has expired. Intervening after the newline would change a decision the repetition guard left alone.
+#note[NEXT TEST    /    REPLAY THE TWO SAVED DECISIONS][Check for a viable digit at the original conflict first. Test the recorded post-newline choice separately. Never join those two paths. Abstain on an uncertain higher choice and retain valid A controls. A viable digit would still need a fresh test through the end of the page.]
 #plain[#linkto("docs/coordination/WP-0119/plan.md")[Protocol]   ·   #linkto("docs/coordination/WP-0119/review-points.txt")[Six histories]   ·   #linkto("docs/coordination/WP-0119/shift.txt")[Coordinate check]   ·   #linkto("docs/research/WP-0119/bytes.md")[Byte study]]
