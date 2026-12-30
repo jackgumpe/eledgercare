@@ -69,7 +69,7 @@ def summary(pages):
     totals = {arm: Counter() for arm in ARMS}
     orders, frames, need, slack, regions = [], [], [], [], 0
     for p, src in zip(pages, json.loads(truth), strict=True):
-        require(p["page"] == src["page"])
+        require(p["number"] == src["page"])
         regions += p["regions"]
         for (s, *_), (box, n, t, m) in zip(src["lines"], p["refs"], strict=True):
             check(box, t, p["size"])

@@ -113,7 +113,7 @@ def measure(doc, truth, stamp, boxes):
         require(tensor.shape[:2] == (1, 32) and tensor.shape[2] % 4 == 0, "shape")
         return tensor.shape[2] // 4
 
-    return dict(page=stamp["page"], size=gray.size, regions=len(boxes),
+    return dict(number=stamp["page"], size=gray.size, regions=len(boxes),
                 refs=[[b, n, frames(b), minimum(s)] for b, n, s in refs],
                 **{arm: [[b, frames(b), hits(mask, b, refs)] for b in output]
                    for arm, output in proposed.items()})
