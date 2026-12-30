@@ -2883,3 +2883,15 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0122/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native comparison, replay, release and five sparse checkouts | `991faf147214314e3f443892cb611dab05a64b6e` |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0122/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0122-policy · w122-policy | Guarded UTF-8 exclusion and one-step successor choice | `23addc4955a6af2cdb4bb2d28345d4bba940e73f` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0122/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0122-layout · w122-layout | Four prospective page layouts for a useful newline | `a2cfa19c055d41e9dab5a54ea95621c2cbffd357` |
+
+## WP-0123 | Native newlines and horizontal retry
+
+[Assignment](docs/coordination/WP-0123/assignment.md) at `f80bd79f4bdfcc39252c4a83d3f987641d4b94bf`. Jack approved the two tests and requested fresh local coordination afterward. Independent source acceptance and separate chair lease required before inference.
+
+| Report | Requested route, branch and worktree | Role | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0123/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0123-runtime · w123-claude | Independent source, trigger and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0123/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0123-math · w123-gemini | Independent decision and outcome reconstruction | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0123/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native comparison, release, integration and succession preparation | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0123/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0123-policy · w123-policy | Native newline and alternative certification | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0123/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0123-layout · w123-layout | Watch and retry rules with adversarial CPU controls | Reserved |

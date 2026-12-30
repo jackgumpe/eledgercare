@@ -12,6 +12,10 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 [Read-only review](docs/coordination/WP-0121/git-review.md) · [Sparse checkout receipt and reversal](docs/coordination/WP-0122/storage.md). Jack approved five reversible changes to completed WP-0065–0067 worktrees. They are complete. About 1.85 GiB became available. Branches, registrations and published results remain intact. Review the 36 absent memory-backed worktree registrations separately. Confirm with Jack and the owners before any further cleanup.
 
+## WP-0123 open | Native newlines and horizontal retry
+
+[Assignment](docs/coordination/WP-0123/assignment.md) · [Ledger](INDEX.md#wp-0123--native-newlines-and-horizontal-retry). Test the native watch and horizontal retry separately. Independent source acceptance and a one-use chair lease precede inference. Prepare local coordinator succession after closeout.
+
 ## WP-0122 closed | Byte evidence and useful newlines
 
 [Findings](docs/research/WP-0122/findings.md) · [Three-page brief](docs/research/WP-0122/brief.pdf) · [Verification](docs/coordination/WP-0122/verification.md) · [Ledger](INDEX.md#wp-0122--byte-evidence-and-useful-newlines)
