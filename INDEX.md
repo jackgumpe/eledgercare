@@ -2910,3 +2910,10 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0124/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Integration, evaluation, live supervision and disposition | Reserved |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0124/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0124-policy · w124-policy | First eligible horizontal decision and comparison | `a843fc25a360b1599a4cfea4f6ab0954cb1e8cdc` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0124/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0124-layout · w124-layout | Matched synthetic windows and controls | `e8a43b209162da823d06f59eec2b417670fe4fbb` |
+
+[Conditional CPU work](docs/coordination/WP-0124/alternatives.md) at `7e93eb7c6e84410457a6d91350b2dcea79089526`. G spent five additional passes with no observed coverage gain. The frozen run stays closed.
+
+| Report | Requested route, branch and worktree | Role | Status |
+| --- | --- | --- | --- |
+| [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0124/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0124-gates · w124-gates | Alternatives using only first decision evidence | Reserved |
+| [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0124/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0124-forks · w124-forks | Alternatives that retain continuation evidence | Reserved |

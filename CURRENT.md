@@ -4,7 +4,7 @@
 
 [Assignment](docs/coordination/WP-0124/assignment.md) · [Ledger](INDEX.md#wp-0124--wait-for-a-restart-or-choose-horizontal-spacing-immediately)
 
-Jack requested the follow-up in the [WP-0123 findings](docs/research/WP-0123/findings.md#smallest-useful-next-comparison) and competing solutions if needed. CPU preparation is open. Hold inference for independent source review, exact input and candidate binding and a separate exclusive lease. No product changes.
+Jack requested the follow-up in the [WP-0123 findings](docs/research/WP-0123/findings.md#smallest-useful-next-comparison) and competing solutions if needed. The single authorized series finished. Device returned. [CPU alternatives](docs/coordination/WP-0124/alternatives.md) and independent outcome reconstruction remain open. No product changes.
 
 ## Local coordinator after WP-0123
 
