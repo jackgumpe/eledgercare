@@ -2917,3 +2917,15 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | --- | --- | --- | --- |
 | [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0124/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0124-gates · w124-gates | Alternatives using only first decision evidence | `731950f62a61028699f7c1082d951469a0096e3a` |
 | [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0124/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0124-forks · w124-forks | Alternatives that retain continuation evidence | `02ecc2efb0f5c4e7418344b3975ce25c7b4e6fce` |
+
+## WP-0125 | Can prediction improve horizontal selection?
+
+[Assignment](docs/coordination/WP-0125/assignment.md) at `76e5a19c2828c70141a4c462a04816cb63d9ed2e`. Jack requested predictive selection, failure diagnosis and fallback to immediate I. CPU research open. No release yet.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0125/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0125-runtime · w125-claude | Independent source and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0125/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0125-math · w125-gemini | Independent outcome and decision reconstruction | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0125/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Integration, evaluation, live supervision and disposition | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0125/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0125-policy · w125-policy | Predictive selector and failure analysis | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0125/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0125-layout · w125-layout | Matched placement challenges and controls | Reserved |
