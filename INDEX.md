@@ -2992,6 +2992,8 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 [Assignment](docs/coordination/WP-0130/assignment.md) at `5561e425ad3bfab52fd024654ad5e6256f8e0a07`. CPU-only synthetic development on research/ocr-redesign.
 
+Closed on research/ocr-redesign. [Reservation commit](https://github.com/jackgumpe/eledgercare/commit/b18b198a9146cef05128daa92620e06dc8ae0669) · [Findings](https://github.com/jackgumpe/eledgercare/blob/e92a7014649c846110a4ee3ca3dc238c2f2249e3/docs/research/WP-0130/findings.md) · [Verification](https://github.com/jackgumpe/eledgercare/blob/e92a7014649c846110a4ee3ca3dc238c2f2249e3/docs/agent-reports/eld-coordinator/WP-0130/003_2026-12-30_verification_eld-coordinator.md).
+
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
 | [001 · eld-owner-probe](https://github.com/jackgumpe/eledgercare/blob/e92a7014649c846110a4ee3ca3dc238c2f2249e3/docs/agent-reports/eld-owner-probe/WP-0130/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0130-systems · w130-claude | Independent source, separation, CPU implementation and reproducibility review. | `a5a73505d8650e8d886892911eff538a27b4b8dc` |
@@ -3004,8 +3006,10 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 [Assignment](docs/coordination/WP-0131/assignment.md) from ledger `b18b198a9146cef05128daa92620e06dc8ae0669` and research controls `a9f31bbc2ac34fd7adb4ab804f79a9663a22f055`. One bounded synthetic fit only after WP-0130 and CPU checks pass.
 
+Closed on research/ocr-redesign. [Reservation commit](https://github.com/jackgumpe/eledgercare/commit/147756640cb6f2aff00bf20d216ffe1e7ea0f23b) · [Findings](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/research/WP-0131/findings.md) · [Verification](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-coordinator/WP-0131/003_2026-12-30_verification_eld-coordinator.md).
+
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0131/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0131-systems · w131-claude | Independent source, CPU limits, split and artifact review. | reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0131/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0131-math · w131-gemini | Independent reconstruction of comparisons and edit counts. | reserved |
-| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0131/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Synthetic data, training and evaluation on the isolated redesign branch. | reserved |
+| [001 · eld-owner-probe](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-owner-probe/WP-0131/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0131-systems · w131-claude | Independent source, CPU limits, split and artifact review. | `0389734071c43b1784c057bf97a3e9c966b6a7d3` |
+| [002 · eld-math-reviewer](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-math-reviewer/WP-0131/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0131-math · w131-gemini | Independent reconstruction of comparisons and edit counts. | `16f9578572ff4d8bd8e866346bd1d9565867facd` |
+| [003 · eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-coordinator/WP-0131/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Synthetic data, training and evaluation on the isolated redesign branch. | `4ee2715c87ac229d532f6ae9853233d214c0193d` |
