@@ -57,7 +57,7 @@
   header: [#tag[eLedgerCare   /   SYSTEMS RESEARCH] #h(1fr) #tag(color:slate)[NATIVE LINUX   ·   WP-0120] #v(-1pt) #paperline()],
   footer: context [#paperline() #v(-1pt) #tag[DECODING    /    30 DEC 2026] #h(1fr) #tag(color:slate)[RULE B    #counter(page).display("1")  /  3]])
 
-#let pin = "https://github.com/jackgumpe/eledgercare/blob/bad46b3d18b5edf0670c8139b6cc9ce3d5c63fce/"
+#let pin = "https://github.com/jackgumpe/eledgercare/blob/46486bf40d13a3e22e2e0d20838cd0194807d1db/"
 #let linkto(path, body) = link(pin + path, body)
 #let section(title, subtitle) = [= #title
 #intro[#subtitle]]
@@ -153,5 +153,5 @@ The first complete decimal fragment below both restart barriers was 1. A top beg
 #caption[Both original 384-ID sequences remain intact. Each 379-ID view passed strict parsing, ordered text, placement and repeat checks on both inputs. Constructed examples still allow a valid box with a wrong location or duplicated payload.]
 #topic[The strongest case for retrying]
 A blanket restriction could discard a newline that works on another document. Fable favors trying B first, then retrying only on a restart. On these two failures both approaches lead to the same two-space candidate. The simpler one avoids saving and rewinding decoder state.
-#note[NEXT EXPERIMENT    /    FRESH HISTORIES][Compare A with horizontal B on both wide inputs, the earlier register and the earlier moved layout. Expect a loss on that last control. Test the added byte check separately there. A already retained every order on all four inputs. This can establish parity at best.]
+#note[NEXT EXPERIMENT    /    FRESH HISTORIES][Compare A and horizontal B on both wide inputs, the 66-order register and the older moved layout. Test the byte check separately on that last input. If spacing alone loses as expected, only the combined version merits follow-up. It must run on all four before broader testing. A already kept every order.]
 #plain[#linkto("docs/research/WP-0120/choices.md")[Team analysis]   ·   #linkto("docs/coordination/WP-0120/results.txt")[Score evidence]   ·   #linkto("docs/research/WP-0120/alternatives.md")[Reading rules]   ·   #linkto("docs/coordination/WP-0120/plan.md")[Protocol]]
