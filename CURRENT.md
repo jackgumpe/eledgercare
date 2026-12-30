@@ -8,9 +8,11 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
-## WP-0118 open | Syntax on independent histories
+## WP-0118 closed | Syntax on independent histories
 
-[Assignment](docs/coordination/WP-0118/assignment.md) · [Ledger](INDEX.md#wp-0118--syntax-on-independent-histories). Jack approved the recommended A and B comparison with native, paired layouts and full independent histories. CPU preparation and independent review first. No GPU release yet.
+[Findings](docs/research/WP-0118/findings.md) · [Three-page brief](docs/research/WP-0118/brief.pdf) · [Verification](docs/coordination/WP-0118/verification.md) · [Ledger](INDEX.md#wp-0118--syntax-on-independent-histories)
+
+All nine diagnostic calls returned. On pages 184–186, native retained 44 of 66 orders. Selective restoration A and ban-preserving B each retained 66. A alone also recovered the moved challenge. B abstained. All aligned records merged two orders under one box, so the risk of excluding a correct repeated coordinate remains untested. A earns the next comparison. The two treatments remain experimental. No successor, GPU lease, integration or timing claim is released.
 
 ## WP-0117 closed | Syntax and repetition
 

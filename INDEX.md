@@ -2821,12 +2821,12 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0118 | Syntax on independent histories
 
-[Assignment](docs/coordination/WP-0118/assignment.md) at `035a6414360ad6251db502ca3a546b2403883584`. Jack approved A against B and native with independent histories and geometry challenges. CPU preparation only pending review and lease.
+[Assignment](docs/coordination/WP-0118/assignment.md) at `035a6414360ad6251db502ca3a546b2403883584`. Jack approved A against B and native with independent histories and geometry challenges. Closed after nine supervised trials. [Findings](docs/research/WP-0118/findings.md) · [Verification](docs/coordination/WP-0118/verification.md). No further release.
 
 | Report | Requested route, branch and worktree | Role | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0118/001_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0118-runtime · w118-claude | Independent preflight, source and runtime review | Reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0118/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0118-math · w118-gemini | Independent outcome, mathematics and coverage review | Reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0118/001_2026-12-29_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0118-runtime · w118-claude | Independent preflight, source and runtime review | `eaddc2cfdad199a10b1af6bab103a0aeb549ee34` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0118/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0118-math · w118-gemini | Independent outcome, mathematics and coverage review | `6bdd6e0047e64a0e96aeec6c94d201b044477671` |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0118/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Protocol, integration, CPU verification, sole live series and disposition | Reserved |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0118/004_2026-12-29_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0118-policy · w118-policy | A and B causal syntax selection | `a141a7de48bcbf8d15b04e04607d9e0ca62197d1` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0118/005_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0118-layout · w118-layout | Matched synthetic layouts and reference-box assessment | `049abbe6549608a7906e84752cd7e84365942e5c` |
