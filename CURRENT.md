@@ -12,9 +12,13 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 [Read-only review](docs/coordination/WP-0121/git-review.md) · [Sparse checkout receipt and reversal](docs/coordination/WP-0122/storage.md). Jack approved five reversible changes to completed WP-0065–0067 worktrees. They are complete. About 1.85 GiB became available. Branches, registrations and published results remain intact. Review the 36 absent memory-backed worktree registrations separately. Confirm with Jack and the owners before any further cleanup.
 
-## WP-0123 open | Native newlines and horizontal retry
+## WP-0123 closed | Native newlines and horizontal retry
 
-[Assignment](docs/coordination/WP-0123/assignment.md) · [Ledger](INDEX.md#wp-0123--native-newlines-and-horizontal-retry). Test the native watch and horizontal retry separately. Independent source acceptance and a one-use chair lease precede inference. Prepare local coordinator succession after closeout.
+[Findings](docs/research/WP-0123/findings.md) · [Three-page brief](docs/research/WP-0123/brief.pdf) · [Verification](docs/coordination/WP-0123/verification.md) · [Ledger](INDEX.md#wp-0123--native-newlines-and-horizontal-retry)
+
+On two known near placements the new watch caught both restarts. The usual retry still scored 8/12 order occurrences, matching original F and A. Combining the watch with a horizontal retry scored 12/12. On the two far placements a horizontal retry with the original watch scored 12/12 against 8/12 for F and 12/12 for A. These separate rules were tested on shared synthetic pages. No single-rule score across both families, speed claim or model promotion follows.
+
+The next unnumbered question is whether one combined rule can retain valid newlines and match immediate horizontal selection on fresh controls, while preserving existing correct pages. Keep A as a reference. No successor experiment, GPU lease or product release is open. Jack requested a fresh local coordinator after this closeout.
 
 ## WP-0122 closed | Byte evidence and useful newlines
 
