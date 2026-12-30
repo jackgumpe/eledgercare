@@ -104,14 +104,14 @@ def fork(h,rank,role,stage,part,e):
             assert t not in blocked(trial)
             trial.append(t)
         seen+=1
-        if role=="I":
-            if set(piece)-set(" \t"):
-                continue
-            assert seen>1
-        elif seen!=2:
+        assert role=="I"
+        if set(piece)-set(" \t"):
             continue
-        if seen>=2:
-            return k,index,None
+        # A first viable substitute can itself be horizontal. In that case
+        # the issued vector is the original first-mode vector, unchanged.
+        first=e["comparison"]["first"]["decision"]["choice"]
+        assert (seen==1)==(first==k)
+        return k,index,None
     raise AssertionError("no observed candidate")
 
 
