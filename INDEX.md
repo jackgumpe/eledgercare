@@ -2934,5 +2934,5 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
-| [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0125/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0125-weights · w125-weights | Soft score, weighting and veto | Reserved |
-| [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0125/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0125-shortcut · w125-shortcut | Early stopping and reconstruction | Reserved |
+| [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0125/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0125-weights · w125-weights | Soft score, weighting and veto | `7f61133501a1b3d18af0b9c19160360c35eb9a87` |
+| [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0125/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0125-shortcut · w125-shortcut | Early stopping and reconstruction | `30121f0dbb58ce20b4431b103e77e36c06c694fb` |
