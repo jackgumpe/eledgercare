@@ -35,7 +35,7 @@ The T versus F contrast isolates detection. It changed the malformed output on b
 
 ## Two far windows
 
-The [historical Fable rule](../WP-0121/plan.md) already armed on far. A native watch is unnecessary for this first edit. At the same restart the ordinary second survivor (two line feeds) and the horizontal survivor (two spaces) gave different next tokens and different pages. The two line feeds ranked 24th and 23rd. The two spaces ranked 44th and 50th.
+The [historical Fable rule](../../coordination/WP-0121/plan.md) already armed on far. A native watch is unnecessary for this first edit. At the same restart the ordinary second survivor (two line feeds) and the horizontal survivor (two spaces) gave different next tokens and different pages. The two line feeds ranked 24th and 23rd. The two spaces ranked 44th and 50th.
 
 | Far rule | Orders | Pages | Lines | Complete windows | Discarded steps |
 | --- | ---: | ---: | ---: | ---: | ---: |
