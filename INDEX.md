@@ -2920,7 +2920,7 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 ## WP-0125 | Can prediction improve horizontal selection?
 
-[Assignment](docs/coordination/WP-0125/assignment.md) at `76e5a19c2828c70141a4c462a04816cb63d9ed2e`. Jack requested predictive selection, failure diagnosis and fallback to immediate I. CPU research open. No release yet.
+[Assignment](docs/coordination/WP-0125/assignment.md) at `76e5a19c2828c70141a4c462a04816cb63d9ed2e`. Jack requested predictive selection, failure diagnosis and fallback to immediate I. Closed after independent reviews. [Findings](docs/research/WP-0125/findings.md) · [Verification](docs/coordination/WP-0125/verification.md). Keep immediate I. The sole release is spent.
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |

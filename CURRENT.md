@@ -1,8 +1,14 @@
 # Current routing
 
-## WP-0125 | Can prediction improve horizontal selection?
+## WP-0125 closed | Predictive horizontal selection
 
-[Assignment](docs/coordination/WP-0125/assignment.md) · [Reservations](INDEX.md#wp-0125--can-prediction-improve-horizontal-selection). The GPU series ended. Only [CPU diagnosis](docs/coordination/WP-0125/alternatives.md) and outcome review are open. No production change, prior holds remain.
+[Findings](docs/research/WP-0125/findings.md) · [Three-page brief](docs/research/WP-0125/brief.pdf) · [Verification](docs/coordination/WP-0125/verification.md) · [Ledger](INDEX.md#wp-0125--can-prediction-improve-horizontal-selection)
+
+Keep immediate horizontal selection I as the research baseline and A as reference. The one-step score lost a page to a duplicate block opening and scored 22/24 order occurrences on four fresh challenges. A restart veto restored 24/24, matching I and A. The guarded predictor selected I on all six windows, with six extra prompts and 2,281 extra token forwards. Only one fresh window had distinct eligible choices. No gain was available on the recorded paths. Alternate weights and early stopping were assessed on CPU only.
+
+A useful next observation would be a registered LF continuation where I loses a page. Two non-restart winners and an initial LF lead at most ln 2 could distinguish the score from the veto alone. No follow-up assignment, inference, product change or release is open. The one-use service ended and the GPU lease was returned. WP-0037 and prior holds remain in force.
+
+After return, free disk fell below the 10.25 GiB admission threshold used for this run. Recheck before any future series. The existing worktree cleanup hold stands.
 
 ## WP-0124 closed | Immediate horizontal spacing matched the retry
 
