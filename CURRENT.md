@@ -2,11 +2,13 @@
 
 ## WP-0131 | First synthetic CPU fit
 
-[Assignment](docs/coordination/WP-0131/assignment.md) · [Reservations](INDEX.md#wp-0131--first-synthetic-cpu-fit). Jack authorized one bounded CPU-only training run on synthetic text after checks. Prepare on research/ocr-redesign. Fitting waits for WP-0130 disposition, frozen source and CPU preflight. No incumbent weight change, GPU, customer data or product integration.
+[Assignment](docs/coordination/WP-0131/assignment.md) · [Reservations](INDEX.md#wp-0131--first-synthetic-cpu-fit). Jack authorized one bounded CPU-only training run on synthetic text after checks. Prepare on research/ocr-redesign. WP-0130 passed. The frozen source and CPU preflight passed for the single authorized run. No incumbent weight change, GPU, customer data or product integration.
 
-## WP-0130 | First line reader prototype
+## WP-0130 closed | First line reader prototype
 
-[Assignment](docs/coordination/WP-0130/assignment.md) · [Reservations](INDEX.md#wp-0130--first-line-reader-prototype). Jack asked to begin on research/ocr-redesign. CPU-only development on synthetic register pixels and archived boxes, with an untrained CTC module and independent checks. Keep baseline/baidu-ocr2-eleven-i unchanged. No fitting, GPU, production or deployment release in this packet. WP-0037 and other holds remain.
+[Findings](https://github.com/jackgumpe/eledgercare/blob/e92a7014649c846110a4ee3ca3dc238c2f2249e3/docs/research/WP-0130/findings.md) · [Verification](https://github.com/jackgumpe/eledgercare/blob/e92a7014649c846110a4ee3ca3dc238c2f2249e3/docs/agent-reports/eld-coordinator/WP-0130/003_2026-12-30_verification_eld-coordinator.md) · [Assignment](docs/coordination/WP-0130/assignment.md) · [Ledger](INDEX.md#wp-0130--first-line-reader-prototype).
+
+On the 192 known synthetic pages full-page projection preserved all 1,116 lines. Saved boxes clipped six, one point of padding left two. The independent systems and mathematical checks passed. Research source and canonical reports remain on research/ocr-redesign. Only WP-0131 covers the CPU fit. No GPU, deployment or production release. Other holds remain.
 
 ## WP-0129 closed | Baseline preserved and redesign branch ready
 
