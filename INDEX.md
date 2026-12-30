@@ -1,6 +1,6 @@
 # eLedgerCare work and report index
 
-Sole writer: **eld-coordinator**, session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec`. All numbers below are newly allocated in this repository; none are Workspace Ledger reservations.
+Sole writer: **eld-coordinator**, session `01a2c4ef-aa8e-72f1-a4d1-5cd9a3f5656c`. All numbers below are newly allocated in this repository; none are Workspace Ledger reservations.
 
 ## Bootstrap exception
 

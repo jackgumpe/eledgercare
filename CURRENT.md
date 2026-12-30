@@ -1,10 +1,10 @@
 # Current routing
 
-## Ledger parked after WP-0123
+## Local coordinator after WP-0123
 
-**No active writer until verified receiver acceptance.** Upon publication outgoing Ubuntu `eld-coordinator` session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` is parked. Jack requested a fresh local session. The INDEX owner header records the last accepted writer while parked. The receiver must read the [December 30 handoff](docs/coordination/succession/2026-12-30-wp0123/HANDOFF.md), [inventory](docs/coordination/succession/2026-12-30-wp0123/snapshot.json) and [binding history](docs/coordination/handoff-acceptance.md). Confirm the live published fence with Jack, obtain his designation of the exact new ID, and follow the direct-child three-file acceptance procedure. A running session confers no authority.
+Jack confirmed that outgoing Ubuntu session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` is parked and designated Ubuntu Codex session `01a2c4ef-aa8e-72f1-a4d1-5cd9a3f5656c` as the sole eLedgerCare `eld-coordinator` at `39873a5ec17d8acbf03adc328006e9acaa0ba051`. Custody takes effect on verified publication of the [acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-30). The [handoff](docs/coordination/succession/2026-12-30-wp0123/HANDOFF.md) and [snapshot](docs/coordination/succession/2026-12-30-wp0123/snapshot.json) preserve the outgoing record.
 
-The last closeout is `ad8da933bff1a288edd02d7b6bbe1e4ec690e04f` on `jackgumpe/eledgercare` branch `coordination/bootstrap`. No active assignment, GPU lease, successor experiment or product release. Prior Ubuntu binding and Windows custody history remain in the acceptance record.
+WP-0123 closed at `ad8da933bff1a288edd02d7b6bbe1e4ec690e04f`. This transfer opens no assignment, device lease, experiment or product release. The next comparison needs a separate reservation and release. WP-0037 and all other existing holds remain in force.
 
 ## Linux research team routing
 
