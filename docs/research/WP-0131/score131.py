@@ -68,7 +68,14 @@ def summary(generated, register):
                      false_id=sum(bool(order(g)) for s, g in pairs if not order(s)),
                      changed=sum(row[2] != row[j] for row in register))
         result[arm] = stats
-    return dict(probes=gen, register=result)
+    records = (HERE.parent / "WP-0130" / "evidence.json").read_bytes()
+    require(sha256(records).hexdigest() ==
+            "d24ba2d8a84472d714e11906644236310a31b9132d613663e479fbfc709e2c15", "geometry")
+    widths = [r[2] for p in json.loads(records)["records"] for r in p["refs"]]
+    paired = [(t, s, row[2]) for t, (_, _, s), row in zip(widths, lines, register, strict=True)]
+    by_width = {"through97": metric((s, g) for t, s, g in paired if t <= 97),
+                "over97": metric((s, g) for t, s, g in paired if t > 97)}
+    return dict(probes=gen, register=result, reference_width=by_width)
 
 
 def checks():
