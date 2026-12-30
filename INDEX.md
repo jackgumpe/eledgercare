@@ -2901,19 +2901,19 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 ## WP-0124 | Wait for a restart or choose horizontal spacing immediately?
 
-[Assignment](docs/coordination/WP-0124/assignment.md) at `a14be4782bf46c71c82242b6b241d4cab75b9720`. Jack requested the fresh comparison and exploration of competing solutions if results disappoint. CPU work only until independent review and separate finite release.
+[Assignment](docs/coordination/WP-0124/assignment.md) at `a14be4782bf46c71c82242b6b241d4cab75b9720`. Jack requested the fresh comparison and exploration of competing solutions if results disappoint. Closed after independent reviews. [Findings](docs/research/WP-0124/findings.md) · [Verification](docs/coordination/WP-0124/verification.md). One spent release. Four CPU alternatives examined. No successor release.
 
-| Report | Requested route, branch and worktree | Role | Status |
+| Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
 | [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0124/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0124-runtime · w124-claude | Independent source and runtime review | `03f9c75503145e5aa2ca86aaf31bd456dc3c4ff2` |
 | [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0124/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0124-math · w124-gemini | Independent outcome and decision reconstruction | `f4a7a979cfa58b5fdad8b653ab97b6c8003fe42c` |
-| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0124/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Integration, evaluation, live supervision and disposition | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0124/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Integration, evaluation, live supervision and disposition | Closeout report in this revision |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0124/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0124-policy · w124-policy | First eligible horizontal decision and comparison | `a843fc25a360b1599a4cfea4f6ab0954cb1e8cdc` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0124/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0124-layout · w124-layout | Matched synthetic windows and controls | `e8a43b209162da823d06f59eec2b417670fe4fbb` |
 
 [Conditional CPU work](docs/coordination/WP-0124/alternatives.md) at `7e93eb7c6e84410457a6d91350b2dcea79089526`. G spent five additional passes with no observed coverage gain. The frozen run stays closed.
 
-| Report | Requested route, branch and worktree | Role | Status |
+| Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
 | [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0124/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0124-gates · w124-gates | Alternatives using only first decision evidence | `731950f62a61028699f7c1082d951469a0096e3a` |
 | [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0124/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0124-forks · w124-forks | Alternatives that retain continuation evidence | `02ecc2efb0f5c4e7418344b3975ce25c7b4e6fce` |

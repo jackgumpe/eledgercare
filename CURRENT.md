@@ -1,16 +1,18 @@
 # Current routing
 
-## WP-0124 open | Matched comparison on fresh layouts
+## WP-0124 closed | Immediate horizontal spacing matched the retry
 
-[Assignment](docs/coordination/WP-0124/assignment.md) · [Ledger](INDEX.md#wp-0124--wait-for-a-restart-or-choose-horizontal-spacing-immediately)
+[Findings](docs/research/WP-0124/findings.md) · [Three-page brief](docs/research/WP-0124/brief.pdf) · [Verification](docs/coordination/WP-0124/verification.md) · [Ledger](INDEX.md#wp-0124--wait-for-a-restart-or-choose-horizontal-spacing-immediately)
 
-Jack requested the follow-up in the [WP-0123 findings](docs/research/WP-0123/findings.md#smallest-useful-next-comparison) and competing solutions if needed. The single authorized series finished. Device returned. [CPU alternatives](docs/coordination/WP-0124/alternatives.md) and independent outcome reconstruction remain open. No product changes.
+Both new rules registered 24/24 order occurrences on four fresh synthetic challenges. A registered 20/24. G and I returned identical token IDs and text on all six windows including two controls. Waiting cost G five additional prompt passes and 985 discarded token forwards, four passes and 788 forwards on the challenges alone. Neither a timing gain nor general accuracy follows. The team evaluated [two first-decision alternatives](docs/research/WP-0124/gates.md) and [two continuation strategies](docs/research/WP-0124/forks.md) on CPU.
+
+Keep I as the immediate comparator and A as the reference. No eligible newline continued successfully in the live sample. The unnumbered next question is whether a correctly registered newline continuation ever saves a page that immediate horizontal selection loses. The single service and GPU lease ended. No active assignment, follow-up inference or product release. WP-0037 and prior holds remain in force.
 
 ## Local coordinator after WP-0123
 
-Jack confirmed that outgoing Ubuntu session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` is parked and designated Ubuntu Codex session `01a2c4ef-aa8e-72f1-a4d1-5cd9a3f5656c` as the sole eLedgerCare `eld-coordinator` at `39873a5ec17d8acbf03adc328006e9acaa0ba051`. Custody takes effect on verified publication of the [acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-30). The [handoff](docs/coordination/succession/2026-12-30-wp0123/HANDOFF.md) and [snapshot](docs/coordination/succession/2026-12-30-wp0123/snapshot.json) preserve the outgoing record.
+Jack confirmed that outgoing Ubuntu session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` is parked and designated Ubuntu Codex session `01a2c4ef-aa8e-72f1-a4d1-5cd9a3f5656c` as the sole eLedgerCare `eld-coordinator` at `39873a5ec17d8acbf03adc328006e9acaa0ba051`. The verified [acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-30) at `a14be4782bf46c71c82242b6b241d4cab75b9720` activated custody. The [handoff](docs/coordination/succession/2026-12-30-wp0123/HANDOFF.md) and [snapshot](docs/coordination/succession/2026-12-30-wp0123/snapshot.json) preserve the outgoing record.
 
-WP-0123 closed at `ad8da933bff1a288edd02d7b6bbe1e4ec690e04f`. This transfer opens no assignment, device lease, experiment or product release. The next comparison needs a separate reservation and release. WP-0037 and all other existing holds remain in force.
+WP-0123 closed at `ad8da933bff1a288edd02d7b6bbe1e4ec690e04f`. WP-0124 had its own assignment and one-use release after the transfer.
 
 ## Linux research team routing
 
