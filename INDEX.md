@@ -2898,3 +2898,15 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [006 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0123/006_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Navigation verification only | `c21a99c8fa82aa91cbe3e9fe954a03b365c81263` |
 
 Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Same local chair, checkout and assignment. Repair the one WP-0121 plan hyperlink in WP-0123 findings and refresh the packet metadata only. Preserve every displayed finding and published report. Verify the isolated replay, all links and byte comparison allowing only the destination. Next owner is the outgoing chair for the parked handoff. No technical change or rerun.
+
+## WP-0124 | Wait for a restart or choose horizontal spacing immediately?
+
+[Assignment](docs/coordination/WP-0124/assignment.md) at `a14be4782bf46c71c82242b6b241d4cab75b9720`. Jack requested the fresh comparison and exploration of competing solutions if results disappoint. CPU work only until independent review and separate finite release.
+
+| Report | Requested route, branch and worktree | Role | Status |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0124/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0124-runtime · w124-claude | Independent source and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0124/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0124-math · w124-gemini | Independent outcome and decision reconstruction | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0124/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Integration, evaluation, live supervision and disposition | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0124/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0124-policy · w124-policy | First eligible horizontal decision and comparison | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0124/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0124-layout · w124-layout | Matched synthetic windows and controls | Reserved |

@@ -1,5 +1,11 @@
 # Current routing
 
+## WP-0124 open | Matched comparison on fresh layouts
+
+[Assignment](docs/coordination/WP-0124/assignment.md) · [Ledger](INDEX.md#wp-0124--wait-for-a-restart-or-choose-horizontal-spacing-immediately)
+
+Jack requested the follow-up in the [WP-0123 findings](docs/research/WP-0123/findings.md#smallest-useful-next-comparison) and competing solutions if needed. CPU preparation is open. Hold inference for independent source review, exact input and candidate binding and a separate exclusive lease. No product changes.
+
 ## Local coordinator after WP-0123
 
 Jack confirmed that outgoing Ubuntu session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` is parked and designated Ubuntu Codex session `01a2c4ef-aa8e-72f1-a4d1-5cd9a3f5656c` as the sole eLedgerCare `eld-coordinator` at `39873a5ec17d8acbf03adc328006e9acaa0ba051`. Custody takes effect on verified publication of the [acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-30). The [handoff](docs/coordination/succession/2026-12-30-wp0123/HANDOFF.md) and [snapshot](docs/coordination/succession/2026-12-30-wp0123/snapshot.json) preserve the outgoing record.
