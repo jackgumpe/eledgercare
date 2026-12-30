@@ -2953,5 +2953,5 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
-| [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0126/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0126-peak · w126-peak | Best non-restart token score and /004 cross-reference correction | reserved |
-| [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0126/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0126-repair · w126-repair | Duplicate opener repair and coordinate errors | reserved |
+| [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0126/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0126-peak · w126-peak | Best non-restart token score and /004 cross-reference correction | `3849e8eeadbe1a7d7d388fbba37822abff207f3e` |
+| [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0126/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0126-repair · w126-repair | Duplicate opener repair and coordinate errors | `2aaec2f8511f22b003aba46b591f1dba1a1538fe` |
