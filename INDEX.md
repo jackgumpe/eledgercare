@@ -2831,3 +2831,16 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0118/004_2026-12-29_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0118-policy · w118-policy | A and B causal syntax selection | `a141a7de48bcbf8d15b04e04607d9e0ca62197d1` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0118/005_2026-12-29_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0118-layout · w118-layout | Matched synthetic layouts and reference-box assessment | `049abbe6549608a7906e84752cd7e84365942e5c` |
 | [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0118/006_2026-12-29_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0118-edge · w118-edge | Independent offline challenge suite for both selectors | `cd33bed21ac28ffaf5c3784ab27b3d376b520b50` |
+
+## WP-0119 | Aligned coordinates and byte boundaries
+
+[Assignment](docs/coordination/WP-0119/assignment.md) at `e83d1c703f82bd9e746286d9d3dd8cfb265a4c10`. Jack approved the next bounded comparison. CPU preparation and review first. [Repository review checkpoint](CURRENT.md#repository-review-checkpoint) after WP-0121.
+
+| Report | Requested route, branch and worktree | Role | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0119/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0119-runtime · w119-claude | Independent preflight, source and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0119/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0119-math · w119-gemini | Independent outcome, mathematics and coverage review | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0119/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native gate, integration, sole GPU series, outcome and repository review plan | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0119/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0119-policy · w119-policy | CPU analysis of B’s byte-boundary abstention | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0119/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0119-layout · w119-layout | Wider matched layout and placement controls | Reserved |
+| [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0119/006_2026-12-30_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0119-edge · w119-edge | Independent adversarial byte and repeat checks | Reserved |

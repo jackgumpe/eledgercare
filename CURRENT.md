@@ -8,6 +8,16 @@ Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**
 
 Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID) to a separate **GPT-6.3 Astra max** Codex agent from WP-0076 onward. From WP-0082 onward **Claude Opus 5.6 at xhigh** reviews source and runtime as `eld-owner-probe` through Claude Code (`--model claude-opus-5-6 --effort xhigh`). Record requested and observed settings separately. Neon independently reconstructs evidence and Fable remains available for bounded architecture questions. Previous reports keep their original attributions.
 
+## Repository review checkpoint
+
+Jack requested a Git housekeeping review after several more bounded lanes. Plan the first review immediately after WP-0121 closes, counting WP-0119 as the first of three. Keep this reminder in CURRENT.md until reviewed. Bring it forward for a concrete storage or integrity issue.
+
+Start read-only, limited to jackgumpe/eledgercare. Inventory local and remote branches, active assignments, worktrees, dirty or untracked files, unpublished commits, merge bases and unique commits, stale references, large objects and disk usage. Check protected histories, immutable reports, evidence manifests and reproducibility needs. Classify candidates for retention, normal integration and archival or pruning. Review the proposed actions with owners and Jack before destructive steps. No pruning, branch deletion, blanket merging, history rewrites or cleanup of another project is authorized by this reminder.
+
+## WP-0119 open | Aligned coordinates and byte boundaries
+
+[Assignment](docs/coordination/WP-0119/assignment.md) · [Ledger](INDEX.md#wp-0119--aligned-coordinates-and-byte-boundaries). Test a wider matched pair starting with native. A and B remain unchanged. Examine B’s byte uncertainty offline. CPU work and independent review first.
+
 ## WP-0118 closed | Syntax on independent histories
 
 [Findings](docs/research/WP-0118/findings.md) · [Three-page brief](docs/research/WP-0118/brief.pdf) · [Verification](docs/coordination/WP-0118/verification.md) · [Ledger](INDEX.md#wp-0118--syntax-on-independent-histories)
