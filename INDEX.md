@@ -2968,7 +2968,7 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0127/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0127-policy · w127-policy | Frozen immediate rule binding and exact offline replay. | `7f719934ca67b2db2a10a073957b3500c0737d8b` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0127/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0127-grade · w127-grade | Dense and register acceptance. | `af4cc302a60a1d426c5409c20fbd11332e784844` |
 
-## WP-0126 closed OCR redesigns for one 16 GB card
+## WP-0128 | OCR redesigns for one 16 GB card
 
 [Assignment](docs/coordination/WP-0128/assignment.md) at `b93de2c67c5a70fb51aa6216d4452f7e8536cbd5`. Closed as a reviewed design investigation. No trained model or implementation release. [Research](docs/research/WP-0128/README.md) · [Brief](docs/research/WP-0128/brief.pdf) · [Inventory](docs/coordination/WP-0128/inventory.txt) · [Digests](docs/coordination/WP-0128/SHA256SUMS)
 
