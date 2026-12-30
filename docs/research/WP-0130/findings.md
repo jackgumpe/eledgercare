@@ -1,6 +1,6 @@
 # When do line proposals lose print?
 
-**Whole-page row projection kept all 1,116 printed lines exactly once, in order, at the same pixel coordinates as independent reference renders.** This gives a reader the same inputs on all 192 known single-column synthetic pages. Starting from 828 archived Eleven boxes slightly clipped six lines. That is a crop result. The incumbent's own transcription remains unchanged. See the [comparison and proof](../../coordination/WP-0130/plan.md), [detector](lines.md) and [CTC reader](reader.md).
+**Whole-page row projection kept all 1,116 printed lines exactly once, in order, at the same pixel coordinates as independent reference renders.** This gives a reader the same inputs on all 192 known single-column synthetic pages. Starting from 828 archived Stock boxes with I ([pass 0](../WP-0127/protocol127.py#L10), byte-identical to both Eleven documents) slightly clipped six lines. That is a crop result. The incumbent's own transcription remains unchanged. See the [comparison and proof](../../coordination/WP-0130/plan.md), [detector](lines.md) and [CTC reader](reader.md).
 
 | Projection input | Identical crops / 1,116 | Exact pages / 192 | Clipped | Misses / extras under strict matching |
 | --- | ---: | ---: | ---: | ---: |
