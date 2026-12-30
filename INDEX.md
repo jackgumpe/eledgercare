@@ -2987,3 +2987,15 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
 | [001 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0129/001_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Set up both owned branches and verify the inherited baseline offline. | `5b30e6bad4c89722775e2d1c1db9e0b9fbe34b76` |
+
+## WP-0130 | First line reader prototype
+
+[Assignment](docs/coordination/WP-0130/assignment.md) at `5561e425ad3bfab52fd024654ad5e6256f8e0a07`. CPU-only synthetic development on research/ocr-redesign.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0130/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0130-systems · w130-claude | Independent source, separation, CPU implementation and reproducibility review. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0130/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0130-math · w130-gemini | Independent reconstruction of scoring, counts and limitations. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0130/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Source isolation, integration, controls, evidence and disposition. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0130/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0130-reader · w130-reader | Small convolutional CTC reader module and offline checks. | reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0130/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0130-lines · w130-lines | Pixel-only line proposals and geometry controls. | reserved |
