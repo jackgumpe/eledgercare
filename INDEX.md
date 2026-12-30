@@ -2929,3 +2929,10 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0125/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Integration, evaluation, live supervision and disposition | Reserved |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0125/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0125-policy · w125-policy | Predictive selector and failure analysis | `f8b8ba3162646fd81828e84a11ca2ccdd1bc0ace` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0125/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0125-layout · w125-layout | Matched placement challenges and controls | `db2b32ba6b793fd004a128f2c67adaf1f8b2cb47` |
+
+[CPU diagnosis](docs/coordination/WP-0125/alternatives.md) on the fixed evidence at `65494a6206c26db90e62c87de17acdd73d8b77a1`. The one-use release ended.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0125/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0125-weights · w125-weights | Soft score, weighting and veto | Reserved |
+| [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0125/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0125-shortcut · w125-shortcut | Early stopping and reconstruction | Reserved |

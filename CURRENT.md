@@ -2,7 +2,7 @@
 
 ## WP-0125 | Can prediction improve horizontal selection?
 
-[Assignment](docs/coordination/WP-0125/assignment.md) · [Reservations](INDEX.md#wp-0125--can-prediction-improve-horizontal-selection). CPU preparation only. Hold inference for exact source review and a sole lease. No production change, prior holds remain.
+[Assignment](docs/coordination/WP-0125/assignment.md) · [Reservations](INDEX.md#wp-0125--can-prediction-improve-horizontal-selection). The GPU series ended. Only [CPU diagnosis](docs/coordination/WP-0125/alternatives.md) and outcome review are open. No production change, prior holds remain.
 
 ## WP-0124 closed | Immediate horizontal spacing matched the retry
 
