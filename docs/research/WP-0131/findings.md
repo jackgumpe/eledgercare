@@ -25,7 +25,9 @@ The primary prefix rule requires “Order ” and the correct three digits follo
 
 The incumbent passed all 192 pages, 444 order appearances and the word-edit test in [WP-0127](../WP-0127/findings.md). Those scoring rules differ from this literal line test. Neither speedup nor an exact character comparison to Baidu has been measured.
 
-## A paired diagnostic identifies a crop problem
+## The failure depends on how the digits are cropped
+
+The [offline order viewer](orders.html) shows the actual normalized inputs beside the reader outputs for all 444 appearances. Open the local file in a browser.
 
 After the primary result, we [froze a diagnostic](../../coordination/WP-0131/diagnosis.md) using the same checkpoint on every order line. The cuts use **known template positions**. They do not locate arbitrary order numbers. Each candidate must return the whole target with no extra symbols. Empty predictions incur every missing character.
 
@@ -39,7 +41,9 @@ After the primary result, we [froze a diagnostic](../../coordination/WP-0131/dia
 
 Simply cutting away the other words left 438 wrong. Vertical tightening recovered all 438 in each paired comparison with no losses. Centering rescued 44 and lost six. The original ink was 49–51 pixels tall within 67–68 rows. After normalizing to height 32 it occupied nominally 23.1–24.4 rows. Tight cropping gave it 32. For example, the isolated 344 on page 5 read as “x”, then “3” centered, then “344” tight. The tight prefix also read “Order 344”.
 
-This change works even without sentence context. It implicates crop geometry and resampling. Height, offset, horizontal scale and alignment to the stride change together. We cannot attribute the gain to any one. The diagnostic does **not** change the primary 7/444 or qualify an automatic detector. [Per-order outputs](diagnosis.json) retain all failures.
+This change works even without sentence context. It implicates crop geometry and resampling. Height, offset, horizontal scale and alignment to the stride change together. We cannot attribute the gain to any one. The training generator puts digits alone or alongside capitals. It never embeds them in sentences with descending letters such as p or y. Missing training variety is another plausible explanation. The diagnostic does **not** change the primary 7/444 or qualify an automatic detector. [Per-order outputs](diagnosis.json) retain all failures.
+
+The [systems reviewer](../../agent-reports/eld-owner-probe/WP-0131/001_2026-12-30_review_eld-owner-probe.md) pointed out that the diagnostic checks the white runs at two template cuts. In a separate [chair check](../../coordination/WP-0131/gaps.py) after review, both cuts were in distinct white runs for all 444 fields. The left runs were 22–23 columns wide and the right runs 26–38. **51 fields also had a gap at least 15 columns wide inside the number.** For example, 311 on page 4 line 20 has 21 blank columns inside it. Splitting on every such gap would break these identifiers. This extra check was outside the independent review and does not change any saved result.
 
 **Next experiment.** Compare automatic word or field proposals plus local normalization against whole-line training with numerals embedded at varied offsets and relative heights. Use the same unseen layouts and give no credit for missing or spurious fields. Include an untouched line-reader control and the incumbent. Test whether gains survive when the cut positions are unknown before investing in another decoder. This is a proposal only.
 
@@ -61,4 +65,4 @@ python3 -I -B "$x/diagnose131.py" check
 "$py" -I -B "$x/diagnose131.py" replay
 ```
 
-The first two commands reconstruct counts from published predictions without numerical libraries. The third regenerates training data and tests a gradient with no update. The final two replay from the private 365,798-byte reader.npz in /home/eledgercare/eLedgerCare-Speed/WP-0131/chair/fit, SHA-256 faefe05fe8000f0c01a08467fa9e1ed9e23eb513d247399309dc401a3c2933f4. They need that local file. The optimizer ran once for 38.180 seconds including setup in its timed section, 50.711 seconds for the fit process with data preparation. These are CPU development times. They do not measure end-to-end page throughput or VRAM. No production change or further training follows.
+The first two commands reconstruct counts from published predictions without numerical libraries. The third regenerates training data and tests a gradient in evaluation mode with no update. It does not test batch normalization in training mode. The final two replay from the private 365,798-byte reader.npz in /home/eledgercare/eLedgerCare-Speed/WP-0131/chair/fit, SHA-256 faefe05fe8000f0c01a08467fa9e1ed9e23eb513d247399309dc401a3c2933f4. They need that local file. According to the chair’s terminal timing, the optimizer ran once for 38.180 seconds including setup in its timed section, 50.711 seconds for the fit process with data preparation. These are CPU development times. They do not measure end-to-end page throughput or VRAM. No production change or further training follows.
