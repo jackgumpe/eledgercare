@@ -13,7 +13,7 @@
 #let mono="DejaVu Sans Mono"
 #let tag(body, color:pine, size:8.8pt)=text(font:mono,fill:color,weight:"bold",size:size,body)
 #let rule()=line(length:100%,stroke:.6pt+linecolor)
-#let src="https://github.com/jackgumpe/eledgercare/blob/4fd2409a820ed25836cb0bfdc3b9826d8ee95d2a/docs/research/"
+#let src="https://github.com/jackgumpe/eledgercare/blob/4c91662cfe65b71df7cbd165562b14cadbd64b1b/docs/research/"
 #let ref(path,body)=link(src+path,body)
 #set page(paper:"us-letter",margin:(left:48pt,right:48pt,top:57pt,bottom:53pt),
  header:[#tag[eLedgerCare    /    MODEL RESEARCH] #h(1fr) #tag(color:steel)[30 DEC 2026    ·    WP-0128] #v(-3pt) #rule()],
@@ -137,10 +137,10 @@ Measure distance along the baseline in local text heights. Doubling the resoluti
 #head([04   /   THE RESOURCE TARGET],[Plan for the whole 16 GB workstation],[Measure one complete reader at a time. Reserve space for the runtime, graphics use, temporary buffers and the largest supported input.])
 #grid(columns:(1fr,1fr,1fr),gutter:4pt,
  stat[16,303 MiB][Reported by the local RTX 5070 Ti],
- stat[11,824 MiB][Peak PyTorch reserve on the earlier register],
- stat[464 MiB][Remaining below the 12 GiB allocator cap])
+ stat[11,824 MiB][Peak PyTorch reserve with Eleven],
+ stat[464 MiB][Eleven margin under the 12 GiB cap])
 #section[Why a small replacement is attractive]
-The Eleven path held 4,620 MiB in expert copies. Those bytes are already in the observed peak. A separate 250-million-parameter BF16 network would need about 477 MiB of weights alone. If everything had to coexist without reuse, that would exceed the remaining allocator margin.
+Stock peaked at 7,120 MiB reserved, leaving 5,168 MiB for other allocations under the cap. That makes a detector beside Stock worth comparing. Eleven’s higher peak includes 4,620 MiB of expert copies. A separate 250-million-parameter BF16 network would need about 477 MiB of weights alone. If everything had to coexist without reuse, that would exceed Eleven’s margin.
 #section[The cost of parameters alone]
 #tbl((110pt,107pt,108pt,1fr),[Parameters],[BF16 weights],[Full training¹],[Purpose],
  [100 million],[0.19 GiB],[1.49 GiB],[First small reader],
