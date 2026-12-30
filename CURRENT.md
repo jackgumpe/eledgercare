@@ -1,8 +1,10 @@
 # Current routing
 
-Sole coordinator and shared-ledger writer for eLedgerCare is **eld-coordinator**, Ubuntu Codex session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` (OpenAI `gpt-6.3-astra`, exposed effort `max`), effective upon verified publication of the [December 21 acceptance](docs/coordination/handoff-acceptance.md#coordinator-succession-on-2026-12-21). Jack confirmed Windows writer `01a2831b-a84d-7eb3-95c0-b1303cc5423a` is parked and designated the WP-0064 closeout `382378700d82cb81fe887a3138fc31a0cd09c59e` as the handoff. WP-0063 and WP-0064 remain closed. The transfer releases no new work.
+## Ledger parked after WP-0123
 
-[December 17 succession handoff](docs/coordination/succession/2026-12-17-wp0062/HANDOFF.md) · [Sanitized inventory](docs/coordination/succession/2026-12-17-wp0062/snapshot.json) · [Binding history](docs/coordination/handoff-acceptance.md). The public integration branch is `coordination/bootstrap` in `jackgumpe/eledgercare`.
+**No active writer until verified receiver acceptance.** Upon publication outgoing Ubuntu `eld-coordinator` session `01a2949b-a5d9-74d2-83ab-f96f5c2eabec` is parked. Jack requested a fresh local session. The INDEX owner header records the last accepted writer while parked. The receiver must read the [December 30 handoff](docs/coordination/succession/2026-12-30-wp0123/HANDOFF.md), [inventory](docs/coordination/succession/2026-12-30-wp0123/snapshot.json) and [binding history](docs/coordination/handoff-acceptance.md). Confirm the live published fence with Jack, obtain his designation of the exact new ID, and follow the direct-child three-file acceptance procedure. A running session confers no authority.
+
+The last closeout is `ad8da933bff1a288edd02d7b6bbe1e4ec690e04f` on `jackgumpe/eledgercare` branch `coordination/bootstrap`. No active assignment, GPU lease, successor experiment or product release. Prior Ubuntu binding and Windows custody history remain in the acceptance record.
 
 ## Linux research team routing
 
