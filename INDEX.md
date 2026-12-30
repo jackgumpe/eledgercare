@@ -2944,7 +2944,7 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
 | [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0126/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0126-runtime · w126-claude | Independent source and runtime review | `4829638920c62327e1f6d18c98ac83efc9ee5c1b` |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0126/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0126-math · w126-gemini | Independent reconstruction of outcomes and limits | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0126/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0126-math · w126-gemini | Independent reconstruction of outcomes and limits | `e40bbdff76245261de61c3b3f0a341a4c59c41d8` |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0126/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Design, integration, live supervision and disposition | reserved |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0126/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0126-policy · w126-policy | Test for rescue and decision sensitivity | `4ecc9538bdc5a7ffa2cea99ef3d9f7bbb156dcb0` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0126/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0126-layout · w126-layout | Matched vertical placement and offset control | `da2549a38e4c3eb0ceb6c99308ee6022bd719e2c` |
