@@ -1,8 +1,8 @@
 # Current routing
 
-## WP-0129 | Preserve the optimized Baidu reader
+## WP-0129 closed | Baseline preserved and redesign branch ready
 
-Jack wants a separate redesign branch off the verified optimized reader. [Branch setup](docs/coordination/WP-0129/assignment.md) and [reservation](INDEX.md#wp-0129--preserve-the-optimized-baidu-reader) cover only branch creation and offline replay. Existing holds remain.
+Start future OCR redesign work on `research/ocr-redesign` in `/home/eledgercare/dev/eledgercare-worktrees/w129-redesign`. Keep `baseline/baidu-ocr2-eleven-i` at [`023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad`](https://github.com/jackgumpe/eledgercare/commit/023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad). Both started from the same verified tree. Use Eleven with immediate spacing I as the speed reference and Stock with I for output checks. The [replay](docs/agent-reports/eld-coordinator/WP-0129/001_2026-12-30_verification_eld-coordinator.md) passed in the separate checkout. [Assignment](docs/coordination/WP-0129/assignment.md) · [Ledger](INDEX.md#wp-0129--preserve-the-optimized-baidu-reader). Only branch setup is complete. No new model run, training or product change is open. Earlier holds remain.
 
 ## WP-0128 closed | OCR redesigns for one 16 GB card
 

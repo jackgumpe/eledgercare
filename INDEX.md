@@ -2982,8 +2982,8 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 ## WP-0129 | Preserve the optimized Baidu reader
 
-[Assignment](docs/coordination/WP-0129/assignment.md) at `023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad`. Prepare the fixed baseline and the separate redesign branch at the same revision. No new model run.
+[Assignment](docs/coordination/WP-0129/assignment.md) at `023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad`. Closed. [Baseline](https://github.com/jackgumpe/eledgercare/tree/baseline/baidu-ocr2-eleven-i) and [redesign](https://github.com/jackgumpe/eledgercare/tree/research/ocr-redesign) published at the same starting commit. Offline replay passed.
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
-| [001 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0129/001_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Set up both owned branches and verify the inherited baseline offline. | reserved |
+| [001 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0129/001_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Set up both owned branches and verify the inherited baseline offline. | `5b30e6bad4c89722775e2d1c1db9e0b9fbe34b76` |
