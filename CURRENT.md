@@ -1,8 +1,10 @@
 # Current routing
 
-## WP-0131 | First synthetic CPU fit
+## WP-0131 closed | First synthetic CPU fit
 
-[Assignment](docs/coordination/WP-0131/assignment.md) · [Reservations](INDEX.md#wp-0131--first-synthetic-cpu-fit). Jack authorized one bounded CPU-only training run on synthetic text after checks. Prepare on research/ocr-redesign. WP-0130 passed. The frozen source and CPU preflight passed for the single authorized run. No incumbent weight change, GPU, customer data or product integration.
+[Findings](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/research/WP-0131/findings.md) · [Order viewer](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/research/WP-0131/orders.html) · [Verification](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-coordinator/WP-0131/003_2026-12-30_verification_eld-coordinator.md) · [Assignment](docs/coordination/WP-0131/assignment.md) · [Ledger](INDEX.md#wp-0131--first-synthetic-cpu-fit).
+
+The one authorized synthetic CPU fit finished. Clean strips passed at 382/384, while the register had 7/444 correct order identifiers and no exact pages. With template positions supplied, tight digit crops recovered 444/444. Those cuts cannot locate new fields. Keep Eleven with I as the speed reference and Stock with I for output checks. The checkpoint stays in private scratch. Open the offline viewer in the redesign worktree at docs/research/WP-0131/orders.html. No additional fit, deployment, GPU work, production change or automatic field release. WP-0037 and other holds continue.
 
 ## WP-0130 closed | First line reader prototype
 
@@ -12,7 +14,7 @@ On the 192 known synthetic pages full-page projection preserved all 1,116 lines.
 
 ## WP-0129 closed | Baseline preserved and redesign branch ready
 
-Start future OCR redesign work on `research/ocr-redesign` in `/home/eledgercare/dev/eledgercare-worktrees/w129-redesign`. Keep `baseline/baidu-ocr2-eleven-i` at [`023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad`](https://github.com/jackgumpe/eledgercare/commit/023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad). Both started from the same verified tree. Use Eleven with immediate spacing I as the speed reference and Stock with I for output checks. The [replay](docs/agent-reports/eld-coordinator/WP-0129/001_2026-12-30_verification_eld-coordinator.md) passed in the separate checkout. [Assignment](docs/coordination/WP-0129/assignment.md) · [Ledger](INDEX.md#wp-0129--preserve-the-optimized-baidu-reader). Only branch setup is complete. No new model run, training or product change is open. Earlier holds remain.
+Start future OCR redesign work on `research/ocr-redesign` in `/home/eledgercare/dev/eledgercare-worktrees/w129-redesign`. Keep `baseline/baidu-ocr2-eleven-i` at [`023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad`](https://github.com/jackgumpe/eledgercare/commit/023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad). Both started from the same verified tree. Use Eleven with immediate spacing I as the speed reference and Stock with I for output checks. The [replay](docs/agent-reports/eld-coordinator/WP-0129/001_2026-12-30_verification_eld-coordinator.md) passed in the separate checkout. [Assignment](docs/coordination/WP-0129/assignment.md) · [Ledger](INDEX.md#wp-0129--preserve-the-optimized-baidu-reader). WP-0129 covered branch setup only. Subsequent outcomes are recorded above.
 
 ## WP-0128 closed | OCR redesigns for one 16 GB card
 
