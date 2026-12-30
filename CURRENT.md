@@ -14,6 +14,10 @@ Jack requested a Git housekeeping review after several more bounded lanes. Plan 
 
 Start read-only, limited to jackgumpe/eledgercare. Inventory local and remote branches, active assignments, worktrees, dirty or untracked files, unpublished commits, merge bases and unique commits, stale references, large objects and disk usage. Check protected histories, immutable reports, evidence manifests and reproducibility needs. Classify candidates for retention, normal integration and archival or pruning. Review the proposed actions with owners and Jack before destructive steps. No pruning, branch deletion, blanket merging, history rewrites or cleanup of another project is authorized by this reminder.
 
+## WP-0120 open | Choices for rule B
+
+[Assignment](docs/coordination/WP-0120/assignment.md) · [Ledger](INDEX.md#wp-0120--choices-for-rule-b). Compare immediate progress, waiting for a restart and competing alternatives on retained data. Team proposals, offline checks and independent review only.
+
 ## WP-0119 closed | Aligned coordinates and byte boundaries
 
 [Findings](docs/research/WP-0119/findings.md) · [Three-page brief](docs/research/WP-0119/brief.pdf) · [Verification](docs/coordination/WP-0119/verification.md) · [Ledger](INDEX.md#wp-0119--aligned-coordinates-and-byte-boundaries)

@@ -2844,3 +2844,17 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0119/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0119-policy · w119-policy | CPU analysis of B’s byte-boundary abstention | `925e23f2b36cfb8bcb7b521bf3cb24bc211054f1` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0119/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0119-layout · w119-layout | Wider matched layout and placement controls | `43d273398b85a978df2ce2203e26c4c9e0a3d360` |
 | [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0119/006_2026-12-30_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0119-edge · w119-edge | Independent adversarial byte and repeat checks | `76e5d52c1ef3278eb6f2ad6bae2af1d8c9fa9e60` |
+
+## WP-0120 | Choices for rule B
+
+[Assignment](docs/coordination/WP-0120/assignment.md) at `411725508bacac3a407bc06f890e4edad21159fe`. Jack requested multiple approaches and the team’s choices. Offline investigation only. [Repository review checkpoint](CURRENT.md#repository-review-checkpoint) after WP-0121.
+
+| Report | Requested route, branch and worktree | Role | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0120/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0120-runtime · w120-claude | Independent source and runtime challenge | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0120/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0120-math · w120-gemini | Independent mathematical and evidence reconstruction | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0120/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Protocol, offline score replay and moderated choices | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0120/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0120-policy · w120-policy | Immediate progress, byte and grammar certificates | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0120/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0120-layout · w120-layout | Delayed intervention, state and rollback cost | Reserved |
+| [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0120/006_2026-12-30_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0120-edge · w120-edge | Adversarial design alternatives and regression controls | Reserved |
+| [007 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0120/007_2026-12-30_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0120-lookahead · w120-fable | Value and limits of bounded lookahead | Reserved |
