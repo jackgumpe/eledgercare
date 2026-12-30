@@ -2,7 +2,7 @@
 
 ## WP-0126 | Line feed rescue study
 
-[Assignment](docs/coordination/WP-0126/assignment.md) · [Ledger](INDEX.md#wp-0126--can-a-line-feed-save-a-page)
+[Assignment](docs/coordination/WP-0126/assignment.md) · [Plan](docs/coordination/WP-0126/plan.md) · [Ledger](INDEX.md#wp-0126--can-a-line-feed-save-a-page)
 
 Jack requested the GPU follow-up to WP-0125. Vary the vertical position of one order across the observed change of whitespace preference, holding the other images fixed. Test for a real line feed that recovers a page lost by immediate horizontal spacing. The scorer and both selection rules stay frozen. CPU preparation only until independent acceptance, installation checks and an exact one-use release. Recheck disk and sole device ownership at launch. WP-0037, worktree cleanup and all prior unrelated holds remain in force. No product change.
 
