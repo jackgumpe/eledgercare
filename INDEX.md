@@ -2905,7 +2905,7 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 | Report | Requested route, branch and worktree | Role | Status |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0124/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0124-runtime · w124-claude | Independent source and runtime review | Reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0124/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0124-runtime · w124-claude | Independent source and runtime review | `03f9c75503145e5aa2ca86aaf31bd456dc3c4ff2` |
 | [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0124/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0124-math · w124-gemini | Independent outcome and decision reconstruction | Reserved |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0124/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Integration, evaluation, live supervision and disposition | Reserved |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0124/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0124-policy · w124-policy | First eligible horizontal decision and comparison | `a843fc25a360b1599a4cfea4f6ab0954cb1e8cdc` |
