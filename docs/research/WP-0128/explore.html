@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How much can we change on one 16 GB card? · eLedgerCare</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112d39;--teal:#096957;--mint:#89edc5;--light:#e6f2ee;--muted:#455f67;--rule:#c7d6d2;--paper:#f6f6f1;--orange:#a03d19;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+body{margin:0}main,header,footer{max-width:1150px;padding:0 clamp(16px,4.5vw,54px);margin:0 auto}
+header,footer,.split,.field{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-top:22px;padding-bottom:26px}.brand{font-weight:760;letter-spacing:-.04em;font-size:1.15rem}
+.small,header span,button.key{font:600 .76rem/1.5 ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:var(--orange)}
+h1,h2,p{margin:0}h1{font:normal clamp(2.2rem,4.2vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.04em;max-width:930px}
+h2{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}
+.lede{font-size:1.05rem;color:var(--muted);max-width:755px;margin:16px 0 22px}
+nav{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+button,select{color:var(--ink);background:white;border-radius:7px;border:1px solid #adc6be;font:inherit;font-size:.95rem;padding:9px 15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--teal);box-shadow:0 1px 0 var(--teal)}
+button.key{color:var(--teal);margin-left:auto;background:none;border:1px solid transparent}
+:focus-visible{outline:3px solid #cc6d29;outline-offset:4px}
+section:not([hidden]){display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.controls,.result{padding:clamp(20px,3.2vw,38px)}
+.controls{background:white}.controls h2{margin-bottom:12px}.controls p,.fine{color:var(--muted);font-size:.9rem}
+label.field{font-size:.94rem;font-weight:590;margin-top:17px}output{color:var(--teal);font-variant-numeric:tabular-nums;font-weight:700}
+input[type=range]{display:block;width:100%;margin:5px 0;height:18px;accent-color:var(--teal);cursor:pointer}
+select{width:100%;margin-top:5px}.result{background:var(--ink);color:white;display:flex;flex-direction:column;gap:14px}
+.result .small{color:var(--mint)}.big{font:normal clamp(2.7rem,4.4vw,4.3rem)/1.02 Georgia,serif;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.result p{font-size:.96rem;color:#d7e6e7}.result .message{font-size:1.1rem;color:#fff}.warn{color:#ffbf96!important}
+.track{background:#36525b;display:flex;width:100%;height:19px;overflow:hidden;border-radius:4px;margin:6px 0}.track i{display:block;background:var(--mint)}
+.track i.alt{background:#84bcff}.track i.add{background:#ffc597}
+.result .field{font-size:.91rem;gap:6px;margin-bottom:4px}.result b{font-variant-numeric:tabular-nums}
+.rule{border-top:1px solid #43606b;padding-top:13px}
+.stripe{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 0}
+.stripe div{border-top:1px solid var(--rule);padding-top:12px}
+.stripe .small{color:var(--teal)}.stripe p{font-size:.94rem;color:var(--muted);margin-top:5px}
+footer{font-size:.87rem;color:var(--muted);padding-bottom:26px}.letter{margin-top:14px;padding:13px;background:var(--light);font:.91rem/1.65 ui-monospace,monospace}
+mark{background:#ffd399;color:#172b36}details{margin-top:14px;font-size:.9rem}summary{color:var(--teal);font-weight:600;cursor:pointer}
+@media(max-width:770px){section:not([hidden]){grid-template-columns:1fr}.stripe{grid-template-columns:1fr;gap:15px}button{padding:9px 11px}.brand{font-size:1rem}nav button.key{margin-left:0}header{padding-bottom:16px}}
+</style></head><body>
+<header><div class="brand">eLedgerCare &nbsp; / &nbsp; Research</div><span>WP-0128 &nbsp;·&nbsp; OCR design</span></header>
+<main>
+<h1>What can one 16 GB card support?</h1>
+<p class="lede">Explore a new reader for the 192-page register. Change the assumptions behind memory, decoding cost and line capacity. Only the historical counts are measured.</p>
+<noscript>Enable JavaScript to change the estimates, or open the <a href="README.md">full study</a>.</noscript>
+<nav aria-label="Calculation">
+<button data-id="memory" aria-pressed="true">01 &nbsp; Memory</button>
+<button data-id="time" aria-pressed="false">02 &nbsp; Decoding time</button>
+<button data-id="line" aria-pressed="false">03 &nbsp; Line capacity</button>
+<button class="key" id="reset">Reset values</button></nav>
+<section id="memory" aria-label="Memory calculator">
+<div class="controls">
+<h2>Choose a candidate</h2>
+<p>Model one resident reader. The 12 GiB limit covers the PyTorch allocator on our 16 GB workstation.</p>
+<label class="field" for="count">Total parameters <output id="countOut"></output></label>
+<input id="count" type="range" min="50" max="4000" step="50" value="100">
+<label class="field" for="precision">Parameter storage</label>
+<select id="precision"><option value="2">BF16 inference · 2 bytes each</option><option value="1">INT8 payload only · 1 byte each</option><option value="16">Full training example · 16 bytes each</option></select>
+<label class="field" for="cache">Decoder state example</label>
+<select id="cache"><option value="0">No autoregressive cache</option><option value="10">Full K/V · 10 heads</option><option value="2">Grouped K/V · 2 heads</option></select>
+<div id="ctx" hidden><label class="field" for="steps">Retained positions <output id="stepsOut"></output></label>
+<input id="steps" type="range" min="1024" max="65536" step="1024" value="8192"></div>
+<label class="field" for="extra">Other allocator use <output id="extraOut"></output></label>
+<input id="extra" type="range" min="0" max="12" step=".25" value="3">
+<details><summary>What goes in the estimate?</summary>
+<p>Use the last slider for all other reserved bytes, including activations, state, temporary storage, graph copies, quantization overhead and slack. The default 3 GiB is hypothetical. Cache examples use one stream, 12 layers, width 128 and two BF16 arrays per layer. Training assumes weights, gradients, FP32 master and two moment buffers. It omits the inference cache.</p></details>
+</div>
+<div class="result" aria-live="polite">
+<span class="small">Estimated allocator demand</span>
+<div class="big" id="total"></div>
+<p class="message" id="margin"></p>
+<div><div class="field"><span>0 GiB</span><span>12 GiB cap</span></div>
+<div class="track"><i id="paramBar"></i><i id="cacheBar" class="alt"></i><i id="extraBar" class="add"></i></div></div>
+<div><div class="field"><span style="color:var(--mint)">Parameter storage</span><b id="paramSize"></b></div>
+<div class="field"><span style="color:#9acbff">K/V arrays</span><b id="kvSize"></b></div>
+<div class="field"><span style="color:#ffc597">Other assumed reserve</span><b id="extraSize"></b></div></div>
+<p class="rule">The bar stops at the cap. Being below it cannot certify a fit. Measure peak reserve, driver and other process use separately.</p>
+<p>Historical Eleven reserved 11,824 MiB at peak. That left 464 MiB under the cap. Adding 250M BF16 weights alone would need 477 MiB if all coexist.</p>
+</div></section>
+<section id="time" hidden aria-label="Decode time calculator">
+<div class="controls">
+<h2>Price a layout head</h2>
+<p>Replace some serial geometry decisions with a separate learned prediction. Keep text work unchanged for this example.</p>
+<label class="field" for="subset">Historical Stock windows before I</label>
+<select id="subset"><option value="all">All 64 windows</option><option value="dense">4 dense windows</option><option value="ordinary">60 ordinary windows</option></select>
+<label class="field" for="decode">Time spent in decoding <output id="decodeOut"></output></label>
+<input id="decode" type="range" min="0" max="100" value="70">
+<label class="field" for="saved">Outside-field steps removed <output id="savedOut"></output></label>
+<input id="saved" type="range" min="0" max="100" value="80">
+<label class="field" for="overhead">Added cost as % of original time <output id="overheadOut"></output></label>
+<input id="overhead" type="range" min="0" max="100" value="10">
+<details><summary>What does the formula assume?</summary>
+<p>Relative time equals 1 minus decode share × outside share × removed share, plus added cost. Every decoding step has equal assumed cost. A new text model or different scheduling changes that assumption.</p></details>
+</div>
+<div class="result" aria-live="polite">
+<span class="small">Illustrative change in elapsed time</span>
+<div class="big" id="difference"></div><p class="message" id="breakEven"></p>
+<div><span class="small">Archived generated IDs</span><div class="track"><i id="outBar"></i><i id="inBar" class="alt"></i></div>
+<div class="field"><span style="color:var(--mint)">Outside text fields</span><b id="nontext"></b></div>
+<div class="field"><span style="color:#9acbff">Within text fields</span><b id="intext"></b></div></div>
+<p class="rule">Counts include issued markers and malformed headers. A field runs from its opening marker, excluded, to the next marker, excluded.</p>
+<p>Compare dense and ordinary windows. Dense pages leave less room to save time by changing geometry alone.</p>
+</div></section>
+<section id="line" hidden aria-label="CTC capacity calculator">
+<div class="controls"><h2>Can the reader emit the line?</h2>
+<p>A CTC recognizer needs one horizontal step per character and an intervening blank for every adjacent equal pair.</p>
+<label class="field" for="frames">Available horizontal steps <output id="framesOut"></output></label>
+<input id="frames" type="range" min="16" max="160" step="1" value="64">
+<div class="split"><button data-frames="48">48</button><button data-frames="64">64</button><button data-frames="65">65</button><button data-frames="128">128</button></div>
+<div class="letter">Order 3<mark>44</mark> included a box of ye<mark>ll</mark>ow bo<mark>tt</mark>les for the local shop.</div>
+<p>Page 5, line 42. The 62 characters and three repeated pairs need at least 65 steps. A 128-step reader can represent every known line with a suitable alphabet.</p>
+</div>
+<div class="result" aria-live="polite"><span class="small">Lines too long for CTC</span>
+<div class="big" id="impossible"></div><p class="message" id="possible"></p>
+<div><div class="track"><i id="validBar"></i><i class="add" id="invalidBar"></i></div><div class="field"><span>Representable lines</span><b id="capacity"></b></div></div>
+<p id="repeats" class="rule"></p>
+<p>An available alignment is a necessary condition. It says nothing about whether the correct region was detected or whether the network reads the line correctly.</p>
+</div></section>
+<div class="stripe"><div><span class="small">First comparison</span><p>Read reference strips and detected strips with the same weights. Count every missed occurrence.</p></div>
+<div><span class="small">Then test the reader</span><p>Compare parallel CTC with an autoregressive reader on matched line crops and held-out layouts.</p></div>
+<div><span class="small">Liquid networks</span><p>Test distance along a line only after giving the simpler recurrent gate the same measured widths.</p></div></div>
+</main><footer><span>Local analysis · Synthetic register · WP-0113</span><span><a href="brief.pdf">Brief</a> &nbsp; / &nbsp; <a href="README.md">Detailed study</a> &nbsp; / &nbsp; <a href="budget128.py">Reproduce</a></span></footer>
+<script>
+'use strict';
+const records={"dense":[4386,7176],"ordinary":[8820,4183],"all":[13206,11359]};
+const distribution={"17":11,"18":50,"19":76,"20":94,"21":85,"22":46,"23":20,"24":2,"45":4,"46":5,"47":10,"48":28,"49":33,"50":30,"51":22,"52":16,"53":4,"54":6,"55":11,"56":26,"57":39,"58":69,"59":129,"60":118,"61":97,"62":54,"63":24,"64":6,"65":1};
+const el=id=>document.getElementById(id);
+const label=(id,t)=>{el(id).textContent=t};
+const num=id=>Number(el(id).value);
+const width=(id,f)=>{el(id).style.width=Math.max(0,Math.min(100,f*100))+'%'};
+const fmt=x=>x.toLocaleString('en-US');
+const pct=x=>(100*x).toFixed(1)+'%';
+const gib=x=>x.toFixed(2)+' GiB';
+function update(){
+ const train=num('precision')===16;
+ el('cache').disabled=train;
+ el('ctx').hidden=train||!num('cache');
+ const par=num('count')*1e6*num('precision')/2**30;
+ const kv=train?0:2*12*num('cache')*num('steps')*128*2/2**30;
+ const extra=num('extra');
+ const total=par+kv+extra;
+ label('countOut',fmt(num('count'))+'M');
+ label('stepsOut',fmt(num('steps')));
+ label('extraOut',gib(extra));
+ label('total',gib(total));
+ label('margin',total>12?gib(total-12)+' over the limit':gib(12-total)+' left under the limit');
+ el('margin').className=total>12?'message warn':'message';
+ label('paramSize',gib(par));label('kvSize',gib(kv));label('extraSize',gib(extra));
+ width('paramBar',par/12);width('cacheBar',Math.min(kv,12-par)/12);width('extraBar',Math.min(extra,12-par-kv)/12);
+ const [outside,inside]=records[el('subset').value];
+ const f=outside/(outside+inside);
+ const limit=num('decode')*num('saved')*f/10000;
+ const net=limit-num('overhead')/100;
+ for(const field of ['decode','saved','overhead']) label(field+'Out',num(field)+'%');
+ label('difference',Math.abs(net)<.0005?'Near parity':pct(Math.abs(net))+(net>0?' less':' more'));
+ el('difference').className=net<-.0005?'big warn':'big';
+ label('breakEven','Break-even added cost is '+pct(limit)+' of the original time.');
+ label('nontext',fmt(outside)+' · '+pct(f));label('intext',fmt(inside)+' · '+pct(1-f));
+ width('outBar',f);width('inBar',1-f);
+ const k=num('frames');
+ const failed=Object.entries(distribution).reduce((a,[t,n])=>a+(+t>k?n:0),0);
+ label('framesOut',k);label('impossible',fmt(failed)+' / 1,116');
+ label('possible',k<65?'Order 344 cannot be represented.':'Order 344 has a possible alignment.');
+ label('capacity',fmt(1116-failed)+' of 1,116');width('validBar',1-failed/1116);width('invalidBar',failed/1116);
+ label('repeats','A run of one repeated character can contain at most '+Math.floor((k+1)/2)+' characters in '+k+' steps. Each extra copy costs two steps.');
+}
+const fields=Array.from(document.querySelectorAll('input,select'));
+const initial=fields.map(f=>f.value);
+fields.forEach(f=>{f.addEventListener('input',update);f.addEventListener('change',update)});
+const tabs=document.querySelectorAll('[data-id]');
+tabs.forEach(btn=>btn.addEventListener('click',()=>tabs.forEach(t=>{
+ t.setAttribute('aria-pressed',String(t===btn));
+ el(t.dataset.id).hidden=t!==btn;
+})));
+document.querySelectorAll('[data-frames]').forEach(b=>b.addEventListener('click',()=>{
+ el('frames').value=b.dataset.frames;update();
+}));
+el('reset').addEventListener('click',()=>{fields.forEach((f,i)=>f.value=initial[i]);update()});
+update();
+</script></body></html>
