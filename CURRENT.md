@@ -14,9 +14,11 @@ Jack requested a Git housekeeping review after several more bounded lanes. Plan 
 
 Start read-only, limited to jackgumpe/eledgercare. Inventory local and remote branches, active assignments, worktrees, dirty or untracked files, unpublished commits, merge bases and unique commits, stale references, large objects and disk usage. Check protected histories, immutable reports, evidence manifests and reproducibility needs. Classify candidates for retention, normal integration and archival or pruning. Review the proposed actions with owners and Jack before destructive steps. No pruning, branch deletion, blanket merging, history rewrites or cleanup of another project is authorized by this reminder.
 
-## WP-0119 open | Aligned coordinates and byte boundaries
+## WP-0119 closed | Aligned coordinates and byte boundaries
 
-[Assignment](docs/coordination/WP-0119/assignment.md) · [Ledger](INDEX.md#wp-0119--aligned-coordinates-and-byte-boundaries). Test a wider matched pair starting with native. A and B remain unchanged. Examine B’s byte uncertainty offline. CPU work and independent review first.
+[Findings](docs/research/WP-0119/findings.md) · [Three-page brief](docs/research/WP-0119/brief.pdf) · [Verification](docs/coordination/WP-0119/verification.md) · [Ledger](INDEX.md#wp-0119--aligned-coordinates-and-byte-boundaries)
+
+Both native controls qualified. All six requests completed and the sole GPU lease was returned. A restored the space, kept all six orders in each layout and shifted one preferred top within tolerance. Native and B each lost two orders per layout. B left an unfinished box on both second pages. Keep A as the experimental baseline. The proposed next step is an offline check for a viable digit at the original conflict at 196 and separately after the observed newline at 197. No successor, GPU run or production change is released.
 
 ## WP-0118 closed | Syntax on independent histories
 

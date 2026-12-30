@@ -2834,12 +2834,12 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0119 | Aligned coordinates and byte boundaries
 
-[Assignment](docs/coordination/WP-0119/assignment.md) at `e83d1c703f82bd9e746286d9d3dd8cfb265a4c10`. Jack approved the next bounded comparison. CPU preparation and review first. [Repository review checkpoint](CURRENT.md#repository-review-checkpoint) after WP-0121.
+[Assignment](docs/coordination/WP-0119/assignment.md) at `e83d1c703f82bd9e746286d9d3dd8cfb265a4c10`. Jack approved the next bounded comparison. Closed after the matched control and conditional trials. [Findings](docs/research/WP-0119/findings.md) · [Verification](docs/coordination/WP-0119/verification.md). No further release. [Repository review checkpoint](CURRENT.md#repository-review-checkpoint) after WP-0121.
 
 | Report | Requested route, branch and worktree | Role | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0119/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0119-runtime · w119-claude | Independent preflight, source and runtime review | Reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0119/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0119-math · w119-gemini | Independent outcome, mathematics and coverage review | Reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0119/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0119-runtime · w119-claude | Independent preflight, source and runtime review | `e5fd56c2834866c7fa7fc2839d899d5abe32fa13` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0119/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0119-math · w119-gemini | Independent outcome, mathematics and coverage review | `9645b127d928e14af90ca8425ff185904749596c` |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0119/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native gate, integration, sole GPU series, outcome and repository review plan | Reserved |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0119/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0119-policy · w119-policy | CPU analysis of B’s byte-boundary abstention | `925e23f2b36cfb8bcb7b521bf3cb24bc211054f1` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0119/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0119-layout · w119-layout | Wider matched layout and placement controls | `43d273398b85a978df2ce2203e26c4c9e0a3d360` |
