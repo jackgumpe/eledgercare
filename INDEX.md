@@ -2874,12 +2874,12 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0122 | Byte evidence and useful newlines
 
-[Assignment](docs/coordination/WP-0122/assignment.md) at `d55bb7d31355bbaf30fc84ddf908631a04da29fd`. Jack approved the bounded comparison and separate reversible sparse mode for five named reviews. Independent source acceptance and chair lease required before GPU work.
+[Assignment](docs/coordination/WP-0122/assignment.md) at `d55bb7d31355bbaf30fc84ddf908631a04da29fd`. Jack approved the bounded comparison and separate reversible sparse mode for five named reviews. Closed after independent source and outcome reviews. [Findings](docs/research/WP-0122/findings.md) · [Verification](docs/coordination/WP-0122/verification.md) · [Storage](docs/coordination/WP-0122/storage.md). The lease is spent. No successor or production release.
 
 | Report | Requested route, branch and worktree | Role | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0122/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0122-runtime · w122-claude | Independent source, byte and runtime review | Reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0122/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0122-math · w122-gemini | Independent outcome and mathematical reconstruction | Reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0122/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0122-runtime · w122-claude | Independent source, byte and runtime review | `af0a5d73647a443a5ca72a2a05b6810e83b95c0e` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0122/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0122-math · w122-gemini | Independent outcome and mathematical reconstruction | `969ac8f136bf20dafb9f8fc5d72273ba07b286a0` |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0122/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native comparison, replay, release and five sparse checkouts | Reserved |
-| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0122/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0122-policy · w122-policy | Guarded UTF-8 exclusion and one-step successor choice | Reserved |
-| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0122/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0122-layout · w122-layout | Four prospective page layouts for a useful newline | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0122/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0122-policy · w122-policy | Guarded UTF-8 exclusion and one-step successor choice | `23addc4955a6af2cdb4bb2d28345d4bba940e73f` |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0122/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0122-layout · w122-layout | Four prospective page layouts for a useful newline | `a2cfa19c055d41e9dab5a54ea95621c2cbffd357` |

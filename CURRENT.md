@@ -10,11 +10,15 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 ## Repository review checkpoint
 
-[Read-only review](docs/coordination/WP-0121/git-review.md) completed early during WP-0121 because device admission was close to the disk floor. All scanned branch tips were integrated. Proposed first action is reversible sparse checkout for five older worktrees after rechecking eligibility. Review 36 missing memory-backed registrations separately. Preserve branches, commits, evidence and reports. No cleanup was performed. Confirm with Jack and the owners before any cleanup.
+[Read-only review](docs/coordination/WP-0121/git-review.md) · [Sparse checkout receipt and reversal](docs/coordination/WP-0122/storage.md). Jack approved five reversible changes to completed WP-0065–0067 worktrees. They are complete. About 1.85 GiB became available. Branches, registrations and published results remain intact. Review the 36 absent memory-backed worktree registrations separately. Confirm with Jack and the owners before any further cleanup.
 
-## WP-0122 open | Byte evidence and useful newlines
+## WP-0122 closed | Byte evidence and useful newlines
 
-[Assignment](docs/coordination/WP-0122/assignment.md) · [Ledger](INDEX.md#wp-0122--byte-evidence-and-useful-newlines). Jack authorized the five named sparse conversions and a bounded comparison. No model execution before independent review and a fresh chair release.
+[Findings](docs/research/WP-0122/findings.md) · [Three-page brief](docs/research/WP-0122/brief.pdf) · [Verification](docs/coordination/WP-0122/verification.md) · [Ledger](INDEX.md#wp-0122--byte-evidence-and-useful-newlines)
+
+On the earlier shifted layout the byte proof alone left B at 4/6 order occurrences. Adding Fable’s retry or horizontal spacing reached 6/6, equal to A. In four separate new synthetic windows the retry scored 16/24 against 20/24 for horizontal spacing and A. Both watched newlines were cancelled. On both far placements the retry then chose two newlines. On both near placements every rule admitted the native newline and missed the restart. These windows share images. No timing or general accuracy inference.
+
+Keep A as the reference. Isolate when to watch a native newline on the near case. Separately test a horizontal retry after the far alarm. The native worker and lease are retired. No successor, promotion or production release.
 
 ## WP-0121 closed | Conditional rollback
 
