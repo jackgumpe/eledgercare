@@ -2859,3 +2859,15 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [006 · eld-decoder-discovery](docs/agent-reports/eld-decoder-discovery/WP-0120/006_2026-12-30_research_eld-decoder-discovery.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0120-edge · w120-edge | Adversarial design alternatives and regression controls | `50ad29a296635ddbdbe6fea3218e4b31e00014fb` |
 | [007 · eld-fixture-fable](docs/agent-reports/eld-fixture-fable/WP-0120/007_2026-12-30_research_eld-fixture-fable.md) | Claude Fable 5.2 high · research/wp-0120-lookahead · w120-fable | Value and limits of bounded lookahead | `8bea7ac3e9ed38d85f9f453d70d04242594b9287` |
 | [008 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0120/008_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0120-runtime · w120-claude | Independent amendment check on spacing alone and the earlier loss | `815e52ed2744bc6767215154b856d7b52cf18c07` |
+
+## WP-0121 | Conditional rollback
+
+[Assignment](docs/coordination/WP-0121/assignment.md) at `1f076650b07f840dc04aa58f9900c6b306db06e1`. Jack chose Fable first. CPU work and independent review before any bounded model run. [Git checkpoint](CURRENT.md#repository-review-checkpoint) after this packet.
+
+| Report | Requested route, branch and worktree | Role | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0121/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0121-runtime · w121-claude | Independent source, rollback and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0121/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0121-math · w121-gemini | Independent result and mathematical review | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0121/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Fable retry harness, lease, analysis and Git health review | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0121/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0121-policy · w121-policy | Score-ordered second survivor and horizontal comparator | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0121/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0121-layout · w121-layout | Adversarial state machine and divergence controls | Reserved |

@@ -14,6 +14,10 @@ Jack requested a Git housekeeping review after several more bounded lanes. Plan 
 
 Start read-only, limited to jackgumpe/eledgercare. Inventory local and remote branches, active assignments, worktrees, dirty or untracked files, unpublished commits, merge bases and unique commits, stale references, large objects and disk usage. Check protected histories, immutable reports, evidence manifests and reproducibility needs. Classify candidates for retention, normal integration and archival or pruning. Review the proposed actions with owners and Jack before destructive steps. No pruning, branch deletion, blanket merging, history rewrites or cleanup of another project is authorized by this reminder.
 
+## WP-0121 open | Conditional rollback
+
+[Assignment](docs/coordination/WP-0121/assignment.md) · [Ledger](INDEX.md#wp-0121--conditional-rollback). Fable's alarm and retry first, with a matched comparison. No inference before independent acceptance and separate release. Keep the Git review checkpoint.
+
 ## WP-0120 closed | Choices for rule B
 
 [Team choices](docs/research/WP-0120/choices.md) · [Three-page brief](docs/research/WP-0120/brief.pdf) · [Verification](docs/coordination/WP-0120/verification.md) · [Ledger](INDEX.md#wp-0120--choices-for-rule-b)
