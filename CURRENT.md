@@ -14,9 +14,11 @@ Jack requested a Git housekeeping review after several more bounded lanes. Plan 
 
 Start read-only, limited to jackgumpe/eledgercare. Inventory local and remote branches, active assignments, worktrees, dirty or untracked files, unpublished commits, merge bases and unique commits, stale references, large objects and disk usage. Check protected histories, immutable reports, evidence manifests and reproducibility needs. Classify candidates for retention, normal integration and archival or pruning. Review the proposed actions with owners and Jack before destructive steps. No pruning, branch deletion, blanket merging, history rewrites or cleanup of another project is authorized by this reminder.
 
-## WP-0120 open | Choices for rule B
+## WP-0120 closed | Choices for rule B
 
-[Assignment](docs/coordination/WP-0120/assignment.md) · [Ledger](INDEX.md#wp-0120--choices-for-rule-b). Compare immediate progress, waiting for a restart and competing alternatives on retained data. Team proposals, offline checks and independent review only.
+[Team choices](docs/research/WP-0120/choices.md) · [Three-page brief](docs/research/WP-0120/brief.pdf) · [Verification](docs/coordination/WP-0120/verification.md) · [Ledger](INDEX.md#wp-0120--choices-for-rule-b)
+
+The offline comparison recommends keeping A and testing horizontal spacing for B, with a separate byte check on the older moved control. Spacing alone has a known abstention on that control. Retry after a restart is the strongest rival. The two auxiliary readings each passed six orders while both raw B returns stayed at four. No new inference, policy adoption, product change or successor is released. The Git review checkpoint remains after WP-0121.
 
 ## WP-0119 closed | Aligned coordinates and byte boundaries
 
