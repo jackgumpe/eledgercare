@@ -1,5 +1,7 @@
 """WP-0120. Inspect existing choices on their own histories. No new model scores."""
+import base64
 import json
+from functools import cache
 from pathlib import Path
 import re
 import sys
@@ -114,6 +116,7 @@ def extract(path):
     tok = probe.Pieces(path)
     added = tok.tok.get_added_tokens_decoder()
     records,proofs = {},{}
+    retain = set(END)
     def keep(k):
         if str(k) not in records:
             raw = tok.tok.id_to_token(k)
@@ -131,13 +134,17 @@ def extract(path):
     for case in CASES:
         h,e,_,ranked = observation(case)
         left,_,text = state(h,keep)
+        retain.update(h[len(h)-1-h[::-1].index(128828):])
+        retain.update(map(int,e["parts"]))
         before = tok.decode(h)
         assert before.endswith(text) and "\ufffd" not in before
         for key,piece in e["parts"].items():
             assert keep(int(key))==piece
         extensions = {}
-        for k in ranked:
+        for rank,k in enumerate(ranked,1):
             t = keep(k)
+            if rank<=1024:
+                retain.add(k)
             if t is not None:
                 assert tok.decode(h+[k])==before+t
             kind,witness = classify_id(k,keep,records[str(k)],left,h,e["decision"]["budget"])
@@ -149,8 +156,19 @@ def extract(path):
                 break
         proofs[name(case)] = dict(prefix=e["prefix"],header=text,checked_rank=ranked.index(k)+1,
                                   extensions=extensions)
+    # Do not redistribute a large vocabulary for an incidental deep diagnostic.
+    # Losslessly retain all actual choices and barriers. Encode only a negative
+    # predicate for distant, stable, unambiguously non-numeric continuations.
+    negative = bytearray(rule.VOCAB//8)
+    for key,record in list(records.items()):
+        k,t = int(key),record["part"]
+        if (k not in retain and k not in SPECIAL and record["kind"]=="ordinary"
+                and t and t.lstrip() and not t.lstrip()[0].isdecimal()):
+            assert rule._completion(55,t) is None
+            negative[k//8] |= 1<<(k%8)
+            del records[key]
     print(json.dumps(dict(tokenizer=PIN,version=tokenizers.__version__,decoder="ByteLevel",
-                          records=records,proofs=proofs),sort_keys=True,ensure_ascii=True,indent=1))
+                          dead=base64.b64encode(negative).decode(),records=records,proofs=proofs),sort_keys=True,ensure_ascii=True,indent=1))
 
 
 def name(case):
@@ -208,6 +226,30 @@ def contrast(case,record):
     return dict(count=len(tops),in_band=band)
 
 
+@cache
+def scalar_map():
+    import runpy
+    prog = runpy.run_path(str(HERE/"progress120.py"))
+    return prog["partial"],prog["scalar_index"]()[1]
+
+
+def refined(trace,rec):
+    # Secondary, after inspection, independent of the four original contrasts.
+    # Refuse a partial scalar unless the additional grammar proof rules it out.
+    partial,legal = scalar_map()
+    for row in trace:
+        if row["kind"]=="unknown":
+            piece = rec[str(row["id"])]
+            if piece["kind"]=="ordinary":
+                data = bytes(INV[c] for c in piece["raw"])
+                if partial(data,True,legal)=="dead":
+                    continue
+        if row["kind"] not in ("digit","break-digit","unknown","control","uncertified"):
+            continue
+        return ("take" if row["witness"] is not None else "stop"),row
+    raise ValueError("missing scalar barrier")
+
+
 def review(case,receipt):
     h,e,s,ranked = observation(case)
     rec = receipt["records"]
@@ -219,18 +261,23 @@ def review(case,receipt):
     proof = receipt["proofs"][name(case)]
     assert proof["prefix"]==e["prefix"] and proof["header"]==text
     trace,extensions = [],{}
+    negative = base64.b64decode(receipt["dead"],validate=True)
+    assert len(negative)*8==len(s)
     for i,k in enumerate(ranked,1):
+        if negative[k//8] & (1<<(k%8)):
+            assert i>1024 and k not in parts and k not in SPECIAL
+            continue
         kind,tail = classify_id(k,part,rec[str(k)],left,h,e["decision"]["budget"])
         if tail is not None:
             extensions[str(k)] = "".join(part(q) for q in [k]+tail)
         trace.append(dict(rank=i,id=k,piece=part(k),kind=kind,witness=tail,score=s[k],gap=s[ranked[0]]-s[k]))
         if kind=="digit":
             break
-    assert extensions==proof["extensions"] and len(trace)==proof["checked_rank"]
+    assert extensions==proof["extensions"] and trace[-1]["rank"]==proof["checked_rank"]
     mode = case[3]
     if mode=="first":
         assert ws==""
-        modes = ["legacy","byte","horizontal","digit"]
+        modes = ["legacy","byte","horizontal","digit","refined"]
     elif mode=="restart":
         assert ws=="\n" and trace[0]["id"]==128828
         modes = ["guard","veto"]
@@ -239,7 +286,9 @@ def review(case,receipt):
         modes = ["guard"]
     paths = {}
     for strategy in modes:
-        status,r = select(trace,strategy)
+        status,r = refined(trace,rec) if strategy=="refined" else select(trace,strategy)
+        # The deep diagnostic bitset never contributes to a policy decision.
+        assert r["rank"]<=1024
         paths[strategy] = dict(status=status,rank=r["rank"])
         if strategy=="legacy":
             assert (r["id"] if status=="take" else ranked[0])==e["decision"]["choice"]
@@ -254,7 +303,7 @@ def print_summary(rows):
         print(item["key"],ascii(item["header"]),"issued",item["actual"])
         used = {a["rank"] for a in item["paths"].values()}
         for r in item["trace"]:
-            if r["rank"] not in used and r["kind"] in ("dead","impossible-byte"):
+            if r["rank"] not in used and r is not item["trace"][-1]:
                 continue
             print(" ",r["rank"],r["id"],ascii(r["piece"]),r["kind"],r["score"],"gap",r["gap"],
                   "extra",len(r["witness"]) if r["witness"] is not None else "-",
