@@ -12,6 +12,10 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 [Read-only review](docs/coordination/WP-0121/git-review.md) completed early during WP-0121 because device admission was close to the disk floor. All scanned branch tips were integrated. Proposed first action is reversible sparse checkout for five older worktrees after rechecking eligibility. Review 36 missing memory-backed registrations separately. Preserve branches, commits, evidence and reports. No cleanup was performed. Confirm with Jack and the owners before any cleanup.
 
+## WP-0122 open | Byte evidence and useful newlines
+
+[Assignment](docs/coordination/WP-0122/assignment.md) · [Ledger](INDEX.md#wp-0122--byte-evidence-and-useful-newlines). Jack authorized the five named sparse conversions and a bounded comparison. No model execution before independent review and a fresh chair release.
+
 ## WP-0121 closed | Conditional rollback
 
 [Findings](docs/research/WP-0121/findings.md) · [Three-page brief](docs/research/WP-0121/brief.pdf) · [Verification](docs/coordination/WP-0121/verification.md) · [Ledger](INDEX.md#wp-0121--conditional-rollback)

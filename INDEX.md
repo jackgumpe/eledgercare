@@ -2871,3 +2871,15 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0121/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Fable retry harness, lease, analysis and Git health review | `ec40b62d5a2c25949643b84d0886786384af5482` |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0121/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0121-policy · w121-policy | Score-ordered second survivor and horizontal comparator | `fbb1beb0c220f80b479b5734e0d9ed6b7985530f` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0121/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0121-layout · w121-layout | Adversarial state machine and divergence controls | `2e496d96a307cfadd8176fc1fc1c3cf7ad61f594` |
+
+## WP-0122 | Byte evidence and useful newlines
+
+[Assignment](docs/coordination/WP-0122/assignment.md) at `d55bb7d31355bbaf30fc84ddf908631a04da29fd`. Jack approved the bounded comparison and separate reversible sparse mode for five named reviews. Independent source acceptance and chair lease required before GPU work.
+
+| Report | Requested route, branch and worktree | Role | Verified publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0122/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0122-runtime · w122-claude | Independent source, byte and runtime review | Reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0122/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0122-math · w122-gemini | Independent outcome and mathematical reconstruction | Reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0122/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Native comparison, replay, release and five sparse checkouts | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0122/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0122-policy · w122-policy | Guarded UTF-8 exclusion and one-step successor choice | Reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0122/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0122-layout · w122-layout | Four prospective page layouts for a useful newline | Reserved |
