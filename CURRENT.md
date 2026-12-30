@@ -10,13 +10,13 @@ Jack assigned the experimental design seat (`eld-rd-carbon`, historical role ID)
 
 ## Repository review checkpoint
 
-Jack requested a Git housekeeping review after several more bounded lanes. Plan the first review immediately after WP-0121 closes, counting WP-0119 as the first of three. Keep this reminder in CURRENT.md until reviewed. Bring it forward for a concrete storage or integrity issue.
+[Read-only review](docs/coordination/WP-0121/git-review.md) completed early during WP-0121 because device admission was close to the disk floor. All scanned branch tips were integrated. Proposed first action is reversible sparse checkout for five older worktrees after rechecking eligibility. Review 36 missing memory-backed registrations separately. Preserve branches, commits, evidence and reports. No cleanup was performed. Confirm with Jack and the owners before any cleanup.
 
-Start read-only, limited to jackgumpe/eledgercare. Inventory local and remote branches, active assignments, worktrees, dirty or untracked files, unpublished commits, merge bases and unique commits, stale references, large objects and disk usage. Check protected histories, immutable reports, evidence manifests and reproducibility needs. Classify candidates for retention, normal integration and archival or pruning. Review the proposed actions with owners and Jack before destructive steps. No pruning, branch deletion, blanket merging, history rewrites or cleanup of another project is authorized by this reminder.
+## WP-0121 closed | Conditional rollback
 
-## WP-0121 open | Conditional rollback
+[Findings](docs/research/WP-0121/findings.md) · [Three-page brief](docs/research/WP-0121/brief.pdf) · [Verification](docs/coordination/WP-0121/verification.md) · [Ledger](INDEX.md#wp-0121--conditional-rollback)
 
-[Assignment](docs/coordination/WP-0121/assignment.md) · [Ledger](INDEX.md#wp-0121--conditional-rollback). Fable's alarm and retry first, with a matched comparison. No inference before independent acceptance and separate release. Keep the Git review checkpoint.
+Fable's retry recovered both target pages. Horizontal spacing produced identical final IDs and text on all four selected synthetic windows. Each retained 82/84 order appearances against 78/84 for historical B. Both lost the same earlier page at an uncertainty stop. A kept 84/84. Fable rebuilt two prefixes and discarded 394 token steps. These counts support no timing or population claim. Keep A as reference. A separate byte check on the older layout is the next small test. The worker and lease are retired. No successor, promotion or production release.
 
 ## WP-0120 closed | Choices for rule B
 

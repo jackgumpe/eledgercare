@@ -2862,12 +2862,12 @@ Closed with [the first control difference](docs/research/WP-0100/findings.md) pr
 
 ## WP-0121 | Conditional rollback
 
-[Assignment](docs/coordination/WP-0121/assignment.md) at `1f076650b07f840dc04aa58f9900c6b306db06e1`. Jack chose Fable first. CPU work and independent review before any bounded model run. [Git checkpoint](CURRENT.md#repository-review-checkpoint) after this packet.
+[Assignment](docs/coordination/WP-0121/assignment.md) at `1f076650b07f840dc04aa58f9900c6b306db06e1`. Jack chose Fable first. Closed after one matched series, independent source and outcome reviews and the planned read-only Git review. [Findings](docs/research/WP-0121/findings.md) · [Verification](docs/coordination/WP-0121/verification.md) · [Git review](docs/coordination/WP-0121/git-review.md). No successor release.
 
 | Report | Requested route, branch and worktree | Role | Verified publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0121/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0121-runtime · w121-claude | Independent source, rollback and runtime review | Reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0121/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0121-math · w121-gemini | Independent result and mathematical review | Reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0121/001_2026-12-30_review_eld-owner-probe.md) | Claude Opus 5.6 xhigh · review/wp-0121-runtime · w121-claude | Independent source, rollback and runtime review | `c150c12ba32c60c981244e907693922a4f6e25bd` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0121/002_2026-12-30_review_eld-math-reviewer.md) | Gemini 4 Neon xhigh · review/wp-0121-math · w121-gemini | Independent result and mathematical review | `a9203fcffa9de240e667616ca37f5a31cd17d232` |
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0121/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex · coordination/bootstrap · eledgercare | Fable retry harness, lease, analysis and Git health review | Reserved |
-| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0121/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0121-policy · w121-policy | Score-ordered second survivor and horizontal comparator | Reserved |
-| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0121/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0121-layout · w121-layout | Adversarial state machine and divergence controls | Reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0121/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0121-policy · w121-policy | Score-ordered second survivor and horizontal comparator | `fbb1beb0c220f80b479b5734e0d9ed6b7985530f` |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0121/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0121-layout · w121-layout | Adversarial state machine and divergence controls | `2e496d96a307cfadd8176fc1fc1c3cf7ad61f594` |
