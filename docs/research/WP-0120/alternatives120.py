@@ -146,8 +146,9 @@ def compare(slot):
         hits = repeated(test)
         print(case, "omit", name, "IDs", len(test), "repeat hits", hits)
         if name == "first+LF":
-            assert (70, 196, 223) in hits
-        if name == "second":
+            values = [223, 10925, 14, 223] if case == "aligned" else [223]
+            assert hits == [(70+k, 196+k, token) for k, token in enumerate(values)]
+        else:
             assert not hits
     view = projected(out, trace)
     assert view is not None and view[0] == raw[0] and view[2] == raw[2]
@@ -167,6 +168,9 @@ def compare(slot):
         else:
             assert middle["passed"] and codes[1] == ["701", "703"]
             assert middle["geometry"]["following_band"] == case
+            expected = ([43.604, 210.739, 480.432, 252.396] if case == "aligned" else
+                        [43.604, 389.622, 479.64, 432.505])
+            assert middle["geometry"]["rows"][2]["observed"] == expected
             assert grade.prev.duplicate_pairs(results)["701"]["retained_pages"] == [
                 refs[0]["page"], refs[1]["page"]]
     if case == "moved":
