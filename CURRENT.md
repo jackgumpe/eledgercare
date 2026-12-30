@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0127 and WP-0128 | Register validation and architecture investigation
+
+Jack selected immediate horizontal spacing I and requested the dense and full register comparison, then a literature investigation of substantial OCR redesigns for one 16 GB card, including liquid networks. [WP-0127](docs/coordination/WP-0127/assignment.md) starts on CPU. A single bounded validation series requires independent source acceptance, installed checks, exact release and observed sole ownership. [WP-0128](docs/coordination/WP-0128/assignment.md) is design work only, isolated from the register worker. [Reservations](INDEX.md#wp-0127--immediate-spacing-on-the-192-page-register). WP-0037, earlier cleanup and unrelated holds remain. No model training, product implementation or deployment.
+
 ## WP-0126 closed | Can a line feed save a page?
 
 [Findings](docs/research/WP-0126/findings.md) · [Two-page brief](docs/research/WP-0126/brief.pdf) · [Verification](docs/coordination/WP-0126/verification.md) · [Ledger](INDEX.md#wp-0126--can-a-line-feed-save-a-page)

@@ -2955,3 +2955,27 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | --- | --- | --- | --- |
 | [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0126/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0126-peak · w126-peak | Best non-restart token score and /004 cross-reference correction | `3849e8eeadbe1a7d7d388fbba37822abff207f3e` |
 | [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0126/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0126-repair · w126-repair | Duplicate opener repair and coordinate errors | `2aaec2f8511f22b003aba46b591f1dba1a1538fe` |
+
+## WP-0127 | Immediate spacing on the 192-page register
+
+[Assignment](docs/coordination/WP-0127/assignment.md) at `b93de2c67c5a70fb51aa6216d4452f7e8536cbd5`. CPU preparation. Inference requires independent review and a fresh finite release.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0127/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0127-runtime · w127-claude | Independent source, safety and runtime review before any inference. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0127/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0127-math · w127-gemini | Independent reconstruction of gates, records and measured outcome after return. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0127/003_2026-12-30_verification_eld-coordinator.md) | Codex xhigh · coordination/bootstrap · eledgercare | Remaining packet paths, exact protocol, resource limits, integration, qualification, supervised inference, evidence, disposition and ledger. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0127/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0127-policy · w127-policy | Frozen immediate rule binding and exact offline replay. | reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0127/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0127-grade · w127-grade | Dense and register acceptance. | reserved |
+
+## WP-0128 | OCR redesigns for one 16 GB card
+
+[Assignment](docs/coordination/WP-0128/assignment.md) at `b93de2c67c5a70fb51aa6216d4452f7e8536cbd5`. Architecture investigation only. No implementation, training or inference.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0128/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0128-systems · w128-claude | Independent source, training and systems feasibility review. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0128/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0128-math · w128-gemini | Independent quantitative and experimental review. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0128/003_2026-12-30_design_eld-coordinator.md) | Ubuntu Codex xhigh · research/wp-0128-design · w128-chair | Literature review, alternatives, recommendations, scientific handoff and reproducible decision tools | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0128/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0128-state · w128-state | Liquid dynamics and competing sequence models. | reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0128/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0128-spatial · w128-spatial | Spatial recognition and parallel reading. | reserved |
