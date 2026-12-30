@@ -57,7 +57,7 @@
   header: [#tag[eLedgerCare   /   SYSTEMS RESEARCH] #h(1fr) #tag(color:slate)[NATIVE LINUX   ·   WP-0120] #v(-1pt) #paperline()],
   footer: context [#paperline() #v(-1pt) #tag[DECODING    /    30 DEC 2026] #h(1fr) #tag(color:slate)[RULE B    #counter(page).display("1")  /  3]])
 
-#let pin = "https://github.com/jackgumpe/eledgercare/blob/f9da6905cfdd9fdb0e69098d986a859d3e055e22/"
+#let pin = "https://github.com/jackgumpe/eledgercare/blob/bad46b3d18b5edf0670c8139b6cc9ce3d5c63fce/"
 #let linkto(path, body) = link(pin + path, body)
 #let section(title, subtitle) = [= #title
 #intro[#subtitle]]
@@ -96,7 +96,7 @@
 [Hold],[Veto the restart],[Blocking one new box still leaves a protected page marker ahead of the first digit.],
 [Hold],[Require a digit],[On both failures a higher-ranked token has an unresolved byte prefix. Stop there.])
 #v(5pt)
-#plain[The team evaluated saved decisions. One approach can rule out an entire class of mistakes while leaving others open. Changing the separator removes the newline on both pages, but another box could still open before the first one closes.]
+#plain[On an earlier moved layout, spacing alone still stops at rank 9, before two spaces at rank 37. B retained four of six orders there. A retained all six. A separate byte check can exclude the invalid token at rank 9, but the continuation remains untested.]
 #note[SEPARATE FINDING    /    A SECOND READING][The archived outputs already contain the missing order text. Omitting a duplicated opening in a separate copy brings both inputs to six of six orders. The original outputs retain four of six. See page 3 for the distinction.]
 #pagebreak()
 
@@ -153,5 +153,5 @@ The first complete decimal fragment below both restart barriers was 1. A top beg
 #caption[Both original 384-ID sequences remain intact. Each 379-ID view passed strict parsing, ordered text, placement and repeat checks on both inputs. Constructed examples still allow a valid box with a wrong location or duplicated payload.]
 #topic[The strongest case for retrying]
 A blanket restriction could discard a newline that works on another document. Fable favors trying B first, then retrying only on a restart. On these two failures both approaches lead to the same two-space candidate. The simpler one avoids saving and rewinding decoder state.
-#note[NEXT EXPERIMENT    /    FRESH HISTORIES][Compare A with horizontal B on both wide inputs and the earlier register. Require all orders, placements and normal stops. A renewed restart defeats the proposed protection on that case.]
+#note[NEXT EXPERIMENT    /    FRESH HISTORIES][Compare A with horizontal B on both wide inputs, the earlier register and the earlier moved layout. Expect a loss on that last control. Test the added byte check separately there. A already retained every order on all four inputs. This can establish parity at best.]
 #plain[#linkto("docs/research/WP-0120/choices.md")[Team analysis]   ·   #linkto("docs/coordination/WP-0120/results.txt")[Score evidence]   ·   #linkto("docs/research/WP-0120/alternatives.md")[Reading rules]   ·   #linkto("docs/coordination/WP-0120/plan.md")[Protocol]]
