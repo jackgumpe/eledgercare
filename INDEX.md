@@ -2939,7 +2939,7 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 ## WP-0126 | Can a line feed save a page?
 
-[Assignment](docs/coordination/WP-0126/assignment.md) at `ce4a27d55cbcfe50d5a084a531040ca1a4c0928b`. Jack requested the GPU follow-up. Fresh inputs only for the new placement study plus the historical control. [Plan](docs/coordination/WP-0126/plan.md) frozen for independent review. No GPU lease yet.
+[Assignment](docs/coordination/WP-0126/assignment.md) at `ce4a27d55cbcfe50d5a084a531040ca1a4c0928b`. Jack requested the GPU follow-up. Fresh inputs only for the new placement study plus the historical control. [Plan](docs/coordination/WP-0126/plan.md) executed. The GPU lease ended. Offline diagnosis and review only.
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
@@ -2948,3 +2948,10 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 | [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0126/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · coordination/bootstrap · eledgercare | Design, integration, live supervision and disposition | reserved |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0126/004_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0126-policy · w126-policy | Test for rescue and decision sensitivity | `4ecc9538bdc5a7ffa2cea99ef3d9f7bbb156dcb0` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0126/005_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0126-layout · w126-layout | Matched vertical placement and offset control | `da2549a38e4c3eb0ceb6c99308ee6022bd719e2c` |
+
+[CPU diagnosis](docs/coordination/WP-0126/alternatives.md) on fixed results at `43426695815a8232cf23ccd8bb7859faad010517`. The one-use GPU lease ended.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [006 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0126/006_2026-12-30_research_eld-rd-carbon.md) | Native OpenAI gpt-6.3-astra max · research/wp-0126-peak · w126-peak | Best non-restart token score and /004 cross-reference correction | reserved |
+| [007 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0126/007_2026-12-30_research_eld-decoder-systems.md) | Native OpenAI gpt-6.3-astra xhigh · research/wp-0126-repair · w126-repair | Duplicate opener repair and coordinate errors | reserved |
