@@ -1,6 +1,6 @@
 # What could waiting for a restart save?
 
-On the [four known layouts](../WP-0123/findings.md), a line feed (LF) after a box comma led straight to another block. The horizontal retries recovered the missing coordinates, at a cost of one discarded prompt and 197 discarded token steps each. The rule was G on near and R on far. At those four decisions both watches would admit the observed LF. Could one rule choose the same horizontal alternative immediately and still preserve every good page?
+On the [four known layouts](../WP-0123/findings.md), a line feed (LF) after a box comma led straight to another block. The horizontal retries recovered the missing coordinates, at a cost of one discarded prompt and 197 discarded token steps each. The rule was G on near and R on far. G admits all four LFs. R admits only the two edited ones. Could one rule choose the same horizontal alternative immediately and still preserve every good page?
 
 ## One opportunity on the same history
 
@@ -22,11 +22,11 @@ On a matched opportunity define $D$ by the conjunction
 
 $$
 c\ne\mathrm{None},\quad
-\mathrm{reason}(c)=\text{horizontal_survivor},\quad
+\mathrm{reason}(c)=\text{horizontal\_survivor},\quad
 a(c)\ne b(c),\quad a(c)\ne a(f).
 $$
 
-I issues $c$ exactly when $t\land D$, and $f$ otherwise. The first three tests use [success for G](../WP-0123/watch123.py). The last test matters when the initial edit already chose two spaces over a comma. In that case the same horizontal ID can differ from native and still be the first choice. Returning $f$ preserves the original reason and evidence. An unresolved alternative also retains $f$, including an earlier LF edit. No score or piece table is spliced between records. Each output is one complete certified input, so the guard exclusions and the selector's witness requirements still apply.
+I issues $c$ exactly when $t\land D$, and $f$ otherwise. After excluding an absent candidate, I checks the certificate and native change with [success for G](../WP-0123/watch123.py). The last test matters when the initial edit already chose two spaces over a comma. In that case the same horizontal ID can differ from native and still be the first choice. Returning $f$ preserves the original reason and evidence. An unresolved alternative also retains $f$, including an earlier LF edit. No score or piece table is spliced between records. Each output is one complete certified input, so the guard exclusions and the selector's witness requirements still apply.
 
 ## How waiting changes the decision
 
@@ -39,9 +39,9 @@ At an opportunity let $B(k)$ indicate an immediate restart after emitting ID $k$
 | $D$, $B(a(f))$ and no $B(a(c))$ | $c$ | $c$ | 1 |
 | $D$, $B(a(f))$ and $B(a(c))$ | $f$ | $c$ | 2 |
 
-The table follows by [G's two-stage fallback](../WP-0123/watch.md#alarm-candidate-and-fallback). G searches only on the first alarm. A second alarm restores first mode. I has no cancellations and pays for the alternative search even when the first continuation would have been valid. Each cancellation at $j+1$ discards one prompt and $j+1$ token steps. Equal choices imply equal suffixes only if subsequent decoding and all other state are deterministic and matched. No wall time follows from these counts.
+The table follows by [G's two-stage fallback](../WP-0123/watch.md#alarm-candidate-and-fallback). G first searches on alarm and recomputes any selected alternative during replay. A second alarm restores first mode. I has no cancellations and pays for the alternative search even when the first continuation would have been valid. Each cancellation at $j+1$ discards one prompt and $j+1$ token steps. Equal choices imply equal suffixes only if subsequent decoding and all other state are deterministic and matched. No wall time follows from these counts.
 
-At $j=196$ the [archived checks](immediate124_test.py) reconstruct both records from the initial scores. Slots 2, 5, 9 and 12 respectively chose LF 201 at ranks 1, 10, 1 and 8. Horizontal mode chose two spaces 262 at ranks 17, 44, 19 and 50. For example in slot 5 the native comma 14 lost to the first viable LF, then horizontal selection passed that LF. Both edits differ from native. The recorded restart after LF and quiet follow after spaces put this case in row three. These are observed retry histories and conditional I decisions. They supply no fresh I continuations.
+At $j=196$ the [archived checks](immediate124_test.py) reconstruct both records from the initial scores. Slots 2, 5, 9 and 12 respectively chose LF 201 at ranks 1, 10, 1 and 8. Horizontal mode chose two spaces 262 at ranks 17, 44, 19 and 50. For example in slot 5 the native comma 14 lost to the first viable LF, then horizontal selection passed that LF. Both edits differ from native. The recorded restart after LF and the absence of a restart after spaces put this case in row three. These are observed retry histories and conditional I decisions. They supply no fresh I continuations.
 
 **A counterexample to equivalence** uses the synthetic `text[55,` prefix. Space 223 is blocked, LF 201 wins, and two spaces 262 have a certified completion. Give the LF path a next piece `172,606,206]<FORK>`. It completes a positive box and G keeps the LF. Give the spaces path an unforced block marker instead. I loses the coordinate. Both next vectors are consistent with the same scores at the fork because the histories now differ. A valid spelling witness cannot predict the next winner. A forced page transition never opens the opportunity.
 
