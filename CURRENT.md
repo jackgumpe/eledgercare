@@ -1,8 +1,16 @@
 # Current routing
 
-## WP-0127 and WP-0128 | Register validation and architecture investigation
+## WP-0128 closed | OCR redesigns for one 16 GB card
 
-Jack selected immediate horizontal spacing I and requested the dense and full register comparison, then a literature investigation of substantial OCR redesigns for one 16 GB card, including liquid networks. [WP-0127](docs/coordination/WP-0127/assignment.md) starts on CPU. A single bounded validation series requires independent source acceptance, installed checks, exact release and observed sole ownership. [WP-0128](docs/coordination/WP-0128/assignment.md) is design work only, isolated from the register worker. [Reservations](INDEX.md#wp-0127--immediate-spacing-on-the-192-page-register). WP-0037, earlier cleanup and unrelated holds remain. No model training, product implementation or deployment.
+[Five-page brief](docs/research/WP-0128/brief.pdf) · [21 approaches](docs/research/WP-0128/README.md) · [Offline calculator](docs/research/WP-0128/explore.html) · [Independent reviews](docs/agent-reports/eld-coordinator/WP-0128/003_2026-12-30_design_eld-coordinator.md) · [Ledger](INDEX.md#wp-0128--ocr-redesigns-for-one-16-gb-card)
+
+Research recommendation only. Compare a trained detector, batched CTC line reader and explicit ownership and order against Eleven with I. Start by holding the same recognizer fixed on reference and predicted strips. Test liquid feedback only against alternatives that see the same measured widths. Target one 16 GB card for local inference, with a 12 GiB PyTorch reserve limit. Training needs separate planning. No new OCR model was trained, released or qualified. WP-0037, earlier cleanup and all unrelated holds remain.
+
+## WP-0127 closed | Immediate spacing on the 192-page register
+
+[Findings](docs/research/WP-0127/findings.md) · [Verification](docs/coordination/WP-0127/verification.md) · [Ledger](INDEX.md#wp-0127--immediate-spacing-on-the-192-page-register)
+
+Keep immediate horizontal selection I as the research baseline. The four dense windows retained all 264 orders and 552 lines including page 186. Stock and Eleven returned identical raw records in four complete passes. All 192 pages and 444 order occurrences passed, including all 30 repeated appearances, with zero word edits. Eleven reduced mean loaded-worker time by 33.19% from 1,287.529 s to 860.167 s. This is one known synthetic register. The 101 changed boxes among 756 comparable pairs limit the geometry claim. The service exited, the device and lock returned, and both independent reviews are complete. No additional inference, training, implementation or deployment is open.
 
 ## WP-0126 closed | Can a line feed save a page?
 

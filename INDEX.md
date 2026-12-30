@@ -2958,24 +2958,24 @@ Administrative correction /006 at `39667b0f203915193a80a636b9843c671f388a15`. Sa
 
 ## WP-0127 | Immediate spacing on the 192-page register
 
-[Assignment](docs/coordination/WP-0127/assignment.md) at `b93de2c67c5a70fb51aa6216d4452f7e8536cbd5`. CPU preparation. Inference requires independent review and a fresh finite release.
+[Assignment](docs/coordination/WP-0127/assignment.md) at `b93de2c67c5a70fb51aa6216d4452f7e8536cbd5`. Closed after independent source and outcome reviews. All 192 pages and 444 order occurrences passed with I. Eleven reduced loaded-worker time by 33.19% with identical outputs. Service and GPU returned. [Findings](docs/research/WP-0127/findings.md) · [Verification](docs/coordination/WP-0127/verification.md) · [Inventory](docs/coordination/WP-0127/inventory.txt) · [Digests](docs/coordination/WP-0127/SHA256SUMS)
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
 | [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0127/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0127-runtime · w127-claude | Independent source, safety and runtime review before any inference. | `41bead0f941be01797b50022b3c1c64f7cd03733` |
 | [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0127/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0127-math · w127-gemini | Independent reconstruction of gates, records and measured outcome after return. | `47c5f02e7b146c2f529590fa7f3536990a985413` |
-| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0127/003_2026-12-30_verification_eld-coordinator.md) | Codex xhigh · coordination/bootstrap · eledgercare | Remaining packet paths, exact protocol, resource limits, integration, qualification, supervised inference, evidence, disposition and ledger. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0127/003_2026-12-30_verification_eld-coordinator.md) | Codex xhigh · coordination/bootstrap · eledgercare | Remaining packet paths, exact protocol, resource limits, integration, qualification, supervised inference, evidence, disposition and ledger. | `3321780a1e0413276bed7d34deb9a6ff4bed52d9` |
 | [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0127/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0127-policy · w127-policy | Frozen immediate rule binding and exact offline replay. | `7f719934ca67b2db2a10a073957b3500c0737d8b` |
 | [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0127/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0127-grade · w127-grade | Dense and register acceptance. | `af4cc302a60a1d426c5409c20fbd11332e784844` |
 
-## WP-0128 | OCR redesigns for one 16 GB card
+## WP-0126 closed OCR redesigns for one 16 GB card
 
-[Assignment](docs/coordination/WP-0128/assignment.md) at `b93de2c67c5a70fb51aa6216d4452f7e8536cbd5`. Architecture investigation only. No implementation, training or inference.
+[Assignment](docs/coordination/WP-0128/assignment.md) at `b93de2c67c5a70fb51aa6216d4452f7e8536cbd5`. Closed as a reviewed design investigation. No trained model or implementation release. [Research](docs/research/WP-0128/README.md) · [Brief](docs/research/WP-0128/brief.pdf) · [Inventory](docs/coordination/WP-0128/inventory.txt) · [Digests](docs/coordination/WP-0128/SHA256SUMS)
 
 | Report | Requested route, branch and worktree | Role | Publication |
 | --- | --- | --- | --- |
-| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0128/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0128-systems · w128-claude | Independent source, training and systems feasibility review. | reserved |
-| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0128/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0128-math · w128-gemini | Independent quantitative and experimental review. | reserved |
-| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0128/003_2026-12-30_design_eld-coordinator.md) | Ubuntu Codex xhigh · research/wp-0128-design · w128-chair | Literature review, alternatives, recommendations, scientific handoff and reproducible decision tools | reserved |
-| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0128/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0128-state · w128-state | Liquid dynamics and competing sequence models. | reserved |
-| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0128/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0128-spatial · w128-spatial | Spatial recognition and parallel reading. | reserved |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0128/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0128-systems · w128-claude | Independent source, training and systems feasibility review. | `f164666c7f814b1a8248f08fa595a382a350d360` |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0128/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0128-math · w128-gemini | Independent quantitative and experimental review. | `b1e3e004fd38b3a439c515e0f07bc1069f1950aa` |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0128/003_2026-12-30_design_eld-coordinator.md) | Ubuntu Codex xhigh · research/wp-0128-design · w128-chair | Literature review, alternatives, recommendations, scientific handoff and reproducible decision tools | `0306dda2534b03839411252dbc5a0fb622b315a2` |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0128/004_2026-12-30_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0128-state · w128-state | Liquid dynamics and competing sequence models. | `3c3ed40c6176dcdf8a64bba847747b804cd3ba3b` |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0128/005_2026-12-30_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0128-spatial · w128-spatial | Spatial recognition and parallel reading. | `3d13df6b8933fbe21cdfcbd318a7f7ebe5ad63e7` |
