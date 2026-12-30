@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0129 | Preserve the optimized Baidu reader
+
+Jack wants a separate redesign branch off the verified optimized reader. [Branch setup](docs/coordination/WP-0129/assignment.md) and [reservation](INDEX.md#wp-0129--preserve-the-optimized-baidu-reader) cover only branch creation and offline replay. Existing holds remain.
+
 ## WP-0128 closed | OCR redesigns for one 16 GB card
 
 [Five-page brief](docs/research/WP-0128/brief.pdf) · [21 approaches](docs/research/WP-0128/README.md) · [Offline calculator](docs/research/WP-0128/explore.html) · [Independent reviews](docs/agent-reports/eld-coordinator/WP-0128/003_2026-12-30_design_eld-coordinator.md) · [Ledger](INDEX.md#wp-0128--ocr-redesigns-for-one-16-gb-card)
