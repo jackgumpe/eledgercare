@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0131 | First synthetic CPU fit
+
+[Assignment](docs/coordination/WP-0131/assignment.md) · [Reservations](INDEX.md#wp-0131--first-synthetic-cpu-fit). Jack authorized one bounded CPU-only training run on synthetic text after checks. Prepare on research/ocr-redesign. Fitting waits for WP-0130 disposition, frozen source and CPU preflight. No incumbent weight change, GPU, customer data or product integration.
+
 ## WP-0130 | First line reader prototype
 
 [Assignment](docs/coordination/WP-0130/assignment.md) · [Reservations](INDEX.md#wp-0130--first-line-reader-prototype). Jack asked to begin on research/ocr-redesign. CPU-only development on synthetic register pixels and archived boxes, with an untrained CTC module and independent checks. Keep baseline/baidu-ocr2-eleven-i unchanged. No fitting, GPU, production or deployment release in this packet. WP-0037 and other holds remain.
