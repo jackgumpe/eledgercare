@@ -133,13 +133,16 @@ A GiB is $2^{30}$ bytes, a MiB $2^{20}$. “16 GB” describes the hardware clas
 | --- | ---: | --- |
 | [Two checkpoint files](../../../research/astra/sources/hf-tree.json) | 6,688,305,576 bytes, 6.23 GiB | Disk length including headers. Live model allocations differ. |
 | [Historical Eleven expert copies](../../coordination/WP-0113/summary.json) | 4,620 MiB | Resident banks in that execution path. Already reflected in its measured peaks. |
-| Maximum PyTorch reserve on the historical register | 11,824 MiB | 464 MiB below the 12 GiB allocator limit. |
-| Highest sampled worker usage there | 12,186 MiB | A different, sampled process-level measure. Sampling can miss transients. |
+| Historical Stock maximum PyTorch reserve | 7,120 MiB | 5,168 MiB below the 12 GiB allocator limit. |
+| Historical Eleven maximum PyTorch reserve | 11,824 MiB | 464 MiB below that same allocator limit. |
+| Highest sampled Eleven worker usage there | 12,186 MiB | A different, sampled process-level measure. Sampling can miss transients. |
 | Hypothetical 100M BF16 layout and strip model | 190.73 MiB of weights | The [named spatial tensors](spatial.md#one-card-accounting) including weights sum to 593.48 MiB with one chosen set of shapes. This is a partial accounting. |
 | Hypothetical 300M BF16 alternative | 572.20 MiB of weights | An initial planning range of 100–300M total parameters is a test budget, with no known minimum for accurate reading. |
 | Hypothetical 0.9B and 1.2B BF16 readers | 1.68 and 2.24 GiB of weights | Credible comparison scales in the literature. Model size alone cannot certify fit. |
 
-A separate 250M BF16 component costs 476.84 MiB of raw weights. If incremental storage really had to coexist with every prior reservation and no block could be reused, even that much would exceed the 464 MiB margin. Actual live ranges and allocator reuse matter. **Replace the reader for the first test and run rivals separately.**
+**[Independent systems review](../../agent-reports/eld-owner-probe/WP-0128/001_2026-12-30_review_eld-owner-probe.md).** The initial summary emphasized the tighter Eleven figure. The reviewer correctly identified a separate option. Stock could have room for a small detector alongside the incumbent. Stock averaged 1,226.6 s versus 864.1 s for Eleven on the historical raw endpoint, so charge the slower reader when comparing such a hybrid. The state study's 817.485 MiB illustrative subtotal leaves about 11,471 MiB under our allocator cap before unpriced allocations. Its larger remainder uses the nominal decimal capacity.
+
+A separate 250M BF16 component costs 476.84 MiB of raw weights. If incremental storage really had to coexist with every prior reservation and no block could be reused, even that much would exceed Eleven's 464 MiB margin. Actual live ranges and allocator reuse matter. **Replace the reader for the first test and run rivals separately.**
 
 For $P$ parameters stored at $b$ bytes each, the weight payload is $Pb$. At each instant count unique live backing allocations for weights, feature maps, any caches, logits, temporary workspaces and graph buffers. Add allocator slack to obtain the relevant reserve, then account separately for non-allocator device usage, drivers and other clients. A sum of per-category maxima may overestimate concurrent live bytes. Omitting a category can underestimate peak. Record cold start, steady state, teardown and any fallback peak, at maximum allowed pages, resolution, lines and width. Reject out-of-memory, silent downscaling, silent CPU spill or a 12 GiB Torch limit violation. Also require headroom in observed total device memory, recording actual concurrent graphics use.
 
@@ -162,9 +165,11 @@ These criteria are a prospective screen for a later, separately released study. 
 
 Why separate evidence by family? Suppose failures were independent Bernoulli events with one common probability $p$. Zero failures in $n$ attempts has probability $(1-p)^n$. At $p=0.01$, that probability first drops below 5% at $n=299$. The 444 occurrences on one generated register do not supply 444 such independent trials. The example illustrates the risk of treating a perfect synthetic count as a reliability guarantee. It is not a required sample size.
 
+**[Independent quantitative review](../../agent-reports/eld-math-reviewer/WP-0128/002_2026-12-30_review_eld-math-reviewer.md).** A tight union of ragged line boxes covering 1,200 square pixels inside a correct 3,000-square-pixel block has overlap ratio 0.40. Comparing unlike shapes would reject that block at 0.5. For the proposed common support, freeze the same envelope convention for both systems and truth before inspection, reporting finer line geometry separately. Also report uniform-view results by family and seed. A zero-change screen on aggregate error can hide family losses. A later confirmation needs a justified tolerance and enough independent families. These cautions limit the planned experiment. They do not change any observed register count.
+
 ## The first comparison worth funding
 
-**Begin with a small trained line reader on true strips versus predicted strips, with the same reader weights.** Include repeated identifiers, a broad range of line widths and the page 5 boundary case. Keep identical visual inputs for the subsequent matched CTC and autoregressive comparison. Measure detector omissions separately from recognition failures and wrong ordering. This isolates whether the representation or the reader deserves more investment. A width-aware liquid experiment is valuable if residual errors track unequal sampling. Do not start with a whole new foundation model.
+**Begin with a small trained line reader on true strips versus predicted strips, with the same reader weights.** Include repeated identifiers, a broad range of line widths and the page 5 boundary case. Record whether training included realistic crop margin and angle variation. A loss on predicted crops can reflect either clipped print or unfamiliar margins. Keep identical visual inputs for the subsequent matched CTC and autoregressive comparison. Measure detector omissions separately from recognition failures and wrong ordering. This isolates whether the representation or the reader deserves more investment. A width-aware liquid experiment is valuable if residual errors track unequal sampling. Do not start with a whole new foundation model.
 
 ## Reproduction and attribution
 
