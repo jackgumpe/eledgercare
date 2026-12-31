@@ -1,8 +1,14 @@
 # Current routing
 
-## WP-0134 | Final reader trial
+## WP-0134 closed | Small reader and separator retired
 
-[Hard stop and assignment](docs/coordination/WP-0134/assignment.md) · [Reservations](INDEX.md#wp-0134--final-reader-trial). Jack accepted the paired font experiment with an architecture limit. Two CPU reader fits maximum, one sealed assessment, then stop. Retire the current combination if any gate fails. No retry, model search, GPU, Baidu or production change.
+[Decision and alternatives](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/research/WP-0134/findings.md) · [Hard stop](docs/coordination/WP-0134/assignment.md) · [Frozen test](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/coordination/WP-0134/plan.md) · [Verification](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/agent-reports/eld-coordinator/WP-0134/003_2026-12-31_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0134--final-reader-trial).
+
+**The WP-0130 small CTC reader with the WP-0133 word separator is retired from active development.** The two-fit limit is exhausted. Independent source, replay and mathematics reviews accepted retirement. No retry, threshold adjustment, new training, model search or substitute winner. Preserve the historical states and comparisons. This supersedes the WP-0133 candidate routing below. Keep baseline/baidu-ocr2-eleven-i at `023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad`.
+
+On fresh synthetic families the mixed reader with predicted tight words scored 241/384 Ubuntu, 131/384 DejaVu Sans and 0/384 Noto Serif against a minimum of 308 each. It preserved 342/384 on familiar bold and returned no wrong ID on positive lines, but produced 13 extras on 1,920 negatives, all four-digit near misses. On reference words it preserved the target digit token yet missed Order on every Noto Serif example. The bounded result applies to this configuration, known lines and these synthetic families only.
+
+Return to [WP-0128 design options](docs/research/WP-0128/README.md#reading-the-text), with a complete-line autoregressive vision Transformer and parallel position queries as equal contenders. The final verification records the review qualifications. Only consider liquid spatial feedback against matched gates if irregular spacing warrants it. Discussion only. No new architecture execution, GPU, Baidu or production release. Keep the single 16 GB inference target and separate 12 GiB allocator limit.
 
 ## WP-0133 closed | Matched geometry experiment
 
