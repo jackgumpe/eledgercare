@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0137 | Liquid CPU reference
+
+[Assignment](docs/coordination/WP-0137/assignment.md) · [Reservations](INDEX.md#wp-0137--liquid-cpu-reference). Jack accepted the WP-0136 recommendation for fixed one- and two-neuron CPU work and a sampling audit. No training, OCR inference, promotion, GPU or reopening the previous reader.
+
 ## WP-0136 closed | Liquid paper and source audit
 
 [Five-page guide](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/research/WP-0136/brief.pdf) · [Paper study](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/research/WP-0136/README.md) · [Pinned source](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/research/WP-0136/source.md) · [Decision and reviews](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/agent-reports/eld-coordinator/WP-0136/003_2026-12-31_design_eld-coordinator.md) · [Ledger](INDEX.md#wp-0136--liquid-paper-and-source-audit).

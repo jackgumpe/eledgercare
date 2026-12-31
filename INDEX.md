@@ -3085,3 +3085,15 @@ Closed on research/ocr-redesign. [Reservation](https://github.com/jackgumpe/eled
 | [004 · eld-rd-carbon](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/agent-reports/eld-rd-carbon/WP-0136/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0136-dynamics · w136-dynamics | Derive the implemented conductance equation and time step. | `0ffd3526f4db836ba98134d2b2af617c9fc3727d` |
 | [005 · eld-decoder-systems](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/agent-reports/eld-decoder-systems/WP-0136/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0136-controls · w136-controls | Trace the sequential MNIST experiment from source to claim. | `908894ea87fc8181b6bf8b3872b43c2d54f5b54b` |
 | [006 · eld-field-geometry](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/agent-reports/eld-field-geometry/WP-0136/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0136-geometry · w136-geometry | Challenge the guarantees, trajectories and transfer to static lines. | `0d5f501ff3897f0ce8cab3f606dcc78f71a6028f` |
+
+## WP-0137 | Liquid CPU reference
+
+[Assignment](docs/coordination/WP-0137/assignment.md) from coordination parent `2cecb5e6b1f8f3dacfe0f60c6a6ccffd2728aa83` and research parent `efb73769d447cdaf3bc87c3f349876acf407703b`. Fixed-parameter CPU arithmetic and source geometry only.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0137/001_2026-12-31_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0137-systems · w137-claude | Independent source, numerical implementation and scope review. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0137/002_2026-12-31_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0137-math · w137-gemini | Independent mathematical reconstruction and replay. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0137/003_2026-12-31_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | CPU float64 reference, experiments, synthesis and disposition. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0137/004_2026-12-31_implementation_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0137-oracle · w137-oracle | Independent high precision numerical comparator. | reserved |
+| [005 · eld-field-geometry](docs/agent-reports/eld-field-geometry/WP-0137/005_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0137-geometry · w137-geometry | Sampling opportunity audit of existing OCR paths. | reserved |
