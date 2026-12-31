@@ -1,8 +1,12 @@
 # Current routing
 
-## WP-0136 | Liquid paper and source audit
+## WP-0136 closed | Liquid paper and source audit
 
-[Source audit](docs/coordination/WP-0136/assignment.md) · [Reservations](INDEX.md#wp-0136--liquid-paper-and-source-audit). Reconstruct the original paper and compare the authors’ pinned source with its algorithms. Hand derivations and source reading only. No prototype, data generation, training, GPU or revival of the retired reader.
+[Five-page guide](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/research/WP-0136/brief.pdf) · [Paper study](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/research/WP-0136/README.md) · [Pinned source](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/research/WP-0136/source.md) · [Decision and reviews](https://github.com/jackgumpe/eledgercare/blob/062df0396f0abc2bae5d36af2109b3bdb2eb33d7/docs/agent-reports/eld-coordinator/WP-0136/003_2026-12-31_design_eld-coordinator.md) · [Ledger](INDEX.md#wp-0136--liquid-paper-and-source-audit).
+
+**Research only.** The original supervised implementation chains six semi-implicit updates with shared parameters. Its duration convention requires care. The MATLAB trajectory analysis is a separate program. The conditional state bound does not prove a good gradient, a transcription gain or a link to the correct occurrence. The historical five runs are unverified. Keep the competing explanations and the unresolved proof steps visible.
+
+The smallest proposed next exercise would compare a nonzero one-neuron result with three analytically distinct derivatives at an equilibrium. Independently check for observable sampling variation across ink before attributing a spatial advantage. The proposed four-stage OCR adaptation remains distinct from the six-step reference. No prototype, data acquisition, inference, training, GPU, promotion or production change is released. Keep WP-0134 retirement, the Baidu reference, WP-0135 limits and both hardware targets unchanged.
 
 ## WP-0135 closed | Liquid network research council
 
