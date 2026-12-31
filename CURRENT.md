@@ -1,8 +1,12 @@
 # Current routing
 
-## WP-0133 | Matched geometry experiment
+## WP-0133 closed | Matched geometry experiment
 
-[Assignment](docs/coordination/WP-0133/assignment.md) · [Reservations](INDEX.md#wp-0133--matched-geometry-experiment). Jack accepted testing dual-path localization, geometry-aware reading and learned boundaries. Only the new synthetic CPU comparison is open. Fit and evaluation require frozen inputs, source, checks and the chair's bounded schedule. Preserve Baidu, all prior work, GPU and production holds.
+[Findings](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/research/WP-0133/findings.md) · [Offline comparison](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/research/WP-0133/reader.html) · [Frozen protocol](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/coordination/WP-0133/plan.md) · [Decision and receipts](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/agent-reports/eld-coordinator/WP-0133/003_2026-12-31_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0133--matched-geometry-experiment).
+
+Independent runtime and mathematics reviews accepted the bounded synthetic CPU findings on research/ocr-redesign. With learned boundaries and no extra contact input, both the original WP-0131 reader and fixed adaptation scored 513/1,152 exact fields, with zero wrong values. Varied training raised whole-line performance from 50 to 423 correct, with 39 wrong values. Timings were 4.51 ms/page versus 21.00 for original plus learned, a 4.65× ratio from raw medians. Varied failed the accuracy rule. Every arm failed all 576 IDs on the held-out Times-Roman face, including reference cuts. The contact input often split Order. Only 19 distinct target values, repeated layouts, known lines, synthetic data, one seed. See the study for denominators, negative pages and timings.
+
+Keep the unmodified earlier research reader with the plain learned separator for accuracy comparison and the varied line reader for speed comparison. The smallest next study would test mixed fonts with matched word and sentence exposure on fresh families. No new training or inference release. The Baidu baseline, GPU and product holds remain unchanged. No customer data or deployment.
 
 ## WP-0132 closed | Adaptive field localization
 
