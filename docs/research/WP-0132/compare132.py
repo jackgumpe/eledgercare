@@ -58,7 +58,8 @@ def fixed(runs, h, relative=False):
     ends = [0]
     for i in range(1, len(runs)):
         g = runs[i][0] - runs[i-1][2]
-        if (10*g >= 3*h) if relative else (g >= 15):
+        cut = 10*g >= 3*h if relative else g >= 15
+        if cut:
             ends.append(i)
     return list(zip(ends, ends[1:]+[len(runs)])) if runs else []
 
@@ -126,7 +127,10 @@ def proposals(runs, h):
          "primary": hard(lattice132.partition),
          "first_pool": validated(old_lattice.propose(runs, h), n, False),
          "pool": validated(lattice132.propose(runs, h), n, False)}
-    require(p["primary"] <= p["pool"], "missing primary")
+    require(p["primary"] <= p["pool"] and p["primary"] <= p["first_pool"], "missing primary")
+    extras = [frames(runs, pair) for pair in p["pool"] - p["primary"]]
+    credit = 2*sum(min(1024, frames(runs, pair)) for pair in p["primary"])
+    require(sum(extras) <= credit and all(t <= 1024 for t in extras), "extra frame budget")
     p["union"] = p["local"] | p["pool"]
     return p
 
