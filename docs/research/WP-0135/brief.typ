@@ -7,7 +7,7 @@
 #let orange=rgb("fbecdc")
 #let pale=rgb("eef3f4")
 #let edge=rgb("c5d5d5")
-#let repo="https://github.com/jackgumpe/eledgercare/blob/2146fd5f363a4749783b74fe92de3549fe45fe74/docs/research/"
+#let repo="https://github.com/jackgumpe/eledgercare/blob/a1fbc8d2e8b76fcbf299c78ee6cd875f152648b8/docs/research/"
 #let ref(path,body)=link(repo+path,body)
 #let tag(t,c:green)=text(font:"DejaVu Sans Mono",weight:"bold",size:9pt,fill:c,t)
 #let rule()=line(length:100%,stroke:.65pt+edge)
@@ -89,7 +89,7 @@ First check the published numerical rule. Then isolate feedback with an update t
 #pagebreak()
 #title([03    THE DEBATE],[What the team would compare],[Changing where we sample can change the visual evidence. We need to separate that effect from how a reader uses distance.])
 #section[First check that the problem exists]
-Map each sample back to the source. Count a region only once. Determine whether uneven widths actually occur over ink, with no answer labels supplied. If the intended pipeline is uniform, record that limit. A fabricated warp can test sensitivity but cannot establish a deployment need.
+Map each sample back to the source. Count a region only once. Distinguish distances on the page from distances in the camera image. Determine whether uneven widths actually occur over ink without consulting answer labels. If the intended pipeline is uniform, record that limit. A fabricated warp can test sensitivity but cannot establish a deployment need.
 #section[What changed after cross-examination]
 #tbl((1fr,1.7fr),
  [Challenge],[Revision],
@@ -102,7 +102,7 @@ Map each sample back to the source. Count a region only once. Determine whether 
 #section[What would count as progress?]
 Preserve exact source-linked IDs on uniform views. Improve them specifically on irregular views against both rivals. Count every failure, including omissions. Record character errors separately so a spelling improvement remains visible even if field extraction fails.
 #note([A TEST THAT CAN CATCH A FALSE SUCCESS],[
-Print `Order 805`, `Orde 805` and `Order 8054`. Only the first is a valid field. All 13 extra returns in the previous study came from four-digit negatives. A reader that confidently completes a damaged label can make the document less trustworthy.
+Print `Order 805`, `Orde 805` and `Order 8054`. Only the first is a valid field. The mixed reader using automatic tight crops returned 13 extra IDs on 1,920 negatives, all on four-digit examples. A reader that confidently completes a damaged label can make the document less trustworthy.
 ],warn:true)
 #small[#ref("WP-0135/protocol.md")[Proposed sample sizes, controls, decision thresholds and falsifiers]]
 
