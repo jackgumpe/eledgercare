@@ -3028,3 +3028,16 @@ Closed on research/ocr-redesign. [Reservation](https://github.com/jackgumpe/eled
 | [004 · eld-rd-carbon](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/agent-reports/eld-rd-carbon/WP-0132/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0132-lattice · w132-lattice | Advocate global partitioning and bounded competing intervals. | `68e0c497029b698774f2d2e03c2e0f816d6b61e6` |
 | [005 · eld-decoder-systems](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/agent-reports/eld-decoder-systems/WP-0132/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0132-local · w132-local | Advocate cheap adaptive whitespace and local geometry. | `702274dddcc83da1ce3d7af4d423f69f74c56f47` |
 | [006 · eld-field-geometry](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/agent-reports/eld-field-geometry/WP-0132/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0132-learned · w132-learned | Advocate learned field localization and compare geometry-aware training. | `0dafb475b429c134fefd7142adb079086c7d3db5` |
+
+## WP-0133 | Matched geometry experiment
+
+[Assignment](docs/coordination/WP-0133/assignment.md) from coordination parent `26ea8006bb73258eb0a91ec9a1fa0081d682f7d9` and research parent `eaf2f299de61ddc1de941ad75e06f2fb9cd7acf5`. Bounded synthetic CPU work only.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0133/001_2026-12-31_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0133-systems · w133-claude | Independent code, runtime, split and checkpoint review. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0133/002_2026-12-31_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0133-math · w133-gemini | Independent reconstruction of scores, math and interpretation. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0133/003_2026-12-31_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Matched synthetic layouts, controlled CPU execution and disposition. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0133/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0133-paths · w133-paths | Frozen geometry proposals and disagreement handling. | reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0133/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0133-score · w133-score | Independent scoring code and failure controls, author role. | reserved |
+| [006 · eld-field-geometry](docs/agent-reports/eld-field-geometry/WP-0133/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0133-boundary · w133-boundary | Boundary network and paired contact ablation. | reserved |

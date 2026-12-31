@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0133 | Matched geometry experiment
+
+[Assignment](docs/coordination/WP-0133/assignment.md) · [Reservations](INDEX.md#wp-0133--matched-geometry-experiment). Jack accepted testing dual-path localization, geometry-aware reading and learned boundaries. Only the new synthetic CPU comparison is open. Fit and evaluation require frozen inputs, source, checks and the chair's bounded schedule. Preserve Baidu, all prior work, GPU and production holds.
+
 ## WP-0132 closed | Adaptive field localization
 
 [Research and debate](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/research/WP-0132/findings.md) · [Offline comparison](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/research/WP-0132/compare.html) · [Disposition](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/agent-reports/eld-coordinator/WP-0132/003_2026-12-31_design_eld-coordinator.md) · [Assignment](docs/coordination/WP-0132/assignment.md) · [Ledger](INDEX.md#wp-0132--adaptive-field-localization).
