@@ -1,4 +1,5 @@
 """Finite geometry controls only. No recognizer or learned parameters."""
+from fractions import Fraction
 from itertools import product
 from math import ceil
 
@@ -14,7 +15,36 @@ def runs(columns):
                                if columns[i] > columns[i - 1] + 1})
 
 
+def features(height, left, right):
+    """Exact binary band averages on the two divisible fixture heights."""
+    assert height in (64, 128)
+    full = frozenset(range(height))
+    columns = (full, {left}, {right}, full)
+    width = height // 32
+    bands = tuple(tuple(Fraction(len(col.intersection(range(i, i + width))), width)
+                        for i in range(0, height, width)) for col in columns)
+    contact = (0,) + tuple(int(bool(l & r)) for l, r in zip(columns, columns[1:]))
+    return bands, contact
+
+
+def collisions():
+    for h, row, other in ((64, 30, 31), (128, 60, 63)):
+        means, join = features(h, row, row)
+        same, split = features(h, row, other)
+        assert means == same
+        assert means[1][15] == means[2][15] == Fraction(32, h)
+        assert (join, split) == ((0, 1, 1, 1), (0, 1, 0, 1))
+        assert [1-2*z for z in join[1:]] == [-1, -1, -1]
+        assert [1-2*z for z in split[1:]] == [-1, 1, -1]
+        print("height", h, "identical means, contact distinguishes", row, other)
+    assert features(128, 60, 61) == features(128, 60, 63)
+    print("residual collision at height 128 for diagonal and separated ink")
+
+
 def main():
+    if not __debug__:
+        raise RuntimeError("checks require assertions")
+    collisions()
     cases = 0
     for bits in product((0, 1), repeat=7):
         c = [i for i, bit in enumerate(bits) if bit]
@@ -39,7 +69,10 @@ def main():
     minimum = len("344") + 1
     assert (whole, tight, minimum) == (3, 3, 4)
     print("18 px wide toy, both heights short of four frames for 344")
-    print("locator MAC upper bound", (7*3*32**2+32)*8192)
+    macs = (7*3*32**2+33)*8192
+    tests = 512*(8192-1)
+    assert (macs, tests) == (176431104, 4193792)
+    print("locator MAC upper bound", macs, "contact pair test limit", tests)
 
 
 if __name__ == "__main__":
