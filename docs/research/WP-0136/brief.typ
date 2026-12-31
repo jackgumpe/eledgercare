@@ -7,7 +7,7 @@
 #let orange=rgb("fbecdc")
 #let pale=rgb("eef3f4")
 #let edge=rgb("c5d5d5")
-#let repo="https://github.com/jackgumpe/eledgercare/blob/e2e87d417c88a963478537be83fd7c056d65a102/docs/research/"
+#let repo="https://github.com/jackgumpe/eledgercare/blob/e69c35db10ea4bd6696dfb38db5e36a7432c30ba/docs/research/"
 #let ref(path,body)=link(repo+path,body)
 #let tag(t,c:green)=text(font:"DejaVu Sans Mono",weight:"bold",size:9pt,fill:c,t)
 #let rule()=line(length:100%,stroke:.65pt+edge)
@@ -134,7 +134,7 @@ Suppose the first two components trace a circle. The reader decides between two 
  #v(7pt)
  #align(center)[*The output score is identical at every instant.*]
 ]
-#small[Radius $a$ is the same in both cases. The team’s geometry memo constructs the centered covariance so the two circular coordinates really are the leading components.]
+#small[Radius $a$ is fixed. With balanced examples of both labels the two circular coordinates dominate. Eight equally spaced samples give about 1.85 times the chord length, even though the continuous distance doubles.]
 #section[Where the proof needs another argument]
 If a drive and a decay are individually large, their difference can still be zero. A lower bound on each magnitude does not give an additive lower bound on their difference. We could not justify the transition from supplementary equation S104 to S118. The general theorem remains open in this review.
 #note([CHECK THE PROGRAM AS WELL],[
