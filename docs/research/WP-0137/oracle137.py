@@ -160,7 +160,10 @@ def _checks():
         _close(second[int(mirror)], b)
         _close(second[1 - int(mirror)], d)
         held = trajectory(wired, [0, 0], [[0]], "held", 2)[0]
-        _check(held == [first, [b, b]], "held gates must still update the state")
+        _check(held[0] == first, "held and refreshed entry must match")
+        # Staged arithmetic rounds 1/6 before forming 7/36.
+        for coordinate in held[1]:
+            _close(coordinate, b)
         split = trajectory(wired, [0, 0], [[0], [0]], "held", 1)
         _check(split == [[first], [second]], "held gates must restart at every sample")
     transposed = dict(pair, recurrent=list(zip(*pair["recurrent"])))
@@ -176,6 +179,13 @@ def _checks():
     for block, target in zip(blocks, ((8, 12), (6, 3)), strict=True):
         for vector, units in zip(block, target, strict=True):
             _close(vector[0], D(units) / 16)
+
+    # At maximum shape the two destinations have different c, g and v.
+    dense = dict(c=[1, 3], g=[2, 1], v=[1, -1], scale=[1, 1], bias=[0, 0],
+                 sensory=[[(2, 0, 0, -1), off], [off, (4, 0, 0, 2)]],
+                 recurrent=[[off, (2, 0, 0, -1)], [(4, 0, 0, 1), off]])
+    _check(trajectory(dense, [1, -1], [[0, 0]], steps=1) == [[[D(4) / 6, -D(1) / 7]]],
+           "destination parameters or input dimensions")
 
     # A caller's tiny exponent range, precision and traps must have no effect.
     empty = dict(cell, c=[1], sensory=[[off]], recurrent=[[off]])
