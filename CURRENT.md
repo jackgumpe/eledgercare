@@ -1,8 +1,10 @@
 # Current routing
 
-## WP-0132 | Adaptive field localization
+## WP-0132 closed | Adaptive field localization
 
-[Assignment](docs/coordination/WP-0132/assignment.md) · [Reservations](INDEX.md#wp-0132--adaptive-field-localization). Jack requested competing mathematical designs and reciprocal criticism. Discuss localization first with geometry-aware training as a competing explanation. Offline geometry and synthetic checks only on research/ocr-redesign. Preserve the Baidu baseline. No further training, model execution, deployment, production or GPU release. Other holds continue.
+[Research and debate](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/research/WP-0132/findings.md) · [Offline comparison](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/research/WP-0132/compare.html) · [Disposition](https://github.com/jackgumpe/eledgercare/blob/179a45bfde2fd86160014153a212b40b5600baf7/docs/agent-reports/eld-coordinator/WP-0132/003_2026-12-31_design_eld-coordinator.md) · [Assignment](docs/coordination/WP-0132/assignment.md) · [Ledger](INDEX.md#wp-0132--adaptive-field-localization).
+
+Three advocates revised their models after six objections. On familiar synthetic lines the two primary paths together offered all 444 ID intervals, then missed all 444 under compressed word spacing. This measures proposed crops only. Compare the two paths with a height-relative rule and whole-line geometry-aware training on fresh layouts before promotion. All work stays on research/ocr-redesign. No inference, additional fit, GPU work, deployment or production change released. Preserve baseline/baidu-ocr2-eleven-i and remaining holds.
 
 ## WP-0131 closed | First synthetic CPU fit
 
