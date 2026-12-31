@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0136 | Liquid paper and source audit
+
+[Source audit](docs/coordination/WP-0136/assignment.md) · [Reservations](INDEX.md#wp-0136--liquid-paper-and-source-audit). Reconstruct the original paper and compare the authors’ pinned source with its algorithms. Hand derivations and source reading only. No prototype, data generation, training, GPU or revival of the retired reader.
+
 ## WP-0135 closed | Liquid network research council
 
 [Four-page brief](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/brief.pdf) · [Team discussion](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/README.md) · [Paper guide](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/evidence.md) · [Proposed study](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/protocol.md) · [Chair decision and reviews](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/agent-reports/eld-coordinator/WP-0135/003_2026-12-31_design_eld-coordinator.md) · [Ledger](INDEX.md#wp-0135--liquid-network-research-council).
