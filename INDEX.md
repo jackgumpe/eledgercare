@@ -3043,3 +3043,13 @@ Closed on research/ocr-redesign. [Reservation](https://github.com/jackgumpe/eled
 | [004 · eld-rd-carbon](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/agent-reports/eld-rd-carbon/WP-0133/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0133-paths · w133-paths | Frozen geometry proposals and disagreement handling. | `23d29eb4f01011e90d62bc83731e7816e3239255` |
 | [005 · eld-decoder-systems](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/agent-reports/eld-decoder-systems/WP-0133/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0133-score · w133-score | Independent scoring code and failure controls, author role. | `986413229a05ff1dd07d478f1a74671fa85c4881` |
 | [006 · eld-field-geometry](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/agent-reports/eld-field-geometry/WP-0133/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0133-boundary · w133-boundary | Boundary network and paired contact ablation. | `2b71ce90471926ee6ab739c01e35d3d95a5804ae` |
+
+## WP-0134 | Final reader trial
+
+[Assignment and hard stop](docs/coordination/WP-0134/assignment.md) from coordination parent `713c0085a8e50da5a7fd35b5e658bada6fc2c74d` and research parent `28675157e904a3ca5894c58180c56239c650c456`. One synthetic CPU comparison only.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0134/001_2026-12-31_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0134-systems · w134-claude | Independent code, runtime, split and checkpoint review. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0134/002_2026-12-31_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0134-math · w134-gemini | Independent reconstruction of scores, math and interpretation. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0134/003_2026-12-31_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Final paired CPU fits, retirement decision and design handback. | reserved |
