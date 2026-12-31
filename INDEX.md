@@ -3055,3 +3055,16 @@ Closed on research/ocr-redesign. [Reservation](https://github.com/jackgumpe/eled
 | [001 · eld-owner-probe](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/agent-reports/eld-owner-probe/WP-0134/001_2026-12-31_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0134-systems · w134-claude | Independent code, runtime, split and checkpoint review. | `96d6a6456a7a55395148130cdd180aeac20ebe12` |
 | [002 · eld-math-reviewer](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/agent-reports/eld-math-reviewer/WP-0134/002_2026-12-31_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0134-math · w134-gemini | Independent reconstruction of scores, math and interpretation. | `5d2031e114b2027422a4c97fe0deb3660d707a38` |
 | [003 · eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/agent-reports/eld-coordinator/WP-0134/003_2026-12-31_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Final paired CPU fits, retirement decision and design handback. | `885802940d92dd01e7d6aa982a429e279d3c4473` |
+
+## WP-0135 | Liquid network research council
+
+[Discussion assignment](docs/coordination/WP-0135/assignment.md) from coordination parent `01b383e5838c0890afe5b208d6612695b0e5fb14` and research parent `db2f741c6c03b737fdd49d5564578e67ba42be9d`. Discussion and scientific planning only.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0135/001_2026-12-31_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0135-systems · w135-claude | Independent source, feasibility and scope review. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0135/002_2026-12-31_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0135-math · w135-gemini | Independent mathematics and research design review. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0135/003_2026-12-31_design_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Scientific brief, evidence map, synthesis and stopping policy. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0135/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0135-dynamics · w135-dynamics | LTC advocate, paper fidelity and mathematical obligations. | reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0135/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0135-controls · w135-controls | Skeptical controls, decision logic and negative evidence. | reserved |
+| [006 · eld-field-geometry](docs/agent-reports/eld-field-geometry/WP-0135/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0135-geometry · w135-geometry | Spatial sampling, OCR transfer and identifiable comparisons. | reserved |

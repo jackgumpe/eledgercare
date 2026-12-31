@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0135 | Liquid network research council
+
+[Council](docs/coordination/WP-0135/assignment.md) · [Reservations](INDEX.md#wp-0135--liquid-network-research-council). Jack wants a scientific research plan before a liquid network attempt. Literature, mathematics and debate only. No prototype, data generation, training, GPU or revival of the retired reader.
+
 ## WP-0134 closed | Small reader and separator retired
 
 [Decision and alternatives](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/research/WP-0134/findings.md) · [Hard stop](docs/coordination/WP-0134/assignment.md) · [Frozen test](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/coordination/WP-0134/plan.md) · [Verification](https://github.com/jackgumpe/eledgercare/blob/885802940d92dd01e7d6aa982a429e279d3c4473/docs/agent-reports/eld-coordinator/WP-0134/003_2026-12-31_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0134--final-reader-trial).
