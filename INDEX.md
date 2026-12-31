@@ -3013,3 +3013,16 @@ Closed on research/ocr-redesign. [Reservation commit](https://github.com/jackgum
 | [001 · eld-owner-probe](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-owner-probe/WP-0131/001_2026-12-30_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0131-systems · w131-claude | Independent source, CPU limits, split and artifact review. | `0389734071c43b1784c057bf97a3e9c966b6a7d3` |
 | [002 · eld-math-reviewer](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-math-reviewer/WP-0131/002_2026-12-30_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0131-math · w131-gemini | Independent reconstruction of comparisons and edit counts. | `16f9578572ff4d8bd8e866346bd1d9565867facd` |
 | [003 · eld-coordinator](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-coordinator/WP-0131/003_2026-12-30_verification_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Synthetic data, training and evaluation on the isolated redesign branch. | `4ee2715c87ac229d532f6ae9853233d214c0193d` |
+
+## WP-0132 | Adaptive field localization
+
+[Assignment](docs/coordination/WP-0132/assignment.md) from coordination parent `6bdb185f556213224c764297541f509323bcd4af` and redesign parent `8a989fb7fbd0a75839230eed89c077e8a5d30969`. Competing geometry and learned designs, adversarial exchange, one revision and independent checks.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0132/001_2026-12-31_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0132-systems · w132-claude | Independent review of source, assumptions and operational bounds. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0132/002_2026-12-31_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0132-math · w132-gemini | Independent mathematical and experimental reconstruction. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0132/003_2026-12-31_design_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Adversarial exchange, pilot comparison, synthesis and disposition. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0132/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0132-lattice · w132-lattice | Advocate global partitioning and bounded competing intervals. | reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0132/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0132-local · w132-local | Advocate cheap adaptive whitespace and local geometry. | reserved |
+| [006 · eld-field-geometry](docs/agent-reports/eld-field-geometry/WP-0132/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0132-learned · w132-learned | Advocate learned field localization and compare geometry-aware training. | reserved |
