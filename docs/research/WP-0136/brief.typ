@@ -7,7 +7,7 @@
 #let orange=rgb("fbecdc")
 #let pale=rgb("eef3f4")
 #let edge=rgb("c5d5d5")
-#let repo="https://github.com/jackgumpe/eledgercare/blob/869d470cd40b4058e41378209905bb74634a84b5/docs/research/"
+#let repo="https://github.com/jackgumpe/eledgercare/blob/e2e87d417c88a963478537be83fd7c056d65a102/docs/research/"
 #let ref(path,body)=link(repo+path,body)
 #let tag(t,c:green)=text(font:"DejaVu Sans Mono",weight:"bold",size:9pt,fill:c,t)
 #let rule()=line(length:100%,stroke:.65pt+edge)
@@ -45,7 +45,7 @@
 #let bar(f,color)=box(width:100%,height:10pt,fill:edge)[#box(width:f,height:10pt,fill:color)]
 #title([01    THE QUESTION    /    SECTION 1],[What does a liquid neuron remember?],[A reading of Hasani and colleagues’ original paper and the two programs that accompany it.])
 #note([RECOMMENDATION TO JACK],[
-Keep the early attempt small. Begin with one neuron and three ways to compute it. All three give the same answer at zero. Their reactions to a tiny change in incoming memory will tell us which algorithm we actually built.
+Keep the early attempt small. Begin with one neuron and three ways to compute it. All three give the same answer at zero. Their reactions to a tiny change in incoming memory distinguish these three rules.
 ])
 #section[How one number changes]
 Call a memory value $h$. It leaks toward zero at rate $lambda>0$. The input and memory together set a second rate $q>=0$ that pulls it toward a level $A$. Both rates have units of inverse time. In this scalar example,
@@ -156,10 +156,10 @@ The digit script reads 28 rows and predicts one label. In a full 200-epoch run, 
 #section[What a first attempt should establish]
 #tbl((1fr,2.5fr),
  [Stage],[Evidence required],
- [One neuron],[The nonzero result on page 2 and all three derivatives on page 3 agree with a numerical reference.],
+ [One neuron],[The source result $(1/5)^6$ and all three derivatives on page 3 agree with a numerical reference.],
  [One image path],[A real sampling map gives unequal widths over ink. Measure camera distortion separately.],
  [One future pilot],[Compare against two rivals with the same evidence. Count exact IDs at the right source, every omission and every false return.])
 #note([CURRENT DECISION],[
-Prepare the one-neuron check first. Preserve the earlier reader’s retirement and the optimized Baidu baseline. The proposed fit limits and 16 GB card target remain untested.
+Start with one neuron. A second check with two moving states can catch reversed connections and updates applied in the wrong order. Keep the Baidu baseline intact. The 16 GB target remains untested.
 ])
 #small[#local("controls")[Digit experiment audit]  ·  #ref("WP-0135/protocol.md")[Conditional OCR proposal]  ·  #local("README")[Complete paper study]]
