@@ -1,8 +1,10 @@
 # Which pieces of a line should the reader see?
 
-**Test two inexpensive segmentations together before investing in a neural locator.** Use one whole-line partition as the default. Retain the other partition only where it disagrees. Inspect page context before committing any field, and keep a whole-line control trained on varied character heights in the next study. Agreement on whitespace cannot certify a field.
+**Compare two segmentations against a simple height-relative cutoff before investing in a neural locator.** Use one whole-line partition as the default. Retain the other partition only where it disagrees. Inspect page context before committing any field, and keep a whole-line control trained on varied character heights in the next study. Agreement on whitespace cannot certify a field.
 
 The scientific question is whether we can locate a tight word without knowing its address. [WP-0131](../WP-0131/findings.md) got 7/444 IDs inside sentences. Isolated at original line height the same reader got 6/444, and vertically tightened it got 444/444. That last test already knew where the second word began and ended. Here two geometry algorithms receive just ink rectangles, with no text, positions of known fields, labels or reader. The optimized Baidu baseline on [its own branch](https://github.com/jackgumpe/eledgercare/tree/023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad) stays in place.
+
+[Explore the measured cuts and costs](compare.html) in a local browser. Start with 319. The global primary cuts off the last digit. Try widening the internal gaps and compare both paths with the 30% control.
 
 ## The operating choices
 
@@ -20,7 +22,7 @@ These are alternatives at different costs. Field identity and unique ownership a
 
 ## The measured trade
 
-We checked every pinned page and line, then annotated word boundaries from the source PDF’s spaces, separately from the algorithms. The [protocol and equations](../../coordination/WP-0132/plan.md) fix the 192 pages, 1,116 single-column lines, 40,742 ink runs, 9,680 whitespace tokens, 444 ID appearances and 30 appearances of repeated values. An exact hit includes the entire right run interval and no other ink. Extra means a proposal matching no reference word. Frames total ceil(8w/h) over unique crops with width w and height h in pixels, the input size of the WP-0130 reader. This is a workload proxy. We did not run the reader. Every hit on an ID uses its reference label for scoring only.
+We checked every pinned page and line, then annotated word boundaries from the source PDF’s spaces, separately from the algorithms. The [protocol and equations](../../coordination/WP-0132/plan.md) fix the 192 pages, 1,116 single-column lines, 40,742 ink runs, 9,680 whitespace tokens, 444 ID appearances and 30 appearances of repeated values. An exact hit includes the entire right run interval and no other ink. Extra means a proposal matching no reference word. Frames total ceil(8w/h) over unique crops with width w and height h in pixels, the output frame count of the WP-0130 reader, four prepared input columns per frame. This is a workload proxy. We did not run the reader. Every hit on an ID uses its reference label for scoring only.
 
 | Unmodified register | ID crops / 444 | Words / 9,680 | Extra | All crops | Frames |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,13 +50,27 @@ These are controlled coordinate perturbations of the same labeled runs. They tes
 | Halve gaps between words | 0 | 0 | 0 | 0 | 46 | 24 | 0 |
 | Both spacing changes | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The fixed control changed its partition on all 1,116 lines under doubling. The scale-relative approaches changed none. Under wider internal gaps, the simple height-relative control beat both individual revised partitions on all-word coverage, 9,557 versus 9,286 and 6,591. With compressed spaces, the initial pool contained 3,969 exact word intervals but only 2,041 were jointly attainable on allowed paths. Budgeting cut 3,062,114 estimated frames to 477,605 and cost 22 identifier opportunities. Both outcomes matter.
+Moving the order block preserves the ID scores but reduces revised local word coverage from 9,494 to 9,344. The gain over the initial local rule shrinks from 164 to 12 words. Neighbors changed. The fixed control changed its partition on all 1,116 lines under doubling. The scale-relative approaches changed none. Under wider internal gaps, the simple height-relative control beat both individual revised partitions on all-word coverage, 9,557 versus 9,286 and 6,591. With compressed spaces, the initial pool contained 3,969 exact word intervals but only 2,041 were jointly attainable on allowed paths. Budgeting cut 3,062,114 estimated frames to 477,605 and cost 22 identifier opportunities. Both outcomes matter.
 
 ### An exploratory compromise after the comparison
 
 I [froze the primary results](https://github.com/jackgumpe/eledgercare/commit/c908ae80b78e96c8b76fd8a8cecc56b9320feff3) before trying [this additional arm](disagree132.py). Retain just the local and global primary intervals. Between consecutive boundaries they share, choose one complete segmentation. A block with two alternatives must be decided as a unit. Distinct blocks meet at the same cuts, so concatenation preserves exactly one owner per run. The best possible number of exact words under these restrictions is the sum over blocks of the larger of the two exact-word counts. Each block can attain its own maximum independently, and no assignment can exceed their sum. This ceiling sees the labels.
 
 For example, if the choices are [0,1)+[1,4) or [0,3)+[3,4), both endpoint words [0,1) and [3,4) are available but no choice returns both. On the unmodified register the two paths disagreed on 96 blocks across 94 lines. Their compatible ceiling reached all 9,680 words with only 96 extra candidate crops beyond the global primary and 2,949 extra frames (1.50%). There is no evidence yet that a selector can realize that ceiling. The 672 non-order lines still generated 4,731 candidates. After squeezing, both paths agreed and were wrong on 1,067 lines, including 395 missed fields. **Disagreement can prioritize effort. Agreement cannot authorize a read.**
+
+### How expensive is keeping both paths?
+
+The [systems reviewer](../../agent-reports/eld-owner-probe/WP-0132/001_2026-12-31_review_eld-owner-probe.md) challenged the cheap-fallback interpretation. The comparison below divides two-path frames by global primary frames and subtracts one. An intact line takes ceil(8w/h) frames. The whole-line reference directly sums all 1,116 recorded T values in [WP-0130](../WP-0130/evidence.json), 182,389. On the original print the two-path total is 9.74% above whole-line reading, before any selector.
+
+| Geometry | Lines with disagreement / 1,116 | Global primary frames | Two-path frames | Added |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 94 | 197,210 | 200,159 | 1.50% |
+| Move order | 169 | 197,210 | 203,281 | 3.08% |
+| Widen internal gaps | 1,107 | 238,711 | 342,808 | 43.61% |
+| Halve word gaps | 49 | 169,868 | 179,182 | 5.48% |
+| Both changes | 1,110 | 222,854 | 424,300 | 90.39% |
+
+With wider internal gaps, the two paths offer 9,520 words and 393 IDs. The 30% control offers 9,557 words and the same 393 IDs at only 237,086 frames. That control beats the combination here. With both changes the combination costs almost twice the primary and recovers no word. Treat the cost and error profiles as a reason to test a fixed budget and an intact-line fallback, never as a claim about wall time or broad superiority.
 
 ## What survived the exchange
 
