@@ -1,8 +1,14 @@
 # Current routing
 
-## WP-0137 | Liquid CPU reference
+## WP-0137 closed | Liquid CPU reference
 
-[Assignment](docs/coordination/WP-0137/assignment.md) · [Reservations](INDEX.md#wp-0137--liquid-cpu-reference). Jack accepted the WP-0136 recommendation for fixed one- and two-neuron CPU work and a sampling audit. No training, OCR inference, promotion, GPU or reopening the previous reader.
+[Findings](https://github.com/jackgumpe/eledgercare/blob/b15c22de12c040d0af841dc6fd8918475d6a13e9/docs/research/WP-0137/README.md) · [Interactive traces for local viewing](https://github.com/jackgumpe/eledgercare/blob/b15c22de12c040d0af841dc6fd8918475d6a13e9/docs/research/WP-0137/memory.html) · [Geometry](https://github.com/jackgumpe/eledgercare/blob/b15c22de12c040d0af841dc6fd8918475d6a13e9/docs/research/WP-0137/geometry.md) · [Criteria](https://github.com/jackgumpe/eledgercare/blob/b15c22de12c040d0af841dc6fd8918475d6a13e9/docs/coordination/WP-0137/plan.md) · [Decision and reviews](https://github.com/jackgumpe/eledgercare/blob/b15c22de12c040d0af841dc6fd8918475d6a13e9/docs/agent-reports/eld-coordinator/WP-0137/003_2026-12-31_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0137--liquid-cpu-reference).
+
+**The fixed one- and two-neuron CPU reference passed. Defer the irregular-distance OCR study.** Both reviewers replayed the results exactly. Across 86 traces, 10,909 scalar states and 203 derivatives the required tolerances held. Strong feedback preserved history but could trap the state under a weak correction in one direction. A stronger input reversed both histories at once. These are constructed examples with no measured OCR benefit.
+
+No inspected path supplies a qualifying 128-cell line map. Page resizing and padding, token spacing and a clipped end cell do not establish the required uneven travel over ink. The WP-0135 opportunity screen remains unmeasured. Keep the CPU cases for regression. Reopen spatial feedback only with a label-independent source map and a separate decision. The two full-line decoding alternatives in WP-0134 remain open for discussion.
+
+No training, new data, OCR inference, GPU, production change or promotion released. Preserve the retired WP-0134 configuration, all WP-0135 limits, the 16 GB target and separate 12 GiB allocator ceiling, and baseline/baidu-ocr2-eleven-i at `023bae2e7bb86d9b0b0e1a9e1cc7379666fb45ad`.
 
 ## WP-0136 closed | Liquid paper and source audit
 
