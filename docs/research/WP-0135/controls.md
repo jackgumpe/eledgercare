@@ -4,7 +4,7 @@
 The first question is whether an observable, uneven spatial sampling rule
 leaves readable evidence on which refreshing a state-dependent gate could
 help. If it does, test whether refresh improves irregularly sampled line
-transcription enough to justify considering replication. A same-cost
+transcription enough to justify considering replication. A depth-matched
 discrete gate can defeat that case even when a frozen gate loses.
 
 This is a proposed screen. No study, acquisition, implementation or
@@ -101,7 +101,7 @@ A forced warp can diagnose sensitivity only.
 Require a real use for the nonuniform map and at least two ink-bearing
 strip widths differing by a factor of 1.5 or more on at least 80% of
 development lines in each family and physical spacing condition. Count
-invalid maps as failures. These are screening thresholds, not estimates.
+invalid maps as failures. These are proposed screening thresholds.
 Stop immediately if unmet. Uniform stride makes width redundant within
 a line. Changing only blank travel tests passive decay. Neither establishes
 a reason to pay for nonlinear updates. Reject support loss, label leakage
@@ -167,16 +167,21 @@ frozen replay to support the refresh interpretation. A gain of two
 points irregularly and a loss of two uniformly makes the interaction
 four points but fails the uniform safeguard. A common gain on both views
 supports general utility only. Pooling itself changes visual evidence,
-so an interaction concerns robustness to this sampler, not a uniquely
-identified causal effect of distance.
+so the interaction measures robustness to this sampler. It leaves the
+causal contribution of distance unresolved.
 
 Count correct, wrong and missed IDs per true source occurrence, extras
 per negative, abstentions per line and exact positive-bearing pages per
 such page. Repeats count separately. Abstaining fails line and page
 exactness even on a negative. Require zero wrong and extra IDs for L,
 and no fewer correct IDs or exact positive-bearing pages than F, D and
-the visual control on each family and view. Mark failed runs incomplete.
-A silent reader cannot pass by rejecting everything.
+the visual control on each family and view. Also require at least 80%
+correct positive IDs for L in every assessment family and sampling view,
+combining both gaps. Mark failed runs incomplete.
+This absolute floor prevents passing through silence when controls fail
+on the held-out families. Missing end markers fail line and page exactness
+and incur full deletions. Any extra transcript symbols before termination
+enter the edit count.
 
 **Stop after that block whatever the outcome.** Passing only nominates
 a separate proposal for two more matched seed blocks, at most six further
