@@ -1,4 +1,4 @@
-"""Exact shortest partitions and bounded, jointly feasible alternative intervals."""
+"""Exact shortest partitions and bounded alternatives with per-interval path witnesses."""
 from heapq import nsmallest
 
 
@@ -47,9 +47,21 @@ def partition(runs, height):
     return _solve(runs, height)[0]
 
 
-def propose(runs, height):
-    """Primary partition first. Every extra interval has a retained full-path witness."""
-    primary, left, right, pred, succ = _solve(runs, height)
+def _frames(runs, edge):
+    i, j = edge
+    width = runs[j-1][2] - runs[i][0]
+    crop = runs[i:j]
+    h = max(box[3] for box in crop) - min(box[1] for box in crop)
+    return (8*width + h-1)//h
+
+
+def _budget(runs, primary):
+    # Charge overflow against a slot, never resize or truncate a failed crop.
+    return 2*sum(min(1024, _frames(runs, e)) for e in primary)
+
+
+def _bounded(runs, height, solution):
+    primary, left, right, pred, succ = solution
     n = len(runs)
 
     def rank(edge):
@@ -57,22 +69,62 @@ def propose(runs, height):
         regret = left[i] + _cost(runs, height, i, j) + right[j] - left[n]
         return regret, j-i, i, j
 
-    # Keep both shortest-path forests inside the margin. They certify every
-    # additional edge with at most 2n distinct intervals between them.
-    forest = {(pred[j], j) for j in range(1, n+1)} | {(i, succ[i]) for i in range(n)}
-    keep = {e for e in forest if 2*rank(e)[0] <= 3*height}
-
-    def other_edges():
+    def eligible():
         for i in range(n):
             for j in range(i+1, n+1):
-                if (i, j) not in forest:
-                    key = rank((i, j))
-                    if 2*key[0] <= 3*height:
-                        yield key
+                key = rank((i, j))
+                if 2*key[0] <= 3*height:
+                    yield key
 
-    for _, _, i, j in nsmallest(3*n - len(keep), other_edges()):
-        keep.add((i, j))
+    def bundle(i, j):
+        yield (i, j)
+        while i:
+            yield (pred[i], i)
+            i = pred[i]
+        while j < n:
+            yield (j, succ[j])
+            j = succ[j]
+
+    keep = set(primary)
+    remaining = _budget(runs, primary)
+    frames = {}
+    for _, _, i, j in nsmallest(3*n, eligible()):
+        if (i, j) in keep:
+            continue
+        extra = set(bundle(i, j)) - keep
+        if len(keep) + len(extra) > 3*n:
+            continue
+        for e in extra:
+            if e not in frames:
+                frames[e] = _frames(runs, e)
+        cost = sum(frames[e] for e in extra)
+        if cost <= remaining and all(frames[e] <= 1024 for e in extra):
+            keep.update(extra)
+            remaining -= cost
     return primary + sorted(keep.difference(primary), key=rank)
+
+
+def propose(runs, height):
+    """Primary first. Admit a whole path witness or none of its new edges."""
+    return _bounded(runs, height, _solve(runs, height))
+
+
+def max_hits(runs, height, targets):
+    """Offline oracle only. Targets are exact run-index pairs, never model inputs."""
+    solution = _solve(runs, height)
+    edges = _bounded(runs, height, solution)
+    wanted = set(targets).intersection(edges)
+    costs = [{} for _ in range(len(runs)+1)]
+    costs[0][0] = 0
+    for i, j in sorted(edges):
+        step = _cost(runs, height, i, j)
+        for hits, prefix in costs[i].items():
+            count = hits + int((i, j) in wanted)
+            value = prefix + step
+            if count not in costs[j] or value < costs[j][count]:
+                costs[j][count] = value
+    optimum = solution[1][-1]
+    return max(k for k, cost in costs[-1].items() if 2*(cost-optimum) <= 3*height)
 
 
 def _tests():
@@ -103,7 +155,11 @@ def _tests():
         assert len(got) == len(set(got)) <= 3*len(runs)
         near = [set(path) for cost, path in paths if cost-optimum <= 60]
         all_edges = set.union(*near)
-        assert set(got) <= all_edges and len(got) == min(len(all_edges), 3*len(runs))
+        assert set(got) <= all_edges
+        assert sum(_frames(runs, e) for e in got[len(primary):]) <= _budget(runs, primary)
+        targets = set(paths[len(paths)//3][1])
+        brute = max(len(targets & path) for path in near if path <= set(got))
+        assert max_hits(runs, 40, targets) == brute
         assert set(got) == set.union(*(path for path in near if path <= set(got)))
         assert propose(tuple(tuple(7*x for x in run) for run in runs), 280) == got
         return optimum, primary, got
@@ -124,8 +180,27 @@ def _tests():
     tied = line((24,)*6, (10,)*5)
     _, _, proposals = audit(tied)
     missing = [(i, j) for i in range(6) for j in range(i+1, 7) if (i, j) not in proposals]
-    assert len(missing) == 3
-    print("Tied admissible edges 21 retained 18 missing", missing)
+    assert len(missing) >= 3
+    print("Tied admissible edges 21 retained", len(proposals), "missing", missing)
+    # Layout objection. Both desired edges fit individually but not jointly.
+    conflict = line((24,)*4, (14, 16, 14))
+    wanted = {(0, 2), (2, 4)}
+    optimum, _, got = audit(conflict)
+    assert wanted <= set(got) and optimum == -168
+    assert sum(_cost(conflict, 40, *e) for e in wanted)-optimum == 96
+    assert max_hits(conflict, 40, wanted) == 1
+    print("Joint control: two candidate hits, one compatible hit")
+    # Fields objection. Prefixes have quadratic total extent under the first design.
+    for n in (10, 20, 40, 80, 160):
+        tied = line((24,)*n, (10,)*(n-1))
+        old = sum(_frames(tied, (0, j)) for j in range(1, n+1))
+        base, got = partition(tied, 40), propose(tied, 40)
+        assert base == [(0, n)] and len(got) <= 3*n
+        main = _frames(tied, base[0])
+        added = sum(_frames(tied, e) for e in got[len(base):])
+        assert added <= 2*min(main, 1024)
+        assert all(_frames(tied, e) <= 1024 for e in got[len(base):])
+        print("Tied n, old prefixes, primary frames, added frames, crops", n, old, main, added, len(got))
     count = 0
     for n in range(1, 6):
         for gaps in product((2, 8, 10, 13, 21), repeat=n-1):
