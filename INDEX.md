@@ -3070,3 +3070,16 @@ Closed on research/ocr-redesign. [Reservation](https://github.com/jackgumpe/eled
 | [004 · eld-rd-carbon](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/agent-reports/eld-rd-carbon/WP-0135/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0135-dynamics · w135-dynamics | LTC advocate, paper fidelity and mathematical obligations. | `45a844c182d50e5f370198b1e31d9d0d9d61d78f` |
 | [005 · eld-decoder-systems](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/agent-reports/eld-decoder-systems/WP-0135/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0135-controls · w135-controls | Skeptical controls, decision logic and negative evidence. | `5f746e3a7dcb0de0c45d52676d5f7ceb613351ae` |
 | [006 · eld-field-geometry](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/agent-reports/eld-field-geometry/WP-0135/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0135-geometry · w135-geometry | Spatial sampling, OCR transfer and identifiable comparisons. | `3421a1564c925db149a4b4639eb38c04aa1f8ef6` |
+
+## WP-0136 | Liquid paper and source audit
+
+[Source audit](docs/coordination/WP-0136/assignment.md) from coordination parent `595e162c06d520078d926243f03fb6a4a275ecb0` and research parent `6049aacce03da341cf9fabdf2b72a42583c632b5`. Original paper and source text only.
+
+| Report | Requested route, branch and worktree | Role | Publication |
+| --- | --- | --- | --- |
+| [001 · eld-owner-probe](docs/agent-reports/eld-owner-probe/WP-0136/001_2026-12-31_review_eld-owner-probe.md) | Claude Code claude-opus-5-6 xhigh · review/wp-0136-systems · w136-claude | Check source, operators and feasibility independently. | reserved |
+| [002 · eld-math-reviewer](docs/agent-reports/eld-math-reviewer/WP-0136/002_2026-12-31_review_eld-math-reviewer.md) | Antigravity Gemini 4 Neon xhigh · review/wp-0136-math · w136-gemini | Reconstruct mathematics and counterexamples independently. | reserved |
+| [003 · eld-coordinator](docs/agent-reports/eld-coordinator/WP-0136/003_2026-12-31_design_eld-coordinator.md) | Ubuntu Codex xhigh · research/ocr-redesign · w129-redesign | Paper study, source comparison, teaching brief and disposition. | reserved |
+| [004 · eld-rd-carbon](docs/agent-reports/eld-rd-carbon/WP-0136/004_2026-12-31_research_eld-rd-carbon.md) | native OpenAI gpt-6.3-astra max · research/wp-0136-dynamics · w136-dynamics | Derive the implemented conductance equation and time step. | reserved |
+| [005 · eld-decoder-systems](docs/agent-reports/eld-decoder-systems/WP-0136/005_2026-12-31_research_eld-decoder-systems.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0136-controls · w136-controls | Trace the sequential MNIST experiment from source to claim. | reserved |
+| [006 · eld-field-geometry](docs/agent-reports/eld-field-geometry/WP-0136/006_2026-12-31_research_eld-field-geometry.md) | native OpenAI gpt-6.3-astra xhigh · research/wp-0136-geometry · w136-geometry | Challenge the guarantees, trajectories and transfer to static lines. | reserved |
