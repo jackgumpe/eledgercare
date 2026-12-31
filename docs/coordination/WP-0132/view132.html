@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Where would you cut? · eLedgerCare research</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f39;--quiet:#49616a;--green:#006b53;--rust:#ae391c;--paper:#f4f4ec;--rule:#ccdad9}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 30px}
+header,.row,nav,.pair{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule);padding-bottom:10px;color:var(--quiet);font-size:14px;letter-spacing:.02em}
+h1{font-size:clamp(34px,5.2vw,60px);line-height:1.06;letter-spacing:-.055em;margin:21px 0 12px}
+h2{font-size:23px;letter-spacing:-.035em;margin:22px 0 8px}
+p{margin:7px 0 15px;max-width:92ch}
+nav{background:var(--ink);color:white;border-radius:14px 14px 0 0;padding:16px 20px}
+label{font-size:14px;font-weight:600}
+select{font:15px system-ui;border-radius:6px;min-height:38px;padding:6px 10px;color:var(--ink);border:1px solid #a5b8bd;background:white;max-width:100%}
+select:focus-visible{outline:3px solid #e89725;outline-offset:3px}
+article{background:white;border:1px solid var(--rule);padding:16px 20px;border-radius:0 0 14px 14px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.frame{background:#f0f4f3;border-radius:10px;padding:14px;min-width:0}
+.frame strong{font-size:16px}
+figure{margin:12px 0 8px;border-radius:5px;background:white;border:1px solid #d4e1df;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.hit{color:var(--green);font-weight:700}.miss{color:var(--rust);font-weight:700}
+small,.caption{font-size:14px;color:var(--quiet)}
+.sub{font-size:14px;color:var(--quiet);margin-top:12px}
+#reason{font-size:17px;max-width:none}
+.row span{font-size:14px}
+.scroller{overflow:auto;border:1px solid var(--rule);border-radius:10px;background:white}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:7px 16px;border-bottom:1px solid #e3eae8}
+thead{background:#e1eae9;color:#20414d}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:650}
+tr.chosen{background:#e4f4ed}
+td:nth-child(2){position:relative}
+.track{display:inline-block;vertical-align:middle;width:66px;height:7px;border-radius:8px;background:#d6e1e0;overflow:hidden;margin-right:8px;text-align:left}
+.track i{display:block;height:7px;background:var(--green)}
+footer{margin:20px 0 6px;padding-top:15px;border-top:1px solid var(--rule);font-size:14px;color:var(--quiet)}
+@media(max-width:760px){main{padding:16px 12px}.grid{grid-template-columns:1fr;gap:10px}nav,article,.frame{padding:12px}select{width:100%}.pair{display:block;width:100%}label{display:block;margin:0 0 4px}.frame select{width:auto}td,th{padding:7px 9px}.track{display:none}header{gap:4px}h2{font-size:21px}}
+@media print{nav,thead,tr.chosen{print-color-adjust:exact}main{padding:0}table{font-size:12px}.grid{grid-template-columns:1fr 1fr}article,table{break-inside:avoid}}
+</style>
+<main>
+<header><strong>eLedgerCare &nbsp; / &nbsp; OCR research</strong><span>WP-0132 &nbsp; · &nbsp; Adaptive field localization</span></header>
+<h1>Where would you cut?</h1>
+<p>Keep all three digits in a single crop, with no neighboring ink. Switch the spacing or the method to see which candidates survive. These are geometric proposals. No OCR model runs here.</p>
+<nav>
+<div class="pair"><label for="sample">Example</label><select id="sample"></select></div>
+<div class="pair"><label for="variant">Spacing</label><select id="variant">
+<option value="original">Original register</option><option value="squeeze">Halve spaces between words</option>
+<option value="track">Widen gaps within words</option><option value="both">Both spacing changes</option>
+<option value="double">Double all coordinates</option><option value="move">Move the order to the end</option></select></div>
+</nav>
+<article>
+<p id="reason"></p>
+<div class="grid" id="cards"></div>
+<div class="sub" id="spacing"></div>
+<div class="sub">The dotted underline marks the answer key. Outlines show proposals touching the target. Green marks an exact crop. Rust marks a split or a merge. Long boxes may continue beyond the visible strip.</div>
+</article>
+<h2>Across the 192 synthetic pages</h2>
+<p class="caption">Each method sees the same geometry. Highlighted rows match the selected comparison. Frames estimate reader input length, not elapsed time.</p>
+<div class="scroller" tabindex="0" role="region" aria-label="Measured coverage and cost">
+<table><thead><tr><th>Method</th><th>ID crops / 444</th><th>Words / 9,680</th><th>Extra crops</th><th>Frames</th></tr></thead>
+<tbody id="numbers"></tbody></table></div>
+<footer id="note" aria-live="polite"></footer>
+</main>
+<script>
+"use strict";
+const data=@RESULTS@;
+const $=name=>document.getElementById(name),format=n=>n.toLocaleString("en-US");
+const methods={fixed:"15-pixel rule",relative:"30% of height",first_local:"Local · original",local:"Local · revised",primary:"Global · first choice",two:"Two paths",pool:"Global · alternatives"};
+const names=Object.keys(methods);
+for(const c of data.cases)$("sample").add(new Option("Order "+c.code+" · p. "+c.page+" · line "+c.line));
+for(const k of ["left","right"]){
+ const box=document.createElement("div");box.className="frame";
+ box.innerHTML='<div class="row"><select aria-label="Method on '+k+'" id="'+k+'"></select><span id="'+k+'Status"></span></div><figure id="'+k+'Graph"></figure><small id="'+k+'Text"></small>';
+ $("cards").append(box);
+ for(const key of names)$(k).add(new Option(methods[key],key));
+ $(k).value=k==="left"?"primary":"local";
+}
+function panel(side,d){
+ const method=$(side).value,{boxes,hit}=d.read[method],answer=d.bounds;
+ const status=$(side+"Status");status.className=hit?"hit":"miss";status.textContent=hit?"Exact crop":"No exact crop";
+ let svg='<svg role="img" aria-label="Ink and proposed crop outlines" viewBox="0 0 '+d.w+' '+(d.h+52)+'"><image height="'+d.h+'" width="'+d.w+'" x="0" y="23" href="data:image/png;base64,'+d.image+'"/>';
+ const match=r=>r.every((v,j)=>v===answer[j]);
+ for(const r of [...boxes].sort((a,b)=>Number(match(a))-Number(match(b)))){
+  const color=match(r)?"#00785d":"#b33a19";
+  svg+='<rect x="'+(r[0]-.8)+'" y="'+(r[1]+19)+'" width="'+(r[2]-r[0]+1.6)+'" height="'+(r[3]-r[1]+8)+'" fill="'+color+'" fill-opacity=".055" stroke="'+color+'" stroke-width="2.5"/>';
+ }
+ svg+='<path stroke="#153541" stroke-dasharray="5 4" stroke-width="3" d="M'+answer[0]+','+(d.h+39)+' H'+answer[2]+'"/></svg>';
+ $(side+"Graph").innerHTML=svg;
+ $(side+"Text").textContent=boxes.length+" overlapping proposal"+(boxes.length===1?"":"s")+" · "+(hit?"the complete number is available":boxes.length>1?"no proposal isolates all digits":"the crop includes other ink or loses digits");
+}
+function update(){
+ const sample=data.cases[$("sample").selectedIndex],mode=$("variant").value,d=sample.views[mode],t=data.table[mode];
+ for(const side of ["left","right"])panel(side,d);
+ const a=d.read[$("left").value].hit,b=d.read[$("right").value].hit;
+ $("reason").textContent="Order "+sample.code+" · "+(a&&b?"Both methods offer the correct crop.":a||b?"Only "+methods[$(a?"left":"right").value]+" offers the correct crop.":"Both methods miss. Agreement can hide an error.");
+ const [l,g,r]=d.spaces;
+ $("spacing").textContent="Blank columns before the ID "+l+"   ·   Inside "+g.join(" and ")+"   ·   After "+(r===null?"line end":r);
+ $("numbers").innerHTML=names.map(k=>'<tr class="'+([$("left").value,$("right").value].includes(k)?"chosen":"")+'"><td>'+methods[k]+'</td><td><span class="track"><i style="width:'+(t[k].fields/444*100)+'%"></i></span>'+t[k].fields+'</td><td>'+format(t[k].words)+'</td><td>'+format(t[k].other)+'</td><td>'+format(t[k].frames)+'</td></tr>').join("");
+ $("note").textContent="The two paths disagree on "+format(t.two.disagree_lines)+" of 1,116 lines. They agree on a wrong segmentation on "+format(t.two.agree_but_wrong)+" lines. Two paths and global alternatives count any exact candidate, before a choice. Extra crops match no reference word. The six examples illustrate the measured runs. Spacing changes are controlled perturbations of the same lines.";
+}
+for(const id of ["left","right","variant","sample"])$(id).onchange=update;
+update();
+</script>
+</html>
