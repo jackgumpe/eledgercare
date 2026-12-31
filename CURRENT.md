@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0132 | Adaptive field localization
+
+[Assignment](docs/coordination/WP-0132/assignment.md) · [Reservations](INDEX.md#wp-0132--adaptive-field-localization). Jack requested competing mathematical designs and reciprocal criticism. Discuss localization first with geometry-aware training as a competing explanation. Offline geometry and synthetic checks only on research/ocr-redesign. Preserve the Baidu baseline. No further training, model execution, deployment, production or GPU release. Other holds continue.
+
 ## WP-0131 closed | First synthetic CPU fit
 
 [Findings](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/research/WP-0131/findings.md) · [Order viewer](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/research/WP-0131/orders.html) · [Verification](https://github.com/jackgumpe/eledgercare/blob/4ee2715c87ac229d532f6ae9853233d214c0193d/docs/agent-reports/eld-coordinator/WP-0131/003_2026-12-30_verification_eld-coordinator.md) · [Assignment](docs/coordination/WP-0131/assignment.md) · [Ledger](INDEX.md#wp-0131--first-synthetic-cpu-fit).
