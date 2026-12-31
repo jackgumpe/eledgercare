@@ -1,5 +1,9 @@
 # Current routing
 
+## WP-0134 | Final reader trial
+
+[Hard stop and assignment](docs/coordination/WP-0134/assignment.md) · [Reservations](INDEX.md#wp-0134--final-reader-trial). Jack accepted the paired font experiment with an architecture limit. Two CPU reader fits maximum, one sealed assessment, then stop. Retire the current combination if any gate fails. No retry, model search, GPU, Baidu or production change.
+
 ## WP-0133 closed | Matched geometry experiment
 
 [Findings](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/research/WP-0133/findings.md) · [Offline comparison](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/research/WP-0133/reader.html) · [Frozen protocol](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/coordination/WP-0133/plan.md) · [Decision and receipts](https://github.com/jackgumpe/eledgercare/blob/d1bef7aedea94e8b3047f876bf5151a72a6484f8/docs/agent-reports/eld-coordinator/WP-0133/003_2026-12-31_verification_eld-coordinator.md) · [Ledger](INDEX.md#wp-0133--matched-geometry-experiment).
