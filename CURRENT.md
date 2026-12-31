@@ -1,8 +1,12 @@
 # Current routing
 
-## WP-0135 | Liquid network research council
+## WP-0135 closed | Liquid network research council
 
-[Council](docs/coordination/WP-0135/assignment.md) · [Reservations](INDEX.md#wp-0135--liquid-network-research-council). Jack wants a scientific research plan before a liquid network attempt. Literature, mathematics and debate only. No prototype, data generation, training, GPU or revival of the retired reader.
+[Four-page brief](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/brief.pdf) · [Team discussion](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/README.md) · [Paper guide](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/evidence.md) · [Proposed study](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/research/WP-0135/protocol.md) · [Chair decision and reviews](https://github.com/jackgumpe/eledgercare/blob/3426efdabea936773cef58293460deeda954bb9c/docs/agent-reports/eld-coordinator/WP-0135/003_2026-12-31_design_eld-coordinator.md) · [Ledger](INDEX.md#wp-0135--liquid-network-research-council).
+
+**Discussion only.** Before any liquid OCR experiment, reconcile the LTC paper with its reference implementation and establish whether the intended line reader observes unequal intervals over ink. Camera perspective, printed gaps and uneven sampling can have different effects. A hand-specified scalar would test the mechanism before any future training. Compare entry-held, refreshed and ordinary width-aware gates only with an adequate common visual control. Preserve a negative result and the evidence needed to reopen it. All proposed limits are provisional.
+
+No prototype, model or data acquisition, inference, training, GPU, promotion or production change is released. Keep WP-0134 retirement, the earlier complete-line decoder alternatives and the unchanged Baidu reference. The one-card 16 GB inference target and 12 GiB allocator limit remain untested here.
 
 ## WP-0134 closed | Small reader and separator retired
 
